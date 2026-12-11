@@ -1,6 +1,6 @@
 # CI/CD Engineering
 
-![CI/CD Engineering: change, qualify, deliver, recover](assets/banner.svg)
+![CI/CD Engineering: practical workflow patterns for change, qualification, delivery, recovery and evidence](assets/banner.jpg)
 
 [![Manuscript: working draft](assets/manuscript.svg)](manuscript/book/README.md) [![Workflows: inactive examples](assets/templates.svg)](workflows/README.md) [![Rights: reserved](assets/rights.svg)](docs/evidence-policy.md)
 
@@ -17,6 +17,7 @@ The goal is a practical reference for both conventional and agentic development.
 - [Workflow patterns](#workflow-patterns)
 - [Evidence and verification](#evidence-and-verification)
 - [Repository structure](#repository-structure)
+- [Governance](#governance)
 - [Status, contribution and rights](#status-contribution-and-rights)
 
 ## Start here
@@ -69,6 +70,10 @@ The local proof harness uses new synthetic data. Its assertions support the name
 | [`docs/`](docs/coverage.md) | Coverage map and evidence policy |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contribution and disclosure boundaries |
 
+## Governance
+
+Read the [repository governance](GOVERNANCE.md), [security policy](SECURITY.md) and [architecture index](ARCHITECTURE_INDEX.md) before making governed changes. The canonical governance documents and agent routing are included; unresolved owner decisions and runtime qualification are tracked in the [governance backlog](docs/governance-open-items.md). Their presence does not establish runtime enforcement or independent acceptance.
+
 ## Status, contribution and rights
 
-This is a working reference collection. The manuscript's final publication gates remain open, including neutral identification assessment, qualified human technical and editorial review, rights and disclosure clearance, and owner authorization. Workflow templates have not yet been executed on hosted runners. Public visibility is not a license grant: rights are reserved pending clearance. Please review [contribution guidance](CONTRIBUTING.md) and the [evidence policy](docs/evidence-policy.md) before proposing changes.
+This is a working reference collection. The manuscript's final publication gates remain open, including neutral identification assessment, qualified human technical and editorial review, rights and disclosure clearance, and owner authorization. Workflow templates have not yet been executed on hosted runners. Public visibility is not a license grant: rights are reserved pending clearance. Please review [contribution guidance](CONTRIBUTING.md) and the [evidence policy](docs/evidence-policy.md) before proposing changes. Repository artwork and the [social preview](assets/social-preview.jpg) are described in the [asset inventory](assets/README.md).
