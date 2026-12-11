@@ -1,0 +1,115 @@
+{
+  "scope": "constructed decisions; actual local SQLite transactions",
+  "controls": 13,
+  "cases": [
+    {
+      "case": "valid",
+      "dispositions": [
+        "APPLIED"
+      ],
+      "effects": 1,
+      "receipts": 1
+    },
+    {
+      "case": "stale_unsafe",
+      "dispositions": [
+        "APPLIED"
+      ],
+      "effects": 1,
+      "receipts": 1
+    },
+    {
+      "case": "stale_guarded",
+      "dispositions": [
+        "HOLD"
+      ],
+      "effects": 0,
+      "receipts": 0
+    },
+    {
+      "case": "revoked_unsafe",
+      "dispositions": [
+        "APPLIED"
+      ],
+      "effects": 1,
+      "receipts": 1
+    },
+    {
+      "case": "revoked_guarded",
+      "dispositions": [
+        "HOLD"
+      ],
+      "effects": 0,
+      "receipts": 0
+    },
+    {
+      "case": "epoch_changed",
+      "dispositions": [
+        "HOLD"
+      ],
+      "effects": 0,
+      "receipts": 0
+    },
+    {
+      "case": "missing_authority",
+      "dispositions": [
+        "HOLD"
+      ],
+      "effects": 0,
+      "receipts": 0
+    },
+    {
+      "case": "missing_authority_row",
+      "dispositions": [
+        "HOLD"
+      ],
+      "effects": 0,
+      "receipts": 0
+    },
+    {
+      "case": "duplicate",
+      "dispositions": [
+        "APPLIED",
+        "ALREADY_APPLIED"
+      ],
+      "effects": 1,
+      "receipts": 1
+    },
+    {
+      "case": "duplicate_after_revocation",
+      "dispositions": [
+        "APPLIED",
+        "ALREADY_APPLIED",
+        "HOLD"
+      ],
+      "effects": 1,
+      "receipts": 1
+    },
+    {
+      "case": "conflicting_key",
+      "dispositions": [
+        "APPLIED",
+        "CONFLICT"
+      ],
+      "effects": 1,
+      "receipts": 1
+    },
+    {
+      "case": "rollback_retry",
+      "dispositions": [
+        "ROLLED_BACK",
+        "APPLIED"
+      ],
+      "effects": 1,
+      "receipts": 1
+    },
+    {
+      "case": "invalid_key",
+      "dispositions": [
+        "INVALID_KEY"
+      ],
+      "effects": 0,
+      "receipts": 0
+    }
+  ]
+}

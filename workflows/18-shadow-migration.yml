@@ -1,0 +1,32 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: Shadow comparison
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  incumbent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python proofs/patterns.py assurance
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python proofs/patterns.py assurance
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [incumbent, candidate]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python proofs/patterns.py migration

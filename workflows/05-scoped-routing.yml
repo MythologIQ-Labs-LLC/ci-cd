@@ -1,0 +1,79 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: Scoped qualification
+on:
+  pull_request: {}
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      profile: ${{ steps.classify.outputs.profile }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: classify
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python - <<'PYROUTE'
+          import os, re, subprocess
+          from proofs.patterns import route
+          base, head = os.environ["BASE"], os.environ["HEAD"]
+          profile = "full"
+          if all(re.fullmatch(r"[0-9a-f]{40}", s) for s in (base, head)):
+              try:
+                  tested = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+                  for ancestor in (base, head):
+                      subprocess.run(["git", "merge-base", "--is-ancestor", ancestor, tested], check=True)
+                  raw = subprocess.check_output(["git", "diff", "--no-renames", "--name-only", "-z", base, tested, "--"])
+                  profile = route([p.decode() for p in raw.split(b"\0") if p])
+              except (subprocess.CalledProcessError, UnicodeError):
+                  pass
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"profile={profile}\n")
+          PYROUTE
+  docs:
+    needs: route
+    if: ${{ needs.route.outputs.profile == 'docs' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python proofs/patterns.py routing
+  full:
+    needs: route
+    if: ${{ needs.route.outputs.profile == 'full' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python proofs/patterns.py assurance
+      - run: python proofs/patterns.py invalidation
+  gate:
+    if: ${{ always() }}
+    needs: [route, docs, full]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          ROUTE: ${{ needs.route.result }}
+          PROFILE: ${{ needs.route.outputs.profile }}
+          DOCS: ${{ needs.docs.result }}
+          FULL: ${{ needs.full.result }}
+        run: |
+          test "$ROUTE" = success || exit 1
+          case "$PROFILE" in
+            docs) test "$DOCS" = success && test "$FULL" = skipped ;;
+            full) test "$FULL" = success && test "$DOCS" = skipped ;;
+            *) exit 1 ;;
+          esac

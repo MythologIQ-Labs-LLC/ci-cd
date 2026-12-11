@@ -1,0 +1,86 @@
+{
+  "scope": "constructed exposure; actual local SQLite state and writes",
+  "result": {
+    "first": {
+      "expected": 100,
+      "observed": 100,
+      "errors": 4,
+      "versions": [
+        "candidate"
+      ],
+      "complete": true
+    },
+    "stop_requested": true,
+    "route_at_request": "candidate",
+    "delay": {
+      "expected": 50,
+      "observed": 50,
+      "errors": 2,
+      "versions": [
+        "candidate"
+      ],
+      "complete": true
+    },
+    "exposed_requests": 150,
+    "exposed_errors": 6,
+    "rollback_only": {
+      "sample": {
+        "expected": 100,
+        "observed": 100,
+        "errors": 0,
+        "versions": [
+          "prior"
+        ],
+        "complete": true
+      },
+      "state_ok": false,
+      "verified": false
+    },
+    "repaired": {
+      "sample": {
+        "expected": 100,
+        "observed": 100,
+        "errors": 0,
+        "versions": [
+          "prior"
+        ],
+        "complete": true
+      },
+      "state_ok": true,
+      "verified": true
+    },
+    "missing_telemetry": {
+      "sample": {
+        "expected": 100,
+        "observed": 99,
+        "errors": 0,
+        "versions": [
+          "prior"
+        ],
+        "complete": false
+      },
+      "state_ok": true,
+      "verified": false
+    },
+    "unobserved": {
+      "expected": 100,
+      "observed": 0,
+      "errors": null,
+      "versions": [],
+      "complete": false
+    },
+    "candidate_verified": false
+  },
+  "controls": {
+    "threshold_exceeded": true,
+    "request_not_effect": true,
+    "delay_exposure": true,
+    "exposure_accounted": true,
+    "route_restored": true,
+    "green_not_recovery": true,
+    "repair_verified": true,
+    "missing_not_pass": true,
+    "empty_not_zero": true,
+    "candidate_not_success": true
+  }
+}

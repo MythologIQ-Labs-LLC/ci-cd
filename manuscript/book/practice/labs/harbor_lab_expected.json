@@ -1,0 +1,288 @@
+{
+  "scope": "synthetic teaching fixture",
+  "cases": [
+    {
+      "case": "unchanged",
+      "qualification": "PASS",
+      "admission": "ADMIT",
+      "executed": [],
+      "reused": [
+        "docs",
+        "linux",
+        "windows",
+        "integration"
+      ],
+      "failures": [],
+      "full_admission": "ADMIT",
+      "parity": true,
+      "warnings": []
+    },
+    {
+      "case": "linux_fault",
+      "qualification": "FAIL",
+      "admission": "HOLD",
+      "executed": [
+        "linux"
+      ],
+      "reused": [
+        "docs",
+        "windows",
+        "integration"
+      ],
+      "failures": [
+        "linux"
+      ],
+      "full_admission": "HOLD",
+      "parity": true,
+      "warnings": []
+    },
+    {
+      "case": "shared_schema_fault",
+      "qualification": "FAIL",
+      "admission": "HOLD",
+      "executed": [
+        "docs",
+        "linux",
+        "windows",
+        "integration"
+      ],
+      "reused": [],
+      "failures": [
+        "docs",
+        "linux",
+        "windows",
+        "integration"
+      ],
+      "full_admission": "HOLD",
+      "parity": true,
+      "warnings": []
+    },
+    {
+      "case": "windows_fault",
+      "qualification": "FAIL",
+      "admission": "HOLD",
+      "executed": [
+        "windows"
+      ],
+      "reused": [
+        "docs",
+        "linux",
+        "integration"
+      ],
+      "failures": [
+        "windows"
+      ],
+      "full_admission": "HOLD",
+      "parity": true,
+      "warnings": []
+    },
+    {
+      "case": "migration_fault",
+      "qualification": "FAIL",
+      "admission": "HOLD",
+      "executed": [
+        "integration"
+      ],
+      "reused": [
+        "docs",
+        "linux",
+        "windows"
+      ],
+      "failures": [
+        "integration"
+      ],
+      "full_admission": "HOLD",
+      "parity": true,
+      "warnings": []
+    },
+    {
+      "case": "target_changed",
+      "qualification": "PASS",
+      "admission": "ADMIT",
+      "executed": [
+        "windows"
+      ],
+      "reused": [
+        "docs",
+        "linux",
+        "integration"
+      ],
+      "failures": [],
+      "full_admission": "ADMIT",
+      "parity": true,
+      "warnings": [
+        "RERUN_INSENSITIVE_TO_CHANGED_SEMANTICS: detector ignores changed target/oracle; no equivalence established"
+      ]
+    },
+    {
+      "case": "oracle_changed",
+      "qualification": "PASS",
+      "admission": "ADMIT",
+      "executed": [
+        "docs",
+        "linux",
+        "windows",
+        "integration"
+      ],
+      "reused": [],
+      "failures": [],
+      "full_admission": "ADMIT",
+      "parity": true,
+      "warnings": [
+        "RERUN_INSENSITIVE_TO_CHANGED_SEMANTICS: detector ignores changed target/oracle; no equivalence established"
+      ]
+    },
+    {
+      "case": "epoch_changed",
+      "qualification": "PASS",
+      "admission": "ADMIT",
+      "executed": [
+        "docs",
+        "linux",
+        "windows",
+        "integration"
+      ],
+      "reused": [],
+      "failures": [],
+      "full_admission": "ADMIT",
+      "parity": true,
+      "warnings": []
+    },
+    {
+      "case": "missing_receipt",
+      "qualification": "PASS",
+      "admission": "ADMIT",
+      "executed": [
+        "windows"
+      ],
+      "reused": [
+        "docs",
+        "linux",
+        "integration"
+      ],
+      "failures": [],
+      "full_admission": "ADMIT",
+      "parity": true,
+      "warnings": [
+        "RECEIPT_ABSENT: acquire applicable evidence"
+      ]
+    },
+    {
+      "case": "tampered_receipt",
+      "qualification": "PASS",
+      "admission": "ADMIT",
+      "executed": [
+        "windows"
+      ],
+      "reused": [
+        "docs",
+        "linux",
+        "integration"
+      ],
+      "failures": [],
+      "full_admission": "ADMIT",
+      "parity": true,
+      "warnings": [
+        "RECEIPT_INTEGRITY_ANOMALY: investigate; fixture rerun does not resolve security incident"
+      ]
+    },
+    {
+      "case": "malformed_receipt",
+      "qualification": "PASS",
+      "admission": "ADMIT",
+      "executed": [
+        "windows"
+      ],
+      "reused": [
+        "docs",
+        "linux",
+        "integration"
+      ],
+      "failures": [],
+      "full_admission": "ADMIT",
+      "parity": true,
+      "warnings": [
+        "RECEIPT_INTEGRITY_ANOMALY: investigate; fixture rerun does not resolve security incident"
+      ]
+    },
+    {
+      "case": "unknown_inventory",
+      "qualification": "PASS",
+      "admission": "ADMIT",
+      "executed": [
+        "docs",
+        "linux",
+        "windows",
+        "integration"
+      ],
+      "reused": [],
+      "failures": [],
+      "full_admission": "ADMIT",
+      "parity": true,
+      "warnings": []
+    },
+    {
+      "case": "authority_missing",
+      "qualification": "PASS",
+      "admission": "HOLD",
+      "executed": [],
+      "reused": [
+        "docs",
+        "linux",
+        "windows",
+        "integration"
+      ],
+      "failures": [],
+      "full_admission": "HOLD",
+      "parity": true,
+      "warnings": []
+    },
+    {
+      "case": "unknown_inventory_fault",
+      "qualification": "FAIL",
+      "admission": "HOLD",
+      "executed": [
+        "docs",
+        "linux",
+        "windows",
+        "integration"
+      ],
+      "reused": [],
+      "failures": [
+        "docs",
+        "linux",
+        "windows",
+        "integration"
+      ],
+      "full_admission": "HOLD",
+      "parity": true,
+      "warnings": []
+    },
+    {
+      "case": "hidden_dependency",
+      "qualification": "PASS",
+      "admission": "ADMIT",
+      "executed": [],
+      "reused": [
+        "docs",
+        "linux",
+        "windows",
+        "integration"
+      ],
+      "failures": [],
+      "full_admission": "HOLD",
+      "parity": false,
+      "warnings": [
+        "FALSE_ADMISSION_CONTROL: signed incomplete projection"
+      ]
+    }
+  ],
+  "economics": {
+    "full": 2000,
+    "favorable": 1840,
+    "early_fallback": 2115,
+    "late_fallback": 2240,
+    "break_even": 10
+  },
+  "controls": 15
+}

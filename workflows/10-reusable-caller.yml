@@ -1,0 +1,20 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: Reusable qualification caller
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/09-reusable-qualify.yml
+    with:
+      pattern: assurance
+  gate:
+    if: ${{ always() }}
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULT: ${{ needs.verify.result }}
+        run: test "$RESULT" = success

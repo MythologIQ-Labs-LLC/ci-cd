@@ -1,0 +1,61 @@
+{
+  "scope": "constructed archive fixture, actual local subprocesses",
+  "cases": [
+    {
+      "case": "baseline",
+      "same_artifact": true,
+      "exit": 0,
+      "output": "ready",
+      "oracle_pass": true
+    },
+    {
+      "case": "different_cwd",
+      "same_artifact": true,
+      "exit": 0,
+      "output": "ready",
+      "oracle_pass": true
+    },
+    {
+      "case": "changed_mode",
+      "same_artifact": true,
+      "exit": 0,
+      "output": "READY",
+      "oracle_pass": false
+    },
+    {
+      "case": "crlf_bytes",
+      "same_artifact": false,
+      "exit": 0,
+      "output": "ready",
+      "oracle_pass": true
+    },
+    {
+      "case": "metadata_change",
+      "same_artifact": false,
+      "exit": 0,
+      "output": "ready",
+      "oracle_pass": true
+    },
+    {
+      "case": "wrong_payload",
+      "same_artifact": false,
+      "exit": 0,
+      "output": "wrong",
+      "oracle_pass": false
+    },
+    {
+      "case": "missing_payload",
+      "same_artifact": false,
+      "exit": 1,
+      "output": "MISSING_PAYLOAD",
+      "oracle_pass": false
+    }
+  ],
+  "identity": {
+    "rebuild_equal": true,
+    "crlf_artifact_equal": false,
+    "metadata_artifact_equal": false,
+    "raw_payload_equal": false,
+    "normalized_payload_equal": true
+  }
+}

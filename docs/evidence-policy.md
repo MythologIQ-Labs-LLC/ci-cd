@@ -1,0 +1,19 @@
+# Evidence and release boundaries
+
+This repository is a public working reference, not a formal book release or a production pipeline. The manuscript is derived from attributed review candidate v0.20. It retains ten chapters, exercises, solutions, the fictional continuous case, references and five teaching labs. The source transfer excludes original research data, subject mappings, private review reports and repository history. Public access does not certify anonymity, empirical replication, rights clearance, or peer review. Qualified human technical and editorial review and separate final publication authorization remain mandatory. Rights are reserved pending clearance; no open license is granted.
+
+## Evidence classes
+
+- Conditional argument: supports the stated implication under the declared assumptions.
+- Constructed model or fixture: supports the behavior of that explicitly defined example; does not establish field effects.
+- Reported same-author observation: not independently reproduced from the public manuscript; underlying records remain restricted.
+- Public scholarly source: attribute the original work and distinguish summary from passage-level appraisal.
+- Hosted qualification: only a documented run bound to the exact workflow and tested revision can establish its scoped outcome.
+
+## Reproduction policy
+
+New public experiments must start from synthetic or otherwise cleared data, specify inputs and expected output, identify the oracle independently where possible, preserve adverse and null outcomes, and state environmental boundaries. Do not backfill simulated results as historical observations. Do not claim a universal workflow ranking from a single fixture. A supported conclusion may remain conditional without the historical corpus, but a historical empirical claim cannot be reconstructed merely from a similar demo. Prior reports remain reported; new evidence must be traceable to the new public implementation.
+
+## Release gate
+
+The working manuscript has not received neutral anonymity certification, comprehensive citation appraisal, qualified human technical and editorial acceptance or full rights and disclosure clearance. Do not tag or promote it as an accepted final publication until those gates and explicit owner authorization are satisfied.
