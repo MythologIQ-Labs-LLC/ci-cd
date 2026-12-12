@@ -1,0 +1,35 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: NEGATIVE CONTROL Required aggregate gate
+on:
+  pull_request: {}  # hosted qualification harness only
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  assurance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python proofs/patterns.py assurance
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: exit 1  # planted failed obligation
+  gate:
+    if: ${{ always() }}
+    needs: [assurance, dependencies]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require all obligations
+        env:
+          ASSURANCE: ${{ needs.assurance.result }}
+          DEPENDENCIES: ${{ needs.dependencies.result }}
+        run: test "$ASSURANCE" = success && test "$DEPENDENCIES" = success

@@ -1,0 +1,21 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: Lifecycle economics with consistent denominators
+on:
+  pull_request: {}  # hosted qualification harness only
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  demonstrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Reconcile published arithmetic, recorded job intervals and a stipulated cost model
+        run: python proofs/lifecycle_economics.py
+      - name: Regenerate the sensitivity sweep and compare it with the committed copy
+        run: python proofs/lifecycle_economics.py --sweep | diff - proofs/results/lifecycle-economics-sweep.csv
+      - run: python -m unittest discover -s proofs -p test_lifecycle_economics.py
+      - run: python -O -m unittest discover -s proofs -p test_lifecycle_economics.py

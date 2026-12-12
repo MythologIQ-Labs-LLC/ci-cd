@@ -1,0 +1,19 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: End-to-end example from build to deployment readback
+on:
+  pull_request: {}  # hosted qualification harness only
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  demonstrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build once, test the artifact, release, deploy to a disposable directory and read it back
+        run: python proofs/end_to_end.py
+      - run: python -m unittest discover -s proofs -p test_end_to_end.py
+      - run: python -O -m unittest discover -s proofs -p test_end_to_end.py
