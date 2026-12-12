@@ -161,7 +161,35 @@ class Receiver:
             self.db.execute("ROLLBACK")
 
     def apply_checked(self, req, now, defect=None):
-        """R's receiver: revalidate, then write effect, nonce and audit in one transaction."""
+        """R's receiver: revalidate, check and write effect, nonce and audit in one transaction.
+
+        BEGIN IMMEDIATE takes the write lock before validation, so a second connection
+        cannot pass the same checks until this one commits or rolls back, and a consumed
+        nonce is inserted plainly, so a duplicate fails instead of being ignored."""
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            decision, reason = self.checked_write(req, now, defect)
+        except sqlite3.IntegrityError:
+            self.db.execute("ROLLBACK")
+            if defect == "decision_as_effect":
+                return "allow", "decision reported as the effect"
+            return "allow, not applied", "transaction rolled back"
+        except BaseException:
+            if self.db.in_transaction:
+                self.db.execute("ROLLBACK")
+            raise
+        if decision != "commit":
+            self.db.execute("ROLLBACK")
+            return decision, reason
+        self.db.execute("COMMIT")
+        if defect == "decision_as_effect":
+            return "allow", "decision reported as the effect"
+        landed = readback(self.path)
+        require((req["effect_id"], req["target"], req["payload"]) in landed, "committed effect not found on readback")
+        return "allow", "committed and read back"
+
+    def checked_write(self, req, now, defect):
+        """Inside the caller's transaction: decide, and write when the decision is allow."""
         decision, reason = self.validate(req, now, defect)
         if decision != "allow":
             return decision, reason
@@ -171,26 +199,16 @@ class Receiver:
             return "already applied", "same effect id and payload already committed"
         if found is not None and defect != "conflict_overwrites":
             return "deny", "effect id already committed with a different payload"
-        used = self.db.execute("SELECT 1 FROM nonces WHERE nonce = ?", (req["approval"]["nonce"],)).fetchone()
+        nonce = req["approval"]["nonce"]
+        used = self.db.execute("SELECT 1 FROM nonces WHERE nonce = ?", (nonce,)).fetchone()
         if used and defect != "no_nonce_store":
             return "deny", "approval already consumed"
-        try:
-            self.db.execute("BEGIN")
-            self.db.execute("INSERT OR REPLACE INTO effects VALUES (?, ?, ?)",
-                            (req["effect_id"], req["target"], req["payload"]))
-            self.db.execute("INSERT OR IGNORE INTO nonces VALUES (?)", (req["approval"]["nonce"],))
-            self.db.execute("INSERT INTO audit VALUES (?, ?)", (req["effect_id"], req["audit_note"]))
-            self.db.execute("COMMIT")
-        except sqlite3.IntegrityError:
-            self.db.execute("ROLLBACK")
-            if defect == "decision_as_effect":
-                return "allow", "decision reported as the effect"
-            return "allow, not applied", "transaction rolled back"
-        if defect == "decision_as_effect":
-            return "allow", "decision reported as the effect"
-        landed = readback(self.path)
-        require((req["effect_id"], req["target"], req["payload"]) in landed, "committed effect not found on readback")
-        return "allow", "committed and read back"
+        self.db.execute("INSERT OR REPLACE INTO effects VALUES (?, ?, ?)",
+                        (req["effect_id"], req["target"], req["payload"]))
+        if defect != "no_nonce_store":
+            self.db.execute("INSERT INTO nonces VALUES (?)", (nonce,))
+        self.db.execute("INSERT INTO audit VALUES (?, ?)", (req["effect_id"], req["audit_note"]))
+        return "commit", None
 
 
 def readback(path):
