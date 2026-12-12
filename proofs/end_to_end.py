@@ -147,13 +147,21 @@ def readback_ok(target, release):
 
 
 def deploy(artifact, release, target, truncate):
-    """Copy into releases/ then swap the pointer. Returns the copy step's own exit status."""
+    """Copy into releases/ then swap the pointer. Returns the copy step's own exit status.
+
+    A release already on the target with the same digest is reused, never rewritten, so
+    redeploying the serving release cannot destroy the copy that rollback would restore.
+    Any other copy goes to a staging file first and is renamed into place."""
     os.makedirs(os.path.join(target, "releases"), exist_ok=True)
     name = release["digest"][:12]
-    with open(artifact, "rb") as f:
-        data = f.read()
-    with open(os.path.join(target, "releases", name), "wb") as f:
-        f.write(data[: len(data) // 2] if truncate else data)
+    path = os.path.join(target, "releases", name)
+    if not (os.path.exists(path) and digest(path) == release["digest"]):
+        with open(artifact, "rb") as f:
+            data = f.read()
+        staging = path + ".staging"
+        with open(staging, "wb") as f:
+            f.write(data[: len(data) // 2] if truncate else data)
+        os.replace(staging, path)
     tmp = os.path.join(target, "current.tmp")
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(name)
