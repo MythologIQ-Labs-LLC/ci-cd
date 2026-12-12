@@ -224,6 +224,8 @@ Case G [case record] and the pinned advisory/staged source contrast in the ident
 
 A separate [mutable-input experiment](../reference/03-input-consumption-binding.md) extends the dependency question to the time between validation and consumption. In fifteen constructed local trials, equal pre/post bytes did not exclude an intervening A-B-A mutation. Capturing and consuming the same immutable byte string eliminated incorrect attribution to the pinned input in all five snapshot controls, but three accepted snapshot outputs were stale relative to the final live file. These are distinct propositions. A snapshot is not an authorization or freshness guarantee, nor is a sequence of file reads automatically an atomic snapshot. The supplement preserves every schedule, result, source contract and reproducible test.
 
+A second constructed experiment in the same supplement extends the question to two files that are valid only together. Checking that nothing changed between a first and last observation admitted a half-written state and an A-B-A change, two of three mixed states that plain sequential reading admitted. A producer-written manifest with content digests held every mixed state in the fixture; checking labels alone, it let through a change that kept the label, in a schedule added after the registered run. Every mechanism admitted at least one input that was stale by the time the decision was used. Consumed identity, coherence across files and freshness at admission are three separate propositions.
+
 ## 8. Dependency-aware qualification has a cost
 
 A selective strategy must pay for discovering dependencies, maintaining the model, evaluating applicability, collecting and verifying receipts, handling holds and repairing incorrect decisions.
@@ -287,6 +289,8 @@ Never place raw secrets in a shared graph or receipt. Where a protected configur
 **Exercise 7. Challenge the discovery evidence.** A complete context-bound trace matches all 36 fresh fixture outputs, with 54 task recomputations rather than 108. State the legitimate conclusion and identify at least three reasons it does not establish native assurance equivalence or a 50% cost saving.
 
 **Exercise 8. Handle delayed revocation.** Under the discrete successful-polling model, p=10 time units. Calculate the mean and maximum detection delay. What changes if polling fails without a stale-age limit?
+
+**Exercise 9. Bind two related files.** A task reads a configuration file and a schema that must come from the same release. A colleague proposes hashing both files before and after the task and admitting the result when nothing changed. Using the two-file experiment in the supplement, name two states this admits that it should not, and describe what a producer-written manifest must contain to hold them. What remains unchecked even then?
 
 [Worked solutions and feedback](../practice/03-invalidation-solutions.md)
 
