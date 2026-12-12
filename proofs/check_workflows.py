@@ -119,38 +119,64 @@ def step_environments(step, job, doc, matrix, supplied, jobs, job_outputs):
     Returns (environments, problem, caller): caller is True when a value comes from a
     workflow_call input and the file is checked without a caller."""
     merged = {**(doc.get("env") or {}), **(job.get("env") or {}), **(step.get("env") or {})}
-    choices, caller = [], False
+    assignments, problem = matrix_assignments(matrix)
+    if problem:
+        return [], problem, False
+    environments, caller = [], False
+    for assignment in assignments:
+        env, problem, needs_caller = resolve_env(merged, assignment, supplied, jobs, job_outputs)
+        if problem:
+            return [], problem, False
+        caller = caller or needs_caller
+        environments.append(env)
+    return environments, None, caller
+
+
+def matrix_assignments(matrix):
+    """One assignment per matrix job: the Cartesian product of the matrix's list keys.
+    ``include``/``exclude`` and non-list values are reported rather than approximated."""
+    if not matrix:
+        return [{}], None
+    if any(k in matrix for k in ("include", "exclude")) or not all(isinstance(v, list) for v in matrix.values()):
+        return [], "matrix NOT_RUN: include, exclude or a non-list value is outside the checked subset"
+    keys = list(matrix)
+    return [dict(zip(keys, values)) for values in itertools.product(*(matrix[k] for k in keys))], None
+
+
+def resolve_env(merged, assignment, supplied, jobs, job_outputs):
+    """Resolve one environment for one matrix assignment. Returns (env, problem, caller)."""
+    env, caller = {}, False
     for key, raw in merged.items():
         raw = "" if raw is None else str(raw)
         if "${{" not in raw:
-            choices.append([(key, raw)])
+            env[key] = raw
             continue
         ref = re.fullmatch(r"\$\{\{\s*(matrix|inputs)\.([\w-]+)\s*\}\}", raw)
         out = NEEDS_OUTPUT.fullmatch(raw)
         if ref and ref.group(1) == "matrix":
-            if ref.group(2) not in matrix:
-                return [], f"argument binding NOT_RUN: {key} names undefined matrix.{ref.group(2)}", False
-            choices.append([(key, str(v)) for v in matrix[ref.group(2)]])
+            if ref.group(2) not in assignment:
+                return {}, f"argument binding NOT_RUN: {key} names undefined matrix.{ref.group(2)}", False
+            env[key] = str(assignment[ref.group(2)])
         elif ref:
             if supplied is None:
                 caller = True
-                choices.append([(key, CALLER)])
+                env[key] = CALLER
             elif ref.group(2) not in supplied:
-                return [], f"argument binding NOT_RUN: {key} names inputs.{ref.group(2)}, which the caller does not supply", False
+                return {}, f"argument binding NOT_RUN: {key} names inputs.{ref.group(2)}, which the caller does not supply", False
             else:
-                choices.append([(key, str(supplied[ref.group(2)]))])
+                env[key] = str(supplied[ref.group(2)])
         elif out:
             producer, output = out.groups()
             if output not in ((jobs.get(producer) or {}).get("outputs") or {}):
-                choices.append([(key, "")])  # GitHub evaluates an undeclared output as empty
+                env[key] = ""  # GitHub evaluates an undeclared output as empty
                 continue
             carried = job_outputs.get(producer, {}).get(output)
             if carried is None:
-                return [], f"output transport NOT_RUN: cannot resolve needs.{producer}.outputs.{output}", False
-            choices.append([(key, carried)])
+                return {}, f"output transport NOT_RUN: cannot resolve needs.{producer}.outputs.{output}", False
+            env[key] = carried
         else:
-            return [], f"env binding NOT_RUN: {key} is bound to {raw!r}, which this checker cannot evaluate", False
-    return [dict(combo) for combo in itertools.product(*choices)], None, caller
+            return {}, f"env binding NOT_RUN: {key} is bound to {raw!r}, which this checker cannot evaluate", False
+    return env, None, caller
 
 
 def describe_calls(calls, env):
@@ -293,6 +319,13 @@ def gate_truth_table(job, jobs, problems, doc):
     steps = [step for step in job.get("steps", []) or [] if step.get("run")]
     if not steps:
         return "no gate script"
+    if "continue-on-error" in job:
+        problems.append("gate job sets continue-on-error; its result no longer reflects its steps (NOT_RUN)")
+        return "NOT_RUN: job continue-on-error"
+    for step in steps:
+        if step.get("continue-on-error", False) not in (True, False):
+            problems.append(f"gate step continue-on-error {step['continue-on-error']!r} is outside the checked subset (NOT_RUN)")
+            return "NOT_RUN: step continue-on-error expression"
     refs, bindings = [], []
     for step in steps:
         if FIXTURE_CALL.search(step["run"]):
@@ -323,7 +356,7 @@ def gate_truth_table(job, jobs, problems, doc):
             env = {**os.environ, **{k: (x if kind == "literal" else values[x]) for k, (kind, x) in binding.items()}}
             code = subprocess.run([bash, "--noprofile", "--norc", "-eo", "pipefail", "-c", step["run"]],
                                   env=env, capture_output=True).returncode
-            if code:
+            if code and step.get("continue-on-error") is not True:  # a tolerated failure does not stop the job
                 break
         else:
             admitted.append(values)

@@ -36,6 +36,10 @@ DEFECTS = {
     "missing_timeout": ("    timeout-minutes: 5\n    steps:\n      - name: Require", "    steps:\n      - name: Require", "timeout-minutes"),
     "shell_syntax": (GATE, 'run: test "$ASSURANCE" = success && (', "shell syntax"),
     "gate_later_step_fails": (GATE + "\n", GATE + "\n      - run: exit 1\n", "gate admits no combination"),
+    "gate_tolerates_failure": ("      - name: Require all obligations\n", "      - name: Require all obligations\n        continue-on-error: true\n",
+                               "gate admits assurance='failure'"),
+    "gate_job_tolerates_failure": ("    if: ${{ always() }}\n", "    if: ${{ always() }}\n    continue-on-error: true\n",
+                                   "gate job sets continue-on-error"),
     "argument_prefix": ("proofs/patterns.py assurance", "proofs/patterns.py assurance2", "unknown pattern 'assurance2'"),
     "unsupported_arguments": ("proofs/patterns.py assurance", "proofs/patterns.py assurance 'two words'",
                               "unsupported fixture command syntax"),
@@ -171,6 +175,23 @@ class WorkflowChecks(unittest.TestCase):
                     code, report = self.run_checker(flags, path)
                     self.assertEqual(code, 0, report["reports"][0]["problems"])
                     self.assertIn("proofs/shadow_compare.py compare -> 0", report["reports"][0]["notes"]["fixture_runs"])
+
+    def test_matrix_values_are_shared_across_env(self):
+        # Two variables bound to the same matrix key take the same value in each matrix job.
+        matrix = ROOT / "workflows" / "04-bounded-matrix.yml"
+        source = matrix.read_text(encoding="utf-8")
+        old = '          PATTERN: ${{ matrix.pattern }}\n        run: python proofs/patterns.py "$PATTERN"'
+        new = ('          PATTERN: ${{ matrix.pattern }}\n          OTHER: ${{ matrix.pattern }}\n'
+               '        run: test "$PATTERN" = "$OTHER" && python proofs/patterns.py "$PATTERN"')
+        self.assertEqual(source.count(old), 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / matrix.name
+            path.write_text(source.replace(old, new), encoding="utf-8")
+            for flags in ([], ["-O"]):
+                with self.subTest(flags=flags):
+                    code, report = self.run_checker(flags, path)
+                    self.assertEqual(code, 0, report["reports"][0]["problems"])
+                    self.assertEqual(len(report["reports"][0]["notes"]["fixture_runs"]), 3)
 
     def test_reusable_fixture_runs_with_caller_inputs(self):
         callee = ROOT / "workflows" / "09-reusable-qualify.yml"
