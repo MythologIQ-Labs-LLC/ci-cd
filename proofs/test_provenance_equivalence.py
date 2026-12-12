@@ -107,6 +107,30 @@ class SingleCompilerEnvironment(unittest.TestCase):
                 self.assertTrue(result.wasSuccessful(),
                                 [str(t) + "\n" + tb for t, tb in result.failures + result.errors])
 
+class InterpreterSelection(unittest.TestCase):
+    """A launcher that needs its selection variable still starts the selected Python."""
+
+    def test_shim_that_reads_its_selection_variable_still_runs(self):
+        import tempfile
+        target = next((i for i in pe.INTERPRETERS if pe.shutil.which(i)), None)
+        if target is None:
+            self.skipTest("NOT_RUN: no target interpreter present")
+        real = pe.shutil.which(target)
+        with tempfile.TemporaryDirectory() as shims, tempfile.TemporaryDirectory() as work:
+            shim = os.path.join(shims, target)
+            with open(shim, "w") as f:
+                f.write("#!/bin/sh\n[ -n \"$R09_SHIM_SELECT\" ] || exit 127\n"
+                        f"exec {real} \"$@\"\n")
+            os.chmod(shim, 0o755)
+            env = {"PATH": shims + os.pathsep + os.environ.get("PATH", ""), "R09_SHIM_SELECT": "1"}
+            with mock.patch.dict(os.environ, env):
+                self.assertEqual(pe.shutil.which(target), shim)
+                lab = pe.Lab(work)
+                data, _ = lab.build_zipapp(pe.PLAIN_APP)
+                ok, why = lab.check_semantics(data, "zipapp", target, pe.ORACLE)
+        self.assertTrue(ok, why)
+
+
 class PlantedDefects(unittest.TestCase):
     def deviations(self, defect):
         rows, _ = pe.run_cases(defect)
