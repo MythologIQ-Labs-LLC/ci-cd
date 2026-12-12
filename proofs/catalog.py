@@ -4,7 +4,8 @@
 The registry (workflows/catalog.json) states what each template claims and how it is
 qualified. This script checks the registry against the templates themselves, checks that
 the templates stay inactive and that documentation links resolve, binds hosted receipts
-(proofs/results/hosted-catalog.json) to the exact bytes of each template, and renders
+(proofs/results/hosted-catalog.json) to the exact bytes of each template, of the reusable workflows it
+calls and of the repository files its steps execute or read, and renders
 docs/catalog-qualification.md.
 
     python proofs/catalog.py            # check; print a JSON report; exit 1 on any problem
@@ -12,12 +13,13 @@ docs/catalog-qualification.md.
     python proofs/catalog.py --write    # rewrite docs/catalog-qualification.md
 
 A hosted claim is PASS only when a receipt exists for the template's current bytes and
-every observed job conclusion matches the registered expectation. A template whose bytes
-changed since its receipt is STALE; one with no receipt is NOT_RUN. Neither is a pass.
+every observed job conclusion matches the registered expectation. A template whose bytes,
+callees or executed files changed since its receipt is STALE; one with no receipt is NOT_RUN. Neither is a pass.
 """
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import re
@@ -35,6 +37,9 @@ MATRIX = ROOT / "docs" / "catalog-qualification.md"
 LINKED_DOCS = ("workflows/README.md", "docs/catalog-qualification.md", "docs/provider-portability.md")
 KINDS = {"shape", "experiment"}
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+PATH_TOKEN = re.compile(r"[A-Za-z0-9_./-]+")
+PROOFS_MODULE = re.compile(r"\bproofs[./]([A-Za-z_][A-Za-z0-9_]*)")
+DISCOVER = re.compile(r"-s\s+([A-Za-z0-9_./-]+)\s+-p\s+([A-Za-z0-9_.*?-]+)")
 
 
 def require(condition, message):
@@ -124,6 +129,73 @@ def local_callees(root, doc, seen=()):
     return found
 
 
+def proofs_files(root):
+    return sorted(p for p in (root / "proofs").rglob("*") if p.is_file() and "__pycache__" not in p.parts)
+
+
+def executed_inputs(root, doc):
+    """Repository files a template's run steps execute or read, with what those files import or name.
+
+    A run step names files directly (`python proofs/x.py`, `diff - proofs/results/y.csv`), by module
+    (`from proofs.x import f`) or through `unittest discover -s DIR -p PATTERN`. From each Python file
+    reached, every sibling module it imports and every proofs/ file whose name appears as a string literal
+    is followed in turn. The set errs toward including too much: an extra file only makes a receipt STALE
+    sooner.
+    """
+    def rel(path):
+        return path.resolve().relative_to(root.resolve()).as_posix()
+
+    found = set()
+    for job in (doc.get("jobs") or {}).values():
+        for step in job.get("steps", []) or []:
+            text = step.get("run", "") or ""
+            for token in PATH_TOKEN.findall(text):
+                path = root / token
+                if ".." not in Path(token).parts and path.is_file():
+                    found.add(rel(path))
+            for module in PROOFS_MODULE.findall(text):
+                if (root / "proofs" / f"{module}.py").is_file():
+                    found.add(f"proofs/{module}.py")
+            for directory, pattern in DISCOVER.findall(text):
+                if ".." not in Path(directory).parts and (root / directory).is_dir():
+                    found.update(rel(p) for p in (root / directory).glob(pattern) if p.is_file())
+    named = {}
+    for path in proofs_files(root):
+        for key in {path.name, path.relative_to(root / "proofs").as_posix(), rel(path)}:
+            named.setdefault(key, set()).add(rel(path))
+    queue = sorted(p for p in found if p.endswith(".py"))
+    while queue:
+        tree = ast.parse((root / queue.pop()).read_bytes())
+        reached = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                modules = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+                modules = [node.module] + [f"{node.module}.{alias.name}" for alias in node.names]
+            else:
+                modules = []
+            for module in modules:
+                parts = module.split(".")
+                name = parts[1] if parts[0] == "proofs" and len(parts) > 1 else parts[0]
+                if (root / "proofs" / f"{name}.py").is_file():
+                    reached.add(f"proofs/{name}.py")
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                reached.update(named.get(node.value, ()))
+        for path in sorted(reached - found):
+            found.add(path)
+            if path.endswith(".py"):
+                queue.append(path)
+    return sorted(found)
+
+
+def input_blobs(root, doc):
+    """Blob of every executed input of a template and of the local reusable workflows it calls."""
+    paths = set(executed_inputs(root, doc))
+    for callee in local_callees(root, doc):
+        paths.update(executed_inputs(root, cw.load_yaml().safe_load((root / "workflows" / callee).read_bytes())))
+    return {path: blob((root / path).read_bytes()) for path in sorted(paths)}
+
+
 def expected_conclusion(job, expect):
     """The registered conclusion for a reported job name; matrix legs take their job's expectation."""
     return expect.get(job, expect.get(job.split(" (", 1)[0], "success"))
@@ -143,6 +215,12 @@ def hosted_status(name, entry, data, doc, receipt, problems, root=ROOT):
         ran = (receipt.get("templates", {}).get(callee) or {}).get("blob")
         if ran != blob((root / "workflows" / callee).read_bytes()):
             return "STALE", f"called template {callee} changed since the hosted run at {candidate}"
+    ran = record.get("inputs")
+    for path, current in input_blobs(root, doc).items():
+        if ran is None or path not in ran:
+            return "STALE", f"no hosted record of executed file {path}"
+        if ran[path] != current:
+            return "STALE", f"executed file {path} changed since the hosted run at {candidate}"
     required, problem = expected_jobs(root, doc)
     if problem:
         problems.append(f"{name}: hosted receipt cannot be checked: {problem}")
@@ -271,7 +349,8 @@ def render(rows, receipt):
         "where it runs, what its gate requires, and what evidence stands behind it. Local evidence comes from "
         "`python proofs/check_workflows.py` (static checks, executed fixtures and gate truth tables) and "
         "`python proofs/verify_local.py`. Hosted evidence is a receipt for a GitHub-hosted run of the template's "
-        "exact bytes; a template edited after its run is shown as STALE, not PASS. Provider differences are in "
+        "exact bytes and of the repository files it executes; a template or executed file edited after the run "
+        "is shown as STALE, not PASS. Provider differences are in "
         "[provider portability](provider-portability.md).",
         "",
     ]
@@ -334,7 +413,8 @@ def render(rows, receipt):
         "",
         "- **PASS**: a hosted run of these exact template bytes concluded every job as registered "
         "(success unless the registry expects otherwise, such as a route that skips a job).",
-        "- **STALE**: the template changed after its hosted run; the old receipt no longer describes it.",
+        "- **STALE**: the template, a reusable workflow it calls, or a repository file its steps execute or "
+        "read changed after its hosted run; the old receipt no longer describes what would run now.",
         "- **NOT_RUN**: no hosted run of this template, with the reason. The local evidence still applies.",
         "- A hosted PASS shows the template runs on GitHub's runners on that date. It does not qualify branch "
         "protection, required-check settings, `merge_group` or `schedule` behaviour, concurrency cancellation, "

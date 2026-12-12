@@ -49,22 +49,32 @@ class CatalogDefects(unittest.TestCase):
         _, problems = self.problems()
         self.assertTrue(any(fragment in p for p in problems), f"{fragment!r} not in {problems}")
 
-    def receipt(self, name, *runs):
+    def record(self, name, runs):
         data = (self.root / "workflows" / name).read_bytes()
-        record = {"candidate": "0" * 40, "date": "2026-12-12",
-                  "templates": {name: {"blob": catalog.blob(data), "runs": [{"jobs": jobs} for jobs in runs]}}}
+        doc = catalog.cw.load_yaml().safe_load(data)
+        return {"blob": catalog.blob(data), "inputs": catalog.input_blobs(self.root, doc),
+                "runs": [{"jobs": jobs} for jobs in runs]}
+
+    def receipt(self, name, *runs):
+        record = {"candidate": "0" * 40, "date": "2026-12-12", "templates": {name: self.record(name, runs)}}
         (self.root / "proofs" / "results" / "hosted-catalog.json").write_text(json.dumps(record), encoding="utf-8")
 
     def add_record(self, name, jobs):
         path = self.root / "proofs" / "results" / "hosted-catalog.json"
         record = json.loads(path.read_text(encoding="utf-8"))
-        data = (self.root / "workflows" / name).read_bytes()
-        record["templates"][name] = {"blob": catalog.blob(data), "runs": [{"jobs": jobs}]}
+        record["templates"][name] = self.record(name, [jobs])
         path.write_text(json.dumps(record), encoding="utf-8")
 
     def status(self, name):
+        return self.hosted(name)[0]
+
+    def hosted(self, name):
         rows, _ = self.problems()
-        return next(r["hosted"] for r in rows if r["file"] == name)
+        return next((r["hosted"], r["hosted_detail"]) for r in rows if r["file"] == name)
+
+    def edit(self, rel, text=None):
+        path = self.root / rel
+        path.write_text(text if text is not None else path.read_text(encoding="utf-8") + "# edited\n", encoding="utf-8")
 
     def test_repository_catalog_is_clean(self):
         rows, problems = self.problems()
@@ -199,6 +209,79 @@ class CatalogDefects(unittest.TestCase):
         callee.write_text(callee.read_text(encoding="utf-8") + "# edited\n", encoding="utf-8")
         self.assertEqual(self.status("10-reusable-caller.yml"), "STALE")
         self.assertEqual(self.status("09-reusable-qualify.yml"), "STALE")
+
+    def test_changed_executed_module_is_stale(self):
+        self.receipt("03-required-fanin.yml", self.FANIN)
+        self.assertEqual(self.status("03-required-fanin.yml"), "PASS")
+        self.edit("proofs/patterns.py", "raise SystemExit(1)\n")
+        status, detail = self.hosted("03-required-fanin.yml")
+        self.assertEqual(status, "STALE")
+        self.assertIn("proofs/patterns.py", detail)
+
+    def test_changed_discovered_test_is_stale(self):
+        self.receipt("25-interval-accounting.yml", {"demonstrate": "success"})
+        self.assertEqual(self.status("25-interval-accounting.yml"), "PASS")
+        self.edit("proofs/test_intervals.py")
+        self.assertEqual(self.status("25-interval-accounting.yml"), "STALE")
+
+    def test_changed_data_file_read_by_a_test_is_stale(self):
+        self.receipt("30-admission-queues.yml", {"demonstrate": "success"})
+        self.edit("proofs/results/admission-queues.json", "{}\n")
+        self.assertEqual(self.status("30-admission-queues.yml"), "STALE")
+
+    def test_changed_file_named_in_a_step_is_stale(self):
+        self.receipt("34-lifecycle-economics.yml", {"demonstrate": "success"})
+        self.edit("proofs/results/lifecycle-economics-sweep.csv")
+        self.assertEqual(self.status("34-lifecycle-economics.yml"), "STALE")
+
+    def test_changed_import_dependency_is_stale(self):
+        self.receipt("34-lifecycle-economics.yml", {"demonstrate": "success"})
+        self.assertEqual(self.status("34-lifecycle-economics.yml"), "PASS")
+        self.edit("proofs/intervals.py")
+        self.assertEqual(self.status("34-lifecycle-economics.yml"), "STALE")
+
+    def test_unrelated_file_change_keeps_pass(self):
+        self.receipt("25-interval-accounting.yml", {"demonstrate": "success"})
+        self.edit("proofs/patterns.py")
+        self.assertEqual(self.status("25-interval-accounting.yml"), "PASS")
+
+    def test_receipt_without_input_record_is_stale(self):
+        self.receipt("01-serial-baseline.yml", {"qualify": "success"})
+        path = self.root / "proofs" / "results" / "hosted-catalog.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        del record["templates"]["01-serial-baseline.yml"]["inputs"]
+        path.write_text(json.dumps(record), encoding="utf-8")
+        status, detail = self.hosted("01-serial-baseline.yml")
+        self.assertEqual(status, "STALE")
+        self.assertIn("no hosted record of executed file proofs/patterns.py", detail)
+
+    def test_changed_callee_executed_file_makes_caller_stale(self):
+        self.receipt("10-reusable-caller.yml", {"verify / qualify": "success", "gate": "success"})
+        self.add_record("09-reusable-qualify.yml", {"qualify": "success"})
+        self.assertEqual(self.status("10-reusable-caller.yml"), "PASS")
+        self.edit("proofs/patterns.py")
+        self.assertEqual(self.status("10-reusable-caller.yml"), "STALE")
+
+    def test_executed_inputs_follow_modules_discovery_and_names(self):
+        doc = {"jobs": {"a": {"steps": [
+            {"run": "python - <<'PY'\nfrom proofs.intervals import f\nPY"},
+            {"run": "python -m unittest discover -s proofs -p test_shadow_compare.py"},
+            {"run": "cat ../outside.txt proofs/README.md"}]}}}
+        found = catalog.executed_inputs(self.root, doc)
+        for path in ("proofs/intervals.py", "proofs/test_shadow_compare.py", "proofs/shadow_compare.py",
+                     "proofs/README.md"):
+            self.assertIn(path, found)
+        self.assertFalse(any(".." in p for p in found))
+        self.assertEqual(catalog.executed_inputs(self.root, {"jobs": {"a": {"steps": [{"run": "echo hi"}]}}}), [])
+
+    def test_executed_inputs_follow_imports(self):
+        proofs = self.root / "proofs"
+        (proofs / "zz_entry.py").write_text("import zz_first\nfrom proofs.zz_second import f\n", encoding="utf-8")
+        (proofs / "zz_first.py").write_text("import zz_third\n", encoding="utf-8")
+        (proofs / "zz_second.py").write_text("f = 1\n", encoding="utf-8")
+        (proofs / "zz_third.py").write_text("", encoding="utf-8")
+        found = catalog.executed_inputs(self.root, {"jobs": {"a": {"steps": [{"run": "python proofs/zz_entry.py"}]}}})
+        self.assertEqual(found, ["proofs/zz_entry.py", "proofs/zz_first.py", "proofs/zz_second.py", "proofs/zz_third.py"])
 
     def test_unexpected_job_is_not_a_pass(self):
         self.receipt("01-serial-baseline.yml", {"qualify": "success", "extra": "success"})

@@ -1,5 +1,5 @@
 {
- "_about": "Hosted GitHub Actions runs of the catalog templates. Each template is keyed by the git blob id of workflows/<name> at the candidate; proofs/catalog.py treats a template whose bytes differ as STALE.",
+ "_about": "Hosted GitHub Actions runs of the catalog templates. Each template is keyed by the git blob id of workflows/<name> at the candidate, and records the blob ids of the repository files its steps execute or read; proofs/catalog.py treats a template whose bytes, called templates or executed files differ as STALE.",
  "candidate": "0082e40730c02a1964968373caff77fa20ec2f73",
  "date": "2026-12-12",
  "harness": {
@@ -9,6 +9,7 @@
   "transformation": "Each copy differs from its template only by an added `pull_request: {}` trigger line where none existed; 09 runs as the callee of 10; 20 is excluded."
  },
  "preregistration": "issue 22 comment 7648577552",
+ "inputs_note": "inputs lists the blob of every repository file each template's steps execute or read, as proofs/catalog.py derives them, read after the run from the candidate commit's tree; the harness commit differs from the candidate only under .github/, so these are the files the hosted run checked out.",
  "runner": "standard GitHub-hosted runners, public repository",
  "runs_total": 39,
  "reruns": 0,
@@ -40,7 +41,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "02-parallel-fanout.yml": {
    "blob": "c5ad748c6ee7885867a4c0902b3ca1d272939cd7",
@@ -89,7 +93,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "03-required-fanin.yml": {
    "blob": "56b3d0bfdfd2acd95bf6b048b77c4af577fd7214",
@@ -138,7 +145,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "04-bounded-matrix.yml": {
    "blob": "e0f95103bb68e29a923e3ba514801de1d0d3c7e8",
@@ -187,7 +197,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "05-scoped-routing.yml": {
    "blob": "1cf8c061c50f3a43003292e50695e003726526a7",
@@ -246,7 +259,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "06-merge-queue.yml": {
    "blob": "73380ee63c11c19a4e1abfdb53ba4b3164b649dd",
@@ -285,7 +301,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "07-latest-advisory.yml": {
    "blob": "e7fecbc35c57c6aad5166637ae3af1736e587726",
@@ -314,7 +333,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "08-serialized-effect.yml": {
    "blob": "424941af8b714ac348272940936a2ff89675ac4e",
@@ -353,7 +375,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "10-reusable-caller.yml": {
    "blob": "9bb24504b477d12bb2c12beb633aafddc2242725",
@@ -392,7 +417,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "11-classified-retry.yml": {
    "blob": "35619ad11a62f27d90ecf9a644164682092b8a5d",
@@ -421,7 +449,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "12-evidence-reuse.yml": {
    "blob": "f77ccfb4e0ed128e0983ade746382f49c628ebf0",
@@ -450,7 +481,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "13-build-once-promote.yml": {
    "blob": "dcfae58ad99b56ce56188431983d9bb0b8b639d8",
@@ -499,7 +533,8 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {}
   },
   "14-cross-platform-equivalence.yml": {
    "blob": "e7d32edc8e02969c518884de4beb6010f4b3d4ef",
@@ -548,7 +583,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "15-simulated-rollback.yml": {
    "blob": "00aafbf9e6e8426fdfb21f0f81b1a3a81f0e604e",
@@ -597,7 +635,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "16-agent-budget-admission.yml": {
    "blob": "b3aa74266699a54553dc9cdea1f2439ce29cb773",
@@ -626,7 +667,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "17-authorization-recheck.yml": {
    "blob": "1e318fdd752bccfd3eeec9a32f82c61eb39bacc3",
@@ -665,7 +709,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "18-shadow-migration.yml": {
    "blob": "5150b4674445b1495b83cb9f74f019d106fcc9de",
@@ -714,7 +761,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/shadow_compare.py": "e341504617c876d5916ac5b9e8f0eb775027f48f"
+   }
   },
   "19-scheduled-drift.yml": {
    "blob": "58f2f016541caaba474b3969ed9cd24150a81d54",
@@ -753,7 +803,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "21-dependency-closure.yml": {
    "blob": "b02f7fdcd049099b3b84424ee775d91680d450f7",
@@ -782,7 +835,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "22-economics-batching.yml": {
    "blob": "b390798eb23cd199aa86a629727274118cb97ffa",
@@ -811,7 +867,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "23-effect-idempotency.yml": {
    "blob": "a29daecb68936ccc042606a0ad45e80fbeb7c080",
@@ -840,7 +899,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "24-method-evaluation.yml": {
    "blob": "aff62e6c12aa7357e1cbe41f15c810e70d986fae",
@@ -879,7 +941,10 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   },
   "25-interval-accounting.yml": {
    "blob": "8a48f502c8451e21bc4a37114275cd2c6e6be879",
@@ -908,7 +973,11 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/intervals.py": "d7531b6600dccdf098cbd289a2cd04968db78178",
+    "proofs/test_intervals.py": "1b2b34a77f801b99b9430a462320a27b9ebe43c4"
+   }
   },
   "26-input-consumption-binding.yml": {
    "blob": "474984254f4de419cf09c2f1ae63f81ad7a63cf7",
@@ -937,7 +1006,11 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/input_binding.py": "6e7cce809a0cfe90b5a71f493915e6e984c7b58b",
+    "proofs/test_input_binding.py": "a07399c8533121a04f8719924d5dba9236ee0d33"
+   }
   },
   "27-snapshot-coherence.yml": {
    "blob": "bf1d54b7313998ddcd8115cc2713f07a51e59996",
@@ -966,7 +1039,12 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/results/snapshot-coherence.json": "b923982a9b1a7d38a504871211f254568f86a314",
+    "proofs/snapshot_coherence.py": "913286ddd4f1c8b39134bfbf62388a18330f1d01",
+    "proofs/test_snapshot_coherence.py": "7f9780b4d3c207483945f8783ce9e7de5c215c43"
+   }
   },
   "28-detector-overlap.yml": {
    "blob": "c0990413add3ee1f79fdbeca0532c0ea924da91e",
@@ -995,7 +1073,12 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/detector_overlap.py": "94ed2fa2796529117afe1f6a6ba87ef5d2d87c98",
+    "proofs/results/detector-overlap.json": "d6738536ccd40230cda5792d6567accbe34a4085",
+    "proofs/test_detector_overlap.py": "6285dc54cf93584dbbd98d99d4bc5dde8f0bd916"
+   }
   },
   "29-cadence-treatments.yml": {
    "blob": "4457b4e66e8edca0e1a37ea0fdc3acdd613c382b",
@@ -1024,7 +1107,12 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/cadence_treatments.py": "1cc4dbeaeca39064236e861f81dd113265f399d7",
+    "proofs/results/cadence-treatments.json": "ee8dff2588caff3dfefb454096d46ad7f4e6a073",
+    "proofs/test_cadence_treatments.py": "cb5409b07676b7f6b5d1d0125eaabd22cb30ef17"
+   }
   },
   "30-admission-queues.yml": {
    "blob": "6204ae59a9e70cce13e0880d1bc9278b1d8d7868",
@@ -1053,7 +1141,12 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/admission_queues.py": "ba84bc02808f134c24c680a174a6e1d299b03fd9",
+    "proofs/results/admission-queues.json": "b011b77fc06babf5a5d2fc038f04489153d89aa3",
+    "proofs/test_admission_queues.py": "d7c737bfbb5fa0350d316609486a150741235d14"
+   }
   },
   "31-pipeline-retries.yml": {
    "blob": "8654b03cec6b0140f41b5a43e8c2c52b77e9b854",
@@ -1082,7 +1175,12 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/pipeline_retries.py": "8f0e0e3bd48b13ff91fb1a80dd68687b1e036432",
+    "proofs/results/pipeline-retries.json": "cd40c7ece65287f17752f88051ff9040c7c131d2",
+    "proofs/test_pipeline_retries.py": "3f9051601b98bd1ae95951344501d4bfd98bf568"
+   }
   },
   "32-provenance-equivalence.yml": {
    "blob": "4c6b8ab26864bf470227366025e0cb7648b7f8ba",
@@ -1111,7 +1209,11 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/provenance_equivalence.py": "0011e686e5537d69657b1d4580965bd43bd98304",
+    "proofs/test_provenance_equivalence.py": "b14263121d6fe658dbfccecd53edf4007162d322"
+   }
   },
   "33-deployment-recovery.yml": {
    "blob": "6a1fdf6d51c5778a7a27420eed2c071632755c9a",
@@ -1140,7 +1242,11 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/deployment_recovery.py": "0e866093924dd890b9704d6c4d1bfa5745632ba5",
+    "proofs/test_deployment_recovery.py": "7388110a6896f57dc3833c42617c48a07fae2fe6"
+   }
   },
   "34-lifecycle-economics.yml": {
    "blob": "7db417c805cd470b490034fa585c46422ddd1ef1",
@@ -1169,7 +1275,14 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/intervals.py": "d7531b6600dccdf098cbd289a2cd04968db78178",
+    "proofs/lifecycle_economics.py": "170f87f09f45aaa64dcd5d942944c97d4bbb4143",
+    "proofs/results/hosted-run-2026-12-12.json": "6888a43716ce8e58ef3310da98d2fed7322f213f",
+    "proofs/results/lifecycle-economics-sweep.csv": "d8871fe486fcfe4e36a5171ac703fe29ded7f925",
+    "proofs/test_lifecycle_economics.py": "a0fc95655a5e72127c14d3db30de091fea610824"
+   }
   },
   "35-receiver-authority.yml": {
    "blob": "71bc30f3ad22e9ac3d28df1315baf4dea76fefe4",
@@ -1198,7 +1311,11 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/receiver_authority.py": "2d8bfe5ffc49c5c8bbbdc0b902502effb33d504c",
+    "proofs/test_receiver_authority.py": "60b76a884df4d3f2972774030af5d03e470bf7cb"
+   }
   },
   "36-mechanism-comparison.yml": {
    "blob": "e05ccfce3367da9e421c612d485a096831b47e76",
@@ -1227,7 +1344,11 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/mechanism_comparison.py": "34208a2467d4531c9c6a926503d16008227d7c29",
+    "proofs/test_mechanism_comparison.py": "a8bd5279c5c5d643d5a7caf7736ad7584b2cff35"
+   }
   },
   "37-end-to-end.yml": {
    "blob": "9b90cd9f6fc44e1582497d39bd085ad9633d4b64",
@@ -1256,7 +1377,11 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/end_to_end.py": "f58608e1d021bc21a4f9e6602270f3fa6807b38a",
+    "proofs/test_end_to_end.py": "74e759cfa7a2a2a5e53aea2da0c84aafe5a343fd"
+   }
   },
   "38-artifact-trust.yml": {
    "blob": "40be42faf1c6acca868582104daa20af17db76c4",
@@ -1285,7 +1410,11 @@
       }
      ]
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/artifact_trust.py": "654e21ee76e1fcb22c6d5d9c42e0281d960b8b76",
+    "proofs/test_artifact_trust.py": "5b0066db496d40b07e7a06d9c9b428d9738bfc20"
+   }
   },
   "09-reusable-qualify.yml": {
    "blob": "de7e8cc98bb84fe661804470da7d89bbe4d18b6e",
@@ -1301,7 +1430,10 @@
       "qualify": "success"
      }
     }
-   ]
+   ],
+   "inputs": {
+    "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+   }
   }
  },
  "negative_controls": {
