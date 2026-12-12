@@ -145,6 +145,43 @@ class CatalogDefects(unittest.TestCase):
         path.write_text(json.dumps(record), encoding="utf-8")
         self.assert_problem("negative control did not fail")
 
+    def with_real_controls(self, edit):
+        real = json.loads((ROOT / "proofs" / "results" / "hosted-catalog.json").read_text(encoding="utf-8"))
+        self.receipt("01-serial-baseline.yml", {"qualify": "success"})
+        path = self.root / "proofs" / "results" / "hosted-catalog.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["negative_controls"] = real["negative_controls"]
+        edit(record["negative_controls"])
+        path.write_text(json.dumps(record), encoding="utf-8")
+
+    def test_recorded_negative_controls_meet_their_registered_expectations(self):
+        self.with_real_controls(lambda controls: None)
+        _, problems = self.problems()
+        self.assertEqual([p for p in problems if p.startswith("neg-")], [])
+
+    def test_negative_control_whose_gate_passed(self):
+        # The planted failure alone fails the workflow; the receipt must also show the gate rejecting it.
+        def edit(controls):
+            controls["neg-03-required-fanin.yml"]["runs"][0]["jobs"]["gate"] = "success"
+        self.with_real_controls(edit)
+        self.assert_problem("neg-03-required-fanin.yml: run 48954032805 job 'gate' concluded 'success', expected 'failure'")
+
+    def test_negative_control_whose_consumer_ran(self):
+        def edit(controls):
+            controls["neg-13-build-once-promote.yml"]["runs"][0]["jobs"]["promote"] = "success"
+        self.with_real_controls(edit)
+        self.assert_problem("job 'promote' concluded 'success', expected 'skipped'")
+
+    def test_negative_control_without_a_registered_expectation(self):
+        def edit(controls):
+            controls["neg-99-extra.yml"] = dict(controls["neg-03-required-fanin.yml"])
+        self.with_real_controls(edit)
+        self.assert_problem("neg-99-extra.yml: negative control has no registered expectation")
+
+    def test_registered_negative_control_missing_from_the_receipt(self):
+        self.with_real_controls(lambda controls: controls.pop("neg-10-reusable-caller.yml"))
+        self.assert_problem("neg-10-reusable-caller.yml: registered negative control has no hosted run")
+
     def test_no_receipt_is_not_run(self):
         self.assertEqual(self.status("01-serial-baseline.yml"), "NOT_RUN")
 
