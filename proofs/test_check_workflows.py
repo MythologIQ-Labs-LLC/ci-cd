@@ -35,6 +35,7 @@ DEFECTS = {
     "persisted_credentials": ("persist-credentials: false", "persist-credentials: true", "persists credentials"),
     "missing_timeout": ("    timeout-minutes: 5\n    steps:\n      - name: Require", "    steps:\n      - name: Require", "timeout-minutes"),
     "shell_syntax": (GATE, 'run: test "$ASSURANCE" = success && (', "shell syntax"),
+    "gate_later_step_fails": (GATE + "\n", GATE + "\n      - run: exit 1\n", "gate admits no combination"),
     "argument_prefix": ("proofs/patterns.py assurance", "proofs/patterns.py assurance2", "unknown pattern 'assurance2'"),
     "unsupported_arguments": ("proofs/patterns.py assurance", "proofs/patterns.py assurance 'two words'",
                               "unsupported fixture command syntax"),
@@ -153,6 +154,23 @@ class WorkflowChecks(unittest.TestCase):
                     self.assertEqual(code, 1)
                     self.assertIn("fixture command failed: proofs/patterns.py assurance --bogus",
                                   " | ".join(report["reports"][0]["problems"]))
+
+    def test_job_order_follows_needs_not_file_order(self):
+        import yaml
+        shadow = ROOT / "workflows" / "18-shadow-migration.yml"
+        text = shadow.read_text(encoding="utf-8")
+        doc = yaml.safe_load(text)
+        doc["jobs"] = dict(reversed(list(doc["jobs"].items())))
+        self.assertEqual(list(doc["jobs"])[0], "compare")
+        header = text.splitlines()[0] + "\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / shadow.name
+            path.write_text(header + yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
+            for flags in ([], ["-O"]):
+                with self.subTest(flags=flags):
+                    code, report = self.run_checker(flags, path)
+                    self.assertEqual(code, 0, report["reports"][0]["problems"])
+                    self.assertIn("proofs/shadow_compare.py compare -> 0", report["reports"][0]["notes"]["fixture_runs"])
 
     def test_reusable_fixture_runs_with_caller_inputs(self):
         callee = ROOT / "workflows" / "09-reusable-qualify.yml"

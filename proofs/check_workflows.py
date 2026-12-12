@@ -280,49 +280,89 @@ def check_expression(expr, job_name, job, jobs, inputs):
     return f"{expr}: expression outside the checked subset"
 
 
-def gate_truth_table(job, jobs, problems):
-    """Execute a gate's shell script over every upstream result combination."""
+def gate_truth_table(job, jobs, problems, doc):
+    """Execute a gate's whole step sequence over every combination of upstream values.
+
+    Each distinct ``needs.<job>.result`` or ``needs.<job>.outputs.<name>`` reference is one
+    dimension; a combination is admitted only when every run step exits 0 in order."""
     bash = shutil.which("bash")
     if not bash:
         return "NOT_RUN: bash unavailable"
     needs = needs_of(job)
     conditional = {n for n in needs if "if" in jobs.get(n, {})}
-    for step in job.get("steps", []):
-        script, env = step.get("run"), step.get("env") or {}
-        if not script:
-            continue
-        variables = {}
-        for key, value in env.items():
-            m = EXPR.fullmatch(str(value))
+    steps = [step for step in job.get("steps", []) or [] if step.get("run")]
+    if not steps:
+        return "no gate script"
+    refs, bindings = [], []
+    for step in steps:
+        if FIXTURE_CALL.search(step["run"]):
+            problems.append("gate step calls a fixture; the truth table does not execute fixtures (NOT_RUN)")
+            return "NOT_RUN: fixture call in gate"
+        binding = {}
+        for key, value in {**(doc.get("env") or {}), **(job.get("env") or {}), **(step.get("env") or {})}.items():
+            value = "" if value is None else str(value)
+            m = EXPR.fullmatch(value)
             if not m:
+                binding[key] = ("literal", value)
                 continue
             ref = re.fullmatch(r"needs\.([\w-]+)\.(result|outputs\.([\w-]+))", m.group(1))
-            if ref:
-                variables[key] = (ref.group(1), ref.group(3))
-        domains = []
-        for key, (target, output) in variables.items():
-            domains.append([(key, v) for v in (("docs", "full", "", "other") if output else RESULTS)])
-        admitted = []
-        for combo in itertools.product(*domains):
-            run_env = {**os.environ, **dict(combo)}
-            code = subprocess.run([bash, "-e", "-c", script], env=run_env, capture_output=True).returncode
-            if code == 0:
-                admitted.append(dict(combo))
-        result_keys = {k: t for k, (t, o) in variables.items() if o is None}
-        missing = set(needs) - set(result_keys.values())
-        if missing:
-            problems.append(f"gate does not inspect results of {sorted(missing)}")
-        if not admitted:
-            problems.append("gate admits no combination of upstream results")
-        for row in admitted:
-            for key, target in result_keys.items():
-                value = row[key]
-                if value in ("failure", "cancelled", ""):
-                    problems.append(f"gate admits {target}={value!r}: {row}")
-                elif value == "skipped" and target not in conditional:
-                    problems.append(f"gate admits skipped unconditional job {target!r}: {row}")
-        return f"{len(admitted)} admitting of {len(list(itertools.product(*domains)))} combinations"
-    return "no gate script"
+            if not ref:
+                problems.append(f"gate env {key} is bound to {value!r}, which the truth table cannot evaluate (NOT_RUN)")
+                return "NOT_RUN: unsupported gate binding"
+            target = (ref.group(1), ref.group(3))
+            if target not in refs:
+                refs.append(target)
+            binding[key] = ("ref", target)
+        bindings.append(binding)
+    domains = [[(r, v) for v in (("docs", "full", "", "other") if r[1] else RESULTS)] for r in refs]
+    admitted, total = [], 0
+    for combo in itertools.product(*domains):
+        total += 1
+        values = dict(combo)
+        for step, binding in zip(steps, bindings):
+            env = {**os.environ, **{k: (x if kind == "literal" else values[x]) for k, (kind, x) in binding.items()}}
+            code = subprocess.run([bash, "--noprofile", "--norc", "-eo", "pipefail", "-c", step["run"]],
+                                  env=env, capture_output=True).returncode
+            if code:
+                break
+        else:
+            admitted.append(values)
+    inspected = {target for target, output in refs if output is None}
+    missing = set(needs) - inspected
+    if missing:
+        problems.append(f"gate does not inspect results of {sorted(missing)}")
+    if not admitted:
+        problems.append("gate admits no combination of upstream results")
+
+    def shown(row):
+        return {(f"{t}.outputs.{o}" if o else t): v for (t, o), v in row.items()}
+    for row in admitted:
+        for (target, output), value in row.items():
+            if output is not None:
+                continue
+            if value in ("failure", "cancelled", ""):
+                problems.append(f"gate admits {target}={value!r}: {shown(row)}")
+            elif value == "skipped" and target not in conditional:
+                problems.append(f"gate admits skipped unconditional job {target!r}: {shown(row)}")
+    return f"{len(admitted)} admitting of {total} combinations"
+
+
+def dependency_order(jobs):
+    """Job names with every job after the jobs it needs; ties keep their file order."""
+    order, done = [], set()
+
+    def visit(name, path):
+        if name in done or name in path:
+            return
+        job = jobs[name]
+        for need in (needs_of(job) if isinstance(job, dict) else []):
+            if need in jobs:
+                visit(need, path | {name})
+        done.add(name)
+        order.append(name)
+    for name in jobs:
+        visit(name, frozenset())
+    return order
 
 
 def check_file(path, yaml, names, documented, execute, supplied=None, callers=()):
@@ -357,7 +397,8 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
     if not acyclic(jobs):
         problems.append("job dependency cycle")
     pins = set()
-    for name, job in jobs.items():
+    for name in dependency_order(jobs):
+        job = jobs[name]
         if not isinstance(job, dict):
             problems.append(f"job {name!r} is not a mapping")
             continue
@@ -466,7 +507,7 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
         if "uses" not in job:
             job_outputs[name] = resolve_job_outputs(job, step_outputs)
         if job.get("if") == "${{ always() }}":
-            notes.setdefault("gates", {})[name] = gate_truth_table(job, jobs, problems)
+            notes.setdefault("gates", {})[name] = gate_truth_table(job, jobs, problems, doc)
     notes["action_pins"] = sorted(pins)
     if path.name not in documented:
         problems.append("not listed in workflows/README.md")
