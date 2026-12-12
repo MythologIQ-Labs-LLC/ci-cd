@@ -1,18 +1,19 @@
 # Chapter 7: Product Quality and Operational Consequences
-
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-*Evidence note: the reported chapter experiments cannot be reproduced from the supplied materials. Worked calculations and separate instructional laboratories can be checked directly.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
 
 **What you will learn:** distinguish successful delivery from correct and useful product behavior; construct obligation-specific user-journey evidence; evaluate containment and progressive exposure without confusing reduced exposure with better quality; interpret monitoring under missing data; and verify recovery beyond a successful rollback command.
 
-The preceding chapters investigated the evidence and economics of qualifying software changes. This chapter asks whether the resulting product accomplishes the purpose for which it was delivered. Local demonstrations and reported observations illustrate how to distinguish delivery from product outcomes.
+The preceding chapters investigated the evidence and economics of qualifying software changes. This chapter asks whether the resulting product accomplishes the purpose for which it was delivered. It develops the retained Chapter 07 research, with its actual local experiments, historical provider observations and explicit limits on causal inference.
 
 ## 1. The release that passed qualification but failed to reach its destination
 
-Source qualification and target acceptance are separate obligations. If target acceptance fails, do not promote. Containment and restoration are also distinct propositions.
+In a historical Case G release campaign, qualification succeeded, but the subsequent staging deployment and readback job failed. Authenticated acceptance was skipped. The staging rollback step succeeded and customer promotion did not proceed.
 
-A distinct constructed consumer scenario illustrates why mocked acquisition tests cannot establish actual distribution availability. Verify the intended acquisition and installation journey separately.
+The associated issue [case record] report attributed the failure to a malformed staging secret. The provider step record establishes the downstream failure and recovery action, not that particular causal explanation independently. Later successful staging evidence establishes sealed content equality and scoped authenticated acceptance. A separate customer promotion records successful active-content readback and post-promotion checks. None supplies a complete user-outcome denominator.
+
+This is a useful example of a delivery system containing a downstream failure rather than pretending that source qualification guarantees successful deployment. It is also a reminder that a successful rollback step is not proof of complete state restoration.
+
+The same distinction appears in packaged software. Case I [case record] reports an unavailable release-backed Voice Pack despite passing stubbed tests and green CI families. A subsequent direct release inventory in the research corroborated the absence of the expected tag among 29 returned releases. It did not establish the absence of every possible distribution route or the present state of the product. The missing proposition was availability through the intended consumer journey, not merely the success of an isolated fetch fixture.
 
 The question this chapter develops is not simply whether the pipeline completed. It is whether the relevant artifact, environment, user task and durable consequence satisfy the actual acceptance objective.
 
@@ -46,7 +47,7 @@ flowchart LR
 
 For the accelerated-deployment measurement boundary used in this book, count a placement only after applicable operational verification; a placement event by itself remains a distinct observation. A library may be published without being deployed centrally. A SaaS feature may become reachable without new code. A desktop tool may require independent clean installation before an installed capability is established. Record an inapplicable transition explicitly rather than fabricate evidence for it.
 
-DORA's [delivery performance metrics](https://dora.dev/guides/dora-metrics/) are useful measures of throughput and instability within their defined denominators. They are not a general product-quality score. The [2025 DORA research questionnaire, User centricity section](https://dora.dev/research/2025/questions/#user-centricity) includes respondents' agreement ratings about the priority of user value and experience. Reported attitudes are distinct from independently observed user-task outcomes.
+DORA's [delivery performance metrics](https://dora.dev/guides/dora-metrics/) are useful measures of throughput and instability within their defined denominators. They are not a general product-quality score. The [2025 DORA research questionnaire, User centricity section](https://dora.dev/research/2025/questions/#user-centricity), includes respondents' agreement ratings about the priority of user value and experience. These reported attitudes are distinct from independently observed user-task outcomes. The original bibliography records the appraisal limits of these sources.
 
 A faster release process can increase the rate of deployment without increasing the rate of useful outcomes. Conversely, a product intervention may benefit users without changing deployment frequency. The intended objective determines the outcome measure.
 
@@ -79,13 +80,13 @@ The [ISO/IEC 25010:2023 public catalog](https://www.iso.org/standard/78176.html)
 | Flexibility | Supported configuration and scaling behavior | Stale or unsupported setting |
 | Safety | Applicable hazard controls and evidence | No observed incident treated as safety proof |
 
-The appropriate obligations vary with intended use. For a small command-line tool, a focused real installation and task may be more informative than an elaborate synthetic environment. A system that produces derived artifacts requires a semantic oracle and adverse controls that an installed-package check cannot replace. A security product needs observable activation and refusal, not only an enabled indicator. An embedded system may need target hardware and recovery evidence. Safety-critical and regulated products require applicable hazard, legal and independent assurance conditions; this book does not establish those conditions for a specific jurisdiction or product.
+The appropriate obligations vary with intended use. For a small command-line tool, a focused real installation and task may be more informative than an elaborate synthetic environment. A compiler or proof tool requires semantic and negative-proof obligations that an installed-package check cannot replace. A security product needs observable activation and refusal, not only an enabled indicator. An embedded system may need target hardware and recovery evidence. Safety-critical and regulated products require applicable hazard, legal and independent assurance conditions; the research does not establish those conditions for a specific jurisdiction or product.
 
 The number of checks is not the number of quality properties established. Chapter 1's obligation and oracle distinctions apply to every row.
 
 ## 4. A passing health check is not a successful user journey
 
-A reported constructed offline package journey illustrates the mechanism. It installs generated packages into clean targets, starts the installed service in a local environment, checks health, attempts one unauthorized operation and five authorized operations, and observes durable records and handler timings. The original technology-specific implementation is not distributed.
+The original offline package journey experiment provides a concrete demonstration. It constructs deterministic Python wheels, installs them with pip into fresh targets, starts the installed service on loopback, performs a health check, one denied checkout and five permitted checkouts, then reads actual SQLite records and handler timings.
 
 There is no real payment, production identity, external traffic or sensitive data. The authorization check and user journey are deliberately constructed. The experiment compares five planted faults with a correct baseline and a benign JSON key-order variation, in two fresh campaigns.
 
@@ -98,11 +99,11 @@ There is no real payment, production identity, external traffic or sensitive dat
 
 The health endpoint responds even when a permitted task produces the wrong price or duplicates a durable record. A missing payload and a fake-header authorization bypass are detected by the status checks. Wrong price and duplicate writes require inspecting the response and durable state. A deliberately slow handler passes the functional assertions but exceeds the stipulated latency threshold.
 
-In both campaigns, the baseline, wrong-price, authorization-bypass, duplicate-write, slow-handler and benign variants execute the same selected operation-path lines. That is a selected line trace rather than full branch coverage. Its equality shows why executing the same code is insufficient evidence that the required behavior occurred.
+In both campaigns, the baseline, wrong-price, authorization-bypass, duplicate-write, slow-handler and benign variants execute the same checkout line IDs, 10–15. That is a selected line trace rather than full branch coverage. Its equality shows why executing the same code is insufficient evidence that the required behavior occurred.
 
-The reported baseline median handler durations were about 1.4 milliseconds; the deliberately slow variant took about 150 milliseconds. These are constructed fixture timings, not a production latency distribution or calibrated SLO.
+The baseline median handler durations are 1.392 and 1.386 milliseconds. The deliberately slow variant produces 152.006 and 152.441 milliseconds. Five accepted attempts per variant and a planted 150-millisecond delay are not evidence of a production latency distribution or a calibrated SLO.
 
-The strongest portfolio catches all five planted faults because it was designed to distinguish them. It is not an independently derived or complete oracle. The reported campaign records are not part of the exercise. A matching digest across repetitions establishes fixture reproducibility, not the general quality of deployed software.
+The strongest portfolio catches all five planted faults because it was designed to distinguish them. It is not an independently derived or complete oracle. The two raw campaigns and second results retain all variant identities and observations. A matching digest across repetitions establishes fixture reproducibility, not the general quality of deployed software.
 
 There is nevertheless a practical economic lesson: the detector portfolios operate on the same recorded observations. If admissible observations already contain the relevant response, state and timing, another assertion may add assurance without running the entire journey again. Whether that reuse is legitimate depends on the applicability rules developed in Chapters 2 and 3.
 
@@ -110,19 +111,25 @@ There is nevertheless a practical economic lesson: the detector portfolios opera
 
 The [Inozemtseva and Holmes study](https://doi.org/10.1145/2568225.2568271) examined 31,000 constructed test suites from five Java projects. When suite size was controlled, the relationship between coverage and mutation-based effectiveness was low to moderate. Coverage remains useful for locating unexercised structure; it is not a calibrated correctness probability.
 
-[Just and colleagues](https://doi.org/10.1145/2635868.2635929) examined 357 historical Java faults in five well-tested projects. Their results support a relationship between mutation and real-fault detection beyond structural coverage, while all triggering tests for 95 faults failed to increase the mutation score. The authors identified no obvious suitable mutation operator for 63 of those faults (§3.1.2, Table 5 in the technical report). The study's historical linkage and operator selection limit transfer.
+[Just and colleagues](https://doi.org/10.1145/2635868.2635929) examined 357 historical Java faults in five well-tested projects. Their results support a relationship between mutation and real-fault detection beyond structural coverage, while 95 faults remained uncoupled to the generated mutants, including 63 without a suitable operator in the selected set. The study's historical linkage and operator selection limit transfer.
 
-The [Google spec-driven test-generation publication summary](https://research.google/pubs/grounding-ai-agents-in-contracts-an-empirical-evaluation-of-spec-driven-test-generation/) reports a 9.8-percentage-point increase in bug detection and a 2.5-point branch-coverage increase for a selected comparison. The linked preprint (arXiv:2608.17177v1, §§4 and 5.1, Tables 2–3) uses 90 historical bugs and five generation attempts per bug and configuration. The detection contrast is detect@5 (53.4% versus 63.2%); branch coverage is averaged across runs. At one attempt, detection is 36.9% versus 41.1%, without a statistically significant difference. These are not general agent uplift estimates; do not interpret the reported p-values as a verified familywise error guarantee.
+The [Google spec-driven test-generation publication summary](https://research.google/pubs/grounding-ai-agents-in-contracts-an-empirical-evaluation-of-spec-driven-test-generation/) reports a 9.8-percentage-point increase in bug detection and a 2.5-point branch-coverage increase for a selected comparison. The underlying methods, denominator and multiplicity were not fully established by the summary. These are not general agent uplift estimates.
 
 The sensible conclusion is not to abandon coverage or mutation testing. Use them for the propositions they can establish, and challenge missing semantics with appropriate user, state, security and performance observations.
 
 ## 5. Distinguish successful refusal, deferral and false success
 
-Consider a constructed control-flow challenge with three possible dispositions: failure of a mandatory prerequisite, a legitimate deferral and a valid no-change result. An exit-status-only caller cannot distinguish them if they share the same reported status. Check the required evidence and actual effect. This illustration is not an observation of a deployed mechanism.
+The Case A [case record] investigation provides an exact historical source example. The research recovered the land-register.sh source snapshot at revision [source identity withheld] and executed it in disposable actual Git repositories with stubbed push, ledger and SDK.
+
+Five of six desired status classifications matched. In the adverse case, the refreshed census SDK returned exit nine, but the historical shell script returned zero and recorded no evidence. A deadline deferral and a changed-MIR-key deferral also returned zero, with distinct messages and no SDK invocation. The two campaigns produced identical JSON.
+
+An exit-status-only caller cannot distinguish those three zero-exit outcomes. Legitimate deferral is not the same as a failed census or completed qualification. The exact source replay demonstrates the local control-flow mechanism. It does not establish that a historical native proof escaped, that an actual downstream gate admitted it, or that a current implementation still behaves that way.
+
+See the harness and raw results. No production operation or repository source repair was performed.
 
 This reinforces a general verification practice: specify the required observable effect and distinguish the legitimate terminal states. A successful refusal can be the expected result for a negative security test. A refusal to perform a requested authorized operation may indicate a functional defect. Status must be interpreted against the actual obligation.
 
-Positive status or checklist closure cannot establish native qualification or installed enforcement. Check actual invocation and evidence of the intended effect; missing evidence does not establish either execution or correction.
+The external Case D reports [case record] and Case D record describe missing Windows qualification and reportedly absent installed hooks despite an enforcement status. The historical closed checklist [case record] retained unchecked Windows criteria. These records motivate real invocation and audit controls; neither issue closure nor the unchecked checklist alone establishes actual execution or corrected behavior. Native reproduction remained unavailable.
 
 ## 6. Limit exposure without confusing it with correctness
 
@@ -139,13 +146,13 @@ The stop time includes detection, decision, actuation and convergence, not merel
 
 For an illustrative workload of 100 requests per minute, ten percent candidate exposure and a conditional harm probability of one half, a four-minute effective stop implies twenty expected harmful requests under constant conditions. Full exposure implies two hundred under the same assumptions. These are constructed expectations, not incident predictions. Correlation, unequal traffic and continued effects after stop require stronger modeling.
 
-The [Google SRE canarying guidance](https://sre.google/workbook/canarying-releases/) emphasizes representative comparisons and meaningful signals. [Feature toggle guidance](https://martinfowler.com/articles/feature-toggles.html) explains the additional testing and carrying burden created by different flag configurations. [Azure safe deployment guidance](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments) includes predeployment gates, monitoring and recovery considerations. They are design guidance, not measured causal efficacy for an operational target.
+The [Google SRE canarying guidance](https://sre.google/workbook/canarying-releases/) emphasizes representative comparisons and meaningful signals. [Feature toggle guidance](https://martinfowler.com/articles/feature-toggles.html) explains the additional testing and carrying burden created by different flag configurations. [Azure safe deployment guidance](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments) includes predeployment gates, monitoring and recovery considerations. They are design guidance, not measured causal efficacy for the repositories studied here.
 
 ### Correcting an unfair comparison
 
 The original exposure experiment modeled 24 trajectories. Only nineteen initial harm predictions matched: three omitted shadow side-effect suppression, and two confused offered demand with cumulative candidate exposure. The first model also treated missing telemetry differently for full and progressive strategies.
 
-The corrected matched-demand model allocates each of 1,000 offered requests to candidate or unchanged incumbent. Shadow work is additional processing. All candidate strategies share the same missing-signal hold. Strategies with a known hard hazard are excluded before ranking; the table illustrates the selected scenarios, not the full experiment population.
+The corrected matched-demand model allocates each of 1,000 offered requests to candidate or unchanged incumbent. Shadow work is additional processing. All candidate strategies share the same missing-signal hold. Three strategies with a known hard hazard are excluded before ranking. Of 44 dispositions, 41 are eligible and balance offered traffic.
 
 | Constructed scenario | Full harm | Canary harm | Shadow harm |
 |---|---:|---:|---:|
@@ -164,13 +171,15 @@ In the clean case, full, canary and shadow strategies serve 1,000, 640 and 600 s
 
 In the false-alarm case, the three strategies stop after 100, ten and zero candidate successes. Those foregone outcomes belong in the comparison. The modeled incumbent is safe and lacks the new feature by stipulation, not as an observed property of a real product.
 
-Use the stated denominators when comparing the constructed scenarios. With the research's illustrative benefit and harm weights, the ranking changes across fault and clean conditions. Increasing the harm weight reverses the excluded-cohort shadow result from +76 to −14. These are hypothetical units rather than measured user value or costs. The evidence establishes conditional containment and counterexamples, not a preferred exposure strategy.
+The raw results retain those denominators. With the research's illustrative benefit and harm weights, the ranking changes across fault and clean conditions. Increasing the harm weight reverses the excluded-cohort shadow result from +76 to −14. These are hypothetical units rather than measured user value or costs. The evidence establishes conditional containment and counterexamples, not a preferred exposure strategy.
 
 ### A flag is itself an evidence boundary
 
-A constructed access-and-presentation challenge should distinguish disabled access, unavailable evidence, available-but-empty results and stale cached data. Deliberately plant default-enabled, stale-cache and unavailable-as-empty faults to test whether the oracle discriminates. These are proposed challenge cases, not observed product defects.
+The Case G [case record] draft distinguished optional issue reads from unavailable evidence. The source-derived flag replay uses selected exact gateway and presentation excerpts with type annotations removed and helpers stubbed.
 
-The distinction is operationally consequential. Turning off a feature should not leave its prior cached scope exposed. Missing evidence should not be reported as a successful empty result. Test enabled and disabled, missing and malformed values, cache behavior and permission changes. Such an isolated challenge cannot establish atomic propagation, actual service authorization, browser execution or current deployment behavior.
+All ten original controls match. A deliberately default-on mutant fails four controls, a stale-cache mutant five, and an unavailable-as-empty presentation mutant one. These ten discriminating failures across forty evaluations are intentionally planted, not established product defects. The original available-empty case shows "No open issues"; unknown availability shows "Issues not shown."
+
+The distinction is operationally consequential. Turning off a feature should not leave its prior cached scope exposed. Missing evidence should not be reported as a successful empty result. Test enabled and disabled, missing and malformed values, cache behavior and permission changes. This isolated replay does not establish atomic propagation, actual service authorization, browser execution or current deployment behavior.
 
 ## 7. Monitoring must distinguish no harm from no observation
 
@@ -229,13 +238,13 @@ The actual fixture ranking is opposite the reported ranking. In a real case wher
 
 This is a constructed missingness example from the retained statistical experiment, not measured production data. Preserve offered eligible demand, observed and unobserved outcomes, assignment, retries and unique user identity where authorized. Do not divide by the number of completed telemetry events and call the result user success.
 
-The reported statistical experiment is not reproduced here. The research also cites the [sample-ratio mismatch literature](https://www.microsoft.com/en-us/research/publication/diagnosing-sample-ratio-mismatch-in-online-controlled-experiments-a-taxonomy-and-rules-of-thumb-for-practitioners/) and [online experimentation guidance](https://doi.org/10.1186/s13063-020-4084-y). An authorized experiment can test incremental benefit, but cannot authorize exposure to an otherwise impermissible hazard.
+The statistical raw results preserve all nine sequential trajectories, five cohort calculations and two missingness arms. The research also cites the [sample-ratio mismatch literature](https://www.microsoft.com/en-us/research/publication/diagnosing-sample-ratio-mismatch-in-online-controlled-experiments-a-taxonomy-and-rules-of-thumb-for-practitioners/) and [online experimentation guidance](https://doi.org/10.1186/s13063-020-4084-y). An authorized experiment can test incremental benefit, but cannot authorize exposure to an otherwise impermissible hazard.
 
 ## 8. Rollback is a mechanism; recovery is an outcome
 
 A version transition can restore code without restoring the state and effects that matter to users.
 
-A reported same-author SQLite recovery fixture performed schema changes, inserts, backup and restoration in disposable databases. The displayed controls illustrate the tested boundaries; the original replay records are not distributed with this edition.
+The actual SQLite recovery experiment performs local schema changes, inserts, backup and restoration in disposable databases. Seven predeclared controls matched twice with identical recorded JSON.
 
 | Recovery mechanism or observation | Actual fixture outcome |
 |---|---|
@@ -250,21 +259,21 @@ The local effect file is an analogue of an external action, not an actual extern
 
 Recovery must be defined by the obligation: compatible artifact and configuration, durable data and external contract, intended user journey, and known residual effects. A successful integrity check confirms a different property from completeness of user data. A backup can be internally valid and still violate the required recovery point.
 
-### Design positive and adverse recovery tests
+### Historical positive and adverse recovery evidence
 
-A development-package exercise can test upgrade, rollback, forward recovery and refusal of an invalid target against selected state witnesses. Even if those checks pass, full state migration and independent customer installation remain separate obligations.
+The Case E distinct-version rollback run establishes a scoped hosted development-package exercise: upgrade, rollback, roll-forward, corrupt-target refusal and preservation of three sentinel files. The original receipt explicitly marks release qualification false. It does not establish full model-state migration or an independently executed customer installation.
 
-A controlled recovery exercise can record version transitions and readback. The interval between transitions is not necessarily incident downtime, and scoped configuration comparisons do not establish all-state or all-user restoration.
+Case G's rollback and restore runs record both Worker version transitions and readback. The associated [case record] report describes tool counts and binding comparisons. The interval of roughly 233 seconds from full old-pair readback to the first restored transition is not incident downtime. The exercise was deliberate; all-state and all-user restoration are not established.
 
-In an installed comparison, distinguish a preexisting dependency defect from a candidate regression. An inherited defect should not be attributed to a candidate without evidence, but its persistence cannot establish healthy behavior. Individual activation timings are not population performance estimates.
+The historical Case I [case record] installed comparison reports positive upgrade and rollback observations alongside a preexisting Windows native SQLite defect. An inherited defect should not be attributed to the candidate without evidence, but its persistence also cannot be treated as proof of a healthy product. Individual reported activation timings are not population performance estimates.
 
-Configuration deployment and operational restoration are distinct endpoints. [Ghosh and colleagues’ incident study](https://www.microsoft.com/en-us/research/wp-content/uploads/2022/09/3542929.3563482.pdf) reports rollback in a selected resolved or mitigated high-severity incident population with complete postmortems. Excluded incomplete records and the selected population preclude a deployment risk or causal superiority estimate.
+The public [Cloudflare November 18, 2025 outage report](https://blog.cloudflare.com/18-november-2025-outage/) reports an internal Workers KV and Access bypass at 13:05 UTC, a shift of focus to restoring the Bot Management configuration at 13:37, global deployment of a corrected configuration at 14:30, and full operational restoration at 17:06 (incident timeline). The operator's record illustrates the distinct recovery endpoint, not an independently verified all-user outcome. [Ghosh and colleagues' Teams incident study](https://www.microsoft.com/en-us/research/wp-content/uploads/2022/09/3542929.3563482.pdf) examines 152 selected resolved or mitigated high-severity incidents with complete postmortems; rollback appears in 22.4%. Excluded incomplete records and the selected incident population preclude a deployment risk or causal superiority estimate.
 
 Prepare recovery evidence before exposing changes whose state may become incompatible. A legitimate plan may include compatible rollback, fix-forward, isolation, reconciliation or compensation. Irreversible consequences cannot be erased simply by restoring the preceding version.
 
 ## 9. Compare quality and economics at the same outcome boundary
 
-Publication, independent consumer acceptance and successful user tasks are distinct outcomes. A passing source test or draft gate does not establish execution of every applicable acceptance criterion. Download counts do not establish installation or useful tasks.
+The historical ledger contains other useful distinctions. Case B v0.4.6 publication has successful release and consumer-style verification steps, while Case B record retains independent consumer attestation work. Download counts do not measure installs, proof correctness or useful tasks. Case J [case record] records a real browser-journey hold; the green predecessor gate skipped six jobs under its applicable draft policy. That is not evidence that all user acceptance criteria executed. Case A [case record] remained draft at the chapter's historical checkpoint despite predecessor source-test success. These cases are historical observations, not current status reports or equivalent-assurance process alternatives.
 
 Within the feasible set defined in Section 3, a simplified finite-horizon net value model is:
 
@@ -274,7 +283,7 @@ $$
 
 B is realized incremental benefit, C lifecycle cost, L consequence loss, and delta_t a declared time weight or discount factor. All terms must use legitimately compatible units and avoid double-counting. When they cannot be converted, retain separate outcome and cost dimensions. The model does not monetize noncompensable obligations or authorize trading away safety.
 
-Consider a newly constructed comparison between eligible interventions. One saves 100 resource units but creates 150 additional consequence units under a compatible valuation; its incremental net is −50. Another costs 40 extra units but avoids 60 consequence units; its incremental net is +20. Both examples depend on the stipulated valuation, equal mandatory assurance and comparable demand. Actual consequence and benefit must be measured for the intended target. They cannot be filled with hypothetical numbers and described as observed ROI.
+Consider a newly constructed comparison between eligible interventions. One saves 100 resource units but creates 150 additional consequence units under a compatible valuation; its incremental net is −50. Another costs 40 extra units but avoids 60 consequence units; its incremental net is +20. Both examples depend on the stipulated valuation, equal mandatory assurance and comparable demand. Actual consequence and benefit are unknown in the historical repository cases. They cannot be filled with hypothetical numbers and described as observed ROI.
 
 The unchanged product must remain a meaningful comparator where eligible. Additional monitoring can improve containment or create false stops, delays and maintenance burden. An intervention that prevents a specific harmful exposure can be valuable while serving fewer successful feature journeys. Report both, along with costs and uncertainty. Chapter 8 develops the complete lifecycle and portfolio comparison.
 
@@ -320,14 +329,14 @@ A delivery mechanism is valuable when it establishes the appropriate conditions 
 
 Chapter 8 expands the economic comparison across the entire lifecycle and portfolio of work, including costs and consequences that no individual CI job can account for.
 
-[Chapter 8: Lifecycle and portfolio economics](08-lifecycle-portfolio-economics.md) · [Chapter 6](06-execution-environment-equivalence.md) · [Contents](../README.md)
+[Chapter 8: Lifecycle and portfolio economics](08-lifecycle-portfolio-economics.md) · Full research · [Chapter 6](06-execution-environment-equivalence.md) · [Contents](../README.md)
 
 ## Evidence and further study
 
-
+Full research Chapter 07 v0.5 · Quality matrix · Claim register · Historical ledger · Bibliography · Formal model · Experiment protocols · Adversarial review · Closure crosswalk · Independent validation handoff.
 
 The original research preserves actual local mechanisms, constructed exposure models, reported and directly observed historical records, and exact probability calculations. They are not a pooled empirical population. Actual matched process economics, independent oracles, full native and service verification, verified user outcomes and applicable product-specific authority remain unestablished. Live rollout evidence and actual reader comprehension remain unestablished.
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 7](../practice/harbor-dispatch-case.md#7-product-outcome-the-release-that-did-not-work) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#7-product-outcome). [Laboratory 4](../practice/labs/recovery.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 7](../practice/harbor-dispatch-case.md[case record]-product-outcome-the-release-that-did-not-work) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-product-outcome). [Laboratory 4](../practice/labs/recovery.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

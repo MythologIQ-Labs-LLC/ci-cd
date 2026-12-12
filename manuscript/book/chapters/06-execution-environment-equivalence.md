@@ -1,18 +1,19 @@
 # Chapter 6: Execution Environment Equivalence
-
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-*Evidence note: the reported chapter experiments cannot be reproduced from the supplied materials. Worked calculations and separate instructional laboratories can be checked directly.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
 
 **What you will learn:** distinguish reproducibility, correctness, provenance and acceptance; identify which verification obligations can transfer between environments; challenge a proposed equivalence with relevant counterexamples; recognize execution and trust boundaries; and compare local, hosted and mixed qualification routes without assuming equivalent assurance.
 
-Chapter 5 established that reducing delivery-system complexity is useful only when the resulting mechanism preserves the required evidence and authority. Moving verification to another environment is a common proposed simplification. The central question is when evidence may legitimately transfer between environments.
+Chapter 5 established that reducing delivery-system complexity is useful only when the resulting mechanism preserves the required evidence and authority. Moving verification to another environment is a common proposed simplification. This chapter develops the retained Chapter 06 research to establish when that move is defensible.
 
 ## 1. Same source, different qualification result
 
-A successful status cannot establish a mandatory property unless the applicable detector actually executes and discriminates the relevant fault.
+The historical Case E Windows campaign provides a useful starting point. In Case E record, the harness recorded thirteen passing tests, followed by zero selected tests for a required stage. It refused qualification. In Case E record, the corrected harness succeeded against the same product source revision, 28ef4147.
 
-Even a successful corrected harness would establish only its tested scope, not complete consumer acceptance. Different required work prevents a matched cost comparison. An incomplete or failing route is not economically equivalent to a route establishing the required proposition.
+Both runs were on Windows runners. Their difference did not require a change to the product source. The qualification harness was part of the relevant execution context.
+
+The later log explicitly excludes several acceptance conditions, including clean offline host behavior, active-native stop timing, memory and quality thresholds, historical comparison and independent acceptance. Those exclusions matter. The successful harness is evidence within its tested scope, not proof that every Windows consumer obligation is satisfied.
+
+The earlier and later job durations were 1,129 and 1,434 seconds. The corrected harness may perform different required work; the durations are not a matched performance comparison. A faster failing or incomplete route is not economically equivalent to a route that establishes the required proposition.
 
 This case reveals the inadequacy of a familiar question: "Does it pass locally?" To decide whether local execution is sufficient, we must first know what passed, what the intended decision requires and which conditions could change the result.
 
@@ -57,7 +58,7 @@ C\ne\varnothing
 \forall c\in C:\ Q(c)\Rightarrow P_O(c).
 $$
 
-Here Q(c) denotes the source proposition interpreted under the justified mapping and assumptions, rather than an assertion that the original execution happened in target state c. The original receipt must establish Q in its own context. The actual target state must belong to C. The actual decision must also accept this type of evidence for O, and all complementary obligations must remain covered.
+Here Q(c) denotes the source proposition interpreted under the justified mapping and assumptions, rather than an assertion that the original execution happened in target state c. The original receipt must establish Q in its own context. The actual decision must also accept this type of evidence for O, and all complementary obligations must remain covered.
 
 The nonempty-set condition matters. If the specified target is impossible or the assumptions contradict one another, a vacuous implication is not evidence of qualification.
 
@@ -72,7 +73,7 @@ flowchart TD
   T -->|No or unknown| H[Complementary evidence or hold]
 ~~~
 
-*Conceptual decision diagram. It is not an automated proof of a complete environment inventory.*
+*Conceptual decision diagram adapted from the original transfer model. It is not an automated proof of a complete environment inventory.*
 
 A single compatible counterexample where Q holds but P fails defeats the proposed implication. Obtain more relevant observations, narrow the transfer or require target execution.
 
@@ -102,9 +103,9 @@ The archive execution was not an installed-package test. The parent environment 
 
 The later Git checkout-boundary experiment used actual disposable repositories. A candidate passed its test, but the changed-base integration subject failed. The candidate result could not automatically qualify the merged subject.
 
-A separate control intended to construct two clean worktrees at the same tree identity, one using LF and the other CRLF checkout bytes. In the original local run, the bytes differed, both passed a normalized-text oracle, and all five expected classifications matched. A separate AI-assisted review on a different operating system reported reproducing only four of five: both clones contained CRLF bytes. The experiment set `core.autocrlf=false` for one clone but left `core.eol` unspecified. The author-side diagnosis was a fixture flaw, not a refutation of the checkout-boundary mechanism. These same-author and AI-review executions are reported results, not reproduced by this edition.
+A separate control intended to construct two clean worktrees at the same tree identity, one using LF and the other CRLF checkout bytes. In the original Linux x86-64 run (Git 2.47.3), the bytes differed, both passed a normalized-text oracle, and all five expected classifications matched. Independent review reproduced only four of five on Windows 11 (Git 2.55): both clones contained CRLF bytes. The experiment set `core.autocrlf=false` for one clone but left `core.eol` unspecified. This was a flaw in our fixture, not a refutation of the checkout-boundary mechanism.
 
-The author reported reproducing the fixture failure on Linux when `core.eol=crlf` was injected. The corrected fixture explicitly binds `eol=lf` and `eol=crlf` through repository-local attributes before checkout, preserving the same tracked tree. It verifies the actual bytes of both fixture and consumer input, clean status, effective attributes, common candidate and normalized behavior. Across four combinations of injected `core.eol` and `core.autocrlf` it matched all 20 classifications on Linux. These are controlled repetitions, not a cross-platform success rate. Native Windows and macOS successor validation remains open.
+The exact original script reproduced the failure on Linux when `core.eol=crlf` was injected. The corrected fixture explicitly binds `eol=lf` and `eol=crlf` through repository-local attributes before checkout, preserving the same tracked tree. It verifies the actual bytes of both fixture and consumer input, clean status, effective attributes, common candidate and normalized behavior. Across four combinations of injected `core.eol` and `core.autocrlf` it matched all 20 classifications on Linux. These are controlled repetitions, not a cross-platform success rate. Native Windows and macOS successor validation remains open.
 
 | Observation | LF clone | CRLF clone |
 |---|---|---|
@@ -112,7 +113,7 @@ The author reported reproducing the fixture failure on Linux when `core.eol=crlf
 | Corrected replay: fixture bytes | `73 61 6d 65 0a` | `73 61 6d 65 0d 0a` |
 | Corrected replay: normalized text | `same` plus newline | `same` plus newline |
 
-The failure is an example of the chapter’s method: verify the fixture’s environmental assumptions before transferring the result. A passing normalized oracle does not demonstrate that an intended byte-sensitive adverse control was actually created.
+The failure is itself an example of the chapter's method: verify the fixture's environmental assumptions before transferring the result. A passing normalized oracle does not demonstrate that an intended byte-sensitive adverse control was actually created. See the correction record and local reproduction instructions.
 
 These results are compatible rather than contradictory. If the required proposition is byte-sensitive, tree identity and clean status are insufficient. If a justified normalized-text contract is the relevant requirement, both observations may support it. The raw Git results preserve the commit, tree and file identities.
 
@@ -122,15 +123,25 @@ Chapter 3 introduced semantic dependencies and input projections. The checkout e
 
 A source checkout can contain data files and dependencies absent from a package. A package can install successfully yet produce the wrong result. Archive integrity, installation success and consumer correctness must be tested as different propositions.
 
-A local replay used selected exact historical archive-validation functions, not the complete historical qualification gate. Constructed packages were installed offline into fresh targets, checked against their expected installed payloads and executed against a literal behavioral oracle. Correct packages passed the structural and behavioral checks. A wrong-result package and a missing-payload package passed the tested structural checks but failed the consumer oracle, including an exit-zero semantic failure.
+The wheel and boundary replay used selected exact historical Case G archive and RECORD-validation functions, not the entire historical qualification gate. It constructed six wheels, installed each offline in a fresh target with pip, checked installed payload identity and executed a literal behavioral oracle.
 
-The extracted predicate also refused selected malformed manifests and unsafe archive entries. Its structural capability remained useful; it simply could not establish consumer behavior alone. The separate behavioral oracle was authored by the same investigator. These are constructed packages, not defects established in a released distribution. Identifying implementation details and source-derived control counts are withheld.
+| Fixture group | Archive and installed payload checks | Consumer result |
+|---|---|---|
+| Four correct wheels | Accepted | Correct behavior |
+| Wrong-result wheel | Accepted | Incorrect result, exit zero |
+| Missing-payload wheel | Accepted | Consumer failure, exit one |
+
+The two adverse packages were internally consistent according to the tested structural predicate. Their installed bytes agreed with the expected package entries, excluding the installer-rewritten RECORD. Those observations did not establish that the intended consumer requirement held.
+
+The same extracted predicate refused malformed RECORD data, case collisions, Unicode and ZIP symlink entries in the selected controls. These favorable results matter: a structural verifier supplies a useful bounded capability. It does not become defective merely because a separate behavioral oracle is required.
+
+The behavioral oracle was separately expressed from the archive predicate but authored by the same investigator. These are constructed packages, not defects established in the released studied control distribution.
 
 A practical verification sequence for an installed artifact is to establish its intended identity and inventory, install in an appropriate clean environment, verify actual dependency or import resolution, execute the intended consumer operation and observe the required behavior. Do not substitute an editable source checkout for an installed-package requirement. Where an artifact must be independently acquired or verified, a local build and install from the same principal do not discharge that additional obligation.
 
 ### Enforcement is not correct reporting
 
-The reported package-boundary experiment contained one unexpected prediction. A process subject to a file-size limit was asked to write 2,048 bytes. Only 1,024 bytes were written; an error occurred during implicit finalization, but the process returned zero.
+The original wheel/boundary experiment contained one unexpected prediction. A process subject to a file-size limit was asked to write 2,048 bytes. Only 1,024 bytes were written; an error occurred during implicit finalization, but the process returned zero.
 
 The resource-status follow-up tested the mechanism twice:
 
@@ -142,7 +153,7 @@ The resource-status follow-up tested the mechanism twice:
 
 The operating system enforced the limit. The first process nevertheless misrepresented the required completion. This separates OS enforcement, actual effect and status propagation, just as Chapter 1 distinguished a detector from its reporting path.
 
-The original failed prediction remains in the record rather than being replaced by the follow-up. The original campaign had a retained failed prediction; the follow-up matched its stated expectations. A failed prediction that leads to a better explanation is a substantive finding, not a number to hide.
+The original failed prediction remains in the record rather than being replaced by the follow-up. Twenty of twenty-one original wheel/boundary expectations matched; all six follow-up classifications matched. A failed prediction that leads to a better explanation is a substantive finding, not a number to hide.
 
 Other actual local controls demonstrated permission denial under a different UID, ordinary and no-follow link access, and refusal of an incompatible ELF header by the loader. The altered ELF header is a synthetic input, not an execution on ARM hardware. A second UID is not an independently administered execution principal.
 
@@ -164,10 +175,10 @@ Published empirical findings illustrate why both favorable and unfavorable resul
 
 | Study | Reported observation | Important boundary |
 |---|---|---|
-| [Malka, Zacchiroli and Zimmermann, 2025](https://arxiv.org/html/2501.15919v1) | 709,816 package instances; over 99% rebuildability and approximately 69–91% byte reproducibility (abstract, v1) across historical Nix revisions | Historical cached dependencies/assets; not a cold transitive build or independent native acceptance |
+| [Malka, Zacchiroli and Zimmermann, 2025](https://arxiv.org/html/2501.15919v1) | 709,816 package instances; 99.68–99.95% rebuildability and approximately 69–91% byte reproducibility across historical Nix revisions | Historical cached dependencies/assets; not a cold transitive build or independent native acceptance |
 | [Solarin, 2026](https://arxiv.org/html/2602.17678v1) | About 56% of 2,000 sampled repositories' Dockerfiles buildable; 2.7% of buildable images bitwise reproducible by default | Selected repository and image population, different inputs and treatment |
 | [PhantomRun, 2026](https://arxiv.org/html/2604.27075v1) | 4,248 of 4,628 failing embedded builds reconstructed; 49/50 sampled reconstructed outcomes and 47/50 normalized diagnostics match | Failure-only population; reconstruction is not necessarily matching outcome; not native runtime evidence |
-| [Java buildability study, 2026](https://doi.org/10.1007/s10664-026-10806-6) | 43.2% on JDK17 versus 67.4% on at least one tested JDK | Test execution generally excluded (with documented exceptions); not a local-versus-hosted qualification trial |
+| [Java buildability study, 2026](https://doi.org/10.1007/s10664-026-10806-6) | 43.2% on JDK17 versus 67.4% on at least one tested JDK | Tests excluded; not a local-versus-hosted qualification trial |
 
 The PhantomRun nonreconstructed cases included missing hardware, removed or outdated repositories, proprietary toolchains and implicit dependencies. These limitations are part of the result. The reported positive reconstruction rate does not establish full coverage of a project's possible failures.
 
@@ -179,7 +190,7 @@ Wheeler's [diverse double-compilation work](https://dwheeler.com/trusting-trust/
 
 Even a correct observation needs an acceptable evidence producer and a valid decision context. A signature can establish integrity and key possession under its verification assumptions. It cannot independently prove that the signed claim is true.
 
-The local package-boundary controls performed actual public-key signature verification. A correct-key signature verified; a tampered message and wrong key were refused. Both generated keys were controlled by the same experimental principal, and the original keys were discarded. This is a useful cryptographic control, not evidence of independent administrative trust.
+The local wheel/boundary controls performed actual Ed25519 verification. A correct-key signature verified; a tampered message and wrong key were refused. Both generated keys were controlled by the same experimental principal, and the original keys were discarded. This is a useful cryptographic control, not evidence of independent administrative trust.
 
 The compiler/cache controls also show why recomputing a checksum and presenting it with changed content is insufficient when an independently retained expected pin is required. A self-relabelled checksum failed the retained-pin comparison. The expected identity must come from an appropriately trusted source.
 
@@ -199,7 +210,7 @@ This is the same distinction developed in Chapter 5: an atomic local check is no
 
 ## 8. Where should each obligation execute?
 
-Rather than choose a global local-first or hosted-first policy, enumerate the mandatory propositions for one transition and identify eligible locations for each. The following is a teaching matrix.
+Rather than choose a global local-first or hosted-first policy, enumerate the mandatory propositions for one transition and identify eligible locations for each. The following is a condensed teaching version of the research transfer matrix.
 
 | Obligation | Potentially portable evidence | Complementary or actual-target evidence |
 |---|---|---|
@@ -213,19 +224,19 @@ Rather than choose a global local-first or hosted-first policy, enumerate the ma
 
 Portable means a candidate for transfer after subject, projection, detector, trust and authority are established. It is not approval. Stale, revoked or wrong-subject evidence cannot be made applicable by changing its execution location.
 
-### Constructed gaps in complementary evidence
+### Historical cases that expose missing complementary evidence
 
-The following hypothetical evidence gaps illustrate why distinct acceptance obligations must be established separately.
+The historical ledger records several distinct examples. They are deliberately selected mechanism cases rather than a sampled comparison population.
 
-- Artifact identity alone does not establish correct refusal behavior.
-- Scoped native output and performance checks do not establish complete production acceptance.
-- Successful publication does not establish independent acquisition or tamper rejection.
-- A reproduction plan is not a passing execution receipt.
-- Passing a runner test does not establish every development-environment behavior.
-- A narrow dependency check cannot offset a missing mandatory gate.
-- Mocked distribution tests do not establish actual availability.
+- Case E Linux installed stage recorded source, binary and manifest identities but failed the required typed batch-limit refusal. A different adaptive-success run addressed different source and obligations. Do not infer a causal platform effect.
+- Case E reconstructed Windows comparison passed scoped throughput/output checks on rebuilt historical sources; original VM binaries were unavailable. A distinct-version rollback run passed the documented development-package transition, not production acceptance.
+- Case B [case record] records successful v0.4.6 publication and outstanding independent consumer attestation and tamper acceptance. Publication is not consumer validation.
+- Calculator [case record] specifies clean-root and graph/byte comparisons; the criteria are not passing receipts.
+- Case C [case record] reports a Codespace storage-startup failure despite passing runner CI. Exact paired resource and subject identities remain incomplete.
+- Case A [case record] contains a verified lockfile-only source revision and reported unchanged 2,218/2,218 proof projection, but also failed full-gate areas. The narrower evidence is not full acceptance.
+- Case I [case record] reports a release-backed Voice Pack availability gap despite stubbed tests and green CI families. The historical audit is not freshly verified customer availability.
 
-These hypothetical evidence gaps are distinct and do not establish comparative environment performance.
+The original records distinguish direct provider observations, exact source inspection, reports and proposed criteria. None of the examples licenses generalizing from one environment to every other environment. The useful question is which additional observation would discriminate the relevant failure from a valid outcome.
 
 ## 9. Compare placement economics without assuming portability
 
@@ -241,20 +252,21 @@ $$
 
 for positive net benefit over N comparable items. If b≤a and M≥0, increased volume cannot produce a strict benefit under these assumptions. Real resource contention, failure distributions and changed obligations may alter this comparison.
 
-### Bound the possible relocation benefit
+### The actual historical baseline
 
-Distinguish summed job intervals, elapsed job envelope and provider record span. These quantities alone cannot establish scheduler wait or billed overhead.
+The research recovered Case G PR [case record]'s CI run and Docker run. Their provider head differs from the actual merged checkout. The observed thirteen CI job intervals sum to 9,071 seconds; Docker adds 28 seconds. For CI attempt 1, the job envelope is 2,634 seconds (00:46:49–01:30:43 UTC on November 19, 2026); the provider run-record span from creation to last recorded update is 2,653 seconds (00:46:31–01:30:44 UTC). The 19-second difference is not a measurement of scheduler queue time or billed overhead. These are distinct timestamp boundaries.
 
-If a proposed relocation covers only a subset of the baseline jobs, its gross occupancy reduction cannot exceed that subset’s recorded occupancy, assuming equivalent applicable evidence and authorization. This is a conditional bound, not an estimate of maximum portability, billing or net savings.
+Two named jobs, checks and plugin, occupy 87 seconds in this historical roster. If their full obligations could be established elsewhere and that transfer were authorized, at most those 87 seconds of the recorded roster would be removed by relocating those jobs alone, approximately 0.956% of total occupied time. This is a conditional gross occupancy bound, not a global portability bound, billing estimate or net saving.
 
 | Proposed placement | Current evidence disposition |
 |---|---|
+| Unchanged historical roster | Observed baseline, not today's qualification |
 | Local-first with required hosted/native complement | Transfer and authority unresolved; relocation bound conditional |
 | Hosted-first with local target complement | No observed matched counterfactual |
 | Minimal mixed obligation placement | Actual obligation decomposition and authority unresolved |
 | Local-only replacement | Ineligible to rank absent evidence covering all required native, integrated and authority obligations |
 
-A baseline may include native, isolated-environment and separate-principal obligations. A rule inventory is not a complete permission proof; missing authority evidence prevents an unconditional placement conclusion.
+The roster evidence records Windows, Docker and separate principal legs. The earlier effective required-check authority is incomplete; a branch-protection read returned HTTP 403. A rule inventory is not a complete historical permission proof.
 
 ### A favorable forecast is not an experiment
 
@@ -262,7 +274,7 @@ The initial and expanded placement models produce 2,354 constructed assignments.
 
 These are not probabilities of success. The model's queues are serial penalties, setup is excluded from per-item elapsed and contention is not calibrated. The stored outcomes and arithmetic audit preserve their separate denominators.
 
-A reported same-author local fixture compared rebuild and reuse under matched installation, archive, byte and behavior checks. The two paired differences had opposite signs, so no robust timing advantage was established. Exact timings are omitted; independent acquisition, labor, billing and incumbent equivalence remain unmeasured.
+An actual local rebuild/reuse fixture performed the same clean pip installation, archive, byte and behavioral checks against identical artifact bytes. The two paired rebuild times were 1.991498 and 1.691907 seconds; reuse took 1.805575 and 1.721561 seconds. The paired differences have opposite signs, and the difference between medians is about 0.078 seconds. This is no robust saving, and independent artifact acquisition, labor, billing and actual incumbent equivalence remain unmeasured.
 
 The research thus supports studying mixed placement, not selecting a universal locality policy.
 
@@ -289,19 +301,19 @@ Use existing records and disposable local fixtures for the initial investigation
 
 **Exercise 3. Evaluate a clean checkout.** Two clean worktrees share a tree ID but have different newline bytes. A normalized-text test passes in both. When can its verdict transfer, and when should a byte-sensitive check remain?
 
-**Exercise 4. Diagnose installed behavior.** A package installs cleanly and its entries match the archive manifest, but the installed command returns an incorrect value with exit zero. Identify the missing proposition and propose one adverse and one positive control.
+**Exercise 4. Diagnose installed behavior.** A wheel installs cleanly and its entries match the archive manifest, but the CLI returns an incorrect value with exit zero. Identify the missing proposition and propose one adverse and one positive control.
 
 **Exercise 5. Interpret resource enforcement.** A size limit allows only 1,024 of 2,048 requested bytes, but a process returns zero. Did enforcement fail? What should a qualification mechanism observe?
 
 **Exercise 6. Assess trust and revocation.** A signature verifies under a generated key. The same investigator controls producer and verifier; authority is revoked after a preflight read. Explain why the signature and preflight do not establish independent or current authorization.
 
-**Exercise 7. Compare hypothetical placement.** In a constructed roster, two jobs occupy 90 seconds out of 9,000 summed job-seconds. Calculate their proportion. What must be established before calling it a saving, and why does it not measure maximum portability of the entire pipeline? These are stipulated teaching values.
+**Exercise 7. Compare historical placement.** Two jobs occupy 87 seconds of a historical 9,099-second roster. Calculate their proportion. What must be established before calling it a saving, and why does it not measure maximum portability of the entire pipeline?
 
 **Exercise 8. Choose complementary evidence.** A proposed local route passes deterministic source tests but uses mocks for service authentication and never installs the package. Which obligations may be portable, and what remains necessary before release?
 
 **Exercise 9. Interpret a favorable rebuild study.** Explain why a high rebuildability rate using historical cached dependencies does not establish bitwise reproducibility, independent provenance or operational success. Identify a fair claim from the actual study.
 
-**Exercise 10. Find the missing environmental input (runnable laboratory).** Explain why the original checkout experiment could produce two identical CRLF worktrees when `core.eol` was not explicitly bound. Predict the result of explicitly assigning LF and CRLF attributes. Then use [Laboratory 3](../practice/labs/environment.md) to test the separate constructed archive fixture with explicit payload bytes and a normalized consumer oracle. Identify one additional real consumer for which exact bytes matter, and explain why neither the local checkout correction nor the lab establishes native Windows or macOS qualification.
+**Exercise 10. Find the missing environmental input (runnable laboratory).** Run the historical fixture, then inject `core.eol=crlf` as described in the correction record. Predict which classification fails before running. Inspect both hashes, clean status and tree identity. Run the successor under the four documented configuration combinations. Explain why the corrected experiment does not establish native Windows or macOS qualification, and identify one additional real consumer for which exact bytes matter.
 
 [Worked solutions and feedback](../practice/06-equivalence-solutions.md)
 
@@ -311,12 +323,14 @@ Evidence belongs to a proposition, not a machine label. Local and hosted executi
 
 Chapter 7 turns from evidence for an engineering transition to the actual product and operational consequences that transition is supposed to produce.
 
-[Chapter 7: Product quality and operational consequences](07-product-quality.md) · [Chapter 5](05-pipeline-complexity.md) · [Contents](../README.md)
+[Chapter 7: Product quality and operational consequences](07-product-quality.md) · Full research · [Chapter 5](05-pipeline-complexity.md) · [Contents](../README.md)
 
 ## Evidence and further study
 
-The original source, local replay protocols and historical evidence remain in restricted custody. The execution campaigns combine actual sandbox execution and constructed predicates; their findings are not independent population observations or a calibrated success probability. The placement models are separate constructed sensitivity evaluations. Full native target coverage, independent administrative trust, actual matched alternative qualification, billing, labor and delivered outcomes remain open. The original checkout failure and local correction remain distinct from the historical data and do not establish native equivalence. Reader comprehension remains unestablished.
+Full research Chapter 06 v0.4 · Claim register · Historical ledger · Bibliography · Adversarial review · Closure crosswalk · Native validation handoff.
+
+The original execution campaigns contain 96 evaluations, with 95 matching stated expectations and one retained adverse prediction. They combine actual sandbox execution and constructed predicates, not independent population observations or an empirical success probability. The 2,354 placement assignments are separate constructed sensitivity evaluations. Full native target coverage, independent administrative trust, actual matched alternative qualification, billing, labor and delivered outcomes remain open. The original campaign counts are historical. The F-02 exact-source replay and successor add separate local observations; they do not replace the original data or establish native equivalence. Actual reader comprehension and rendering validation remain open.
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 6](../practice/harbor-dispatch-case.md#6-equivalence-test-the-actual-distribution) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#6-equivalence). [Laboratory 3](../practice/labs/environment.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 6](../practice/harbor-dispatch-case.md[case record]-equivalence-test-the-actual-distribution) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-equivalence). [Laboratory 3](../practice/labs/environment.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

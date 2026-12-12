@@ -1,18 +1,19 @@
 # Chapter 4: Agentic Development Saturation
-
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-*Evidence note: the reported chapter experiments cannot be reproduced from the supplied materials. Worked calculations and separate instructional laboratories can be checked directly.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
 
 **What you will learn:** measure unique qualified scope rather than candidate activity; identify capacity constraints and accumulated unfinished demand; evaluate concurrency, coordination and speculative work; allocate verification effort without weakening mandatory assurance; and recognize when short-term acceleration creates longer-term maintenance burdens.
 
-The first three chapters established what evidence contributes, when it should be acquired and when it becomes inapplicable. We now use those principles to examine a delivery system whose rate of candidate generation can change substantially. The models and reported comparisons include favorable, adverse and null outcomes.
+The first three chapters established what evidence contributes, when it should be acquired and when it becomes inapplicable. We now use those principles to examine a delivery system whose rate of candidate generation can change substantially. This chapter develops the retained Chapter 04 research, including its favorable, adverse and null comparisons.
 
 ## 1. A faster author cannot remove every delivery constraint
 
-Suppose verification terminates before producing required evidence. Its completion time is unknown; a comparison with a completed run does not establish a controlled speedup. Downstream admission and consumer acceptance are separate events.
+In Case F PR [case record], an accounting-reconciliation workflow was cancelled before it produced the required receipt. The successor changed the reconciliation engine, its test and the workflow, but not the package source. The cancelled and corrected provider record envelopes were 498 and 37 seconds respectively. A separate historical report gives 2.952 seconds for the corrected reconciliation operation.
 
-Additional authoring capacity cannot by itself correct a defective verification mechanism, establish legitimate release priority or make an external dependency available. These constraints can be studied separately without assuming a causal relationship between agent concurrency and delivery outcomes.
+The exact source comparison establishes that the correction addressed a different part of the system from package implementation. The earlier attempt is right-censored; its successful completion time is unknown. The recorded envelopes are not active runner occupancy, and their ratio is not a controlled speedup estimate. Later review, exact-head gates, merge and reported public-byte readback remain distinct events.
+
+The significance is straightforward. Additional authoring capacity cannot, by itself, correct a defective reconciliation mechanism. Nor can it decide which release has legitimate priority or make a required external dependency available.
+
+Other constraints appear in Case G PR [case record], where a reviewed and corrected candidate remained a draft under an explicit priority and authority hold, and Case A PR [case record], where proof, SDK and dependency-check requirements constrained progress at the recorded checkpoint. These historical cases are not measurements of the causal effect of agent concurrency. They show why an investigation must distinguish candidate generation, verification, integration and authorized admission.
 
 The problem is not unique to AI agents. Agentic engineering makes the question particularly important because candidate generation can be increased without proportionally increasing every resource that the resulting work consumes.
 
@@ -24,8 +25,8 @@ An attempt is an implementation effort for an item. Several attempts may target 
 
 | Endpoint | Count or record | Do not substitute |
 |---|---|---|
-| Development | Implemented candidate with applicable implementation evidence | Token count, generated lines or repeated attempts |
-| Delivery | Unique qualified and legitimately admitted scope | Every green check, merged PR or closed issue |
+| ADM: development | Implemented candidate with applicable implementation evidence | Token count, generated lines or repeated attempts |
+| ADLM: delivery | Unique qualified and legitimately admitted scope | Every green check, merged PR or closed issue |
 | Verified deployment | Authorized placement at the intended target with applicable operational verification | Package creation, merge or rollout attempt alone |
 | Realized value | Observed outcome against an intended objective and relevant comparator | Deployment count or assumed business benefit |
 
@@ -51,9 +52,11 @@ flowchart LR
 
 A useful ledger retains item and attempt IDs, readiness and transition times, subject identity, applicable obligations, resource occupation, waits, rework, supersession, abandonment and outcomes. Only the transitions relevant to the decision need elaborate instrumentation. Avoid collecting a comprehensive process dashboard when a focused bottleneck investigation is sufficient.
 
-### Duplicate accounting: a constructed example
+### A historical example of duplicate accounting
 
-Suppose two proposed contributions overlap and only one is admitted. Count unique accepted scope, not the number of contribution histories. Shared ancestry or overlapping intent alone cannot establish that each intended behavior survived. This is a constructed example.
+The historical ledger records that Case F [case record] closed without merging independently, but its exact head was a direct parent of the consolidated Case F record candidate and an ancestor of the final merged head. Counting both independently as delivered changes would require a semantic scope reconciliation. Ancestry alone does not prove that every intended behavior of the earlier contribution survived.
+
+The recorded Case A Case A record, Case A record and [case record] heads diverged. Neither overlapping intent nor a desire to close redundant work proves that their scopes were integrated. Closure and delivery are separate propositions.
 
 ## 3. Understand saturation before choosing a concurrency limit
 
@@ -121,7 +124,7 @@ The appraised research bibliography contains different endpoints, populations an
 
 Other appraised work reports selection into less central code as an explanation for apparent review and quality associations in pre-agentic autocomplete, and increasing merged-PR activity in growing AI infrastructure repositories. Neither design isolates a causal agent-count effect. Merged-only data excludes the rejected and unfinished population. The earlier source appraisal describes access depth and raw-data gaps. For the adoption study, Table 5 (p. 67:10) shows ten significant within-subject metrics at the adjusted 0.05 threshold, of which four retain significance in the comparison. PR size is nonsignificant in both analyses. The prose on p. 67:5 instead reports seven of ten losing significance. We do not infer the authors' intended count or treat either count as a calibrated misattribution rate.
 
-Parallel-agent experiments likewise address different problems. The [CooperBench preprint (v1, January 2026)](https://arxiv.org/html/2601.13295v1) reports lower success for cooperation than for one agent implementing both features, summarizing the difference as “30% lower success rates” in its abstract. That headline is retained as the authors' description, not converted into a percentage-point gap or an independently calculated relative effect. Communication reduces some textual conflicts but does not establish joint success. [The ESEM 2026 structured coordination study](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.18) instead studies multiple agents pursuing one issue in a shared workspace. The published abstract reports improved resolution with structured coordination, equivalence of the silent comparator to single-agent execution, and lower cost per resolved task for structured coordination than for silent parallelism. The precise equivalence margin and cost comparison with single-agent execution were not reverified from the full text.
+Parallel-agent experiments likewise address different problems. The [CooperBench preprint (v1, January 2026)](https://arxiv.org/html/2601.13295v1) reports lower success for cooperation than for one agent implementing both features, summarizing the difference as “30% lower success rates” in its abstract. That headline is retained as the authors' description, not converted into a percentage-point gap or an independently calculated relative effect. Communication reduces some textual conflicts but does not establish joint success. [The ESEM 2026 structured coordination study](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.18) instead studies multiple agents pursuing one issue in a shared workspace. It reports a positive resolution difference with structured coordination; the silent two-agent comparator is equivalent to single within the ±5 percentage-point equivalence margin stated in its methods (§4.6; §5.2 reports the test result). The coordinated route costs more per resolved benchmark task than single on both evaluated models, but less than silent parallelism, using provider list prices.
 
 The [ParallelPilot interface study](https://www.microsoft.com/en-us/research/publication/parallelpilot-supporting-coordination-and-monitoring-in-parallel-ai-coding/) reports increased short-task ticket throughput under supervised concurrency; its abstract-level appraisal does not establish equivalent native assurance or isolate agent count. These results can coexist because independent tasks, coupled features and competing attempts at one issue impose different coordination and evidence costs.
 
@@ -169,7 +172,7 @@ $$
 
 Two reviewers with miss probabilities 0.2 each may jointly miss anywhere from zero to 0.2; independence would yield 0.04. In a constructed common-blind-spot mixture with probability c and otherwise independent residual misses r_1 and r_2, the joint miss is c+(1−c)r_1r_2. Sharing a wrong requirement or test oracle can impose a floor that further similar reviews cannot remove.
 
-The historical [Knight and Leveson study](https://doi.org/10.1109/TSE.1986.6312924) challenges assumed independence of independently prepared software implementations. It is not an LLM reliability estimate. Contemporary studies similarly distinguish model family, fresh context, capability and actual adjudication. The [cross-model review study](https://arxiv.org/html/2607.21656v1) reports higher pass rates in one writer/reviewer direction and lower pass rates in the reverse direction (abstract, v1). [Song's planted-error study](https://arxiv.org/abs/2610.01471) does not establish a general family-diversity advantage. A [small hidden-test review study](https://arxiv.org/abs/2611.10098) reports no pass/fail transitions in forty completed workflows of forty-eight planned. Preserve incomplete attempts and the study's limited power.
+The historical [Knight and Leveson study](https://doi.org/10.1109/TSE.1986.6312924) challenges assumed independence of independently prepared software implementations. It is not an LLM reliability estimate. Contemporary findings in B04-21–27 similarly distinguish model family, fresh context, capability and actual adjudication. The [cross-model review study](https://arxiv.org/html/2607.21656v1) reports benefits for one writer/reviewer direction and losses for another; some reviews introduce regressions. [Song's planted-error study](https://arxiv.org/abs/2610.01471) and [Stephens' historical replay](https://stephens.page/blog/fresh-eyes-beat-a-second-family/paper/) do not establish a general family-diversity advantage. A [small hidden-test review study](https://arxiv.org/abs/2611.10098) reports no pass/fail transitions in forty completed workflows of forty-eight planned. Preserve incomplete attempts and the study's limited power.
 
 Independent evidence and an independent reviewing principal are related but distinct. A fresh session may improve reasoning without creating a separate authoritative reviewer; different reviewers may share the same inadequate oracle.
 
@@ -230,15 +233,15 @@ $$
 
 For a constructed case with p=0.1, t=0.6, a=0.8, s=0.75, f=0.1, b=0.5 and g=0.4, expected reduction is 0.036−0.018=0.018 per candidate. At p=0.01, it becomes 0.0036−0.0198=−0.0162. The example is not a calibration of reviewers. It demonstrates the dependence of marginal review value on residual prevalence, valid findings, successful adjudication and regression risk. A changed revision still requires applicable requalification.
 
-Actual reviewer studies also expose imperfect evaluation labels and overcorrection. The [November effort study](https://arxiv.org/html/2611.33639v1) reports fewer wrong-patch acceptances at high than low effort, while its Opus comparison finds medium non-inferior to high within a 15-percentage-point margin, at lower cost (abstract, v1). This does not establish a universal benefit from increasing effort. The linked [overcorrection replication](https://arxiv.org/abs/2611.39209) identifies an omitted assertion invocation in an earlier label-checking script. These findings reinforce Chapter 1's oracle lesson: better evaluation requires evidence for the expected result, not merely a more expensive judge.
+Actual reviewer studies also expose imperfect evaluation labels and overcorrection. The [November effort study](https://arxiv.org/html/2611.33639v1) reports reduced false success with higher effort but retains label uncertainty and cost tradeoffs. The linked [overcorrection replication](https://arxiv.org/abs/2611.39209) identifies an omitted assertion invocation in an earlier label-checking script. These findings reinforce Chapter 1's oracle lesson: better evaluation requires evidence for the expected result, not merely a more expensive judge.
 
 ## 9. Sustainability: the next task inherits today's result
 
 An admitted candidate becomes part of the conditions in which future work takes place. Distinguish pending integration from inherited behavioral failures, maintainability liabilities and missing knowledge. Static complexity and issue count are not monetary debt measures.
 
-[SWE-Maintain](https://arxiv.org/abs/2610.14768) reports a −5.6 percentage point current-task resolution difference across 1,996 paired later events on agent versus developer histories, with a −14 point difference when earlier tests must also pass. In the selected subset preserving earlier tests and excluding already solved next tasks (619 paired events), the accumulated-test resolution difference is +2.7 points and the current-task resolution difference is −1.1 points; both intervals span zero (Table 3). Conditioning on that subset is not a randomized intervention. The results motivate cumulative obligations and later-task tests, not a universal decline rate.
+[SWE-Maintain](https://arxiv.org/abs/2610.14768) reports a −5.6 percentage point current-task resolution difference across 1,996 paired later events on agent versus developer histories, with a −14 point difference when earlier tests must also pass. In a selected subset preserving earlier tests and excluding already solved next tasks, the difference is +2.7 points with an interval spanning zero. Conditioning on that subset is not a randomized intervention. The results motivate cumulative obligations and later-task tests, not a universal decline rate.
 
-[Agarwal and colleagues](https://arxiv.org/html/2601.13597v1) report activity gains and increases in complexity proxies under matched observational agent-adoption models. In contrast, [Borg and colleagues](https://doi.org/10.1007/s10664-026-10889-1) report no significant later evolution-time or quality effect in a controlled two-stage experiment using late-2024 assistants. Across both phases 151 participants completed tasks; 75 participated in the downstream randomized trial, which was underpowered for small or moderate effects (published paper §§3.4.1, 4 and 6). Neither establishes a calibrated long-run maintenance burden for autonomous teams.
+[Agarwal and colleagues](https://arxiv.org/html/2601.13597v1) report activity gains and increases in complexity proxies under matched observational agent-adoption models. In contrast, [Borg and colleagues](https://doi.org/10.1007/s10664-026-10889-1) report no significant later evolution-time or quality effect in a controlled two-stage experiment with 151 participants using late-2024 assistants. Neither establishes a calibrated long-run maintenance burden for autonomous teams.
 
 The deterministic sustainability model distinguishes nonblocking authorized maintenance liabilities D from unfinished demand W:
 
@@ -248,7 +251,7 @@ $$
 
 New liability K and verified retirement R share capacity with feature work Q. If baseline service cost is c, incremental service demand beta D, maintenance cost r and budget B, a simplified period constraint is (c+beta D)Q+rR ≤ B, with debt measured after any pre-service retirement. Mandatory security, functionality and procedural obligations are not eligible for postponement in this model.
 
-In the reported same-author constructed sustainability model, maintenance reservations sometimes improve admitted scope and sometimes reduce it; raising inherited maintenance costs can reverse the ranking. The original scenario parameters and output table are not reproduced here. The model is an illustration of sensitivity to assumptions, not evidence for a particular maintenance quota.
+Across 48 trajectories over 48 periods, each maintenance-reserve alternative improves final scope in four of sixteen assumption cells, ties nine and loses three. At high demand, initial zero debt and no debt-interest cost, feature-first admits 480 divisible units versus reserve20's 386, leaving debt 240 versus 5. With otherwise identical positive interest 0.25, feature-first admits 210.27 versus reserve20's 384.01, leaving debt 105.13 versus 4.01. The ranking reverses.
 
 This model assumes perfect maintenance efficacy and omits uncertainty, fatigue and discrete dependencies. It teaches why horizon and inherited cost matter, not a fixed maintenance quota or an exponential debt law.
 
@@ -264,7 +267,7 @@ Compare the incumbent against a meaningful simple alternative, such as a fixed c
 
 Measure unique admitted scope per horizon, residence including unfinished work, active and billed resources where available, rework, actual outcome and evidence applicability. Cost per admitted item is undefined if no item is admitted. If value is unknown, report it as unknown. Where equal-value admissions and incremental cost are genuinely measured, an illustrative break-even is v > delta C/delta Q for positive extra cost and scope; differences in timing, quality or unfinished work require additional terms.
 
-The reported same-author work is not a matched concurrency trial. A future empirical comparison would need equivalent tasks and native obligations, paired or randomized assignment, exact model/tool versions, actual review and agent effort, noncompletion, deployment and realized outcome. No particular operating point is qualified by the disclosed work.
+The historical cases in the ledger establish specific failures, corrections and decisions, not a matched concurrency trial. A future empirical comparison would need equivalent tasks and native obligations, paired or randomized assignment, exact model/tool versions, actual review and agent effort, noncompletion, deployment and realized outcome. No particular operating point is qualified by the existing research.
 
 ## 11. Test your reasoning
 
@@ -282,7 +285,7 @@ The reported same-author work is not a matched concurrency trial. A future empir
 
 **Exercise 7. Interpret review outcomes.** A policy reduces absolute escaped items but processes fewer candidates and has a worse conditional escape share. What does each measure establish? What else is needed to rank it?
 
-**Exercise 8. Reason about sustained work.** Using the model in Section 9, suppose the baseline service cost and budget are fixed, liability accumulates with feature work, maintenance retires liability at a positive cost, and the choice is between reserving some capacity for maintenance and allocating all capacity to features. Explain qualitatively how increasing the marginal liability cost from zero to a positive value could reverse the ranking over multiple periods. What further parameters would be needed to calculate a crossover?
+**Exercise 8. Reason about sustained work.** Explain the maintenance-reservation ranking reversal when debt interest rises from zero to 0.25. Which assumptions prevent applying the experimental reserve as a universal policy?
 
 **Exercise 9. Design a real comparison.** Select a proposed concurrency increase. Describe an eligible matched comparison with the incumbent, including item identity, unfinished demand, shared capacity, oracle, authority, costs and a meaningful operational endpoint. State a result that would justify no change.
 
@@ -294,14 +297,14 @@ Accelerated development creates value when its additional capacity improves the 
 
 Chapter 5 examines the cost of the delivery mechanisms used to manage these constraints. More elaborate orchestration is not inherently better; its resilience, maintenance and marginal benefits need evidence of their own.
 
-[Chapter 5: Pipeline complexity economics and resilience](05-pipeline-complexity.md) · [Chapter 3](03-change-propagation.md) · [Contents](../README.md)
+[Chapter 5: Pipeline complexity economics and resilience](05-pipeline-complexity.md) · Full research · [Chapter 3](03-change-propagation.md) · [Contents](../README.md)
 
 ## Evidence and further study
 
-The historical records, exact model protocols and source appraisal remain in restricted custody. Published literature is separately attributed.
+Full research Chapter 04 v0.6 · Claim register · Historical ledger · Bibliography and source appraisal · Native and independent-review handoff.
 
 The six campaigns comprise 4,416 + 1,632 + 1,088 + 3,168 + 1,980 = 12,284 stochastic treatment evaluations and 48 deterministic trajectories. They are different constructed models with different units and assumptions, not a pooled population or independent empirical sample. Native matched experiments, independent oracle evidence, longitudinal organizational measurements and reader comprehension remain open.
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 4](../practice/harbor-dispatch-case.md#4-saturation-do-not-manufacture-a-larger-queue) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#4-saturation). [Laboratory 2](../practice/labs/cadence.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 4](../practice/harbor-dispatch-case.md[case record]-saturation-do-not-manufacture-a-larger-queue) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-saturation). [Laboratory 2](../practice/labs/cadence.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

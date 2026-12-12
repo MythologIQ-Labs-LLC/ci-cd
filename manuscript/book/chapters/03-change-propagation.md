@@ -1,18 +1,15 @@
 # Chapter 3: Change Propagation and Evidence Invalidation
-
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-*Evidence note: the reported chapter experiments cannot be reproduced from the supplied materials. Worked calculations and separate instructional laboratories can be checked directly.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
 
 **What you will learn:** distinguish identity from applicability; trace the effects of a change through semantic dependencies; evaluate the completeness of a dependency model; decide when a receipt may be reused, replaced or held; and account for the discovery and maintenance costs of incremental qualification.
 
-Chapter 2 examined when qualification should occur. Its conclusions depend on knowing which evidence remains applicable when a candidate, integration base or execution context changes. This chapter develops that question through constructed scenarios, reported experiments and analytical models.
+Chapter 2 examined when qualification should occur. Its conclusions depend on knowing which evidence remains applicable when a candidate, integration base or execution context changes. This chapter develops that question using the retained Chapter 03 research, its historical source comparisons and constructed experiments.
 
 ## 1. The identity that stayed the same
 
-Consider two constructed manifests with the same source-projection identity but different output digests.
+Consider the Case B compiler investigation documented in Case B record and Case B record. During the research, four pairs of historical manifests were compared. Their declared build, source and semantic identities remained equal. Nevertheless, twelve corresponding output blob pairs differed, and all twenty-four old and new file sizes matched the recorded manifest data.
 
-The stipulated difference is not evidence of a cryptographic collision. A source-projection key and an output digest answer different questions. This example does not describe an observed production admission.
+This is not evidence of a cryptographic collision. Case B's build identifier deliberately expresses a particular source and semantic projection, while its specification separately records output hashes and manifest binding. The identity-contract audit and manifest comparison establish the distinction directly from pinned records. They do not establish an erroneous admission, native compiler reproduction or misuse of that identifier in production.
 
 The example reveals an important engineering problem: an identity can be perfectly correct for its intended purpose while being insufficient for a different purpose.
 
@@ -41,7 +38,7 @@ For a consequential decision, identify the proposition, subject, detector and or
 
 A cache restore is a useful example. It may make dependencies or outputs available without rebuilding them, but it is not a verification verdict. A partial-key match may intentionally restore related rather than exact state. Its use still depends on the tool's contract and the checks that follow.
 
-An attestation can help verify a specified statement about a subject and its producer. It cannot establish a property absent from that statement. [SLSA v1.2 provenance and verification](https://slsa.dev/spec/v1.2/) and [GitHub’s artifact attestation documentation](https://docs.github.com/en/actions/concepts/security/artifact-attestations) provide distinct contract mechanisms. They are not comprehensive substitutes for applicable qualification.
+Similarly, an attestation can help verify a specified statement about a subject and its producer. It cannot establish a property absent from that statement. [SLSA v1.2 provenance and verification](https://slsa.dev/spec/v1.2/) and [GitHub's artifact attestation documentation](https://docs.github.com/en/actions/concepts/security/artifact-attestations) provide distinct contract mechanisms. They are not comprehensive substitutes for applicable qualification. The original bibliography records the scope of prior appraisal, including caching and freshness contracts.
 
 The practical rule is to read an evidence record as a bounded proposition rather than a reusable token of confidence.
 
@@ -69,7 +66,7 @@ $$
 
 This is a conditional mathematical result. It establishes why a conservative supergraph can contain the potential affected set. It does not establish that the graph is complete. A perfectly implemented traversal of an incomplete graph can return a dangerously incomplete answer.
 
-Consider the following independently constructed instructional example. A schema produces a generated client, which is consumed by packaging and contract verification. A target interface contract also influences packaging. A documentation guide is normally independent, but a generator reads a configuration value from it.
+Consider the following independently constructed instructional example. A schema produces a generated client, which is consumed by packaging and contract verification. A target ABI also influences packaging. A documentation guide is normally independent, but a generator reads a configuration value from it.
 
 ~~~mermaid
 flowchart LR
@@ -78,7 +75,7 @@ flowchart LR
     G --> C[Generated client]
     C --> P[Package]
     C --> T[Contract verifier]
-    A[Target interface contract] --> P
+    A[Target ABI] --> P
     O[Test oracle] --> T
     P --> R[Package verification]
     T --> Q[Qualification evidence]
@@ -101,28 +98,38 @@ Cycles can be handled for reachability by using a visited set or condensing stro
 
 ## 4. A hidden consumer in an apparently harmless change
 
-The research investigated historical documentation classification and reader-detection predicates in disposable version-control histories. Constructed cases planted unchanged readers of a modified guide. The scoped scan missed these dependencies, while separately executed fixture producers changed their outputs.
+The research returned to the historical Case B documentation classification mechanism associated with Case B record. It used actual classifier and external-reader detection excerpts from [case record] in temporary Git histories.
 
-Favorable controls were retained: some relevant new readers and invalid inventory changes caused conservative full routing or refusal; legitimate guide-only changes were accepted within the tested scope. Some unrelated lexical references also caused conservative findings.
+The inventory-reader replay tested eighteen controls twice. Three constructed cases demonstrate the distinction between the visible changed file and the actual downstream effect:
 
-This is a bounded counterexample to the inspected predicates, not an established escape through the historical repository’s complete admission gate. The complete checker, other qualification jobs and native execution were not exercised. The planted readers are not claimed to exist in the historical system. Exact source, reader implementations, case counts and output identities are withheld.
+| Constructed reader | Candidate change | Scoped scanner | Actual fixture producer |
+|---|---|---|---|
+| Python literal-path read | Guide contents | No finding | Output changed |
+| Python computed-path read | Guide contents | No finding | Output changed |
+| Shell read | Guide contents | No finding | Output changed |
+
+Each reader was already present and unchanged between the base and candidate. Only the guide changed. The producer was separately executed and its before-and-after output digests differed.
+
+The same experiment also retained favorable controls. A newly added reader correctly caused full routing. Invalid guide inventory changes, mode changes and case collisions were refused; ordinary guide edits and an added guide with the exact inventory row were accepted within the tested scope. Some lexical references produced conservative findings even when unrelated to the relevant output.
+
+This is a concrete limitation of the selected classifier and reader-scan excerpts, not an established escape through the historical repository's complete admission gate. The complete checker, all other qualification jobs and native Rust execution were not exercised. No claim is made that the actual historical repository contained these synthetic readers.
 
 The lesson is broader than documentation routing. A static scanner observes the relationships expressible in its supported language and matching rules. A declared dependency inventory records the relationships someone has identified. A dynamic trace observes accesses in the execution it captures. None of these automatically proves complete future semantic coverage.
 
-The exact fixture histories, route decisions, scanner findings and observed output identities remain in private research custody.
+The raw replay retains the exact fixture histories, route, scanner findings and observed output identities. This permits review of the counterexample without overstating its applicability.
 
 ## 5. Discover dependencies rather than merely traverse them
 
-A reported constructed dependency-discovery experiment uses two generic contexts, A and B, with eighteen mutations in each. Three deterministic fixture functions produce distinct derived outputs. A fresh evaluation supplies the reference output for each mutation. These names are generalized descriptions, not the original fixture implementation.
+A second constructed dependency-discovery experiment separates these mechanisms. It uses two fixture contexts, CPU and GPU, with eighteen mutations in each. Three actual deterministic fixture functions produce a package, a proof-like derived output and documentation. A fresh evaluation supplies the reference output for each mutation.
 
-The fixture models dependence on selection, source inputs, an interface contract, toolchain context, transformation logic, membership and optional-input existence. The experiment compares policies by reusing prior outputs for tasks they do not select, then comparing the results with fresh output. The original harness is not distributed.
+The fixture package depends on a selector, source, ABI, SDK, generator, plugin membership and optional-file existence. The experiment compares policies by reusing prior outputs for tasks they do not select, then comparing the results with fresh output.
 
 | Policy | Stale scenarios /36 | Task recomputations | Virtual reads |
 |---|---:|---:|---:|
 | Full recomputation | 0 | 108 | 402 |
 | Literal static scanner | 8 | 34 | 156 |
 | Declared map | 8 | 38 | 172 |
-| Context A trace reused without context binding | 1 | 52 | 246 |
+| CPU trace reused without context binding | 1 | 52 | 246 |
 | Context trace, value reads only | 6 | 38 | 172 |
 | Complete context-bound fixture trace | 0 | 54 | 256 |
 | Union of both known contexts | 0 | 58 | 276 |
@@ -157,15 +164,21 @@ The path and incomplete declared treatments consume fewer synthetic units partly
 
 ## 6. When the source stays unchanged but its context changes
 
-A change of execution context can invalidate producer inputs, derived outputs or measurement semantics without changing consumer source. Establish fresh applicable baseline evidence; do not waive candidate generation or transfer verdicts solely because source is unchanged.
+The Case A SDK transition illustrates another applicability boundary. The historical custody report, failed run and later successful diagnostic run document a producer-context transition. Unchanged consumer source does not imply unchanged SDK, generated artifacts or measurement semantics.
 
-When testing a context transition, check that the negative control actually selects the transition route rather than an ordinary route. A deliberately constructed acceptance model can challenge this distinction; matching expected actions does not establish native qualification.
+The later Case A [case record] transition evidence used a narrow measurement bridge. It constrained PR and base identity, seed ancestry, image and lock identities, and a fresh strict baseline digest. It did not waive fresh mandatory candidate generation or reuse a proof verdict across different SDKs.
 
-For paired measurements, distinguish summed job intervals from their elapsed envelope; neither is an invoice or avoided-cost estimate.
+The exact historical predicate replay exercised the source against real temporary Git objects and synthetic provider fields. Thirty-seven corrected controls matched twice. An earlier 35-of-36 fixture result is retained: the wrong-base case accidentally made both SDK images equal, exercising the ordinary route rather than the special transition. Corrected tests separated those cases.
 
-A source or environment transition can preserve an artifact label while changing its consumed inputs or consumer behavior. The resulting hypothesis needs exact-subject evidence and an applicable oracle; a successful recovery elsewhere is not sufficient.
+This is a useful lesson about testing the test. A negative control does not challenge the intended predicate if its inputs bypass that predicate for a different reason.
 
-These potential context changes explain why full re-execution alone is not a universal remedy. Repeating the same inadequate oracle may affirm the same incorrect behavior. Re-executing against a different unverified context may answer a different question. Chapter 6 will develop environment equivalence in greater detail.
+The historical paired measurement jobs in Case A record occupied 775 seconds each, followed by a seven-second comparison. The sum is 1,557 job-seconds, while the observed first-start-to-last-end envelope is 785 seconds. These are direct recorded job intervals, not an invoice or an avoided-cost estimate. Detailed archive verification and frontier equivalence remain historical reported claims, not newly reproduced native outcomes.
+
+An equivalence bridge is valuable only for the proposition it establishes. Here it supports comparing measurements under specifically constrained transition conditions. It is not proof that every earlier verification result survives the SDK change.
+
+Two Case E investigations add complementary examples. Case E record reports a clean-host DLL failure and subsequent recovery using the same binary under a different environment. Historical asset digest and size were directly matched; native Windows execution and archive-byte verification were not repeated. Case E record has pinned source and test evidence of an unsupported fallback that the old oracle affirmed, followed by explicit rejection in the corrected source. Native Rust execution remains unestablished. See the source comparison.
+
+These cases explain why full re-execution alone is not a universal remedy. Repeating the same inadequate oracle may affirm the same incorrect behavior. Re-executing against a different unverified context may answer a different question. Chapter 6 will develop environment equivalence in greater detail.
 
 ## 7. Freshness, trust and execution attempts
 
@@ -173,11 +186,18 @@ A receipt has several distinct temporal properties: the time of the observed eve
 
 An old fact need not be false. A still-available artifact need not remain applicable. A provider's retention expiry is not automatically semantic expiry, and deleting a record from an online service does not invalidate every offline copy. A signature that was valid when issued may be insufficient under a changed trust policy.
 
-A returned attempt projection can include earlier results. A failed attempt followed by a successful attempt does not prove that every job executed anew. Invalid intervals must not be silently clamped or counted as zero. A complete account requires actual execution records and applicable payload evidence.
+The historical Case B Case B record demonstrates a related identity problem. The same run and head have a failed first attempt and successful second attempt.
 
-A run identifier alone cannot distinguish which jobs actually executed. An attempt-aware accounting and evidence consumer must establish which execution or composition is actually referenced.
+| Attempt | Successful job records | Skipped | Failed |
+|---|---:|---:|---:|
+| 1 | 94 | 4 | 2 |
+| 2 | 97 | 3 | 0 |
 
-Identical workflow definitions and matching job names need not establish identical verification subjects. A static command trace may identify a source dependency without establishing complete closure, executed-work equivalence or safe reuse. Inspect consumed inputs and the actual execution record before relying on prior evidence.
+The attempt ledger contains one hundred distinct returned job records for each attempt. Three negative timestamp intervals in the second attempt remain recorded as anomalies, not clamped into valid durations. Returned attempt projections may include prior results; the inventory does not establish that every job ran anew. Receipt archive payloads were not independently downloaded.
+
+A run identifier alone cannot distinguish the two outcomes. An attempt-aware accounting and evidence consumer must establish which execution or composition is actually referenced.
+
+The source-bound Case P comparison supplies the converse identity problem: adjacent revisions have identical workflow blobs and all 23 job names match, while two Rust source/test leaves changed. The documentation job statically invokes workspace Rust documentation generation, including private items and warning enforcement. Identical configuration is not identical verification input. Neither the sampled job records nor the static trace establishes complete dependency closure or safe reuse. Use them to identify questions for the applicability decision, not to authorize it.
 
 ### Decide whether to reuse, rerun or hold
 
@@ -198,7 +218,7 @@ The important distinction is between missing applicable evidence that a valid re
 
 Freshness monitoring has a cost of its own. In the constructed polling model, revocation occurs uniformly among p discrete phases and each poll succeeds immediately. Detection delay takes values one through p. Its mean is (p+1)/2 and its maximum p. For a continuous uniform phase the mean is p/2. Failed polling can remove the bound unless a stale-age limit or another effective control intervenes. These are timing relationships, not a universal revocation interval.
 
-
+Case G [case record] and the pinned advisory/staged source contrast in the identity audit provide an internal example of scope and freshness rechecking. The staged code is not evidence of live authorization. The anonymous historical consumer must remain anonymous, as must the external account in Case F [case record].
 
 ## 8. Dependency-aware qualification has a cost
 
@@ -225,9 +245,9 @@ The original discovery experiment similarly evaluated twenty-seven stipulated co
 
 Published work provides supporting context. [Build Systems à la Carte](https://doi.org/10.1145/3236774) distinguishes scheduling from rebuilding and explains correctness relative to task semantics. [Bezemer and colleagues](https://rebels.cs.uwaterloo.ca/journalpaper/2017/03/07/an-empirical-study-of-unspecified-dependencies-in-make-based-build-systems.html) report unspecified dependencies in four Make-based projects; not every observed relationship was an actionable defect. [Riker](https://www.usenix.org/conference/atc22/presentation/curtsinger) reports incremental build benefits under its model, alongside initial overhead and unfavorable no-op and parallel results. Its correctness claim concerns specified full-build behavior, not independent delivery assurance.
 
-The [Ekstazi study](https://users.ece.utexas.edu/~gligoric/papers/GligoricETAL15Ekstazi.pdf) reports mean end-to-end testing-time reductions of 32% across 615 revisions of 32 Java projects, 54% in long suites, and slowdowns confined to short-running suites (§4.3). These reported test-selection results depend on workload and study exclusions; they are not a general CI cost reduction.
+The [Ekstazi study](https://users.ece.utexas.edu/~gligoric/papers/GligoricETAL15Ekstazi.pdf) reports mean end-to-end time reductions of 32% across 615 buildable revisions of 32 Java projects, 54% in long suites, and slower results in six short-suite projects. These reported test-selection results depend on workload and study exclusions; they are not a general CI cost reduction.
 
-[Regression Test Selection at Scale](https://research.google/pubs/regression-test-selection-at-scale-4/) examines selected confirmed breaking commits. Its candidate generation across 1,428 confirmed breaking commits captures 86% of failing tests (§IV-B); on the chronologically held-out test set, selecting 2,000 tests catches 40% of breaking commits (§V, RQ1). The denominators differ. Do not multiply them or treat test count as cost. The result supports studying early presubmit screening, not substituting it for equal mandatory qualification.
+[Regression Test Selection at Scale](https://research.google/pubs/regression-test-selection-at-scale-4/) examines selected confirmed breaking commits. Its reported candidate generation captures 86% of failing tests; a selection of 2,000 tests catches 40% of breaking commits in the evaluated population. The denominators differ. Do not multiply them or treat test count as cost. The result supports studying early presubmit screening, not substituting it for equal mandatory qualification. The retained literature appraisal records method and transfer limitations.
 
 ## 9. Apply the method: evaluate an evidence-reuse proposal
 
@@ -254,7 +274,7 @@ Never place raw secrets in a shared graph or receipt. Where a protected configur
 
 **Exercise 3. Discover absence and membership.** A plugin was absent when a dependency trace was collected. The plugin directory now contains a new member. What should happen if a rerun under the old allowlist refuses access? Is that a passed qualification?
 
-**Exercise 4. Interpret context equivalence.** In a constructed scenario, a comparison of old and new baseline measurements succeeds. Explain why that does not establish that a candidate verdict generated under the old production context applies to the new context.
+**Exercise 4. Interpret SDK equivalence.** A historical bridge compares old and new baseline measurements and succeeds. Explain why this does not automatically establish that a candidate proof verdict generated by the old SDK applies to the new SDK.
 
 **Exercise 5. Interpret attempt and freshness.** A run at the same head failed in attempt one and passed in attempt two. An artifact remains available, but trust in its producer is unresolved. Identify which evidence must be established before reliance and explain why another run under the same untrusted producer may be insufficient.
 
@@ -272,14 +292,14 @@ A change invalidates evidence when it breaks a condition needed for the proposit
 
 In Chapter 4, we will examine how these validity and coordination constraints interact with increasing candidate arrival rates. Faster implementation can amplify downstream work and invalidate speculative evidence, but it can also be useful when the delivery system has the necessary capacity.
 
-[Chapter 4: Agentic development saturation](04-agentic-development-saturation.md) · [Chapter 2](02-qualification-cadence.md) · [Contents](../README.md)
+[Chapter 4: Agentic development saturation](04-agentic-development-saturation.md) · Full research · [Chapter 2](02-qualification-cadence.md) · [Contents](../README.md)
 
 ## Evidence and further study
 
-Historical records and exact replay materials remain in private custody. Constructed examples and mathematical results are identified as such; scholarly and platform references remain subject to appraisal and attribution review.
+Full research Chapter 03 v0.7 · Claim register · Historical cases · Bibliography · Adversarial review · Native validation handoff.
 
 The research does not establish independent oracle or reviewer acceptance, full historical native fault/fix execution, complete artifact payload verification, actual discovery and maintenance cost or matched equivalent-assurance lifecycle delivery. The instructional examples do not close those gaps. Actual reader comprehension remains unestablished.
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 3](../practice/harbor-dispatch-case.md#3-invalidation-decide-which-receipts-survive) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#3-invalidation). [Laboratory 1](../practice/labs/assurance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 3](../practice/harbor-dispatch-case.md[case record]-invalidation-decide-which-receipts-survive) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-invalidation). [Laboratory 1](../practice/labs/assurance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

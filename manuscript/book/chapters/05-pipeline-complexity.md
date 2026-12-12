@@ -1,20 +1,19 @@
 # Chapter 5: Pipeline Complexity Economics and Resilience
-
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-*Evidence note: the reported chapter experiments cannot be reproduced from the supplied materials. Worked calculations and separate instructional laboratories can be checked directly.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
 
 **What you will learn:** compare a pipeline optimization against the actual incumbent; distinguish necessary coordination from avoidable complexity; evaluate retry, speculative integration and artifact handoff; recognize false acceptance at state and authority boundaries; and plan a reversible migration with a measurable lifecycle benefit.
 
-Chapter 4 examined how development capacity can outrun downstream service. This chapter turns to the mechanisms used to manage that work. Compare the actual incumbent with alternatives using mathematical models, local durable-state demonstrations and reported adverse outcomes.
+Chapter 4 examined how development capacity can outrun downstream service. This chapter turns to the mechanisms used to manage that work. It develops the retained Chapter 05 research, including its exact-source comparisons, mathematical models, local durable-state experiments and unfavorable outcomes.
 
 ## 1. When optimizing the wrong thing makes the system worse
 
-A qualification campaign can be constrained by waiting for a prerequisite, not by the speed of individual computations.
+An anonymous consumer investigation recorded in Case F [case record] began with an apparently straightforward diagnosis: a lengthy CI campaign suggested that its tests or compilation were too expensive. Subsequent root-cause refinement reported that two representative consumers were instead occupying runners while waiting for a shared artifact. Their computation after the artifact arrived was short.
 
-Section 4 introduces a constructed capacity-cycle example to demonstrate this mechanism.
+The repair activity itself had also activated the incumbent workflow fanout. Work intended to reduce verification cost was generating additional verification demand.
 
-This mechanism motivates two important questions. First, what resource is actually being consumed, and what useful work is happening while it is consumed? Second, what new obligations and failure modes will an optimization introduce?
+The external logs were not retained in this research, and the consumer remains anonymous. The historical closeout reports skill source changes and tests, not live consumer rollout, equivalent assurance or actual billing savings. This is a reported diagnostic correction, not a reproduced production capacity incident.
+
+The example nevertheless motivates two important questions. First, what resource is actually being consumed, and what useful work is happening while it is consumed? Second, what new obligations and failure modes will an optimization introduce?
 
 Pipeline optimization is itself software engineering. Its benefit should be measured after including its own construction, maintenance, operation and recovery.
 
@@ -32,7 +31,7 @@ A delivery mechanism can become difficult to operate because its graph, state, f
 
 A short script that implicitly coordinates several systems may have more consequential failure modes than a larger but explicit implementation. A central controller may simplify operator decisions, yet introduce a shared failure domain. A clean interface may reduce cognitive burden without removing the hidden maintenance obligation.
 
-The published literature illustrates both directions. The [CircleCI operational study](https://rebels.cs.uwaterloo.ca/confpaper/2022/05/21/lessons-from-eight-years-of-operational-data-from-a-continuous-integration-service.html) analyzes 22.2 million builds across 7,795 open-source projects over 2012–2020, after filtering incomplete records from 23.3 million raw builds (Figure 1). It describes heterogeneous resource use, including early termination and availability problems, rather than a universal cost per build. Studies of [workflow maintenance](https://arxiv.org/abs/2409.02366), [workflow evolution](https://arxiv.org/abs/2602.14572) and [caching](https://arxiv.org/abs/2604.13129) identify configuration change and maintenance work. The evolution study reports no conclusive LLM effect on maintenance frequency; the cache adoption study has selection differences between adopters and non-adopters.
+The literature reviewed in the original bibliography illustrates both directions. The [CircleCI operational study](https://rebels.cs.uwaterloo.ca/confpaper/2022/05/21/lessons-from-eight-years-of-operational-data-from-a-continuous-integration-service.html) covers 22.2 million builds across 7,795 open-source projects over 2012–2020. It describes heterogeneous resource use, including early termination and availability problems, rather than a universal cost per build. Studies of [workflow maintenance](https://arxiv.org/abs/2409.02366), [workflow evolution](https://arxiv.org/abs/2602.14572) and [caching](https://arxiv.org/abs/2604.13129) identify configuration change and maintenance work. The evolution study reports no conclusive LLM effect on maintenance frequency; the cache adoption study has selection differences between adopters and non-adopters.
 
 Conversely, a [database CI/CD study by Fluri, Fornari and Pustulka (2024)](https://doi.org/10.1002/smr.2720) combines a literature review, before/after deployment measurements in three industrial database use cases (§6.2, Table 4) and interviews. It reports fewer failed deployments in the studied cases and describes relief from manual integration work. This bundled intervention does not isolate or quantify the effect of a specific control plane. The evidence supports investigating whether an automation replaces greater complexity elsewhere. It does not support a universal complexity penalty or universal automation benefit.
 
@@ -67,18 +66,18 @@ If b>m, the break-even volume is F/(b-m). With positive F and b≤m, there is no
 
 For example, suppose a proposed selector avoids ten units per eligible candidate, adds four units of operation and costs 120 units to construct and migrate. Twenty candidates tie the incumbent. Thirty produce a net modeled benefit of sixty units. If upkeep increases to ten units per candidate, the initial investment cannot be recovered in the stipulated model. These are new instructional numbers, not observed savings.
 
-A reported same-author maintenance sensitivity experiment varies demand, avoided runner work, valuation, upkeep, fixed cost, horizon, operator effort and recovery cost. Most enumerated assumptions favored the incumbent; some favored the candidate and others tied. These are enumerated assumptions, not probabilities. Even zero marginal runner price can coexist with a meaningful operator benefit; large runner savings can be outweighed by upkeep.
+The original maintenance sensitivity experiment varies demand, eligible avoided runner work, relative resource valuation, upkeep, fixed cost, horizon, operator effort and recovery cost. Across 1,296 constructed cells, 272 favor the candidate, 1,006 favor the incumbent and eighteen tie. These are equally enumerated assumptions, not probabilities. Even zero marginal runner price can coexist with a meaningful operator benefit; large runner savings can be outweighed by upkeep.
 
-[Bouzenia and Pradel's resource study](https://doi.org/10.1145/3597503.3623303) reports 1.3 million workflow runs across 952 repositories and 23.7 million VM-minutes. Its previous-failure-first heuristic estimates 31.6% savings in failed-run time but only 1.1% across all runs in the study-defined paid tier. Those percentages have different denominators. Historical pricing, retrospective heuristics and lack of matched obligation equivalence prevent using them as an invoice forecast. The subsequent [configuration and usage study](https://arxiv.org/html/2604.17662v1) starts from the earlier 952-repository sampling frame. Its methods (§3.1, v1) identify 946 still-public repositories, 765 with run records, and 258,300 collected records; the filtered RQ1 population comprises 213,640 non-bot-triggered runs from 742 repositories. The shared sampling frame precludes treating the studies as independent repository samples. Configuration alone does not describe actual usage or human response to failure.
+[Bouzenia and Pradel's resource study](https://doi.org/10.1145/3597503.3623303) reports 1.3 million workflow runs across 952 repositories and 23.7 million VM-minutes. Its previous-failure-first heuristic estimates 31.6% savings in failed-run time but only 1.1% across all runs in the study-defined paid tier. Those percentages have different denominators. Historical pricing, retrospective heuristics and lack of matched obligation equivalence prevent using them as an invoice forecast. The subsequent [configuration and usage study](https://arxiv.org/html/2604.17662v1) draws from the same original repository sample and fresh late-2024 runs; it is not an independent replication cohort. Configuration alone does not describe actual usage or human response to failure.
 
 ## 4. Resource dependencies can defeat an acyclic workflow
 
-Consider a constructed resource-wait cycle. Consumer jobs occupy every available runner slot while waiting for an artifact. The producer needs a slot from that same occupied pool. The worked model below stipulates four consumers and four slots; these are teaching-model parameters, not empirical observations.
+Imagine a runner pool with four slots. Four consumer jobs start, each requiring an artifact that a producer job has yet to create. The consumers hold their slots while polling. The producer needs one of those same slots.
 
 ~~~mermaid
 flowchart LR
-  C[Waiting consumers] -->|Need artifact| P[Producer]
-  P -->|Needs free runner| R[All slots occupied]
+  C[Four waiting consumers] -->|Need artifact| P[Producer]
+  P -->|Needs free runner| R[Four occupied slots]
   R -->|Held by| C
 ~~~
 
@@ -124,29 +123,29 @@ The tradeoff cannot be settled from work or elapsed alone. Consider actual delay
 
 ### Audit the existing gate, not an imaginary one
 
-An actual incumbent may already implement change classification, conditional execution and an aggregate decision. Successful and skipped jobs do not establish the cost or correctness of a proposed replacement. Establish the incumbent’s capabilities and gaps before attributing savings to an alternative.
+The pinned Case G incumbent already contained change classification, conditional jobs and a terminal aggregate gate. Three source snapshots in the incumbent history contain six, eight and nine job IDs. Their text extents are 356, 473 and 628 lines, including the trailing empty line. These counts do not establish labor or causal complexity. Case G record has a historical run with six successful jobs, two skipped, 481 seconds of recorded occupied intervals and a 381-second job envelope. No matched replacement run or billing receipt exists.
 
-A scoped test can challenge valid no-op cases, missing obligations, malformed inputs and planted gate changes. A local fixture does not establish native provider parsing, actual checkout, trusted classification or complete execution records. No case-specific evaluation is presented here.
+The actual extracted terminal-gate Python body was executed locally for 737,280 constructed aggregate status combinations in 45 valid event/class contexts, plus 315 missing-job and 306 classifier-failure or malformed-output controls. Two executions agreed. Exactly one expected roster per context passed, including draft and unrelated-label no-op contexts with limited or no qualification scope. Five planted single-source gate changes were detected. The separate route table matched seven extracted job conditions in the limited interpreter. Native GitHub parsing, matrix roster, checkout and trusted classification were not established by these controls.
 
-This is why the incumbent deserves substantive credit. An optimization should target gaps actually established for that incumbent rather than reconstruct its existing capabilities.
+This is why the incumbent deserves substantive credit. An optimization should target its verified gaps rather than reconstruct its existing capabilities.
 
-A separate constructed perturbation illustrates how correlated routing maps can agree on a wrong result. An independent expected-obligation floor can expose that disagreement. Consolidating duplicated routing code may reduce maintenance, but removing a distinct source of expected obligations can make agreement meaningless. Separation alone does not establish independence. Exact reported campaign counts are not presented here.
+A separate 175-case structural perturbation tests shared and split routing maps. In each mechanism's 35 ready-route single-toggle cases, a shared mapping and a correlated split each allow 13 mandatory omissions and 22 unnecessary additions to agree with themselves. Independent split disagreement and a separate obligation floor catch all 35 in the stipulated fixture. Consolidating duplicated routing code may reduce maintenance, but if it also removes a distinct source of expected obligations, agreement can become meaningless. Separation alone does not establish independence.
 
 ## 6. Platform contracts and retry semantics
 
 The retained provider appraisal documents GitHub Actions concurrency, required checks, merge queues and events at the research date. These are contract descriptions, not evidence of activation in a particular repository. Before applying them to a live system, confirm the current edition and actual configuration.
 
-Concurrency policies can supersede pending work and may cancel active work, subject to the platform contract and effective configuration. Consult the current provider documentation before choosing queue settings. Superseding an earlier candidate in one contribution is different from cancelling independent required work in another. A cancellation request does not establish that a remote effect stopped.
+Concurrency groups can replace pending work and optionally cancel running work. The appraised optional maximum queue permits up to 100 pending entries and is incompatible with cancellation in progress; waiting order is not necessarily dispatch order. Superseding an earlier candidate in one PR is different from cancelling independent required work in another PR. A cancellation request does not establish that a remote effect stopped.
 
 A merge queue uses a distinct integration subject and event. Its build concurrency and landing limits concern different mechanisms. A skipped job and a filtered workflow may produce different required-check behavior. A successful aggregate status is not evidence that the full applicable obligation roster executed on the intended subject. A cache restore is not a reusable qualification verdict.
 
-These distinctions matter when an operation fails. Consider the failure class introduced in the introduction: an apparent success can coexist with refusal of the requested effect. Timing comparisons must keep authority, status, executed work and delivered outcome distinct. A cancelled operation with no returned job does not establish zero cost. A descriptive contrast cannot establish causal savings.
+These distinctions matter most when an operation fails. The historical Case A [case record] cohort compares nine before observations with four after observations under the same reported external authority. Occupied intervals total 40,280 and 6,771 seconds, respectively; mean duration falls from 74.59 to 28.21 minutes, approximately 62.18%. The earlier jobs were green despite refused writes, the later jobs failed. An additional after observation involved changed authority; a cancelled run had no job. The comparison is descriptive, not a causal saving or successful delivery. Source, cache and queue differed. The shadow selector predicted FULL and did not omit writers.
 
-A proposed detector challenge should distinguish failed prerequisite acquisition, refused effects, interrupted persistence, valid deferral and legitimate success. A result must represent each disposition truthfully. A successful local challenge would not alone establish native external execution or admission. Implementation-specific replay details are not presented here.
+The historical Case A [case record] replay isolates a related false-success mechanism using real temporary Git and mocked SDK, push and ledger. The old route returns zero after failed refreshed SDK or key lookup; the fixed route returns 42 and 44. Ledger failure returns 43 in both, but typed failure appears only in the corrected route, and partial local state persists. Valid stale-key or deadline deferrals retain zero exit with typed deferral in the corrected implementation. Positive routes reach the second simulated push. The local fixture does not establish actual proof generation or provider admission.
 
 The engineering distinction is between a terminal semantic or authority refusal, transient infrastructure failure, legitimate deferral, superseded subject, unknown result and interrupted effect. Each requires a suitable action.
 
-An attempt-count model must not be priced as a full execution model without observing the jobs and effects of each attempt. An empty or unavailable roster is not evidence that no work occurred; a later populated roster does not establish repeated execution. Model admission, preparation, execution, retry coordination and recovery separately, and preserve unknown costs. The expected attempt count below counts attempts, not repeated detector executions without additional evidence.
+The public retry cohort demonstrates why an attempt-count model must not be priced as a full execution model: all six first-attempt rosters were empty, and the later attempts returned 46 jobs altogether. No repeated executed job was established. Model admission/preparation, execution, retry coordination and recovery as distinguishable work, and preserve unknown costs. The expected attempt count below is a count of attempts, not an estimator of repeated detector executions without additional evidence.
 
 For at most r retries after an initial attempt, the expected attempt count is:
 
@@ -158,7 +157,7 @@ A geometric expression follows only for independent identical failures. Persiste
 
 The 18-case constructed retry experiment compares no retry, immediate bounded retry and budgeted/backoff. Under short outage and low arrival, immediate and budgeted both finish 22 valid jobs, using 34 and 31 attempts respectively. Under prolonged outage and high arrival, immediate uses 96 attempts and completes 60 successes; budgeted uses 78 attempts and completes 42. The latter leaves more unresolved work. Budgeting can contain amplification but sacrifice completion under a deadline. Neither case justifies a universal retry policy.
 
-Published [failure-streak research](https://arxiv.org/abs/2610.41863) reports many failures following failures, including cases with unchanged source. The [unrelated build failures study](https://doi.org/10.1007/s10664-026-10874-8) finds variable diagnostic recall. A predicted unrelated failure is an investigation lead, not an automatic waiver of required evidence. The appraised studies are not calibrated retry probabilities for a particular operational target.
+Published [failure-streak research](https://arxiv.org/abs/2610.41863) reports many failures following failures, including cases with unchanged source. The [unrelated build failures study](https://doi.org/10.1007/s10664-026-10874-8) finds variable diagnostic recall. A predicted unrelated failure is an investigation lead, not an automatic waiver of required evidence. The appraised studies are not calibrated retry probabilities for the repositories in this book.
 
 ## 7. Distributed state: a duplicate is not always the same operation
 
@@ -197,7 +196,7 @@ A more reliable effect boundary must enforce an applicable current authority con
 
 A new coordinator or receipt format does not replace the old system instantaneously. In-flight work, old readers, retained receipts, deduplication state and external effects may survive a code deployment.
 
-The migration/recovery fixture executes local SQLite transactions with a destination authority fence and effect record inside the same transaction boundary. It normalizes two wire formats to equivalent logical intent. Eighteen positive/refusal controls and three adverse controls repeat identically. Real child processes exit before or after commit.
+The migration/recovery fixture executes local SQLite transactions with a destination authority fence and effect record inside the same transaction boundary. It normalizes two wire formats to equivalent logical intent. Eighteen positive/refusal controls and three adverse controls repeat identically. Real child processes exit before commit (71) or after commit (72).
 
 | Local control | Observed result |
 |---|---|
@@ -259,7 +258,7 @@ The goal is a defensible, understandable decision, not a large optimization proj
 
 **Exercise 4. Challenge a shared mapping.** A selector and gate both derive required jobs from one mapping. A mandatory job is accidentally removed from that map. Why can agreement persist? Propose a discriminating control that preserves legitimate scoped routes.
 
-**Exercise 5. Interpret refusal and retry.** In a constructed comparison, mean occupied duration falls from 60 to 30 minutes. Earlier jobs report success despite refused writes; all later observed jobs report failure. Calculate the relative decrease, explain what improved and what remains unestablished, and identify when another attempt is appropriate. The values are teaching assumptions, not historical measurements.
+**Exercise 5. Interpret refusal and retry.** The Case A cohort's mean occupied duration drops approximately 62.18%, but all later observed comparable-authority jobs fail. What improved and what has not been established? When is another attempt appropriate?
 
 **Exercise 6. Recover after lost acknowledgement.** A destination committed an effect before the process exited, and current authority is now revoked. Distinguish a read-only reconciliation, a duplicate mutation request and a new effect. Why is a local stale authority mirror insufficient?
 
@@ -275,14 +274,14 @@ Pipeline optimization creates a new system to maintain. It can remove redundant 
 
 Chapter 6 examines where evidence is produced and what must hold before it can support a decision in a different environment. That distinction is necessary for evaluating a common simplification proposal: moving qualification from hosted CI to another execution context.
 
-[Chapter 6: Execution environment equivalence](06-execution-environment-equivalence.md) · [Chapter 4](04-agentic-development-saturation.md) · [Contents](../README.md)
+[Chapter 6: Execution environment equivalence](06-execution-environment-equivalence.md) · Full research · [Chapter 4](04-agentic-development-saturation.md) · [Contents](../README.md)
 
 ## Evidence and further study
 
-Historical records, original model protocols, results and source appraisal remain in restricted custody. Published literature and platform specifications are separately attributed.
+Full research Chapter 05 v0.3 · Claim register · Historical ledger · Formal model · Experiment protocols and raw results · Bibliography · Adversarial review · Native validation handoff.
 
 The original models and source replays establish bounded mechanisms under different assumptions. They do not constitute one comparable statistical population. Native equivalent-assurance architecture comparison, actual billing, operator comprehension, independent review and live migration/recovery remain open.
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 5](../practice/harbor-dispatch-case.md#5-complexity-price-a-real-mechanism-not-a-promise) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#5-complexity). [Laboratory 5](../practice/labs/governance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 5](../practice/harbor-dispatch-case.md[case record]-complexity-price-a-real-mechanism-not-a-promise) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-complexity). [Laboratory 5](../practice/labs/governance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

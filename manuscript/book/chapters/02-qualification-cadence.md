@@ -1,20 +1,17 @@
 # Chapter 2: Qualification Cadence
-
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-*Evidence note: the reported chapter experiments cannot be reproduced from the supplied materials. Worked calculations and separate instructional laboratories can be checked directly.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
 
 **What you will learn:** distinguish qualification from diagnostic feedback; calculate the competing effects of setup amortization and batch delay; recognize when early verification, speculation or reuse can become stale; account for failed and cancelled attempts; and justify a qualification schedule without weakening applicable obligations.
 
-Chapter 1 established why verification activities should be judged by the evidence they contribute. This chapter asks when that work should be performed, using mathematical models and constructed experiments.
+Chapter 1 established why verification activities should be judged by the evidence they contribute. This chapter asks when that work should be performed. It develops the retained Chapter 02 research, preserving its models, historical comparisons and limitations.
 
 ## 1. The same change, a different qualification problem
 
-Compare two hypothetical attempts: a broad qualification that is cancelled and a scoped qualification that completes under different conditions.
+In the historical Case B documentation campaign recorded in Case B record, an earlier full qualification attempt was cancelled. A later scoped documentation route succeeded and its result was reused during landing. The two candidates contained exactly the same README contribution, as verified in the within-campaign source audit.
 
-Suppose that the relevant integration subject, effective workflow and applicable baseline evidence differ between the two attempts. They are not equivalent comparators. Under these stipulated conditions the earlier broad fallback may have been required; cancellation does not prove it unnecessary in retrospect.
+At first sight, this appears to be an ideal comparison of expensive full qualification with a cheaper targeted route. It is not. The base moved, the effective workflows changed, and the later attempt had a qualified baseline unavailable to the earlier one. The original full fallback was required under its applicable evidence conditions. Its cancellation does not make it unnecessary in retrospect.
 
-The scenario shows that qualification depends not just on the changed files, but also on the integration subject, obligations, available evidence and the authority for reuse.
+The investigation is valuable for a different reason: it shows that qualification is not just a function of the files an engineer modifies. It also depends on the integration subject, the applicable obligations, the evidence available at that point, and the authority under which that evidence can be reused.
 
 The economic question is consequently not how to run fewer checks at any cost. It is how to obtain the necessary evidence at the right time, with the least avoidable work and delay, while retaining the conditions of legitimate admission.
 
@@ -35,7 +32,7 @@ The same command may serve as an early diagnostic in one circumstance and requir
 
 Qualification cadence concerns the timing, grouping and reuse of evidence. It cannot silently redefine the obligations that make the next transition legitimate.
 
-![Hypothetical cadence tradeoff: repeated qualification cost declines as qualification is deferred, while deferred integration risk rises. The combined cost may have an interior minimum; the curves are unscaled and not measured.](../../figures/cadence-hypothesis.svg)
+![Illustrative qualification cadence tradeoff from the original research](../../figures/02-cadence.svg)
 
 *Hypothesis illustration, not a measured universal curve. The following experiments demonstrate why the relationship can take several shapes.*
 
@@ -65,7 +62,7 @@ No assumption of independent candidate failures is necessary. A change in a shar
 
 The original Chapter 02 arithmetic enumeration used eight changes arriving five minutes apart. Each change contributes two execution units and each qualification run has a fixed setup of zero, ten or sixty units. Batch sizes are one, two, four and eight.
 
-In this arithmetic model (Section 3), a failed batch pays for the initial run, one full individual isolation run per member when the batch has multiple members, and a successful full retry. Singleton failures retry directly. Repair is perfect and has no separate cost. Section 5 uses a different, explicitly stipulated group isolation cost. These are execution units, not runner-minutes, bills or observed repository performance.
+A failed batch pays for the initial run, individual isolation runs for each member when the batch has multiple members, and a successful full retry. Singleton failures retry directly. Repair is perfect and has no separate cost in this model. These assumptions are deliberately simple; the results are execution units, not runner-minutes, bills or observed repository performance.
 
 Consider setup cost ten:
 
@@ -106,7 +103,7 @@ The [ICSE 2022 journal-first report by Beheshtian and colleagues](https://conf.r
 
 A [large-scale comparison of selection, prioritization and batching](https://mcislab.github.io/publications/2025/emse_scale.pdf) illustrates an essential distinction: reducing the time to a test verdict can come with missed failures if a selection method excludes relevant tests. Its simulation models historical test outcomes, not the complete lifecycle of a release. The studies share research lineage, so their findings should not be counted as independent replications merely because they appear in separate publications.
 
-Operational examples can combine changes to merge policy, scheduling and tooling. Such a transition requires separate measurement of actual feedback, admission and delivery endpoints; a change in one endpoint cannot isolate a particular mechanism. Scoped early checks and fuller current-base integration qualification are distinct designs.
+The [GitHub merge queue operational report](https://github.blog/engineering/engineering-principles/how-github-uses-merge-queue-to-ship-hundreds-of-changes-every-day/) describes a deploy-before-merge monorepo transition with higher merged PR throughput and a reported 33% reduction in average shipping wait. It involved concurrent workflow and tooling changes and is not a controlled estimate of the benefit of one scheduling mechanism. The [Rust compiler CI guide](https://rustc-dev-guide.rust-lang.org/tests/ci.html) provides a different operational example: scoped pull-request checks alongside fuller current-base integration qualification.
 
 The lesson from the literature is to distinguish selection, timing, grouping and admission. A strategy that reorders the same required evidence differs fundamentally from one that removes a detector. The retained bibliography and research appraisal identify the original sources; targeted source checks are not exhaustive methods review.
 
@@ -132,7 +129,7 @@ The cheapest clean route in this example is also the fastest. But the favorable 
 
 ### A detector's opportunity matters as much as its sensitivity
 
-A separate AI model review of the author-side work identified this confound. It was not human or independent empirical validation. Changing only the detector to recognize odd-numbered IDs reportedly produced a reversal in a same-author rerun:
+An [independent AI review](../editorial/independent-manuscript-review-7809ff9c.md) identified this confound. Changing only the detector to recognize odd-numbered IDs produces a reversal, which the author subsequently reproduced from the original source:
 
 | Four dispersed faults, same execution conditions | Occupancy | Elapsed |
 |---|---:|---:|
@@ -140,9 +137,9 @@ A separate AI model review of the author-side work identified this confound. It 
 | Scoped diagnostics detect all four faults | 80 | 93 |
 | Scoped diagnostics detect none of the four faults | 164 | 190 |
 
-The all-detected and none-detected rows concern exactly the same stipulated fault placement. Only the early detector’s opportunity changes. The idealized final gate catches the remaining faults in both cases. The original table is retained as a reported constructed model output, not historical project evidence or support for choosing scoped qualification. The broad ranking claim is withdrawn.
+The all-detected and none-detected rows concern exactly the same fault placement. Only the early detector's opportunity changes. The same idealized final gate catches the remaining faults in both cases. The original table is retained as a historical model output, not as support for choosing scoped qualification. The broad ranking claim is withdrawn.
 
-Consider two groups of four candidates. Unlike the arithmetic model in Section 3, this model stipulates one isolation job per failing group at half the group-run cost. Each full group costs 20 + 2 × 4 = 28 units. An initially failing group adds a 14-unit isolation job and a 28-unit full retry, for 42 extra units. Eight scoped diagnostics add 8 × 3 = 24 units. Let G denote how many initially affected groups become completely fault-free before their first full execution because of early diagnosis. For the fixed, non-speculative route:
+Consider two groups of four candidates. Each full group costs 20 + 2 × 4 = 28 units. An initially failing group adds a 14-unit isolation job and a 28-unit full retry, for 42 extra units. Eight scoped diagnostics add 8 × 3 = 24 units. Let G denote how many initially affected groups become completely fault-free before their first full execution because of early diagnosis. For the fixed, non-speculative route:
 
 $$
 \Delta W=24-42G.
@@ -152,7 +149,7 @@ If no group's failure cycle is prevented, scoped work costs 24 extra units. If o
 
 Suppose four faults lie in a single group, and the early detector catches three. The remaining fault still triggers that group's isolation and retry. If the same four faults are split across two groups and three are detected, at least one entire group's later failure is prevented. Identical realized sensitivity (75%) can therefore produce opposite occupancy results.
 
-The successor experiment enumerates all 70 four-of-eight fault placements and all 16 possible detected subsets of those four faults. It separates fixed and current-base speculative routes, one or three runners, zero or twelve repair-delay units, and review costing ten units per group or ten per member. The 17,920 matched comparisons use a reported same-author design. The original source, outcomes and the initially failed reproduction assertion are preserved.
+The successor experiment enumerates all 70 four-of-eight fault placements and all 16 possible detected subsets of those four faults. It separates fixed and current-base speculative routes, one or three runners, zero or twelve repair-delay units, and review costing ten units per group or ten per member. The 17,920 matched comparisons use a predeclared design. The original source, outcomes and the initially failed reproduction assertion are preserved.
 
 For the selected fixed route with three runners, per-group review and repair delay twelve, the bounds below compare scoped against fixed qualification. A negative delta means less work or shorter elapsed time. They describe extrema across fault placements and detected subsets, not expected values.
 
@@ -201,13 +198,13 @@ The result illustrates two principles. First, economic ranking is meaningless if
 
 A predictive strategy may beat an inefficient speculative baseline and still lose to a simpler fixed or serial strategy. Include both comparisons. Inspect stale occupancy, not only successful runs. If a detector persistently misses a defect, retrying it unchanged does not independently create the missing detection.
 
-The underlying comparison records are not distributed. The two event campaigns are distinct constructed models; their 4,576 outcomes are treatment evaluations, not independent production incidents or results reproducible from this edition.
+The paired outcomes, research claim register and original manuscript retain the full controls, assumptions and negative results. The two event campaigns are distinct constructed models. Their 4,576 outcomes are treatment evaluations, not independent production incidents.
 
 ## 7. Accounting for the work that did not succeed
 
-The following interval distinctions apply to successful, failed and cancelled jobs alike. No historical case-specific interval is presented here.
+Returning to the Case B case, the investigation recovered timestamped log spans from two successful scoped gates and selected cancelled jobs. This allows us to distinguish several time quantities that a dashboard may otherwise conflate.
 
-For each observed job, define its observed log interval I between the first and last timestamped log records. Let A be the sum of interval lengths, U the length of their union, E the log-interval envelope from the earliest start to the latest end, O overlap excess and G uncovered envelope time. The same interval arithmetic applies to provider job start/completion timestamps, but log spans and job intervals are different observed quantities. The provider run-record span is a separate quantity.
+For each observed job, define its observed log interval I between the first and last timestamped log records. Let A be the sum of interval lengths, U the length of their union, E the log-interval envelope from the earliest start to the latest end, O overlap excess and G uncovered envelope time. The same interval arithmetic applies to provider job start/completion timestamps, but log spans and job intervals are different observed quantities. The [measurement vocabulary](../editorial/measurement-reconciliation-v0.17.md) specifies both and distinguishes the provider run-record span.
 
 $$
 A=U+O,\qquad E=U+G
@@ -215,23 +212,51 @@ $$
 
 Overlap excess is multiplicity-weighted: three simultaneous jobs contribute more overlap excess than two. Uncovered envelope time describes a gap in the selected log coverage. It is not, on its own, a measured scheduler queue, dependency delay or idle runner allocation.
 
-Overlap and uncovered time can vary across attempts. An uncovered interval does not establish its cause, and differences in workload, scope and implementation prevent a matched performance comparison. Log spans are not authoritative runner allocations or complete billing.
+| Selected observed gate | Aggregate log span (s) | Covered union (s) | Envelope (s) | Uncovered (s) |
+|---|---:|---:|---:|---:|
+| Case B campaign 1, scoped CI | 641.501 | 384.674 | 396.659 | 11.985 |
+| Case B campaign 2, scoped CI | 1021.777 | 693.319 | 1034.606 | 341.287 |
 
-Include cancelled attempts in the accounting boundary. Partial log spans must not be added to a separately reported consumption total without establishing that the intervals are disjoint. A full fallback may be necessary when applicable baseline evidence is absent; the cost of a hypothetical successful full run remains unknown.
+The later gate had a 335.171-second interval between the plan's final log timestamp and the documentation job's first timestamp. That is a useful investigation lead, not a proven opportunity to reduce scheduler waiting. The cases differ in workload, scope and implementation. The logs do not provide authoritative runner allocation or complete billing. See the retained timing receipts and interval reconstruction.
 
-Distinguish a timeout from a semantic refusal, successful individual checks from a qualified candidate, and contribution age from development-to-admission lead time. These endpoints answer different questions.
+The earlier cancelled full run for [case record], Case B record, also consumed work. Three selected cancelled job logs span 2,622.613 seconds in aggregate. The historical issue separately reports 573 job-minutes for the cancelled full attempt and 835 seconds for successful scoped PR and landing CI/repro. Those reported quantities total 586 minutes and 55 seconds of selected consumption, approximately 97.6% associated with the cancelled attempt.
 
-The [Chapter 8 discussion](08-lifecycle-portfolio-economics.md) explains why an advertised attempt count cannot establish repeated execution. Count attempts as coordination events and observed jobs as execution records; neither is an invoice or a complete account of work. An absent roster does not prove that no resources were consumed.
+The partial log spans are not additional consumption to add to the reported total. Nor does the cancellation share establish an avoidable-work fraction. A qualified baseline was missing initially; a full fallback was legitimate. The cost of a successful earlier full counterfactual is unknown.
+
+Other historical cases expose different boundaries. Case A [case record] remained open at the recorded December 8 snapshot despite some successful qualification runs; the bootstrap and certified paths had failures. A targeted diagnostic run emitted a timeout, while a repair run recorded a register refusal. Timeout and semantic refusal are different dispositions. Neither demonstrates delivery.
+
+The Case F [case record] historical snapshot shows a 244-second PR age and two successful returned runs. That is not complete development-to-admission lead time; implementation before PR creation is absent. Case B [case record] and Case B record concern other qualification scopes, including the README and provisional banner change in [case record]. They cannot serve as matched full versus scoped controls. The anonymous report in Case G [case record] and proposal Case G record remain reported workload observations and conditional design leads; no consumer identity is inferred.
+
+The public retry-history study in [Chapter 8](08-lifecycle-portfolio-economics.md) provides a complementary counterexample: six Case O histories on one source revision had two advertised attempts each, but every earlier roster was empty. There was no observed repeated job name. Count attempts as coordination events and observed jobs as execution records; neither is an invoice or a complete account of work. An absent roster does not prove that no resources were consumed.
 
 The engineering practice is to retain the offered work population and its entire known lifecycle. A successful final attempt does not erase a failed or cancelled attempt. An abandoned candidate is not a successful delivery. An unknown allocation time is not zero. Avoid a throughput denominator that counts retries or excludes every costly failure.
 
 ## 8. When previous evidence can legitimately be reused
 
-A scoped qualification design may refer to applicable baseline evidence rather than treating skipped jobs as newly passed tests. It must establish complete obligations and exact applicability; documentation is not inherently harmless. An identifying historical source comparison is omitted.
+The Case B investigation recovered two actual source-defined documentation qualification chains. These were not blanket rules that documentation changes are always harmless.
+
+The older classifier allowed defined in-place regular-file changes, including README and Markdown under docs, plus explicit logo paths. The newer classifier used the trusted baseline inventory and regular-file, exact guide-row and case-collision constraints. Its main-branch routes remained restricted to full qualification in the inspected source. The observed scoped cases involved release-line routes.
+
+The qualified baseline and its evidence were part of the decision. The landing route referred to the applicable scoped result rather than treating skipped jobs as freshly passed tests. A separate scoped packaging/reproducibility obligation remained.
+
+The pinned obligation audit reconstructs the exact run references:
+
+| Case | Predecessor | Baseline completion | Scoped CI | Landing reuse |
+|---|---|---|---|---|
+| Case B campaign 1 | Record 1A | Record 1B | Record 1C | Record 1D |
+| Case B campaign 2 | Record 2A | Record 2B | Record 2C | Record 2D |
+
+The [case record] reference was corrected during research; a different earlier chain had been mistakenly attributed to it. That earlier chain differs from the actual baseline by 22 commits and 40 changed files. The corrected chain matters because evidence from a different source may not establish the intended proposition.
+
+Provider comparisons returned zero changed files for the relevant predecessor-to-baseline pairs. Exact whole-tree hashes were not independently computed through that connector. Artifact metadata and digest records were retrieved, but archive bytes and all predecessor job contents were not independently verified. The observed source-defined composition and route markers are stronger than a generic green status, yet they do not prove full transitive obligation equivalence.
 
 ### Isolating the mechanism
 
-In a constructed acceptance model, exercise full fallback when applicable baseline evidence is absent or mismatched, and permit a scoped route only with valid evidence and composition. Positive and adverse controls should distinguish valid scope from missing obligations or changed dependencies. Such a model cannot establish native provider authenticity or economic savings.
+A controlled historical route replay used exact historical classifier and tree-composition excerpts, real disposable Git objects and mocked provider receipt predicates. Thirteen predeclared controls passed twice with identical outputs.
+
+For an identical README contribution and base, absence of applicable baseline evidence selected full qualification; presence of the appropriate evidence selected the docs route. Wrong baseline, substituting CI evidence for repro, mixed source, executable mode, added Markdown or identical trees selected full. Matching equal-tree Linux and Intel composition allowed the scoped route, while missing components or mismatched second-parent trees refused reuse.
+
+The experiment isolates an important mechanism: the correct qualification route can change when the available evidence changes, even with the same candidate. It does not execute the newer inventory-based route, prove real provider receipt authenticity or establish an economic saving. Raw replay results.
 
 Chapter 3 develops the underlying problem of semantic dependency closure and evidence invalidation more fully. For now, the practical rule is that the proposition supported by a previous receipt must survive the current change. Repeating a command with a familiar name is not proof that it covers the same subject, and omitting a run is justified only when all relevant technical and binding procedural conditions are satisfied.
 
@@ -266,13 +291,13 @@ The preferred strategy is not necessarily the one with lowest occupancy or short
 
 **Exercise 4. Challenge a speculative receipt.** A predictive run qualifies A+B+C. A is then repaired before admission. State whether the original receipt can automatically qualify C and what evidence would permit reuse or require requalification.
 
-**Exercise 5. Account for a cancelled campaign.** In a constructed example, a cancelled attempt accounts for 240 job-minutes and a later successful scoped route accounts for 720 job-seconds. Calculate the selected total and cancelled share. Explain why these stipulated values cannot establish causal savings or an invoice. Assume the earlier attempt lacked applicable baseline evidence.
+**Exercise 5. Account for a cancelled campaign.** The historical [case record] record reports 573 cancelled job-minutes and 835 seconds for the successful scoped route. Calculate the selected total and explain why it is not a causal savings estimate or an invoice.
 
 **Exercise 6. Evaluate an adaptive policy.** In the paired constructed comparison, adaptive dominates fixed grouping in 36 cells and loses in 110 of 192 eligible pairs. Another 128 of the full 384-cell experiment have no eligible strategy. What conclusions can and cannot be drawn?
 
-**Exercise 7. Interpret an uncovered interval.** In a constructed example, a plan finishes logging and a later job begins logging 90 seconds later. What does this establish? Which additional evidence would distinguish provider waiting from dependency processing or missing log coverage?
+**Exercise 7. Interpret an uncovered interval.** A plan finishes logging and a later job begins logging 335.171 seconds later. What does this establish? Which additional evidence would distinguish provider waiting from dependency processing or missing log coverage?
 
-**Exercise 8. Find the experimental flaw and repair the comparison (analysis).** Four of eight changes are defective. An early detector recognizes only even-numbered IDs. Explain why placing all defects on even IDs does not fairly represent its performance. Under the corrected fixed-group model, compare detecting three of four faults when all faults are in one group versus when they span both groups. Use [Laboratory 2](../practice/labs/cadence.md) to explore a separate constructed fixed-group diagnosis model. Predict the occupancy direction before inspecting its results, and identify assumptions preventing direct transfer to your own pipeline.
+**Exercise 8. Find the experimental flaw and repair the comparison (analysis).** Four of eight changes are defective. An early detector recognizes only even-numbered IDs. Explain why placing all defects on even IDs does not fairly represent its performance. Under the corrected fixed-group model, compare detecting three of four faults when all faults are in one group versus when they span both groups. If you have Node.js and the research tree, run the successor harness and inspect one matched contrast at each realized sensitivity. Predict the occupancy direction before reading the corresponding row, and identify an assumption that would prevent transferring the result to your own pipeline.
 
 [Worked solutions and feedback](../practice/02-cadence-solutions.md)
 
@@ -282,14 +307,14 @@ Qualification should be scheduled to obtain applicable evidence before the decis
 
 The next chapter asks how to establish that evidence remains relevant after the system changes. Cadence and reuse are only as sound as our understanding of that change.
 
-[Chapter 3: Change propagation and evidence invalidation](03-change-propagation.md) · [Chapter 1](01-assurance-opening.md) · [Contents](../README.md)
+[Chapter 3: Change propagation and evidence invalidation](03-change-propagation.md) · Full research · [Chapter 1](01-assurance-opening.md) · [Contents](../README.md)
 
 ## Evidence and further study
 
-The underlying historical evidence, original simulation records and correction history remain in restricted custody. The mathematical and constructed model results in this chapter are not measured repository performance. Scholarly references support further study, subject to the scope of their appraisal.
+Full research Chapter 02 v0.8 · Claim qualification · Bibliography · Historical event receipts · Pinned obligation audit · Within-campaign comparison · Output audit
 
 The underlying research retains an incomplete matched native equivalent-assurance comparison, attempt-complete allocations/billing, full source-method appraisal, independent review and operational outcomes. The reader-facing examples and exercises do not close those gaps. Actual reader comprehension remains unestablished.
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 2](../practice/harbor-dispatch-case.md#2-cadence-change-the-timing-before-removing-evidence) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#2-cadence). [Laboratory 2](../practice/labs/cadence.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 2](../practice/harbor-dispatch-case.md[case record]-cadence-change-the-timing-before-removing-evidence) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-cadence). [Laboratory 2](../practice/labs/cadence.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

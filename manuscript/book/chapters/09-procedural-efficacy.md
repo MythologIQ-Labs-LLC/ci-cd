@@ -1,26 +1,27 @@
 # Chapter 9: Procedural Efficacy and Governance
-
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-*Evidence note: the reported chapter experiments cannot be reproduced from the supplied materials. Worked calculations and separate instructional laboratories can be checked directly.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
 
 **What you will learn:** classify technical and procedural obligations without inventing authority; distinguish an observation, a qualification verdict, a decision and an enforced effect; evaluate exceptions and policy changes; assess the marginal contribution of review; and simplify governance without discarding necessary safeguards.
 
-Chapter 8 established that economic comparisons begin with eligible alternatives. This chapter explains what makes an alternative eligible and how to investigate whether the governing procedure actually contributes to its intended outcome. The decision framework describes how to evaluate policy; it does not establish binding authority.
+Chapter 8 established that economic comparisons begin with eligible alternatives. This chapter explains what makes an alternative eligible and how to investigate whether the governing procedure actually contributes to its intended outcome. It develops the retained Chapter 09 research rather than establish a new binding policy.
 
 ## 1. A successful check that did not answer the required question
 
-In a fictional scenario, stipulate that a check reports a different identity than a retrieved admission policy and that admission subsequently occurs. The stipulated events establish neither a permanent obstruction nor an unauthorized bypass. The effective rule and authority at the transition would need to be verified.
+In November 2026, the Case M [case record] investigation reported a merge obstruction involving required check names. The research later retrieved two active rulesets. One required unprefixed acceptance contexts for Ubuntu and ARM; the other required contexts with a bootstrap prefix. The historical [case record] recorded two successful jobs using the unprefixed names.
+
+This is direct evidence of a difference between the returned rule contexts and the historical successful job names. It is not a complete reconstruction of the effective merge-time configuration. The two rulesets have different bypass actors, and current configuration does not establish which conditions governed the earlier decision.
+
+The investigation also recovered the subsequent Case M record merge on November 22. That corrects the interpretation that the reported block permanently prevented delivery. The actual resolution path, applicable historical rule composition and any authorized exception remain unknown. Neither an unauthorized bypass nor a permanent obstruction was demonstrated.
 
 The distinction matters because a technical correction and a governance correction may solve different problems. If the jobs establish the intended native acceptance properties but the required context names are wrong, repairing the mapping may be appropriate. If an apparently redundant context establishes a distinct required proposition, deleting it can weaken admission. Before choosing either action, determine what the rule requires, why it exists and who can legitimately change it.
 
-The question for the rest of this chapter is how to connect a procedure’s legitimate authority to its actual engineering contribution.
+The historical evidence ledger retains the ruleset identities, job records, dates and limits. The question for the rest of this chapter is how to connect a procedure's legitimate authority to its actual engineering contribution.
 
 ## 2. Classify the obligation before choosing the mechanism
 
 An obligation is a property or condition that must be established for a defined outcome. A mechanism is how a system observes, establishes or enforces that property. They are not interchangeable.
 
-Distinguish five classifications. More than one can apply to a single requirement.
+The original casebook distinguishes five classifications. More than one can apply to a single requirement.
 
 | Classification | Question | Example |
 |---|---|---|
@@ -30,7 +31,7 @@ Distinguish five classifications. More than one can apply to a single requiremen
 | Discretionary convention | Can the authorized owner replace it without losing a required property? | A preferred report format |
 | Unknown or mixed | Is authority, scope, interpretation or applicability incomplete or conflicting? | An inaccessible policy endpoint or expired delegation |
 
-Consider three stipulated teaching cases.
+Consider three illustrative cases from that casebook.
 
 First, an application must not record a successful transfer while losing the corresponding durable state. Even if no policy document mentions atomicity, the invariant remains technically necessary. The implementation need not use a particular database transaction if another adequate mechanism can establish the invariant.
 
@@ -40,7 +41,7 @@ Third, a report uses a particular prose template merely by preference. The owner
 
 The third case is not a model for the second. Unknown authority is not evidence of discretion. A valid waiver of a formatting approval does not create a missing technical result. A technical result does not confer permission to mutate protected state.
 
-For a consequential obligation, recover its intended property, source of authority, version and effective time, scope, subject, consumer and consequence of omission. Establish whether the authority requires a particular mechanism or allows alternatives. The teaching cases are stipulated examples, not a measured classification accuracy or interrater study.
+For a consequential obligation, recover its intended property, source of authority, version and effective time, scope, subject, consumer and consequence of omission. Establish whether the authority requires a particular mechanism or allows alternatives. The twelve casebook scenarios are stipulated teaching cases, not a measured classification accuracy or interrater study.
 
 ## 3. Separate procedure completion from engineering effect
 
@@ -68,15 +69,19 @@ At each boundary, ask what has actually been established. A completed assessment
 
 The retained [GitHub protected branch documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) and [required-check guidance](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks) distinguish successful, skipped and neutral outcomes from cases in which a workflow never runs and a required check remains pending. They also discuss source identity, latest-commit requirements and stale approval behavior. These are research-date provider contracts, not verified effective settings for every repository.
 
-A partial inventory of admission requirements is not a complete effective configuration. Written governance and provider settings answer different questions; neither an incomplete inventory nor a rule’s text alone establishes actual enforcement.
+The Chapter 09 Case G snapshot illustrates the limit. The returned ruleset 26140686 required PRs and reported ordinary approval count zero, with no returned status-check rule. Classic protection returned HTTP 403, and effective-rule retrieval failed. Meanwhile, the pinned governance document required applicable independent judgment, exact-revision evidence and accountable decision authority.
 
-For example, a hypothetical returned roster containing no approving review would not prove that a stale approval was accepted. An authorized decision could be recorded outside that roster. Establish the effective rule and exact-subject authority before judging admission.
+A configuration inventory and a written rule are distinct kinds of evidence. The incomplete provider response does not prove unprotected main, nor does the governance text prove every transition enforced its requirements.
+
+The five historical PR rosters include four merged PRs, one open draft at the recorded checkpoint and five returned review submissions. All five are COMMENTED, four refer to nonfinal revisions, and none is APPROVED. These records cannot demonstrate an actual stale APPROVED acceptance. An authorized decision could also be recorded outside the returned review roster. Recover the relevant decision evidence before making an allegation.
 
 This is precisely the discipline required when auditing a control system: a missing record may justify further investigation or a hold, not an invented conclusion.
 
 ## 4. Distinguish valid-empty from invalid or unavailable
 
-Consider a generic failure mode: an analyzer returns an empty findings list for an invalid input as well as for a valid input without findings. A consumer needs a distinguishable validity disposition, even when the result list is empty. This illustrates a control boundary, not a claim about a particular product.
+A particularly useful source example comes from the historical Case I MCP configuration auditor. The research recovered the pinned auditor, corrected an initial source-reconstruction whitespace discrepancy and executed the exact auditor source in a local harness.
+
+Nine fixtures ran twice. Three invalid-input cases (malformed JSON, wrong root shape and wrong server shape) returned zero findings. Two valid-empty cases also returned zero findings. Four positive-risk fixtures preserved the intended detection and synthetic path/secret redaction. A repeated permission name was counted twice when present in separate fields.
 
 | Observation | Legitimate interpretation |
 |---|---|
@@ -85,13 +90,13 @@ Consider a generic failure mode: an analyzer returns an empty findings list for 
 | Unavailable input | Assessment cannot be completed from the supplied source |
 | Valid input with findings | Investigate the specific detected conditions |
 
-A hypothetical consumer that infers verified status from an invocation count or an empty response without checking validity has not established a successful assessment.
+The historical implementation did not expose all those states distinctly. The source composition audit additionally finds that the scan command increments the scanned count before parsing. Its health mapper can report contract-verified status based on a positive scan count and absence of a storage failure, without a parse-success input.
 
-A valid-empty positive control matters: a useful detector should not be discarded because its result contract needs refinement. Check installed behavior separately from a source-level hypothesis.
+The parser ambiguity is an actual local replay result. The combined native command and health behavior is a source-derived possibility, not an executed installed-host finding. The auditor is not an enforcement gate. The favorable controls also matter: a useful risk detector should not be discarded because its result contract needs refinement.
 
-A candidate correction would preserve risk findings while representing invalid, unavailable, valid-empty and findings-bearing results separately. Verify the actual implementation before claiming this correction works.
+A candidate correction would preserve the risk findings while representing invalid, unavailable, valid-empty and findings-bearing results separately. That is a hypothesis for a subsequent implementation investigation, not a change made by this research. See the raw replay.
 
-This distinction also applies to execution records. An empty returned job roster can be a valid observation of the provider response while remaining insufficient evidence that a mandatory detector ran or that actual cost was zero. A negative timestamp interval in an otherwise successful attempt prevents complete timing accounting without, by itself, invalidating the provider’s reported semantic conclusion. Keep data validity, proposition validity and admission authority separate.
+This distinction also applies to execution records. An empty returned job roster can be a valid observation of the provider response while remaining insufficient evidence that a mandatory detector ran or that actual cost was zero. A negative timestamp interval in an otherwise successful attempt prevents complete timing accounting without, by itself, invalidating the provider's reported semantic conclusion. See the public adverse-history receipts and retry-history study. Keep data validity, proposition validity and admission authority separate.
 
 ### Test the decision, not merely the status
 
@@ -160,11 +165,15 @@ The audit atomicity experiment runs four actual SQLite controls twice. In the sp
 
 That is useful evidence for local transactional coupling, not a general requirement that every external effect and audit share a database. A real deployment, remote write or message can occur outside the coordinator's transaction. An external effect may succeed while acknowledgement is lost. The appropriate design must preserve durable intent, observe the actual outcome, distinguish an unknown effect from a refusal, and support legitimate reconciliation. Do not report fictitious rollback simply because local recording failed.
 
-The [OASIS XACML core](https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html) and [administration/delegation public-review draft (2014)](https://docs.oasis-open.org/xacml/3.0/xacml-3.0-administration-v1-spec-en.html) illustrate explicit policy composition and delegation contracts. [NIST SP 800-205](https://www.nist.gov/publications/attribute-considerations-access-control-systems) distinguishes attribute authority and lifecycle considerations. The [Zanzibar paper](https://www.usenix.org/conference/atc19/presentation/pang) describes causal ordering and external consistency in a deployed authorization system. These are relevant design references, not evidence that their exact architectures, policy algorithms or performance transfer to repository delivery.
+The [OASIS XACML core](https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html) and [administration/delegation profile](https://docs.oasis-open.org/xacml/3.0/xacml-3.0-administration-v1-spec-en.html) illustrate explicit policy composition and delegation contracts. [NIST SP 800-205](https://www.nist.gov/publications/attribute-considerations-access-control-systems) distinguishes attribute authority and lifecycle considerations. The [Zanzibar paper](https://www.usenix.org/conference/atc19/presentation/pang) describes causal ordering and external consistency in a deployed authorization system. These are relevant design references, not evidence that their exact architectures, policy algorithms or performance transfer to repository delivery.
 
 ### Examine actual invocation coverage
 
-Consider three function classes: mediated effects, read-only observation and local verification. Mediation relies on a trusted host and cannot enforce a bypassing host; observation does not prevent protected effects; local verification does not establish external qualification, actual protection or billing. Assess the actual invocation boundary rather than infer enforcement from a declaration.
+The historical source audit identifies complementary boundaries across the portfolio:
+
+- Case G operation dispatch implements an opt-in mediated host contract, reobserves and consumes attempt identity before dispatch, and reports uncertainty. It relies on trusted host lease and custody. It does not enforce a bypassing or dishonest host, and its report does not claim verified execution authorization or persistence.
+- Case J source bindings distinguish source revision, unauthorized, stale and contradictory observations. Read-only source observation is not protected effect prevention.
+- Case L local FinOps preflight refuses hosted Actions execution, checks source identity and reports local-only results with external qualification, protection and billing claims explicitly absent.
 
 These are useful bounded capabilities. An advisory system is not defective for being advisory if that is its contract. The problem arises when a downstream consumer treats its output as an authority or enforcement guarantee that it does not provide.
 
@@ -176,9 +185,9 @@ The [McIntosh review study](https://rebels.cs.uwaterloo.ca/journalpaper/2015/03/
 
 [DORA's change approval guidance](https://dora.dev/capabilities/streamlining-change-approval/) reports a negative association between external approval and delivery performance and no evidence of lower failure rates in its cited survey analysis. This supports investigating approval friction, not removing an applicable independent or external requirement. A survey association cannot supersede governing authority.
 
-The [2026 enterprise preprint](https://arxiv.org/abs/2607.01904) reports 802 developers and 196,212 PRs from January 2024 through April 2026, with the stated doubling target eventually reached in the tenth month (abstract, version 4). The panel count is not the estimation-sample count: Appendix A, Table V reports 564 developers for that analysis. The abstract describes a changing adoption trajectory; the exact throughput multiplier and reviewer-load comparison are not reproduced here. Stable merge and revert rates do not establish semantic quality. This is a single-company observational study with a changing workload and tools, not a randomized estimate of reviewer benefit.
+The [2026 enterprise preprint](https://arxiv.org/abs/2607.01904) reports 802 developers and 196,212 PRs from January 2024 through April 2026, with eventual 2.09-times per-capita throughput and roughly doubled reviewer load. Stable merge and revert rates do not establish semantic quality. This is a single-company observational study with a changing workload and tools, not a randomized estimate of reviewer benefit.
 
-Automation bias can also increase reliance on an assessment without improving verification. The [Lyell and Coiera systematic review](https://pmc.ncbi.nlm.nih.gov/articles/PMC7651899/) covers 40 studies in human factors and healthcare. Its quality assessment reports a median sample size of 30; its discussion describes mostly limited or null effects of the investigated mitigation interventions, with contextual reliability information helpful in some conditions. Direct full-text appraisal remains incomplete. It supports challenging verification difficulty and reliance, not importing a healthcare error rate into software engineering.
+Automation bias can also increase reliance on an assessment without improving verification. The [Lyell and Coiera systematic review](https://pmc.ncbi.nlm.nih.gov/articles/PMC7651899/) covers 40 studies and 17 experimental tasks in human factors and healthcare. Its quality assessment reports a median sample size of 30; its discussion describes mostly limited or null effects of the investigated mitigation interventions, with contextual reliability information helpful in some conditions. The authors did not pool results in a meta-analysis. It supports challenging verification difficulty and reliance, not importing a healthcare error rate into software engineering.
 
 ### Model the review queue and the repair path
 
@@ -214,35 +223,46 @@ $$
 
 C includes construction, execution, human and agent effort, maintenance, false-hold delay, transition and recovery. Count only once the economic events already attributed to those activities. Keep unmeasured consequences and calibration unknown. No favorable monetary result authorizes violation of a mandatory property.
 
-Consider existing native rules, written policy, manual decisions, advice, host mediation, evidence-bound admission and independent review. More than one may contribute. The simplest valid alternative may be a narrow native rule and explicit owner decision; a more extensive policy evaluator may be justified by scope or input validation. Neither is universally sufficient.
+The mechanism matrix identifies existing native rules, written policy, manual decisions, advice, host mediation, evidence-bound admission and independent review. More than one may contribute. The simplest valid alternative may be a narrow native rule and explicit owner decision; a more extensive policy evaluator may be justified by scope or input validation. Neither is universally sufficient.
 
-### Constructed comparison of a broad and narrow predicate
+### Actual strategy evaluator versus a narrower predicate
 
-In a constructed comparison, a narrower predicate agrees with the incumbent on well-formed inputs but accepts malformed inputs that the incumbent refuses. Even if the narrower predicate is faster, the differing input-validation contract prevents an equal-assurance cost comparison.
+The research executes the pinned advisory control strategy evaluator transferred from Case F v1.6.2 and compares it with a narrower fixed-shape predicate. Eighteen well-formed fixture decisions agree. Five malformed inputs are refused by the actual evaluator and accepted by the narrow comparator. Four runs supply 48 paired timing samples.
 
-Fair substitution requires independently guaranteed input validity and equivalent applicable decision support. Neither predicate authenticates declarations or authorizes cutover. A hold may mean no demonstrated incremental benefit rather than a failed technical qualification.
+| Local comparison run | Narrow median speed advantage |
+|---|---:|
+| 1 | approximately 24.3 times |
+| 2 | approximately 25.1 times |
+| 3 | approximately 23.6 times |
+| 4 | approximately 21.2 times |
+
+The narrow predicate is faster on these inputs, but does not establish the same validation or diagnostic output. A fair substitution would require separately guaranteed input validity and equivalent applicable decision support. Neither evaluator authenticates the declared evidence or authorizes cutover. The actual evaluator leaves an unresolvable proof reference and a high-maintenance example unqualified candidates for validation. An unchanged-incumbent HOLD can mean no projected improvement rather than a failed technical gate.
+
+The initial comparison and readback establish a local mechanism comparison, not a lifecycle savings estimate. This is the same principle as the previous chapter's measured reuse overhead: compare the work that each alternative actually performs.
 
 ### Structural overlap is not verified authority
 
-A structural overlap check can accept a logically consistent declaration about independence or retirement without verifying the declaration’s truth. Construct an adverse control in which a false claim is paired with a syntactically valid receipt. A pass at the structural boundary establishes neither actual optimization nor authorized effect.
+The actual overlap and host CLI replay executes pinned source for 17 controls twice. Thirteen are refused. A positive baseline and three adverse declaration-bound cases receive structural PASS. The latter supply claims of independence, retirement and a false condition accompanied by success receipts.
 
-A richer graph check and a narrow lookup have different prerequisites. A narrower lookup may suffice for a separately verified fixed graph. Compare applicable assurance and lifecycle cost before choosing. Chapter 10 illustrates this assessment method.
+The cutover reports explicitly mark host authentication false, optimization completion false and observed savings unknown. A structural analysis can establish that a supplied graph is internally consistent under its definitions; it cannot authenticate a claim of independent evidence or actual retired execution. No native consumer misuse was established.
+
+The reference mechanism adds graph expansion, validation and diagnostics beyond a direct receipt lookup. For a fixed, independently verified graph a narrower lookup may suffice, but the research does not establish equal assurance or comparative native lifecycle cost. This becomes an important question in Chapter 10, where the book subjects advisory control itself to investigation.
 
 ## 9. Transfer governance principles, not universal procedures
 
 Different products require different legitimate authority and evidence.
 
-| Decision class | Example consequential decision | Authority or evidence to establish |
+| Product archetype | Example consequential decision | Authority or evidence to establish |
 |---|---|---|
-| Exposed behavior | Expose a new behavior to customers | Environment approval, data obligations and verified live journey |
-| Distributed artifact | Publish a compatible artifact | Maintainer and registry authority, installed consumer and provenance |
-| Installed operation | Enable host-side operation | Actual installed native behavior, host permissions and applicable release policy |
-| Generated output | Accept a generated result or artifact | Specification, semantic oracle and evidence consumer |
-| Protected operation | Enforce a protected operation | Actual invocation coverage, applicable permission and independent oversight |
-| Data-dependent decision | Use a model or dataset in a target context | Lineage, relevant evaluation, rights and access |
-| Safety-sensitive operation | Operate on a physical target | Actual applicable hardware, hazard and program-specific assurance |
+| SaaS | Expose a new behavior to customers | Environment approval, data obligations and verified live journey |
+| OSS library or SDK | Publish a compatible artifact | Maintainer and registry authority, installed consumer and provenance |
+| Desktop application | Enable host-side operation | Actual installed native behavior, host permissions and applicable release policy |
+| Compiler or proof tool | Accept a generated proof or artifact | Specification, semantic oracle and evidence consumer |
+| Security tooling | Enforce a protected operation | Actual invocation coverage, applicable permission and independent oversight |
+| AI or data system | Use a model or dataset in a target context | Lineage, relevant evaluation, rights and access |
+| Embedded or safety-critical system | Operate on a physical target | Actual applicable hardware, hazard and program-specific assurance |
 
-The [NASA-STD-8739.8B catalog](https://standards.nasa.gov/standard/nasa/nasa-std-87398) scopes systematic software assurance, safety and independent verification and validation for software developed by or for NASA through retirement. The [FDA guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/computer-software-assurance-production-and-quality-management-system-software) issued in February 2026 concerns medical-device production and quality-management-system software and supersedes the earlier guidance identified in the research. Neither establishes a general open-source obligation or an exemption from actual applicable validation. [NIST SSDF v1.1](https://csrc.nist.gov/pubs/sp/800/218/final) supplies recommendations, not automatically binding law.
+The [NASA-STD-8739.8B catalog](https://standards.nasa.gov/standard/nasa/nasa-std-87398) scopes systematic software assurance, safety and independent verification and validation for software developed by or for NASA through retirement. The [FDA guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/computer-software-assurance-production-and-quality-management-system-software) appraised in February 2026 concerns medical-device production and quality-management-system software and supersedes the earlier guidance identified in the research. Neither establishes a general open-source obligation or an exemption from actual applicable validation. [NIST SSDF v1.1](https://csrc.nist.gov/pubs/sp/800/218/final) supplies recommendations, not automatically binding law.
 
 These are retained source appraisals. They are not a new legal determination of applicability. Verify actual law, contract, program requirements and authorized policy before applying a specific rule. The fact that a mechanism appears expensive or inconvenient does not make it discretionary.
 
@@ -263,7 +283,7 @@ The procedure should be no more elaborate than necessary to establish the decisi
 
 **Exercise 1. Classify the obligation.** An undocumented atomicity invariant must hold. A current owner rule mandates two independent release reviewers. A preferred report template is replaceable. Classify each and explain what may be changed without superseding authority.
 
-**Exercise 2. Investigate a required-check mismatch.** In a constructed scenario, a successful run reports a check identity that differs from the identity specified by a retrieved policy. A later admission is observed. What is established, what is not, and what should you retrieve before recommending a correction?
+**Exercise 2. Investigate a required-check mismatch.** A historical successful run emits unprefixed contexts while a returned ruleset requires prefixed contexts. The PR later merges. What is established, what is not, and what should you retrieve before recommending a correction?
 
 **Exercise 3. Distinguish absence from invalidity.** An auditor returns zero findings for malformed input and a valid empty configuration. Explain the missing result distinction and design a positive and an adverse control for a corrected interface.
 
@@ -275,7 +295,7 @@ The procedure should be no more elaborate than necessary to establish the decisi
 
 **Exercise 7. Evaluate additional review.** In the repair model the targeted second review improves healthy delivery in 88 of 192 contrasts and worsens it in 88. Explain why the result does not justify either universally requiring or removing that reviewer. What should a real comparison measure?
 
-**Exercise 8. Compare mechanisms fairly.** In a constructed example a narrow predicate is ten times faster than an incumbent and agrees on twelve well-formed decisions, but accepts three malformed inputs that the incumbent refuses. Is it an equivalent economic comparator? Under what separately established conditions might it be eligible? These values are instructional assumptions, not historical measurements.
+**Exercise 8. Compare mechanisms fairly.** A narrow predicate is twenty times faster and matches 18 normal fixture decisions, but accepts five malformed inputs refused by the incumbent. Is it an equivalent economic comparator? Under what separately established conditions might it be eligible?
 
 **Exercise 9. Interpret structural PASS.** An overlap assessment passes under declared independence and retirement evidence, but explicitly reports host authentication false. Which conclusions are supported? What is required before retiring the actual check?
 
@@ -287,16 +307,16 @@ The procedure should be no more elaborate than necessary to establish the decisi
 
 Good governance establishes legitimate authority and applicable evidence at the boundary that matters. Its quality is not measured by procedural volume or rigidity. Preserve technical invariants, binding obligations and legitimate independence; challenge false admissions and unnecessary holds; distinguish observations, decisions, effects and outcomes. Simplify only where the authorized alternative demonstrably preserves what matters.
 
-Chapter 10 illustrates how to apply the same reasoning to a control under evaluation. The method must withstand the same evidence and economic requirements imposed on the systems it investigates.
+Chapter 10 applies the same reasoning to advisory control itself. The methodology must withstand the same evidence and economic requirements imposed on the systems it investigates.
 
-[Chapter 10: Evaluating an engineering control: a methods illustration](10-engineering-control-evaluation.md) · [Chapter 8](08-lifecycle-portfolio-economics.md) · [Contents](../README.md)
+[Chapter 10: Evaluating an engineering control: advisory control as an author-side case study](10-engineering-control-evaluation.md) · Full research · [Chapter 8](08-lifecycle-portfolio-economics.md) · [Contents](../README.md)
 
 ## Evidence and further study
 
-Original protocols, historical records and source identities remain in restricted custody.
+Full research Chapter 09 v0.6 · Formal model · Obligation casebook · Historical ledger · Mechanism matrix · Claim register · Bibliography · Closure crosswalk · Author closure · Independent handoff.
 
 The original research has bounded author-side methodological sufficiency, not independent empirical acceptance. Complete actual authority and check-source history, native effect coverage and recovery, user outcomes, independently controlled oracles, representative reviewer/repair workload and matched lifecycle costs remain open. Actual reader comprehension remains unestablished.
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 9](../practice/harbor-dispatch-case.md#9-governance-separate-evidence-from-permission) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#9-governance). [Laboratory 5](../practice/labs/governance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 9](../practice/harbor-dispatch-case.md[case record]-governance-separate-evidence-from-permission) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-governance). [Laboratory 5](../practice/labs/governance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

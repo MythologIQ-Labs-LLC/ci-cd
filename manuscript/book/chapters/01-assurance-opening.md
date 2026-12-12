@@ -1,12 +1,9 @@
 # Chapter 1: The Economics of Assurance
-
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-*Evidence note: the reported chapter experiments cannot be reproduced from the supplied materials. Worked calculations and separate instructional laboratories can be checked directly.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
 
 **What you will learn:** distinguish an obligation, detector, oracle and decision; evaluate the marginal contribution of a verification mechanism on a stated benchmark; identify when evidence is insufficient to retire a check; and explain the difference between resource consumption and elapsed time.
 
-This chapter develops a mathematical model of marginal assurance, draws on published literature, and examines constructed challenges. Reported same-author experiments are illustrative, not representative or independently validated.
+This reader-facing chapter develops the retained Chapter 01 research, including its mathematical model, literature, historical evidence, common-mode experiments and cost boundaries. It also draws on Chapter 10's later exact-source writer replay. Full derivations, protocols and raw records remain linked rather than duplicated. Technical and reader review are still open.
 
 ## Start with what must be true
 
@@ -57,11 +54,13 @@ Marginal contribution of C to A+B = 1.00 - 0.75 = 0.25
 
 The conclusion is narrow: C contributes a distinct detected case to this portfolio on this challenge population. The 100% value for the complete portfolio does not establish the probability that a product is correct. It says nothing about faults absent from the four constructed cases, false blocks, environment variation, actual authority or the cost of the checks.
 
-In a fixed set model with deterministic noninteracting outcomes, adding a detector cannot lose a previously detected case. Actual CI workflows are not necessarily that simple. Adding a job may change dependency ordering, shared resources, cancellation, routing or verdict aggregation. Two separately named verifiers may share the same defective oracle. The mathematical result describes a useful baseline, not a universal operational law.
+In a fixed set model with deterministic noninteracting outcomes, adding a detector cannot lose a previously detected case. Actual CI workflows are not necessarily that simple. Adding a job may change dependency ordering, shared resources, cancellation, routing or verdict aggregation. Two separately named verifiers may share the same defective oracle. The mathematical result describes a useful baseline, not a universal operational law. See Chapter 01, sections 1.3 and 1.5 and the original six-case detector matrix.
 
 ## When a green workflow is wrong
 
-The refusal scenario in the introduction is fictional. To investigate that failure class, a proposed local test should force refusal, compare the reported disposition with the actual effect, and retain allowed-write and valid no-change controls. The teaching scenario establishes neither native admission nor the causal value of a decision aid.
+The Case A example from the introduction supplies a real historical failure mechanism. In Case A record, generated-output writes were refused. The earlier workflow reported success despite the refused effect. Case A record changed the treatment of terminal rejection.
+
+The subsequent exact historical source-pair replay, E10.8 used actual local Git repositories with rejecting hooks. The writer workload, clock, dispatch and external authority were stubbed. Six scenarios were evaluated against both historical implementations, twice. The original scripts returned exit zero for tested refusal scenarios; the corrected scripts returned exit four after one refusal. The no-change, authorized local landing and earlier-base-movement controls preserved their expected behavior. A race during push was not replayed. The experiment establishes this particular local failure and correction, not the complete behavior of hosted GitHub Actions or the incremental causal value of advisory control.
 
 This is an example of why semantic outcomes, process status and actual effects must be tested separately. A legitimate no-change result, a superseded attempt and a failed operation that did not land can all have no new output. The correct disposition depends on why the output did not change. A rule that simply classifies every absent output as success or every absent output as failure would erase this distinction.
 
@@ -101,9 +100,9 @@ Structural coverage answers whether code or branches were exercised, not whether
 
 The literature reviewed in the underlying chapter illustrates why these distinctions are necessary. [Inozemtseva and Holmes (2014)](https://doi.org/10.1145/2568225.2568271) examine the relationship between coverage and test-suite effectiveness. [Just et al. (2014)](https://doi.org/10.1145/2635868.2635929) investigate the relationship between mutants and real faults. [Chen et al. (2020)](https://doi.org/10.1145/3324884.3416667) revisit the relationship among fault detection, adequacy and test-set size using 231 Defects4J faults, with a different selection and probabilistic coupling method. Their methodological disagreement matters: we cannot convert results from one selected benchmark into a general probability of correctness, or average incompatible estimates simply because they share a metric name.
 
-[Petrović et al. (2021), Does Mutation Testing Improve Testing Practices?](https://homes.cs.washington.edu/~rjust/publ/PetrovicIFJ2021b-abstract.html) provide evidence about mutation testing across evolving suites. That work motivates studying how a detector changes over time, not a requirement to run exhaustive mutation testing on every commit. Equivalent mutants, unrealistic changes, shared assumptions and the representativeness of historical cases remain consequential.
+[Petrovic et al. (2021), Long Term Effects of Mutation Testing](https://research.google/pubs/long-term-effects-of-mutation-testing/) provide evidence about mutation testing across evolving suites. That work motivates studying how a detector changes over time, not a requirement to run exhaustive mutation testing on every commit. Equivalent mutants, unrealistic changes, shared assumptions and the representativeness of historical cases remain consequential.
 
-The underlying source appraisal distinguishes directly reviewed portions from abstracts and leads requiring further methods review. These works should not be treated as fully reviewed support where that appraisal remains incomplete. The lesson here is narrower: use complementary evidence and retain the design and population with the result.
+The retained Chapter 01 bibliography and appraisal distinguishes directly reviewed source portions from abstracts and leads that still require full methods review. For an external edition, complete those appraisals before treating these works as fully reviewed support. The lesson here is narrower: use complementary evidence and retain the design and population with the result.
 
 ## The cost of a mistaken assumption
 
@@ -117,21 +116,21 @@ $$
 
 The specified conditions uniquely determine the quotient and remainder. If two pairs satisfy them, subtracting their equalities yields $d(q-q')=r'-r$. The right-hand magnitude is less than `d`, so the integer quotient difference must be zero. The remainders must then be equal. A trusted implementation of division with remainder can therefore provide a distinct reference for this defined domain, subject to its runtime assumptions.
 
-A reported constructed experiment used a producer with a semantic predicate and two reported channels. It compared three portfolios: both channels checked against the producer’s predicate, one checked against that predicate and one against a mathematical reference, and both checked against the reference. The same authoring process created the fixtures and the reference. This result is not reproducible from this edition.
+The actual constructed experiment in Chapter 01, E02a used a producer with a semantic predicate and two reported channels. It compared three portfolios: both channels checked against the producer's predicate, one checked against that predicate and one against a mathematical reference, and both checked against the reference. The same author created the fixtures and the reference; this was not an independent agent trial.
 
-| Portfolio | Reported semantic fault detection | Reported relative local duration |
+| Portfolio | Semantic faulty combinations detected | Median local duration |
 |---|---:|---:|
-| Both share producer predicate | None | Lowest |
-| Mixed reference and producer | All | Intermediate |
-| Both compare against reference | All | Highest |
+| Both share producer predicate | 0 of 832 | 11.628 ms |
+| Mixed reference and producer | 832 of 832 | 14.648 ms |
+| Both compare against reference | 832 of 832 | 18.673 ms |
 
-![Reported same-author semantic challenge: shared predicate checks detect none of the stipulated faulty cases, mixed and reference-only checks detect all. Relative local duration is lowest, intermediate and highest, respectively. Combined faults invalidate the apparent redundancy; no absolute duration or count is shown.](../../figures/detector-comparison.svg)
+![Constructed detection and local duration comparison](../../figures/01-common-mode-oracle.svg)
 
-The reported same-author held-out challenge included incorrect successes and incorrect rejections. The medians describe relative performance within the particular local workload; exact counts and absolute durations are withheld. The reference defines truth in the constructed experiment, so full agreement is unsurprising if the reference is correct.
+The held-out partition contained 5,616 inputs. The four semantic mutations produced 832 faulty input/variant combinations, including 823 incorrect successes and nine incorrect rejections. The timing benchmark used 15 samples per portfolio over the stated workload. The medians are implementation-specific local elapsed durations, not general costs of independence. The reference defines truth in the constructed experiment; full reference agreement is consequently unsurprising when the reference is correct.
 
 The mixed portfolio appears to provide all of the observed semantic detection for lower measured duration than the both-reference portfolio. Is that sufficient to remove the second reference comparison?
 
-A reported later constructed adversarial test illustrates why it is not. The original experiment is not reproducible from this edition. It combines semantic defects with changes to a reported channel. For `n=7, d=2, q=4, r=-1`, the equality holds, but the witness violates the lower remainder bound. A producer missing that bound reports a successful exit; a forced false structured result agrees with the reference. The mixed check compares the exit with the faulty predicate and the structured result with the reference. Both agree with their respective expected values, and the bad exit goes undetected. The reported combined-fault challenge exposed missed cases for the mixed approach that the both-reference comparison detected. No timing advantage was established for the combined-fault workload.
+A later adversarial test, E02b, demonstrates why it is not. It combines semantic defects with changes to a reported channel. For `n=7, d=2, q=4, r=-1`, the equality holds, but the witness violates the lower remainder bound. A producer missing that bound reports a successful exit; a forced false structured result agrees with the reference. The mixed check compares the exit with the faulty predicate and the structured result with the reference. Both agree with their respective expected values, and the bad exit goes undetected. On the constructed combined-fault population, the mixed approach misses 832 faulty combinations that the both-reference comparison detects. No additional timing data were collected for that workload.
 
 The apparent redundancy was conditional on the earlier fault population. A new failure model overturned it. This is not evidence that every verifier requires two reference comparisons; it is evidence that retirement decisions require a justified population and interaction model.
 
@@ -139,13 +138,40 @@ The concern is not restricted to AI-generated tests. [Knight and Leveson (1986)]
 
 ## Separate the failure mechanisms before prescribing a fix
 
-The fictional refusal scenario illustrates one possible evidence-chain failure. Other possible failures include missing invocation, inaccurate status transport, rejection of valid results, and missing verification of the intended outcome. These failure classes are not observations of a common statistical population.
+The Case A writer example is one manifestation of a wider problem. Other recorded repositories show how evidence can fail at different links in the chain.
+
+| Recorded case | What the historical evidence establishes or reports | Lesson |
+|---|---|---|
+| Case B [case record] | Linking passed; production proof was refused for three of six roots. | Linking and proof acceptance are different obligations. |
+| Case A [case record] | Linking passed; the proof child reportedly timed out. | Incomplete verification is not semantic rejection. |
+| Case B [case record] and Case C [case record] | Reported verification rejection with successful process exit. | Test transport and consumer behavior separately from semantic rejection. |
+| Case D [case record] | Reported 264 passing local Rego tests not invoked in CI. | Suite existence and execution on the acceptance path are distinct. |
+| Case D [case record] | Reported valid output denied due to missing-field interpretation. | A useful verifier must preserve legitimate positive cases. |
+| Case E [case record] | Reported installed upgrade/rollback identity collision despite supporting qualification. | Installed transition and recovery evidence can be distinct from source evidence. |
+| Case B [case record] | Scoped documentation qualification with four executed and twenty skipped jobs, merged per historical receipt. | Scope and actual admission need evidence; no matched full-run comparator was established. |
+
+These are purposively selected cases, not a common statistical population. The original case ledger records limitations and source links. Most of these failures were not freshly reproduced in Chapter 01; they motivate particular discriminating tests. The historical Case F [case record] account describes an anonymous consumer and an earlier simulation version. It remains anonymous, and it is not evidence about the current implementation.
 
 ### A worked investigation: correct classification versus actual qualification
 
-A constructed classifier challenge can compare a baseline against a candidate on stipulated valid and invalid inputs, then vary each safeguard separately. Such ablation can reveal complementary detector contributions without establishing statistical independence. A same-author expected result or a modeled provider interface does not establish actual provider acceptance. No implementation-specific evaluation is presented here.
+The historical Case G classifier replay compares exact sources at Case G record and Case G record. Four underqualification cases were corrected among fourteen constructed Git fixtures. These involve mixed documentation and operational content, executable Markdown mode changes, executable Markdown additions and a symlink Markdown addition. Original source: ten correct routes. Corrected source: fourteen. The modeled pull-request API, same-author labels and local fixture boundary do not establish actual provider acceptance.
 
-A separate constructed status-consumption challenge showed that a gate can reject inconsistent evidence envelopes yet accept an envelope indistinguishable from a valid one when an underlying obligation is hypothetically unsatisfied. That is an information-boundary counterexample, not a demonstrated live exploit.
+![Historical classifier replay](../../figures/01-classifier-replay.svg)
+
+A second experiment isolates two safeguards in the corrected source:
+
+| File-mode guard | Mixed-documentation guard | Correct decisions |
+|---|---|---:|
+| Off | Off | 10/14 |
+| On | Off | 13/14 |
+| Off | On | 11/14 |
+| On | On | 14/14 |
+
+![Factorial ablation](../../figures/01-assurance-ablation.svg)
+
+The baseline here is the corrected Python implementation with both guards disabled, not the original JavaScript source. The count interaction is `14-13-11+10=0`. The file-mode and mixed-content guards recover three and one correct classifications on the selected cases. Zero interaction on this population is not evidence of statistical independence. In the fixed set-union model, overlapping detections yield nonpositive interaction; positive observed interaction would require changed mechanism or outcome assumptions.
+
+The status-gate replay C12 exposes a different boundary. Seven inconsistent provider envelopes are refused; four valid scoped envelopes pass. A fifth passing envelope intentionally has exactly the same input as a successful full result, despite a hypothetical unsatisfied underlying obligation. The gate cannot distinguish identical inputs. This is a constructed information-boundary counterexample, not a live false-green exploit in the studied control. The gate may still be valuable for the evidence contract it actually enforces.
 
 Taken together, these experiments show the importance of distinguishing conservative classification, actual invoked verification and the information consumed by the final decision. Improving one of those mechanisms does not automatically qualify the others. Chapters 3, 6 and 10 develop those boundaries further.
 
@@ -179,7 +205,7 @@ Consider an illustrative workflow with two independent jobs, each occupying an a
 
 If we remove one of the jobs, summed runner duration falls to ten minutes. The simplified workflow still completes in ten minutes. The removal would reduce the measured assigned execution resource, not the elapsed workflow duration in this stipulated example. Whether the removed job was redundant or whether actual cash spending decreases remains a separate question.
 
-This distinction becomes important in later chapters. When a pipeline optimization claims to save 50% of its runner work, ask what unit was measured and what changed at the decision or delivery boundary. See [Chapter 8](08-lifecycle-portfolio-economics.md).
+This distinction becomes important in later chapters. When a pipeline optimization claims to save 50% of its runner work, ask what unit was measured and what changed at the decision or delivery boundary. See Chapter 01, section 1.4 and Chapter 08.
 
 ## Evaluate the complete marginal cost
 
@@ -200,7 +226,7 @@ Only when incremental cost is positive, units are compatible and assurance is le
 
 For an illustrative intervention whose incremental acquisition and maintenance costs total 40 resource units and whose repeated executions cost 60 more, a 25-percentage-point increase on a fixed benchmark corresponds to 0.0025 benchmark fraction per resource unit. It does not identify an avoided incident or monetary return. A different benchmark weighting or an omitted maintenance obligation can change the comparison.
 
-A broad hosted qualification run and a focused local regression may cover different obligations. Dividing aggregate hosted job duration by a focused local execution time would compare unlike assurance, not measure equivalent savings. A later focused regression is not automatically evidence of the original semantic fix.
+The historical Case B [case record] illustrates a tempting but invalid shortcut. Its retained job inventory records 88 executed jobs across two hosted workflows, 107,730 aggregate job-seconds, or 29.925 job-hours, with three skipped jobs excluded. A separate historical focused local regression reportedly ran in 16.6 seconds and detected a planted process exit-zero regression. The hosted campaign qualified substantially broader obligations. Dividing the aggregate duration by the focused local time would compare unlike assurance, not measure equivalent savings. The earlier Case B defect report and later regression are also different release lines; the regression is not automatically the original semantic fix.
 
 An avoided-loss model must be tied to a credible counterfactual. For mutually exclusive scenarios `k`, a conditional starting expression is:
 
@@ -208,9 +234,9 @@ $$
 B_j(S)=\sum_k p_k\,[p_\mathrm{escape,k}(S)-p_\mathrm{escape,k}(S\cup\{j\})]L_k.
 $$
 
-Here `p_k` is the scenario probability in a defined exposure unit, $p_\mathrm{escape,k}$ the conditional escape probability, and `L_k` the expected consequence of escape, assumed invariant for this simplified model. If timing, exposure or consequences change between portfolios, the joint loss must be modeled instead. Do not count the same consequence in multiple cost categories. The research does not supply calibrated production probabilities or losses for a real target population. No actual ROI follows.
+Here `p_k` is the scenario probability in a defined exposure unit, $p_\mathrm{escape,k}$ the conditional escape probability, and `L_k` the expected consequence of escape, assumed invariant for this simplified model. If timing, exposure or consequences change between portfolios, the joint loss must be modeled instead. Do not count the same consequence in multiple cost categories. The research does not supply calibrated production probabilities or losses for these repositories. No actual ROI follows.
 
-Acquisition, training, false-positive handling and maintenance all belong in a contextual cost assessment. A useful recommendation includes a plan to measure actual cost and behavior over time, rather than promising a particular savings percentage.
+Industrial oracle and maintenance studies in B21–B23 identify relevant acquisition, training, false-positive and maintenance dimensions, but their transfer requires contextual appraisal. That is why a useful recommendation includes a plan to measure actual cost and behavior over time, rather than a promise of a particular savings percentage.
 
 ## When to retain, add or retire a detector
 
@@ -232,7 +258,7 @@ An engineer should not make this evaluation more elaborate than the decision req
 
 **Exercise 5: Challenge apparent independence.** Work through the Euclidean witness $n=7, d=2, q=4, r=-1$. With the lower-bound check removed and the structured report forced false, explain why the mixed oracle misses the error and what extra observation would distinguish it.
 
-**Exercise 6: Compare mechanisms at the same boundary.** In a constructed example, a focused local regression takes 12 seconds and a broader hosted campaign occupies 18,000 aggregate job-seconds. Neither value is measured research data. Propose a defensible comparison for moving one specific obligation to local verification. List what would prevent an equivalence claim.
+**Exercise 6: Compare mechanisms at the same boundary.** The local Case B regression took a reported 16.6 seconds; a broader hosted campaign occupied 107,730 job-seconds. Propose a defensible comparison for a decision to move one specific obligation to local verification. List what would prevent an equivalence claim.
 
 [Worked solutions and feedback](../practice/01-assurance-solutions.md)
 
@@ -240,12 +266,17 @@ An engineer should not make this evaluation more elaborate than the decision req
 
 An effective assurance portfolio does not maximize the number of successful checks. It supplies relevant, applicable evidence for the obligations of a defined transition. Investigate the incremental contribution of a check, its actual outcome and its costs before changing that portfolio. Preserve the limitations of the evidence and the authority governing the decision.
 
-The next chapter asks a different question: even when the necessary verification work is known, how frequently should it be repeated, and what happens when we defer or group it? [Chapter 2: Qualification cadence](02-qualification-cadence.md) .
+The next chapter asks a different question: even when the necessary verification work is known, how frequently should it be repeated, and what happens when we defer or group it? [Chapter 2: Qualification cadence](02-qualification-cadence.md) · Full research.
 
 ## Evidence and further study
 
-The scholarly sources cited in the chapter provide further reading. The historical observations and exact-source replays are retained in private research custody; the public-facing text intentionally withholds identifying source details. The constructed four-case matrix and Euclidean example illustrate mechanisms rather than production prevalence. Actual reader comprehension and native acceptance remain unestablished.
+- Research Chapter 01, v0.9.1 and claim qualification.
+- Chapter 01 bibliography, original synthetic matrix and enumeration. The four-case matrix above is newly constructed for instruction and is not that original dataset.
+- Case A [case record], Case A record, and the E10.8 exact-source receipt.
+- Chapter 08 lifecycle economics and Chapter 09 procedural efficacy for costing and legitimate mechanism substitution.
+
+Its six exercises are proposed formative assessments with bounded worked answers; actual reader comprehension and native acceptance remain unestablished.
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 1](../practice/harbor-dispatch-case.md#1-assurance-establish-what-each-detector-contributes) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#1-assurance). [Laboratory 1](../practice/labs/assurance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 1](../practice/harbor-dispatch-case.md[case record]-assurance-establish-what-each-detector-contributes) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-assurance). [Laboratory 1](../practice/labs/assurance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
