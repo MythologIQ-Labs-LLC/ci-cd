@@ -1,0 +1,106 @@
+{
+ "accepted_interface": 2,
+ "boundary": "a directory and pointer file stand in for an environment; no provider feature is qualified",
+ "cases": {
+  "E1": {
+   "after": {
+    "interface": 2,
+    "total": 399,
+    "version": "1.1"
+   },
+   "after_release_changed": true,
+   "before": {
+    "interface": 2,
+    "total": 399,
+    "version": "1.0"
+   },
+   "change": "v1.1, a refactor",
+   "disposition": "deployed and verified",
+   "stages": [
+    "build",
+    "test",
+    "release",
+    "deploy",
+    "readback"
+   ]
+  },
+  "E2": {
+   "after": {
+    "interface": 2,
+    "total": 399,
+    "version": "1.0"
+   },
+   "after_release_changed": false,
+   "before": {
+    "interface": 2,
+    "total": 399,
+    "version": "1.0"
+   },
+   "change": "v1.1 with a pricing bug",
+   "disposition": "rejected at test",
+   "stages": [
+    "build",
+    "test"
+   ]
+  },
+  "E3": {
+   "after": {
+    "interface": 2,
+    "total": 399,
+    "version": "1.0"
+   },
+   "after_release_changed": false,
+   "before": {
+    "interface": 2,
+    "total": 399,
+    "version": "1.0"
+   },
+   "change": "v2.0, interface 3, tests updated",
+   "disposition": "refused at deploy: interface not accepted",
+   "stages": [
+    "build",
+    "test",
+    "release",
+    "deploy"
+   ]
+  },
+  "E4": {
+   "after": {
+    "interface": 2,
+    "total": 399,
+    "version": "1.0"
+   },
+   "after_release_changed": false,
+   "before": {
+    "interface": 2,
+    "total": 399,
+    "version": "1.0"
+   },
+   "change": "v1.1 with a truncated copy",
+   "disposition": "deployment failed, rolled back",
+   "stages": [
+    "build",
+    "test",
+    "release",
+    "deploy",
+    "readback",
+    "rollback",
+    "readback"
+   ]
+  }
+ },
+ "defect": null,
+ "deviations": [],
+ "experiment": "R14 end-to-end example: build, test, release, deploy, readback (local, disposable)",
+ "probe": [
+  [
+   2,
+   150
+  ],
+  [
+   1,
+   99
+  ]
+ ],
+ "probe_total": 399
+}
