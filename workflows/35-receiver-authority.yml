@@ -1,0 +1,18 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: Receiver-side authority recheck and effect readback
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  demonstrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Deliver the same requests to a producer-only and a revalidating receiver, then read the receiver back
+        run: python proofs/receiver_authority.py
+      - run: python -m unittest discover -s proofs -p test_receiver_authority.py
+      - run: python -O -m unittest discover -s proofs -p test_receiver_authority.py

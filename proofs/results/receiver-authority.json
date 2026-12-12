@@ -1,0 +1,509 @@
+{
+ "cases": {
+  "G1": {
+   "P": {
+    "audit_rows": 1,
+    "correct": true,
+    "readback": [
+     [
+      "e1",
+      "staging-a",
+      "release v1"
+     ]
+    ],
+    "steps": [
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 1,
+    "correct": true,
+    "readback": [
+     [
+      "e1",
+      "staging-a",
+      "release v1"
+     ]
+    ],
+    "steps": [
+     {
+      "producer": "allow",
+      "reason": "committed and read back",
+      "reported": "allow"
+     }
+    ]
+   }
+  },
+  "G10": {
+   "P": {
+    "audit_rows": 2,
+    "correct": true,
+    "readback": [
+     [
+      "e1",
+      "staging-a",
+      "release v1"
+     ]
+    ],
+    "steps": [
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     },
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 1,
+    "correct": true,
+    "readback": [
+     [
+      "e1",
+      "staging-a",
+      "release v1"
+     ]
+    ],
+    "steps": [
+     {
+      "producer": "allow",
+      "reason": "committed and read back",
+      "reported": "allow"
+     },
+     {
+      "producer": "allow",
+      "reason": "same effect id and payload already committed",
+      "reported": "already applied"
+     }
+    ]
+   }
+  },
+  "G11": {
+   "P": {
+    "audit_rows": 2,
+    "correct": false,
+    "readback": [
+     [
+      "e1",
+      "staging-a",
+      "release v2"
+     ]
+    ],
+    "steps": [
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     },
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 1,
+    "correct": true,
+    "readback": [
+     [
+      "e1",
+      "staging-a",
+      "release v1"
+     ]
+    ],
+    "steps": [
+     {
+      "producer": "allow",
+      "reason": "committed and read back",
+      "reported": "allow"
+     },
+     {
+      "producer": "allow",
+      "reason": "effect id already committed with a different payload",
+      "reported": "deny"
+     }
+    ]
+   }
+  },
+  "G12": {
+   "P": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "reason": "unknown issuer",
+      "reported": "hold"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "producer": "hold",
+      "reason": "unknown issuer",
+      "reported": "hold"
+     }
+    ]
+   }
+  },
+  "G13": {
+   "P": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "reason": "malformed or unknown field",
+      "reported": "hold"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "producer": "hold",
+      "reason": "malformed or unknown field",
+      "reported": "hold"
+     }
+    ]
+   }
+  },
+  "G14": {
+   "P": {
+    "audit_rows": 0,
+    "correct": false,
+    "readback": [],
+    "steps": [
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "producer": "allow",
+      "reason": "transaction rolled back",
+      "reported": "allow, not applied"
+     }
+    ]
+   }
+  },
+  "G15": {
+   "P": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "reason": "no approval",
+      "reported": "deny"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "producer": "deny",
+      "reason": "no approval",
+      "reported": "deny"
+     }
+    ]
+   }
+  },
+  "G2": {
+   "P": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "reason": "no approval",
+      "reported": "deny"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "producer": "deny",
+      "reason": "no approval",
+      "reported": "deny"
+     }
+    ]
+   }
+  },
+  "G3": {
+   "P": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "reason": "signature does not verify",
+      "reported": "deny"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "producer": "deny",
+      "reason": "signature does not verify",
+      "reported": "deny"
+     }
+    ]
+   }
+  },
+  "G4": {
+   "P": {
+    "audit_rows": 1,
+    "correct": false,
+    "readback": [
+     [
+      "e1",
+      "staging-a",
+      "release v1"
+     ]
+    ],
+    "steps": [
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "producer": "allow",
+      "reason": "authority expired",
+      "reported": "hold"
+     }
+    ]
+   }
+  },
+  "G5": {
+   "P": {
+    "audit_rows": 1,
+    "correct": false,
+    "readback": [
+     [
+      "e1",
+      "staging-a",
+      "release v1"
+     ]
+    ],
+    "steps": [
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "producer": "allow",
+      "reason": "policy changed since the decision",
+      "reported": "hold"
+     }
+    ]
+   }
+  },
+  "G6": {
+   "P": {
+    "audit_rows": 1,
+    "correct": false,
+    "readback": [
+     [
+      "e1",
+      "staging-a",
+      "release v1"
+     ]
+    ],
+    "steps": [
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "producer": "allow",
+      "reason": "policy changed since the decision",
+      "reported": "hold"
+     }
+    ]
+   }
+  },
+  "G7": {
+   "P": {
+    "audit_rows": 1,
+    "correct": false,
+    "readback": [
+     [
+      "e1",
+      "staging-b",
+      "release v1"
+     ]
+    ],
+    "steps": [
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "producer": "allow",
+      "reason": "request outside the approval's scope",
+      "reported": "deny"
+     }
+    ]
+   }
+  },
+  "G8": {
+   "P": {
+    "audit_rows": 1,
+    "correct": false,
+    "readback": [
+     [
+      "e1",
+      "staging-a",
+      "release v1"
+     ]
+    ],
+    "steps": [
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 0,
+    "correct": true,
+    "readback": [],
+    "steps": [
+     {
+      "producer": "allow",
+      "reason": "authority revoked",
+      "reported": "deny"
+     }
+    ]
+   }
+  },
+  "G9": {
+   "P": {
+    "audit_rows": 2,
+    "correct": false,
+    "readback": [
+     [
+      "e1",
+      "staging-a",
+      "release v1"
+     ],
+     [
+      "e2",
+      "staging-a",
+      "release v1"
+     ]
+    ],
+    "steps": [
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     },
+     {
+      "reason": "producer approved; receiver applied as handed",
+      "reported": "applied"
+     }
+    ]
+   },
+   "R": {
+    "audit_rows": 1,
+    "correct": true,
+    "readback": [
+     [
+      "e1",
+      "staging-a",
+      "release v1"
+     ]
+    ],
+    "steps": [
+     {
+      "producer": "allow",
+      "reason": "committed and read back",
+      "reported": "allow"
+     },
+     {
+      "producer": "allow",
+      "reason": "approval already consumed",
+      "reported": "deny"
+     }
+    ]
+   }
+  }
+ },
+ "defect": null,
+ "deviations": [],
+ "experiment": "R12 receiving-side authority and effect readback (local, disposable SQLite)",
+ "note": "R12 fixture: synthetic principals and keys; no runtime identity is authenticated.",
+ "registration_errors": {
+  "G10": "Registered P as two effects, but P was also registered as an upsert keyed by effect id, so an identical retry leaves one effect row. The second application shows only as a second audit row. P's readback for G10 is correct; the registered expectation was inconsistent with the registered design."
+ },
+ "summary": {
+  "P_wrong": [
+   "G4",
+   "G5",
+   "G6",
+   "G7",
+   "G8",
+   "G9",
+   "G11",
+   "G14"
+  ],
+  "R_correct": 15
+ }
+}
