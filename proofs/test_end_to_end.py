@@ -116,6 +116,37 @@ class Mechanics(unittest.TestCase):
             self.assertEqual(disposition, "deployment failed, nothing to roll back to")
             self.assertIsNone(e2e.serving(target))
 
+    def test_redeploying_the_serving_release_keeps_it_intact(self):
+        # Codex review on PR 42: redeploying the release the target already serves must not
+        # overwrite the copy that rollback restores. A faulty copy step on the retry is moot,
+        # because the verified release on the target is reused, not rewritten.
+        with tempfile.TemporaryDirectory() as root:
+            target, work = os.path.join(root, "t"), os.path.join(root, "w")
+            os.makedirs(target)
+            os.makedirs(work)
+            e2e.seed(target, work)
+            v11 = e2e.SCENARIOS["E1"][1]
+            self.assertEqual(e2e.pipeline(v11, target, work)[1], "deployed and verified")
+            first = e2e.serving(target)
+            stages, disposition = e2e.pipeline(v11, target, work, truncate=True)
+            self.assertEqual((stages, disposition), (ALL5, "deployed and verified"))
+            self.assertEqual(e2e.serving(target), first)
+            self.assertEqual(first["output"], V11)
+
+    def test_corrupt_release_copy_is_replaced_not_reused(self):
+        # A failed copy leaves a bad file under the release name; a clean redeploy of the
+        # same artifact must replace it rather than trust the name.
+        with tempfile.TemporaryDirectory() as root:
+            target, work = os.path.join(root, "t"), os.path.join(root, "w")
+            os.makedirs(target)
+            os.makedirs(work)
+            e2e.seed(target, work)
+            v11 = e2e.SCENARIOS["E1"][1]
+            self.assertEqual(e2e.pipeline(v11, target, work, truncate=True)[1], "deployment failed, rolled back")
+            self.assertEqual(e2e.pipeline(v11, target, work)[1], "deployed and verified")
+            self.assertEqual(e2e.serving(target)["output"], V11)
+            self.assertFalse(any(n.endswith(".staging") for n in os.listdir(os.path.join(target, "releases"))))
+
     def test_run_artifact_handles_garbage(self):
         with tempfile.TemporaryDirectory() as root:
             p = os.path.join(root, "x.py")
