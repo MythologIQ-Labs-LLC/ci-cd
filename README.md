@@ -1,5 +1,7 @@
 # CI/CD Engineering
 
+![CI/CD Engineering: practical workflow patterns for change, qualification, delivery, recovery and evidence](assets/ci-cd-engineering-readme-banner.jpg)
+
 Continuous integration and continuous delivery should make software changes easier to verify, release and recover, not simply produce more green checks. Faster implementation, including AI-assisted development, does not automatically improve delivery or operational outcomes.
 
 This repository is being developed as a practical engineering reference for conventional and AI-assisted software development. Its intended collection, *Engineering Trustworthy Software Delivery*, will explain how to compare verification strategies, identify bottlenecks and evaluate delivery evidence before adopting workflow changes.
