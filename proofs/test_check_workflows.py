@@ -371,6 +371,23 @@ class WorkflowChecks(unittest.TestCase):
                     if not runs:
                         self.assertIn("compare", report["reports"][0]["notes"]["skipped_jobs"])
 
+    def test_output_comparison_ignores_case_as_github_does(self):
+        # GitHub compares strings without regard to case, so an output of MATCH equals 'match'.
+        write = "          printf 'report=%s\\n' \"$report\" >> \"$GITHUB_OUTPUT\"\n"
+        outputs = "      report: ${{ steps.observe.outputs.report }}\n    steps:\n"
+        needs = "    needs: [incumbent, candidate]\n"
+        for op, runs in (("==", True), ("!=", False)):
+            cond = needs + "    if: ${{ needs.incumbent.outputs.verdict " + op + " 'match' }}\n"
+            pairs = [(write, write + "          printf 'verdict=MATCH\\n' >> \"$GITHUB_OUTPUT\"\n", 2),
+                     (outputs, "      report: ${{ steps.observe.outputs.report }}\n"
+                               "      verdict: ${{ steps.observe.outputs.verdict }}\n    steps:\n", 2),
+                     (needs, cond, 1)]
+            for flags, code, report in self.planted("18-shadow-migration.yml", pairs):
+                with self.subTest(op=op, flags=flags):
+                    self.assertEqual(code, 0, report["reports"][0]["problems"])
+                    ran = " | ".join(report["reports"][0]["notes"]["fixture_runs"])
+                    self.assertEqual("shadow_compare.py compare -> 0" in ran, runs, ran)
+
     def test_routed_jobs_run_as_branches(self):
         # Template 05's route output is computed by a script the checker does not execute,
         # so each routed job runs as a branch and the report says so.

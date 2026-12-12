@@ -490,7 +490,11 @@ def entry_state(name, job, jobs, job_state, job_outputs, is_gate, condition_prob
     if value is None:
         return "branch", None, (f"condition on needs.{producer}.outputs.{output}, which the checker "
                                 "does not resolve; fixtures run as one branch")
-    if (value == literal) != (op == "=="):
+    if not (value.isascii() and literal.isascii()):
+        return "branch", None, (f"condition on needs.{producer}.outputs.{output} compares non-ASCII text, whose "
+                                "case-insensitive comparison the checker does not reproduce; fixtures run as one branch")
+    # GitHub Actions compares strings without regard to case.
+    if (value.lower() == literal.lower()) != (op == "=="):
         return "skipped", None, "condition is false for the locally resolved output"
     return state, None, None
 
