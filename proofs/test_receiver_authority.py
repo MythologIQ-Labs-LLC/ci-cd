@@ -122,9 +122,17 @@ class Receiver(unittest.TestCase):
         self.assertEqual(self.rx.validate(req, 12)[0], "hold")
 
     def test_each_malformed_field_holds(self):
-        for kw in (dict(generation="7"), dict(epoch=None), dict(expires=1.5), dict(action="teleport")):
-            req = ra.request("e1", ra.approval("n1", **kw))
+        for kw in (dict(generation="7"), dict(epoch=None), dict(expires=1.5), dict(action="teleport"),
+                   dict(nonce=None), dict(nonce=""), dict(nonce=5)):
+            req = ra.request("e1", ra.approval(kw.pop("nonce", "n1"), **kw))
             self.assertEqual(self.rx.validate(req, 12), ("hold", "malformed or unknown field"), kw)
+
+    def test_signed_null_nonce_cannot_be_replayed(self):
+        # Codex review on PR 39: a signed approval with a null nonce allowed replay.
+        a = ra.approval(None)
+        for effect in ("e1", "e2"):
+            self.assertEqual(self.rx.apply_checked(ra.request(effect, a), 12)[0], "hold", effect)
+        self.assertEqual(ra.readback(self.rx.path), [])
 
     def test_revocation_is_checked_before_staleness(self):
         self.rx.revoke()
