@@ -51,40 +51,40 @@ Laboratories are checked against their retained JSON. Changing one expected disp
 - Each aggregate gate (`if: always()`) is executed over every combination of upstream results (`success`, `failure`, `cancelled`, `skipped`, empty) and route values. It must admit at least one combination, never admit a failed, cancelled or missing obligation, and admit `skipped` only for a job that is itself conditional.
 - Every template is listed in [workflows/README.md](../workflows/README.md).
 
-Not checked locally: whether the pinned commits still match their upstream tags, hosted runner images and their default Python, merge queue and environment settings, concurrency replacement, artifact transport, and cross-platform behaviour. These are hosted semantics and stay `NOT_RUN` until a hosted run is recorded.
+Not checked locally: whether the pinned commits still match their upstream tags, hosted runner images and their default Python, merge queue and environment settings, concurrency replacement, artifact transport, and cross-platform behaviour. These are hosted semantics; the register below records which were observed in the hosted run.
 
 ## Template qualification register
 
-Status at `47837db` plus this change. "Local" means the static checks passed and every fixture command was executed locally. No template has a hosted run yet.
+Status at `47837db` plus this change. "Local" means the static checks passed and every fixture command was executed locally. "Hosted" records one run on 2026-12-12 of the committed template, with only an added `pull_request` trigger, on GitHub-hosted runners (receipt on issue #8, harness PR #29, closed unmerged). PASS means every job reached the conclusion registered in advance; it is one observation on that day's runner images.
 
 | Template | Starts automatically when installed | Local | Hosted | What a copier must replace or configure |
 |---|---|---|---|---|
-| 01 serial baseline | No | PASS | NOT_RUN | Replace the fixture command with the real full suite. |
-| 02 parallel fan-out | No | PASS | NOT_RUN | Real independent checks; add a gate if a single required check is needed. |
-| 03 required fan-in | No | PASS; gate admits 1 of 25 result combinations (all success) | NOT_RUN | Make `gate` the required status check in branch policy. |
-| 04 bounded matrix | No | PASS (3 matrix values) | NOT_RUN | Matrix values and `max-parallel` for real suites. |
-| 05 scoped routing | `pull_request` | PASS; gate admits 2 of 500 combinations; classifier walk-through below | NOT_RUN | Trusted classifier from the base branch, complete diff and real suites. |
-| 06 merge queue | `pull_request`, `merge_group` | PASS | NOT_RUN | Configure merge queue and required checks. |
-| 07 latest advisory | `pull_request` | PASS | NOT_RUN | Only for supersedable, effect-free checks. |
-| 08 serialized effect | No | PASS | NOT_RUN | Real receiver idempotency; concurrency is not FIFO. |
-| 09 reusable qualify | Only when called | PASS (input validated from 10) | NOT_RUN | Install with 10 under the same file name. |
-| 10 reusable caller | No | PASS; gate admits 1 of 5 | NOT_RUN | Keep the reusable path in step with 09's file name. |
-| 11 classified retry | No | PASS | NOT_RUN | Explicit, bounded transient classification. |
-| 12 evidence reuse | No | PASS | NOT_RUN | Authenticated receipts and complete identity inputs. |
-| 13 build once, promote | No | PASS; artifact walk-through below | NOT_RUN | Pin the digest outside the artifact (see below) and add a real promotion target. |
-| 14 cross-platform | No | PASS on Linux only | NOT_RUN | Pin interpreter version; check each runner's actual toolchain. |
-| 15 simulated rollback | No | PASS | NOT_RUN | Real state restoration and readback; staging and readback are independent fixture runs. |
-| 16 agent budget admission | No | PASS | NOT_RUN | Atomic reservation and recheck at execution. |
-| 17 authorization recheck | No | PASS | NOT_RUN | Receiver-side authority check bound to the effect. |
-| 18 shadow migration | No | PASS (arm outputs passed to compare) | NOT_RUN | Authenticated observations from both arms. |
-| 19 scheduled drift | `schedule` (default branch only) | PASS | NOT_RUN | Real evidence sources; audits never authorize effects. |
-| 20 delivery vs deployment | No | PASS | NOT_RUN | Create `reference-staging` with required reviewers before use; an unconfigured environment has no protection. |
-| 21 dependency closure | No | PASS | NOT_RUN | Real, complete dependency graph. |
-| 22 economics batching | No | PASS | NOT_RUN | Measured costs. |
-| 23 effect idempotency | No | PASS | NOT_RUN | Durable atomic storage. |
-| 24 method evaluation | No | PASS | NOT_RUN | Real evaluation data. |
-| 25 interval accounting | No | PASS | NOT_RUN | Real job interval records. |
-| 26 input consumption binding | No | PASS | NOT_RUN | Real input capture and binding. |
+| 01 serial baseline | No | PASS | PASS | Replace the fixture command with the real full suite. |
+| 02 parallel fan-out | No | PASS | PASS | Real independent checks; add a gate if a single required check is needed. |
+| 03 required fan-in | No | PASS; gate admits 1 of 25 result combinations (all success) | PASS; a planted failing dependency failed `gate` | Make `gate` the required status check in branch policy. |
+| 04 bounded matrix | No | PASS (3 matrix values) | PASS | Matrix values and `max-parallel` for real suites. |
+| 05 scoped routing | `pull_request` | PASS; gate admits 2 of 500 combinations; classifier walk-through below | PASS (route `full`, `docs` skipped, gate success) | Trusted classifier from the base branch, complete diff and real suites. |
+| 06 merge queue | `pull_request`, `merge_group` | PASS | PASS on `pull_request`; `merge_group` NOT_RUN | Configure merge queue and required checks. |
+| 07 latest advisory | `pull_request` | PASS | PASS; concurrency replacement NOT_RUN | Only for supersedable, effect-free checks. |
+| 08 serialized effect | No | PASS | PASS | Real receiver idempotency; concurrency is not FIFO. |
+| 09 reusable qualify | Only when called | PASS (input validated from 10) | PASS (called from 10) | Install with 10 under the same file name. |
+| 10 reusable caller | No | PASS; gate admits 1 of 5 | PASS; a misspelled pattern failed the call and `gate` | Keep the reusable path in step with 09's file name. |
+| 11 classified retry | No | PASS | PASS | Explicit, bounded transient classification. |
+| 12 evidence reuse | No | PASS | PASS | Authenticated receipts and complete identity inputs. |
+| 13 build once, promote | No | PASS; artifact walk-through below | PASS; changed artifact before the checksum stopped `qualify` and skipped `promote` | Pin the digest outside the artifact (see below) and add a real promotion target. |
+| 14 cross-platform | No | PASS on Linux only | PASS on ubuntu, macOS and Windows runners | Pin interpreter version; check each runner's actual toolchain. |
+| 15 simulated rollback | No | PASS | PASS | Real state restoration and readback; staging and readback are independent fixture runs. |
+| 16 agent budget admission | No | PASS | PASS | Atomic reservation and recheck at execution. |
+| 17 authorization recheck | No | PASS | PASS | Receiver-side authority check bound to the effect. |
+| 18 shadow migration | No | PASS (arm outputs passed to compare) | PASS | Authenticated observations from both arms. |
+| 19 scheduled drift | `schedule` (default branch only) | PASS | PASS on `pull_request`; `schedule` NOT_RUN | Real evidence sources; audits never authorize effects. |
+| 20 delivery vs deployment | No | PASS | NOT_RUN (would create a repository environment; owner decision) | Create `reference-staging` with required reviewers before use; an unconfigured environment has no protection. |
+| 21 dependency closure | No | PASS | PASS | Real, complete dependency graph. |
+| 22 economics batching | No | PASS | PASS | Measured costs. |
+| 23 effect idempotency | No | PASS | PASS | Durable atomic storage. |
+| 24 method evaluation | No | PASS | PASS | Real evaluation data. |
+| 25 interval accounting | No | PASS | PASS | Real job interval records. |
+| 26 input consumption binding | No | PASS | PASS | Real input capture and binding. |
 
 All 26 use `contents: read`, no secrets and no deployment. None writes outside its own run. Every template calls a demonstration fixture; a copier must replace those commands with real checks before the workflow means anything.
 
