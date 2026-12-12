@@ -1,0 +1,17 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: Constructed detector overlap and common-mode false success
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  demonstrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python proofs/detector_overlap.py
+      - run: python -m unittest discover -s proofs -p test_detector_overlap.py
+      - run: python -O -m unittest discover -s proofs -p test_detector_overlap.py
