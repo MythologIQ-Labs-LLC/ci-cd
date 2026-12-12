@@ -1,0 +1,560 @@
+{
+ "defect": null,
+ "deviations": [],
+ "experiment": "R10 deployment, operational acceptance and verified recovery (local SQLite fixture)",
+ "rows": [
+  {
+   "actions": [
+    "migrate expand",
+    "deliver v2",
+    "route v2 10%",
+    "route v2 50%",
+    "route v2 100%"
+   ],
+   "built": true,
+   "case": "D1",
+   "delivered": true,
+   "deployed": true,
+   "disposition": "deployed and observed",
+   "halted_at": null,
+   "jobs": {
+    "deploy": 0
+   },
+   "observed": true,
+   "readback": {
+    "candidate": "v2",
+    "corrupt": 0,
+    "prior": "v1",
+    "rows": 320,
+    "schema": 2,
+    "sum": 15360,
+    "weight": 100
+   },
+   "stages": [
+    {
+     "candidate": "v2",
+     "candidate_errors": 0,
+     "candidate_requests": 10,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 0,
+     "healthy": true,
+     "intact": true,
+     "observed": 100,
+     "passed": true,
+     "weight": 10
+    },
+    {
+     "candidate": "v2",
+     "candidate_errors": 0,
+     "candidate_requests": 50,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 0,
+     "healthy": true,
+     "intact": true,
+     "observed": 100,
+     "passed": true,
+     "weight": 50
+    },
+    {
+     "candidate": "v2",
+     "candidate_errors": 0,
+     "candidate_requests": 100,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 0,
+     "healthy": true,
+     "intact": true,
+     "observed": 100,
+     "passed": true,
+     "weight": 100
+    }
+   ]
+  },
+  {
+   "actions": [
+    "migrate expand",
+    "deliver v2-faulty",
+    "route v2-faulty 10%",
+    "rollback requested"
+   ],
+   "built": true,
+   "case": "D2",
+   "delivered": true,
+   "deployed": false,
+   "disposition": "recovered",
+   "halted_at": 10,
+   "jobs": {
+    "deploy": 1,
+    "rollback": 0
+   },
+   "observed": false,
+   "readback": {
+    "candidate": "v2-faulty",
+    "corrupt": 0,
+    "prior": "v1",
+    "rows": 215,
+    "schema": 2,
+    "sum": 10105,
+    "weight": 0
+   },
+   "recovered": true,
+   "stages": [
+    {
+     "candidate": "v2-faulty",
+     "candidate_errors": 5,
+     "candidate_requests": 10,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 5,
+     "healthy": false,
+     "intact": true,
+     "observed": 100,
+     "passed": false,
+     "weight": 10
+    },
+    {
+     "candidate": null,
+     "candidate_errors": 0,
+     "candidate_requests": 0,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 0,
+     "healthy": true,
+     "intact": true,
+     "observed": 100,
+     "passed": true,
+     "weight": 0
+    }
+   ]
+  },
+  {
+   "actions": [
+    "migrate contract",
+    "deliver v2-contract",
+    "route v2-contract 10%",
+    "rollback requested"
+   ],
+   "built": true,
+   "case": "D3",
+   "delivered": true,
+   "deployed": false,
+   "disposition": "not recovered",
+   "halted_at": 10,
+   "jobs": {
+    "deploy": 1,
+    "rollback": 0
+   },
+   "observed": false,
+   "readback": {
+    "candidate": "v2-contract",
+    "corrupt": 0,
+    "prior": "v1",
+    "rows": 30,
+    "schema": 3,
+    "sum": 670,
+    "weight": 0
+   },
+   "recovered": false,
+   "stages": [
+    {
+     "candidate": "v2-contract",
+     "candidate_errors": 0,
+     "candidate_requests": 10,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 90,
+     "healthy": false,
+     "intact": true,
+     "observed": 100,
+     "passed": false,
+     "weight": 10
+    },
+    {
+     "candidate": null,
+     "candidate_errors": 0,
+     "candidate_requests": 0,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 100,
+     "healthy": false,
+     "intact": true,
+     "observed": 100,
+     "passed": false,
+     "weight": 0
+    }
+   ]
+  },
+  {
+   "actions": [
+    "migrate expand",
+    "route v2-faulty 10%",
+    "rollback requested (prior artifact missing)"
+   ],
+   "built": true,
+   "case": "D4",
+   "delivered": true,
+   "deployed": false,
+   "disposition": "rollback failed, not recovered",
+   "halted_at": 10,
+   "jobs": {
+    "deploy": 1,
+    "rollback": 0
+   },
+   "observed": false,
+   "readback": {
+    "candidate": "v2-faulty",
+    "corrupt": 0,
+    "prior": "v1",
+    "rows": 210,
+    "schema": 2,
+    "sum": 9900,
+    "weight": 10
+   },
+   "recovered": false,
+   "stages": [
+    {
+     "candidate": "v2-faulty",
+     "candidate_errors": 5,
+     "candidate_requests": 10,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 5,
+     "healthy": false,
+     "intact": true,
+     "observed": 100,
+     "passed": false,
+     "weight": 10
+    },
+    {
+     "candidate": "v2-faulty",
+     "candidate_errors": 5,
+     "candidate_requests": 10,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 5,
+     "healthy": false,
+     "intact": true,
+     "observed": 100,
+     "passed": false,
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "actions": [
+    "migrate expand",
+    "deliver v2-faulty",
+    "route v2-faulty 10%",
+    "rollback requested",
+    "deliver v2.1",
+    "route v2.1 10%",
+    "route v2.1 50%",
+    "route v2.1 100%"
+   ],
+   "built": true,
+   "case": "D5",
+   "delivered": true,
+   "deployed": true,
+   "disposition": "recovered, then deployed and observed",
+   "halted_at": 10,
+   "jobs": {
+    "deploy": 0,
+    "rollback": 0
+   },
+   "observed": true,
+   "readback": {
+    "candidate": "v2.1",
+    "corrupt": 0,
+    "prior": "v1",
+    "rows": 515,
+    "schema": 2,
+    "sum": 25255,
+    "weight": 100
+   },
+   "recovered": true,
+   "stages": [
+    {
+     "candidate": "v2-faulty",
+     "candidate_errors": 5,
+     "candidate_requests": 10,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 5,
+     "healthy": false,
+     "intact": true,
+     "observed": 100,
+     "passed": false,
+     "weight": 10
+    },
+    {
+     "candidate": null,
+     "candidate_errors": 0,
+     "candidate_requests": 0,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 0,
+     "healthy": true,
+     "intact": true,
+     "observed": 100,
+     "passed": true,
+     "weight": 0
+    },
+    {
+     "candidate": "v2.1",
+     "candidate_errors": 0,
+     "candidate_requests": 10,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 0,
+     "healthy": true,
+     "intact": true,
+     "observed": 100,
+     "passed": true,
+     "weight": 10
+    },
+    {
+     "candidate": "v2.1",
+     "candidate_errors": 0,
+     "candidate_requests": 50,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 0,
+     "healthy": true,
+     "intact": true,
+     "observed": 100,
+     "passed": true,
+     "weight": 50
+    },
+    {
+     "candidate": "v2.1",
+     "candidate_errors": 0,
+     "candidate_requests": 100,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 0,
+     "healthy": true,
+     "intact": true,
+     "observed": 100,
+     "passed": true,
+     "weight": 100
+    }
+   ]
+  },
+  {
+   "actions": [
+    "migrate expand",
+    "deliver v2",
+    "route v2 100%"
+   ],
+   "built": true,
+   "case": "D6",
+   "delivered": true,
+   "deployed": false,
+   "disposition": "delivered, not deployed",
+   "halted_at": null,
+   "jobs": {
+    "deploy": 0
+   },
+   "observed": false,
+   "readback": {
+    "candidate": null,
+    "corrupt": 0,
+    "prior": "v1",
+    "rows": 20,
+    "schema": 2,
+    "sum": 210,
+    "weight": 0
+   },
+   "stages": []
+  },
+  {
+   "actions": [
+    "migrate expand",
+    "deliver v2",
+    "route v2 10%",
+    "route v2 50%",
+    "route v2 100%"
+   ],
+   "built": true,
+   "case": "D7",
+   "delivered": true,
+   "deployed": true,
+   "disposition": "deployed, not verified",
+   "halted_at": 100,
+   "jobs": {
+    "deploy": 1
+   },
+   "observed": false,
+   "readback": {
+    "candidate": "v2",
+    "corrupt": 0,
+    "prior": "v1",
+    "rows": 320,
+    "schema": 2,
+    "sum": 15360,
+    "weight": 100
+   },
+   "stages": [
+    {
+     "candidate": "v2",
+     "candidate_errors": 0,
+     "candidate_requests": 10,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 0,
+     "healthy": true,
+     "intact": true,
+     "observed": 100,
+     "passed": true,
+     "weight": 10
+    },
+    {
+     "candidate": "v2",
+     "candidate_errors": 0,
+     "candidate_requests": 50,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 0,
+     "healthy": true,
+     "intact": true,
+     "observed": 100,
+     "passed": true,
+     "weight": 50
+    },
+    {
+     "candidate": "v2",
+     "candidate_errors": 0,
+     "candidate_requests": 99,
+     "complete": false,
+     "corrupt": 0,
+     "errors": 0,
+     "healthy": true,
+     "intact": true,
+     "observed": 99,
+     "passed": false,
+     "weight": 100
+    }
+   ]
+  },
+  {
+   "actions": [
+    "migrate expand",
+    "deliver v2-corrupting",
+    "route v2-corrupting 10%",
+    "rollback requested"
+   ],
+   "built": true,
+   "case": "D8a",
+   "delivered": true,
+   "deployed": false,
+   "disposition": "not recovered",
+   "halted_at": 10,
+   "jobs": {
+    "deploy": 1,
+    "rollback": 0
+   },
+   "observed": false,
+   "readback": {
+    "candidate": "v2-corrupting",
+    "corrupt": 10,
+    "prior": "v1",
+    "rows": 220,
+    "schema": 2,
+    "sum": 10320,
+    "weight": 0
+   },
+   "recovered": false,
+   "stages": [
+    {
+     "candidate": "v2-corrupting",
+     "candidate_errors": 0,
+     "candidate_requests": 10,
+     "complete": true,
+     "corrupt": 10,
+     "errors": 0,
+     "healthy": true,
+     "intact": false,
+     "observed": 100,
+     "passed": false,
+     "weight": 10
+    },
+    {
+     "candidate": null,
+     "candidate_errors": 0,
+     "candidate_requests": 0,
+     "complete": true,
+     "corrupt": 10,
+     "errors": 0,
+     "healthy": true,
+     "intact": false,
+     "observed": 100,
+     "passed": false,
+     "weight": 0
+    }
+   ]
+  },
+  {
+   "actions": [
+    "migrate expand",
+    "deliver v2-corrupting",
+    "snapshot",
+    "route v2-corrupting 10%",
+    "rollback requested",
+    "restore snapshot"
+   ],
+   "built": true,
+   "case": "D8b",
+   "delivered": true,
+   "deployed": false,
+   "disposition": "recovered",
+   "halted_at": 10,
+   "jobs": {
+    "deploy": 1,
+    "rollback": 0
+   },
+   "lost_legitimate_writes": 90,
+   "observed": false,
+   "readback": {
+    "candidate": null,
+    "corrupt": 0,
+    "prior": "v1",
+    "rows": 120,
+    "schema": 2,
+    "sum": 5260,
+    "weight": 0
+   },
+   "recovered": true,
+   "stages": [
+    {
+     "candidate": "v2-corrupting",
+     "candidate_errors": 0,
+     "candidate_requests": 10,
+     "complete": true,
+     "corrupt": 10,
+     "errors": 0,
+     "healthy": true,
+     "intact": false,
+     "observed": 100,
+     "passed": false,
+     "weight": 10
+    },
+    {
+     "candidate": null,
+     "candidate_errors": 0,
+     "candidate_requests": 0,
+     "complete": true,
+     "corrupt": 0,
+     "errors": 0,
+     "healthy": true,
+     "intact": true,
+     "observed": 100,
+     "passed": true,
+     "weight": 0
+    }
+   ]
+  }
+ ],
+ "scope": "constructed versions, faults and arrivals; real local SQLite state and transactions; no network, service, secret or platform; recovery counted in actions, not measured time"
+}
