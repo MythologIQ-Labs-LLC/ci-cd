@@ -112,10 +112,11 @@ class InterpreterSelection(unittest.TestCase):
 
     def test_shim_that_reads_its_selection_variable_still_runs(self):
         import tempfile
-        target = next((i for i in pe.INTERPRETERS if pe.shutil.which(i)), None)
+        # Wrap an interpreter that starts Python here; a launcher on PATH that cannot is skipped.
+        usable = [(i, pe.resolve_interpreter(i)) for i in pe.INTERPRETERS if pe.shutil.which(i)]
+        target, real = next(((i, r) for i, r in usable if r), (None, None))
         if target is None:
-            self.skipTest("NOT_RUN: no target interpreter present")
-        real = pe.shutil.which(target)
+            self.skipTest("NOT_RUN: no target interpreter that starts Python here")
         with tempfile.TemporaryDirectory() as shims, tempfile.TemporaryDirectory() as work:
             shim = os.path.join(shims, target)
             with open(shim, "w") as f:
