@@ -7,7 +7,7 @@ Chapter 5 established that reducing delivery-system complexity is useful only wh
 
 ## 1. Same source, different qualification result
 
-The historical Case E Windows campaign provides a useful starting point. In Case E record, the harness recorded thirteen passing tests, followed by zero selected tests for a required stage. It refused qualification. In Case E record, the corrected harness succeeded against the same product source revision, 28ef4147.
+The historical Case E Windows campaign provides a useful starting point. In Case E record, the harness recorded thirteen passing tests, followed by zero selected tests for a required stage. It refused qualification. In Case E record, the corrected harness succeeded against the same product source revision.
 
 Both runs were on Windows runners. Their difference did not require a change to the product source. The qualification harness was part of the relevant execution context.
 
