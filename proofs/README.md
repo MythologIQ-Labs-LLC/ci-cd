@@ -12,7 +12,7 @@ The shadow-comparison example uses `python proofs/shadow_compare.py incumbent` a
 
 ## Complete local verification (R03)
 
-Run `python proofs/verify_local.py` from the repository root to execute every proof, regression suite and laboratory in normal and optimized mode, compare outputs with the retained JSON, and check the 26 workflow templates. It prints a JSON receipt with exact source identities. `python proofs/check_workflows.py` runs the template checks alone and needs PyYAML; without it the check reports NOT_RUN. See the [reproduction procedure](../docs/reproduction.md) for what each check detects and the template qualification register.
+Run `python proofs/verify_local.py` from the repository root to execute every proof, regression suite and laboratory in normal and optimized mode, compare outputs with the retained JSON, and check the workflow templates. It prints a JSON receipt with exact source identities. `python proofs/check_workflows.py` runs the template checks alone and needs PyYAML; without it the check reports NOT_RUN. See the [reproduction procedure](../docs/reproduction.md) for what each check detects and the template qualification register.
 
 ## Interval accounting (Chapters 2 and 8)
 
@@ -21,3 +21,7 @@ Run `python proofs/intervals.py` and `python -m unittest discover -s proofs -p t
 ## Input consumption binding (Chapters 3 and 6)
 
 Run `python proofs/input_binding.py` and `python -m unittest discover -s proofs -p test_input_binding.py`. Fifteen controlled trials distinguish pinned-input misbinding from live-state staleness. See the [research supplement](../manuscript/book/reference/03-input-consumption-binding.md) and [recorded output](results/input-binding.json).
+
+## Multi-file snapshot coherence (Chapter 3, R06)
+
+Run `python proofs/snapshot_coherence.py --exploratory` and `python -m unittest discover -s proofs -p test_snapshot_coherence.py`. Two related files and a manifest are written by a deterministic, non-atomic writer while four capture mechanisms read them: sequential capture, pre/post validation, manifest-bound generation capture and a conservative hold. Nine schedules were [pre-registered](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/11) before implementation; the test compares the run with that table and never edits it. Mixed-generation acceptance, misattributed subject, staleness at admission and holds of valid input are counted separately. An independent literal oracle flags every mixed acceptance. One exploratory schedule, added after the registered run and reported separately, shows a same-label tamper that reaches the output under sequential capture and pre/post validation. There is no real concurrency, filesystem or cache model, and sequential hashing is not an atomic snapshot. The single-file experiment above is unchanged. See the [recorded output](results/snapshot-coherence.json).
