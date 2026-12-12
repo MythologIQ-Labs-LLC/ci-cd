@@ -1,6 +1,8 @@
 # Constructed proofs and demonstrations
 
-Run `python proofs/patterns.py all` from the repository root with Python 3.10+; no package installation or credentials are needed. Each named scenario checks a positive and a negative condition or compares explicit constructed values. These executable assertions establish the stated fixture behavior, not formal correctness, empirical generalization, actual GitHub scheduling behavior or reproduction of the manuscript's reported campaigns. They use new synthetic data and do not read any private research corpus.
+Run `python proofs/patterns.py all` from the repository root with Python 3.10+; no package installation or credentials are needed. Each named scenario checks a positive and a negative condition or compares explicit constructed values. These explicit runtime checks establish the stated fixture behavior, not formal correctness, empirical generalization, actual GitHub scheduling behavior or reproduction of the manuscript's reported campaigns. They use new synthetic data and do not read any private research corpus.
+
+Run `python -m unittest discover -s proofs -p test_patterns.py` for the offline regression suite. It checks normal/optimized output parity and injects a defective implementation into each named demonstration, requiring failure in both modes. This does not qualify hosted workflows.
 
 To develop a new proof, state the claim, input identity, oracle and adverse cases before implementation. Record actual output, execution environment, exact revision, and limitations. For a provider-specific proposition, capture a separately authorized hosted run and distinguish the fixture result from real platform behavior. No hosted run is required to read or run these local examples.
 

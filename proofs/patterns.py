@@ -71,86 +71,92 @@ def batch_cost(n, group, setup, per_item):
     return ((n + group - 1) // group) * setup + n * per_item
 
 
+def require(condition):
+    """Keep fixture checks active even under Python optimized execution."""
+    if not condition:
+        raise AssertionError("constructed fixture condition failed")
+
+
 def run(name):
     if name == "assurance":
-        assert gate(["success", "success"])
+        require(gate(["success", "success"]))
         for outcome in ("failure", "cancelled", "skipped", "missing"):
-            assert not gate(["success", outcome])
-        assert not gate([])
+            require(not gate(["success", outcome]))
+        require(not gate([]))
         return {"admit_complete": True, "deny_incomplete": True}
     if name == "routing":
-        assert route(["docs/a.md"]) == "docs"
+        require(route(["docs/a.md"]) == "docs")
         for paths in ([], ["src/app.py"], [".github/workflows/ci.yml"], ["unknown"], ["docs/a.md", "src/app.py"]):
-            assert route(paths) == "full"
+            require(route(paths) == "full")
         return {"docs_only": "docs", "unknown_or_source": "full"}
     if name == "invalidation":
         graph = {"source": ["build"], "build": ["test", "package"], "package": ["release"]}
-        assert closure(["source"], graph, True) == set(["source", "build", "test", "package", "release"])
-        assert closure(["source"], graph, False) is None
-        assert closure(["a"], {"a": ["b"], "b": ["a"]}, True) == {"a", "b"}
+        require(closure(["source"], graph, True) == set(["source", "build", "test", "package", "release"]))
+        require(closure(["source"], graph, False) is None)
+        require(closure(["a"], {"a": ["b"], "b": ["a"]}, True) == {"a", "b"})
         return {"known_closure": 5, "incomplete_graph": "hold"}
     if name == "batching":
         individual = batch_cost(8, 1, 10, 2)
         batched = batch_cost(8, 4, 10, 2)
-        assert (individual, batched) == (96, 36)
-        assert batch_cost(9, 4, 10, 2) == 48
+        require((individual, batched) == (96, 36))
+        require(batch_cost(9, 4, 10, 2) == 48)
         # This arithmetic excludes isolation, delay, and merge conflicts.
         return {"individual_work": individual, "batched_work": batched, "excluded_costs": ["delay", "isolation", "conflicts"]}
     if name == "retry":
-        assert retry(["transient", "success"], 3) == ("success", 2)
-        assert retry(["assertion", "success"], 3) == ("assertion", 1)
-        assert retry(["transient"] * 5, 3) == ("exhausted", 3)
+        require(retry(["transient", "success"], 3) == ("success", 2))
+        require(retry(["assertion", "success"], 3) == ("assertion", 1))
+        require(retry(["transient"] * 5, 3) == ("exhausted", 3))
         return {"transient_recovery": True, "assertion_retried": False, "limit": 3}
     if name == "reuse":
         identity = {"source": "A", "dependencies": "D", "environment": "E", "oracle": "O", "policy": "P"}
         receipt = {"identity": digest(identity), "result": "success"}
-        assert reusable(receipt, identity)
+        require(reusable(receipt, identity))
         for key in identity:
-            assert not reusable(receipt, {**identity, key: "changed"})
-        assert not reusable({}, identity)
-        assert not reusable({**receipt, "result": "failure"}, identity)
+            require(not reusable(receipt, {**identity, key: "changed"}))
+        require(not reusable({}, identity))
+        require(not reusable({**receipt, "result": "failure"}, identity))
         return {"identical": "reuse", "changed_or_missing": "requalify"}
     if name == "artifact":
         original = {"name": "fixture", "version": 1}
         expected = digest(original)
-        assert digest({"version": 1, "name": "fixture"}) == expected
-        assert digest({**original, "version": 2}) != expected
+        require(digest({"version": 1, "name": "fixture"}) == expected)
+        require(digest({**original, "version": 2}) != expected)
         return {"same_content": True, "changed_content": "reject", "signer_authenticated": False}
     if name == "equivalence":
         # Canonical JSON is the selected contract, not universal host equivalence.
-        assert digest({"a": 1, "b": 2}) == digest({"b": 2, "a": 1})
-        assert digest({"a": 1, "b": 3}) != digest({"a": 1, "b": 2})
+        require(digest({"a": 1, "b": 2}) == digest({"b": 2, "a": 1}))
+        require(digest({"a": 1, "b": 3}) != digest({"a": 1, "b": 2}))
         return {"contract_equal": True, "different_output": "hold"}
     if name == "recovery":
         prior = {"version": 1, "schema": 1}
-        assert recovery(prior, prior.copy(), prior.copy())
-        assert not recovery(prior, {"version": 1, "schema": 2}, prior.copy())
-        assert not recovery(prior, prior.copy(), None)
+        require(recovery(prior, prior.copy(), prior.copy()))
+        require(not recovery(prior, {"version": 1, "schema": 2}, prior.copy()))
+        require(not recovery(prior, prior.copy(), None))
         return {"restored_with_readback": True, "partial_or_unobserved": "hold"}
     if name == "idempotency":
         store = {}
-        assert commit_effect(store, "change-1", {"version": 1}) == "applied"
-        assert commit_effect(store, "change-1", {"version": 1}) == "duplicate"
-        assert commit_effect(store, "change-1", {"version": 2}) == "conflict"
-        assert len(store) == 1
+        require(commit_effect(store, "change-1", {"version": 1}) == "applied")
+        require(commit_effect(store, "change-1", {"version": 1}) == "duplicate")
+        require(commit_effect(store, "change-1", {"version": 2}) == "conflict")
+        require(len(store) == 1)
         return {"same_request": "duplicate", "different_request": "conflict"}
     if name == "capacity":
-        assert admit(1, 2, 5, 10, 5)
-        assert not admit(2, 2, 5, 10, 1)
-        assert not admit(0, 2, 9, 10, 2)
-        assert not admit(0, 2, 0, 10, 0)
+        require(admit(1, 2, 5, 10, 5))
+        require(not admit(2, 2, 5, 10, 1))
+        require(not admit(0, 2, 9, 10, 2))
+        require(not admit(0, 2, 0, 10, 0))
         return {"eligible": "admit", "capacity_or_budget_exhausted": "defer"}
     if name == "authority":
-        assert authority(2, 2, True)
-        assert not authority(1, 2, True)
-        assert not authority(2, 2, False)
+        require(authority(2, 2, True))
+        require(not authority(1, 2, True))
+        require(not authority(2, 2, False))
         return {"current_grant": "admit", "stale_or_denied": "hold"}
     if name == "migration":
         candidates = ["success", "failure", "cancelled", "missing"]
         # A permissive successor cannot silently replace a stricter incumbent.
         cases = [(a, b) for a, b in product(candidates, repeat=2) if a != b]
-        assert len(cases) == 12
-        assert all(a != b for a, b in cases)
+        require(len(cases) == 12)
+        require(all(a != b for a, b in cases))
         return {"different_outcomes": len(cases), "policy": "investigate_before_transfer"}
     raise ValueError(name)
 

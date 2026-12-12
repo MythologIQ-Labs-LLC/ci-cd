@@ -1,6 +1,6 @@
 # CI/CD Engineering
 
-![CI/CD Engineering: practical workflow patterns for change, qualification, delivery, recovery and evidence](assets/banner.jpg)
+![CI/CD Engineering: practical workflow patterns for change, qualification, delivery, recovery and evidence](assets/ci-cd-engineering-readme-banner.jpg)
 
 [![Manuscript: working draft](assets/manuscript.svg)](manuscript/book/README.md) [![Workflows: inactive examples](assets/templates.svg)](workflows/README.md) [![Rights: reserved](assets/rights.svg)](docs/evidence-policy.md)
 
