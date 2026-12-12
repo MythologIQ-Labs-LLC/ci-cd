@@ -11,7 +11,7 @@ In November 2026, the Case M [case record] investigation reported a merge obstru
 
 This is direct evidence of a difference between the returned rule contexts and the historical successful job names. It is not a complete reconstruction of the effective merge-time configuration. The two rulesets have different bypass actors, and current configuration does not establish which conditions governed the earlier decision.
 
-The investigation also recovered the subsequent Case M record merge on November 22. That corrects the interpretation that the reported block permanently prevented delivery. The actual resolution path, applicable historical rule composition and any authorized exception remain unknown. Neither an unauthorized bypass nor a permanent obstruction was demonstrated.
+The investigation also recovered a subsequent Case M record merge. That corrects the interpretation that the reported block permanently prevented delivery. The actual resolution path, applicable historical rule composition and any authorized exception remain unknown. Neither an unauthorized bypass nor a permanent obstruction was demonstrated.
 
 The distinction matters because a technical correction and a governance correction may solve different problems. If the jobs establish the intended native acceptance properties but the required context names are wrong, repairing the mapping may be appropriate. If an apparently redundant context establishes a distinct required proposition, deleting it can weaken admission. Before choosing either action, determine what the rule requires, why it exists and who can legitimately change it.
 

@@ -234,7 +234,7 @@ The historical ledger records several distinct examples. They are deliberately s
 - Calculator [case record] specifies clean-root and graph/byte comparisons; the criteria are not passing receipts.
 - Case C [case record] reports a Codespace storage-startup failure despite passing runner CI. Exact paired resource and subject identities remain incomplete.
 - Case A [case record] contains a verified lockfile-only source revision and reported unchanged 2,218/2,218 proof projection, but also failed full-gate areas. The narrower evidence is not full acceptance.
-- Case I [case record] reports a release-backed Voice Pack availability gap despite stubbed tests and green CI families. The historical audit is not freshly verified customer availability.
+- Case I [case record] reports a release-backed add-on availability gap despite stubbed tests and green CI families. The historical audit is not freshly verified customer availability.
 
 The original records distinguish direct provider observations, exact source inspection, reports and proposed criteria. None of the examples licenses generalizing from one environment to every other environment. The useful question is which additional observation would discriminate the relevant failure from a valid outcome.
 

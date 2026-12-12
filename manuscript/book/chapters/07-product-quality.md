@@ -13,7 +13,7 @@ The associated issue [case record] report attributed the failure to a malformed 
 
 This is a useful example of a delivery system containing a downstream failure rather than pretending that source qualification guarantees successful deployment. It is also a reminder that a successful rollback step is not proof of complete state restoration.
 
-The same distinction appears in packaged software. Case I [case record] reports an unavailable release-backed Voice Pack despite passing stubbed tests and green CI families. A subsequent direct release inventory in the research corroborated the absence of the expected tag among 29 returned releases. It did not establish the absence of every possible distribution route or the present state of the product. The missing proposition was availability through the intended consumer journey, not merely the success of an isolated fetch fixture.
+The same distinction appears in packaged software. Case I [case record] reports an unavailable release-backed add-on component despite passing stubbed tests and green CI families. A subsequent direct release inventory in the research corroborated the absence of the expected tag among 29 returned releases. It did not establish the absence of every possible distribution route or the present state of the product. The missing proposition was availability through the intended consumer journey, not merely the success of an isolated fetch fixture.
 
 The question this chapter develops is not simply whether the pipeline completed. It is whether the relevant artifact, environment, user task and durable consequence satisfy the actual acceptance objective.
 
