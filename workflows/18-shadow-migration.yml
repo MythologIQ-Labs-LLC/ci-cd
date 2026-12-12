@@ -8,19 +8,29 @@ jobs:
   incumbent:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      report: ${{ steps.observe.outputs.report }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: python proofs/patterns.py assurance
+      - id: observe
+        run: |
+          report=$(python proofs/shadow_compare.py incumbent) || exit 1
+          printf 'report=%s\n' "$report" >> "$GITHUB_OUTPUT"
   candidate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      report: ${{ steps.observe.outputs.report }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: python proofs/patterns.py assurance
+      - id: observe
+        run: |
+          report=$(python proofs/shadow_compare.py candidate) || exit 1
+          printf 'report=%s\n' "$report" >> "$GITHUB_OUTPUT"
   compare:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -29,4 +39,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: python proofs/patterns.py migration
+      - env:
+          INCUMBENT: ${{ needs.incumbent.outputs.report }}
+          CANDIDATE: ${{ needs.candidate.outputs.report }}
+        run: python proofs/shadow_compare.py compare
