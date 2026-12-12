@@ -68,7 +68,7 @@ class WorkflowChecks(unittest.TestCase):
                                      cwd=ROOT, capture_output=True, text=True, timeout=600)
                 self.assertEqual(run.returncode, 0, run.stdout[-2000:])
                 report = json.loads(run.stdout)
-                self.assertEqual(report["templates"], 34)
+                self.assertEqual(report["templates"], 35)
                 self.assertFalse(report["active_workflow_directory"])
                 outputs.append(report)
         self.assertEqual(outputs[0], outputs[1])
