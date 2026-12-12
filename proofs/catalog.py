@@ -110,6 +110,20 @@ def expected_jobs(root, doc, prefix=""):
     return names, None
 
 
+def local_callees(root, doc, seen=()):
+    """Catalog templates this workflow calls as local reusable workflows, transitively."""
+    found = []
+    for job in (doc.get("jobs") or {}).values():
+        local = re.fullmatch(r"\./\.github/workflows/([\w.-]+\.ya?ml)", str(job.get("uses", "")))
+        if local and local.group(1) not in seen and local.group(1) not in found:
+            path = root / "workflows" / local.group(1)
+            if path.is_file():
+                found.append(local.group(1))
+                callee = cw.load_yaml().safe_load(path.read_bytes())
+                found += [c for c in local_callees(root, callee, (*seen, *found)) if c not in found]
+    return found
+
+
 def expected_conclusion(job, expect):
     """The registered conclusion for a reported job name; matrix legs take their job's expectation."""
     return expect.get(job, expect.get(job.split(" (", 1)[0], "success"))
@@ -125,6 +139,10 @@ def hosted_status(name, entry, data, doc, receipt, problems, root=ROOT):
     candidate = receipt.get("candidate", "")[:7]
     if record.get("blob") != blob(data):
         return "STALE", f"template changed since the hosted run at {candidate}"
+    for callee in local_callees(root, doc):
+        ran = (receipt.get("templates", {}).get(callee) or {}).get("blob")
+        if ran != blob((root / "workflows" / callee).read_bytes()):
+            return "STALE", f"called template {callee} changed since the hosted run at {candidate}"
     required, problem = expected_jobs(root, doc)
     if problem:
         problems.append(f"{name}: hosted receipt cannot be checked: {problem}")
