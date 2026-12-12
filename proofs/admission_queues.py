@@ -164,6 +164,11 @@ def simulate(policy, workload_name, workers, defect=None):
     return report(policy, workload_name, workers, reqs, busy, peak_backlog, peak_active, intervals, limit, defect)
 
 
+def mean_latency(done):
+    """Mean arrival-to-completion time, or None when nothing completed (not zero)."""
+    return round(sum(r.end - r.arrival for r in done) / len(done), 3) if done else None
+
+
 def report(policy, workload_name, workers, reqs, busy, peak_backlog, peak_active, intervals, limit, defect):
     count = lambda s: sum(r.state == s for r in reqs)
     delivered = [r for r in reqs if r.state in ("useful", "late", "wasted")]
@@ -176,8 +181,7 @@ def report(policy, workload_name, workers, reqs, busy, peak_backlog, peak_active
         busy=busy, peak_backlog=peak_backlog, peak_active=peak_active,
         last_completion=max((r.end for r in delivered), default=0),
         mean_wait=round(sum(r.start - r.arrival for r in delivered) / len(delivered), 3) if delivered else None,
-        tenant_mean_latency={t: round(sum(r.end - r.arrival for r in delivered if r.tenant == t)
-                                      / max(1, sum(1 for r in delivered if r.tenant == t)), 3) for t in tenants},
+        tenant_mean_latency={t: mean_latency([r for r in delivered if r.tenant == t]) for t in tenants},
         completions={r.id: r.end for r in delivered},
         rejected_ids=[r.id for r in reqs if r.state == "rejected"],
     )

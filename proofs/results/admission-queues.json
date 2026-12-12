@@ -1262,7 +1262,7 @@
    ],
    "tenant_mean_latency": {
     "A": 15.0,
-    "B": 0.0
+    "B": null
    },
    "useful": 2,
    "wasted": 0,
@@ -1399,7 +1399,7 @@
    ],
    "tenant_mean_latency": {
     "A": 15.0,
-    "B": 0.0
+    "B": null
    },
    "useful": 4,
    "wasted": 0,

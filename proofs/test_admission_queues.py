@@ -70,6 +70,14 @@ class Oracle(unittest.TestCase):
         self.assertEqual(aq.simulate("fair", "Q5-tenants", 1)["tenant_mean_latency"]["B"], FAIR_B_LATENCY)
         self.assertEqual(aq.simulate("unbounded", "Q5-tenants", 1)["tenant_mean_latency"]["B"], FIFO_B_LATENCY)
 
+    def test_tenant_with_no_completions_has_no_mean_latency(self):
+        # Bounded admission rejects both of tenant B's requests; exclusion is not zero latency.
+        for workers in (1, 2):
+            got = aq.simulate("bounded", "Q5-tenants", workers)
+            self.assertFalse(any(r == "B0" or r == "B1" for r in got["completions"]))
+            self.assertIsNone(got["tenant_mean_latency"]["B"])
+            self.assertEqual(got["tenant_mean_latency"]["A"], 15.0)
+
 
 class Roster(unittest.TestCase):
     @classmethod
