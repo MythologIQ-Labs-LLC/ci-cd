@@ -1,13 +1,14 @@
 # Introduction: Delivering faster is not the same as delivering better
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-
 ## A green pipeline that delivered nothing
 
 Consider an automated process that generates artifacts and writes them into a destination repository. The workflow completes successfully, but the intended output does not land. The remote has refused the write. The script does not represent that refusal truthfully, and a retry loop repeats an operation whose terminal conditions have not changed.
 
-This constructed scenario illustrates the failure class. A correct design must represent terminal refusal truthfully and preserve legitimate success and no-change outcomes. Neither the scenario nor an illustrative replay would establish hosted admission, realized savings or the causal value of a particular control.
+This is not merely a hypothetical concern. The Case A CI efficiency investigation, case record, records a historical campaign involving refused generated-output writes. In case record, the corrective implementation distinguished terminal rejection from legitimate concurrency conflicts and propagated failure rather than treating every unsuccessful push as a benign event.
+
+The exact-source replay in Chapter 10, E10.8 subsequently examined both historical implementations against disposable local Git repositories. Under the tested refusal conditions, the original scripts returned success without landing the output. The corrected scripts returned a nonzero failure and stopped unnecessary attempts. Legitimate no-change, permitted-write and earlier-base-movement cases retained their expected behavior.
+
+The replay used real local Git remotes and rejecting hooks, but stubbed the generator, clock, external authority and workflow dispatch. It establishes a particular failure mechanism and its local correction, not native GitHub admission behavior, realized savings or the causal value of a particular advisory skill.
 
 The correction is useful precisely because it does not make a refused operation green. It makes the reported result more faithful to what happened.
 
@@ -17,16 +18,16 @@ That example introduces the central question of this book: how can an engineerin
 
 Continuous integration (CI) concerns integrating changes and collecting evidence about their behavior. Continuous delivery (CD) aims to maintain changes in a state suitable for release under the applicable qualification and decision conditions. Continuous deployment generally refers to automatically deploying qualifying changes under authorized conditions. Teams use these terms in different ways, so this book specifies the outcome and transition under discussion rather than infer meaning from the initials alone.
 
-We distinguish four measurement boundaries, following the definitions and conditional flow model in [Chapter 02](../chapters/02-qualification-cadence.md), [Chapter 04](../chapters/04-agentic-development-saturation.md) and [Chapter 07](../chapters/07-product-quality.md).
+We distinguish four measurement boundaries, following the definitions and conditional flow model in Chapter 02, Chapter 04 and Chapter 07.
 
 | Boundary | What is counted or established | What it does not establish |
 |---|---|---|
-| Accelerated development | Accepted scope becomes an implemented candidate with applicable implementation evidence. | That the candidate is qualified, admitted or deployed. |
-| Accelerated delivery | Eligible candidate scope is qualified and legitimately admitted as a deliverable. | That the deliverable reached a target or produced value. |
+| Accelerated development (ADM) | Accepted scope becomes an implemented candidate with applicable implementation evidence. | That the candidate is qualified, admitted or deployed. |
+| Accelerated delivery (ADLM) | Eligible candidate scope is qualified and legitimately admitted as a deliverable. | That the deliverable reached a target or produced value. |
 | Accelerated deployment | Verified deployment: authorized, qualified artifacts reach the intended target with applicable operational verification. | That a rollout attempt alone succeeded or that intended users received sustained benefit. |
 | Realized value | Observed user or organizational outcomes support the acceptance objective, with an appropriate comparison where required. | That one particular intervention caused the result or that it applies everywhere. |
 
-These are defined development and delivery boundaries, not standardized acceleration metrics. Naming them does not demonstrate acceleration. To claim acceleration, compare equivalent scope and relevant conditions with a defined earlier or alternative route.
+The labels ADM and ADLM are the manuscript's shorthand for these development and delivery boundaries. They are not industry-standard metrics, and using the labels alone does not demonstrate acceleration. To claim acceleration, compare equivalent scope and relevant conditions with a defined earlier or alternative route.
 
 In practice, the path may include merging, release, installation, deployment, exposure and verification. These are distinct events, not a compulsory linear sequence. A library can be released without being centrally deployed; a feature can be exposed by configuration after its code is already present. A research experiment may generate useful knowledge without being intended for release at all. The appropriate endpoint depends on the objective.
 
@@ -66,7 +67,7 @@ The implication is not that teams should slow development to match an arbitrary 
 
 A pipeline is not merely a sequence of jobs. It is a means of obtaining evidence and applying it to decisions about software. A useful verification activity should answer a question that matters to a defined transition.
 
-To make that relationship explicit, we distinguish the property that must hold (an obligation), the mechanism that challenges it (a detector), the expected or permitted result (an oracle), the actual subject and environment, the observation, and the authority that consumes the evidence. The distinctions are developed in [Chapter 01](../chapters/01-assurance-opening.md), [Chapter 03](../chapters/03-change-propagation.md), [Chapter 06](../chapters/06-execution-environment-equivalence.md) and [Chapter 09](../chapters/09-procedural-efficacy.md).
+To make that relationship explicit, we distinguish the property that must hold (an obligation), the mechanism that challenges it (a detector), the expected or permitted result (an oracle), the actual subject and environment, the observation, and the authority that consumes the evidence. The distinctions are developed in Chapter 01, Chapter 03, Chapter 06 and Chapter 09.
 
 A test may exist without being invoked. A test that executes may not detect the intended defect. A useful detector may be run against the wrong inputs. A successful exit can misrepresent the semantic result. An accurate result may be inapplicable to the authority or target that must make the next decision.
 
@@ -84,9 +85,11 @@ Two ten-minute jobs that execute concurrently consume twenty aggregate job-minut
 
 A new control may have an acquisition cost, an execution cost, a maintenance burden, and consequences for diagnosis and recovery. A removed control may reduce resource use but also lose a unique detector. A more elaborate automation system may help coordinate difficult workflows while imposing unnecessary overhead in a simpler repository.
 
-[Chapters 05](../chapters/05-pipeline-complexity.md) and [08](../chapters/08-lifecycle-portfolio-economics.md) examine those tradeoffs. Their organizing principle is to compare eligible alternatives at equivalent applicable obligations and legitimate authority before ranking their costs. The cheapest route is not necessarily an eligible route. Nor does an expensive procedure become necessary simply because it already exists.
+Chapters 05 and 08 examine those tradeoffs. Their organizing principle is to compare eligible alternatives at equivalent applicable obligations and legitimate authority before ranking their costs. The cheapest route is not necessarily an eligible route. Nor does an expensive procedure become necessary simply because it already exists.
 
+A useful contrasting case is the Case B CI architecture program, case record. Its pinned final acceptance record records qualified or dispositioned milestones while retaining explicit NO_MEASURED_WIN and NO_ADOPTION outcomes for separate economic and alternative-architecture evaluations. The intended natural comparison cohort remained incomplete at the documented checkpoint.
 
+Case A and Case B illustrate different engineering outcomes: a bounded correction to false success and repeated refusal, and a technically qualified program that did not establish the intended economic advantage in a separate comparison. They cannot be combined into a causal effectiveness estimate. Chapter 10's historical ledger retains their source distinctions.
 
 A more truthful status, lower resource consumption, shorter elapsed time and more successful delivery are all potentially useful improvements. They are not interchangeable claims.
 
@@ -100,7 +103,7 @@ The book proceeds from establishing evidence to designing delivery systems, then
 
 **Part III: Measuring outcomes and making decisions.** Chapters 7–9 extend the analysis to product quality, operational consequences, lifecycle and portfolio economics, and legitimate procedural authority. They distinguish evidence for a successful transition from evidence that the intended product outcome was achieved.
 
-**Part IV: Putting the methodology to the test.** Chapter 10 illustrates how to evaluate an engineering advisory control through constructed decision scenarios, comparable alternatives and discriminating tests. The illustration is not a product evaluation or empirical endorsement.
+**Part IV: Putting the methodology to the test.** Chapter 10 investigates the advisory control itself. It considers the actual reference mechanisms, historical interventions, counterexamples and simpler alternatives under the same evidentiary expectations. Its findings are not a blanket endorsement or rejection. Structural reconciliation, local correction and historical observation establish useful bounded results; native enforcement, representative effectiveness and comparative economics require further evidence.
 
 The [integrated decision framework](../practice/integrated-decision-framework.md) synthesizes the principles into a practical method. The [Harbor Dispatch case](../practice/harbor-dispatch-case.md) applies it across all ten chapters, and five offline laboratories examine selected mechanisms. Their constructed inputs and outcomes are instructional, not additional empirical observations.
 
@@ -116,8 +119,8 @@ A recurring practical approach throughout the book is to answer five questions:
 
 This is a way of reasoning, not a new binding process or a requirement to produce five separate documents. For a small defect, a focused experiment and an honest account of its result may be enough to justify the next step. A consequential architecture change may require substantially more evidence.
 
-The research supporting the book includes mathematical models, constructed experiments, exact-source replays, selected historical observations and literature appraisals. These methods support different kinds of claims. The [reading guide](reader-guide.md) explains how to interpret them. The research retains explicit limits, including independent validation, native consumer acceptance, longitudinal evidence, actual lifecycle costs and reader comprehension.
+The research supporting the book includes mathematical models, constructed experiments, exact-source replays, selected historical observations and literature appraisals. These methods support different kinds of claims. The [reading guide](reader-guide.md) explains how to interpret them. The retained research synthesis identifies the existing limits, including independent validation, native consumer acceptance, longitudinal evidence, actual lifecycle costs and reader comprehension.
 
 The objective is not to make every pipeline look alike. It is to help engineers determine which improvements are relevant, whether they preserve the conditions of trustworthy delivery, and whether they contribute to the outcome the software is intended to achieve.
 
-[Continue to the reading guide](reader-guide.md) · [Chapter 1: The economics of assurance](../chapters/01-assurance-opening.md) 
+[Continue to the reading guide](reader-guide.md) · [Chapter 1: The economics of assurance](../chapters/01-assurance-opening.md) · Full research collection

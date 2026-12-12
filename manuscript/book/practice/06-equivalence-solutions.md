@@ -1,8 +1,5 @@
 # Chapter 6: Worked solutions and feedback
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-
 ## Exercise 1. Separate the propositions
 
 Verified identity establishes the specified byte identity under custody assumptions. A valid signature establishes the signed message's integrity and key possession under a trusted verification contract, not every claimed behavior. The timezone-sensitive target requirement fails. Verify actual target configuration and the relevant behavioral oracle; preserve other required provenance and authority conditions. Identical bytes are not identical behavior across all environments.
@@ -27,9 +24,9 @@ The limit operated: only 1,024 bytes were written. The false successful exit is 
 
 A valid signature under a key does not establish independent administration, truth of the message or current permission. Verify the trusted producer, expected subject and statement, and current trust/authority. A revocation between preflight and effect can invalidate the earlier permission. Require a justified destination authority boundary or safe hold; a local serialized transaction is not a universal distributed solution.
 
-## Exercise 7. Compare hypothetical placement
+## Exercise 7. Compare historical placement
 
-90/9,000 × 100 = 1%. This is the gross share of summed job intervals in a constructed roster for those two jobs alone, conditional on eligible authorized relocation. Establish exact obligations, actual candidate and context, alternative evidence, unchanged complementary jobs and actual costs including local execution, transfer and verification. The stipulated ratio is neither a bill nor a maximum across every potentially portable obligation.
+87/9,099 × 100 ≈ 0.956%. It bounds gross removed historical occupied intervals for these two named jobs alone, conditional on eligible authorized relocation. Establish the exact obligations, actual candidate/context, alternative evidence, unchanged necessary complementary jobs and actual costs including local execution, transfer and verification. It is neither a bill nor a maximum across every potentially portable obligation.
 
 ## Exercise 8. Choose complementary evidence
 
@@ -41,7 +38,7 @@ The Nix study establishes high reported rebuildability for its sampled historica
 
 ## Exercise 10. Find the missing environmental input
 
-The original fixture could produce two clean worktrees with the same tree but identical CRLF bytes because `core.eol` was not explicitly bound. The corrected fixture assigns separate checkout attributes and verifies literal bytes; its local controls do not establish native Windows or macOS qualification. In Laboratory 3, the CRLF payload has different raw bytes and archive identity but the normalized consumer output remains ready. The changed-mode case uses identical archive bytes but changes output, so the consumer proposition fails despite exit zero. A byte-sensitive manifest verifier requires literal bytes and its own oracle. These separate mechanisms illustrate the distinction without implying the lab reproduced the reported checkout experiment.
+Predict the same-tree-clean-different-worktree classification will fail under CRLF injection: both clones can be clean with the same tree while their physical bytes are identical CRLF. Candidate/integrated exits remain 0/1; both normalized consumer checks still pass. The successor explicitly assigns each clone its checkout attribute and checks the literal bytes before accepting the control. For a byte-sensitive consumer, such as a checksum-based manifest verifier, normalized equality is insufficient. Linux configuration injection is a causal mechanism control, not execution on Windows or macOS. Native successor receipts must independently record source identity, platform, Git version, exact observations and exit status. Full credit requires distinguishing the historical failure, controlled remediation and outstanding native evidence; partial credit for identifying only the missing configuration.
 
 ## Self-assessment
 

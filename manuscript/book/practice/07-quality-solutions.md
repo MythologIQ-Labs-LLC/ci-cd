@@ -1,8 +1,5 @@
 # Chapter 7: Worked solutions and feedback
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-
 ## Exercise 1. Distinguish delivery endpoints
 
 Publication and the scoped source test are established under the stated evidence. Actual installation or availability of the required optional component remains missing. Read back the identified release asset and exercise the intended clean consumer acquisition and installation route, including relevant error behavior. A published asset is not proof of installation or a useful task. Preserve channel, target and version identity.

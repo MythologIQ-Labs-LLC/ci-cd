@@ -1,8 +1,5 @@
 # Chapter 10: Worked solutions and feedback
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-
 ## Exercise 1. Find the missing obligation
 
 The registered route passed its configured obligations, but the relevant executable consumer was omitted. Establish the actual semantic dependency and required obligation, correct the inventory and verify the intended consumer against the candidate. Include a valid positive and a reproduced faulty control. Full execution of an incomplete registry is insufficient. A new classification alone cannot establish a fixed product.
@@ -13,23 +10,23 @@ The routing correction selects the conservative full route rather than the incom
 
 ## Exercise 3. Distinguish source and execution
 
-The manifest agrees with the pinned source within the static check’s stated scope. Actual execution and reachable assertions remain unverified. Execute an appropriate positive and planted-fault test on the intended subject and demonstrate that the assertion is reached and detects the fault.
+The supplied source and manifest satisfy the tested static reconciliation contract. The repinned bytes are not stale merely because behavior differs. Actual command execution and reachable assertions remain unverified. Execute an appropriate positive and planted-fault consumer test on the actual subject, demonstrate the assertion is reached and discriminates the fault, and establish producer and authority where required.
 
 ## Exercise 4. Bind the actual work
 
-The identity check did not bind the command’s actual inputs. Verify the authorized working location, consumed inputs and isolation. Test a wrong-input refusal and legitimate subdirectory use. Exact root equality alone does not establish complete isolation.
+The Git candidate check did not bind the separate command inputs. Verify the authorized work directory, actual input projection, generated and ambient inputs and relevant isolation. Test wrong-root refusal, legitimate subdirectories, ignored input overrides and harmless output. A universal clean-root rule may cause false holds; neither cleanliness nor a one-time precheck establishes a complete isolation guarantee.
 
 ## Exercise 5. Preserve defect scope
 
-In the stipulated example, the evaluator has an arithmetic/output defect. The separate consumer boundary refuses the invalid result, so the evaluator’s defect is not established at that boundary. Investigate actual exposed paths and the applicable output contract before proposing a repair. The example is not a product test.
+The standalone interface has an actual bounded arithmetic/output defect. The exact tested wrapper catches the overflow and refuses the nonfinite result in the tested cases, so those standalone failures are not established defects in that wrapper. Investigate actual exposed product paths and the applicable output contract before proposing a repair. Other hosts and inputs remain unqualified.
 
-## Exercise 6. Interpret refusal
+## Exercise 6. Compare the historical scripts
 
-(4−1)/4=75% fewer attempts in the constructed fixture. The corrected script reports terminal refusal rather than false success and avoids repeated writes. The artifact still has not landed. Actual provider authority, race behavior, billing, long-term recurrence and the causal contribution of an advisory procedure are unestablished.
+(5−1)/5=80% fewer refusal attempts in the rebase fixture. The corrected script reports terminal refusal with exit four rather than false success and avoids repeated writes, while the valid controls retain their expected outcomes. The artifact still has not landed. Actual GitHub authority, race behavior, billing, long-term recurrence and the causal contribution of the advisory skill remain unestablished.
 
 ## Exercise 7. Interpret the cohort
 
-The stipulated means are 12,000/(4×60)=50 and 3,600/(3×60)=20 minutes. The difference is 30 minutes and the relative reduction is 1−20/50=60%. This is constructed arithmetic, not a historical or causal saving. Matching authority and other decision-relevant conditions would need to be established in an actual comparison; a changed-authority observation belongs in a separate sensitivity analysis. No invoice or delivered-output denominator is stipulated.
+The means are 40,280/(9×60)=74.5926 and 6,771/(4×60)=28.2125 minutes. Relative reduction is 1−28.2125/74.5926≈62.18%. Provider conclusions were read directly but duration and authority are historical reported values; head/cache/queue and treatment assignment differ. No invoice or delivered-output denominator is available. The fifth later job had different reported authority, so the five-job mean is a sensitivity result, not part of the comparable-authority cohort.
 
 ## Exercise 8. Evaluate alternative cost
 
@@ -43,7 +40,7 @@ One task could present a supported static success and ask what further actual ex
 
 For the eligible incumbent, retain it while the alternative remains an unqualified candidate for investigation. A matched native comparison preserving actual obligations and showing net lifecycle benefit could justify authorized replacement. Unknown economics is not proof that the incumbent is optimal. For a demonstrated mandatory failure, do not authorize unsafe admission: contain or hold the affected route, reproduce the deficiency and test a focused eligible remedy. Authority and applicable qualification remain necessary.
 
-## Exercise 11. Design a fair assessment of an engineering control
+## Exercise 11. Design a fair assessment of a control you own
 
 One example is a cache reuse gate. The required proposition is that the reused artifact is applicable to the exact candidate and all relevant inputs, under the accepted producer contract. The incumbent rebuilds and verifies; a narrower candidate checks a justified complete input key and validates the receipt before reuse; no change retains the actual incumbent. Predeclare healthy unchanged input, a relevant input mutation, a forged or stale receipt, a legitimate irrelevant mutation and a valid fresh rebuild. Healthy reuse or rebuild should remain possible, and stale/wrong-subject evidence must not qualify. Measure actual end-to-end candidate outcomes with matching obligations, including verification, maintenance and false holds, not merely cache hits. Missing producer trust or a required native property excludes reuse until complemented. Retain the incumbent if the narrower alternative cannot establish equal applicable assurance or a defensible incremental benefit. A separate reviewer must challenge the mapping and evidence before any independent acceptance is claimed.
 
@@ -51,10 +48,6 @@ Full credit requires a falsifiable proposition, actual incumbent, comparable alt
 
 ## Self-assessment
 
-A strong response distinguishes bounded tests from independent outcomes, preserves legitimate positive routes, and ties recommendations to actual evidence rather than a desired conclusion.
+A strong response recognizes real strengths and limitations without treating the advisory control as either a universal solution or a failed product. It distinguishes bounded tests from independent outcomes, preserves legitimate positive routes, and ties recommendations to actual evidence rather than the desired conclusion.
 
 [Return to Chapter 10](../chapters/10-engineering-control-evaluation.md)
-
-### Exercise 11 assessment rubric
-
-Award one point for each explicit item: required proposition and adequate incumbent; feasible narrower and no-change comparators; positive and adverse controls including false HOLD; identified producer/consumer evidence and authority; like-for-like cost denominator; a falsifiable retention criterion and distinction between author-side and independent evaluation. A response that waives a mandatory obligation cannot pass regardless of score. A complete answer addresses all six.

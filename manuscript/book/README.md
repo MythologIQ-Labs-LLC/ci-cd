@@ -1,7 +1,7 @@
 # Engineering Trustworthy Software Delivery
 **Kevin Knapp**
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored working edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
 
 [Preface](front-matter/preface.md) · [Introduction](front-matter/introduction.md) · [Reader guide](front-matter/reader-guide.md)
 
@@ -18,7 +18,7 @@
 | 7 | [Product Quality and Operational Consequences](chapters/07-product-quality.md) | [Worked solutions](practice/07-quality-solutions.md) |
 | 8 | [Lifecycle and Portfolio Economics](chapters/08-lifecycle-portfolio-economics.md) | [Worked solutions](practice/08-economics-solutions.md) |
 | 9 | [Procedural Efficacy and Governance](chapters/09-procedural-efficacy.md) | [Worked solutions](practice/09-governance-solutions.md) |
-| 10 | [Evaluating an engineering control: a methods illustration](chapters/10-engineering-control-evaluation.md) | [Worked solutions](practice/10-control-evaluation-solutions.md) |
+| 10 | [Evaluating an engineering control: an author-side case study](chapters/10-engineering-control-evaluation.md) | [Worked solutions](practice/10-control-evaluation-solutions.md) |
 
 ## Practice and synthesis
 
@@ -30,4 +30,4 @@
 
 [Glossary](reference/glossary.md) · [Notation](reference/notation.md) · [Subject index](reference/subject-index.md) · [Bibliography](reference/bibliography.md) · [Chapter 8 technical companion](reference/08-evidence-companion.md)
 
-Original evidence and the transformation ledger are held separately in restricted custody. Case-specific source links and identifying details are withheld; constructed exercises are not empirical observations. This edition is not independent qualification, operational policy or publication authorization.
+Original evidence and the transformation ledger are held separately in restricted custody. Case-specific source links and identities are withheld. The restored chapter narratives and companion retain original experimental results and limitations. Constructed exercises are not empirical observations. This edition is not independent qualification, operational policy or publication authorization.

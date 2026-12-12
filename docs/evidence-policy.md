@@ -1,6 +1,6 @@
 # Evidence and release boundaries
 
-This repository is a public working reference, not a formal book release or a production pipeline. The manuscript is derived from attributed review candidate v0.20. It retains ten chapters, exercises, solutions, the fictional continuous case, references and five teaching labs. The source transfer excludes original research data, subject mappings, private review reports and repository history. Public access does not certify anonymity, empirical replication, rights clearance, or peer review. Qualified human technical and editorial review and separate final publication authorization remain mandatory. Rights are reserved pending clearance; no open license is granted.
+This repository is a public working reference, not a formal book release or a production pipeline. The manuscript restores the full research chapter narratives and detailed Chapter 8 companion from the internal composition, with case identities and source locators withheld. It retains ten chapters, exercises, solutions, the fictional continuous case, references and five teaching labs. The source transfer excludes original research data, subject mappings, private review reports and repository history. Public access does not certify anonymity, empirical replication, rights clearance, or peer review. Qualified human technical and editorial review and separate final publication authorization remain mandatory. Rights are reserved pending clearance; no open license is granted.
 
 Only anonymized, disclosure-cleared manuscript material may enter any public branch, commit or pull request. Before further transfer, review direct and indirect identification risk, rights, technical fidelity and the complete artifact inventory. Unresolved disclosure risk blocks the affected transfer. See [governance](../GOVERNANCE.md).
 
@@ -18,4 +18,4 @@ New public experiments must start from synthetic or otherwise cleared data, spec
 
 ## Release gate
 
-The working manuscript has not received neutral anonymity certification, comprehensive citation appraisal, qualified human technical and editorial acceptance or full rights and disclosure clearance. Do not tag or promote it as an accepted final publication until those gates and explicit owner authorization are satisfied.
+The working manuscript has not received independent disclosure acceptance, comprehensive citation appraisal, qualified human technical and editorial acceptance or full rights and disclosure clearance. Do not tag or promote it as an accepted final publication until those gates and explicit owner authorization are satisfied.

@@ -1,8 +1,5 @@
 # Chapter 3: Worked solutions and feedback
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-
 ## Exercise 1. Identify the proposition
 
 Equality of the identifiers supports equality under their defined projection. Different output hashes establish different recorded output identities, subject to the custody and hashing evidence. This does not establish a hash collision or an erroneous admission. For package verdict reuse, establish actual relevant package inputs and subject, oracle, context, producer and current authority. If the previous verdict was about exact old output bytes and the bytes differ, obtain applicable evidence for the new subject. A narrower semantic proposition may survive if its relevant input projection and all other conditions are demonstrated equivalent.
@@ -15,9 +12,9 @@ The guide can influence the generator, generated client, package, contract verif
 
 Directory membership changed and the old execution trace may be incomplete. Refusal under a guard is containment, not a successful deliverable. Under legitimate authority, rediscover and verify the relevant dependencies and execute the necessary qualification against the new context. If that is unavailable, hold rather than bypass the guard. An optional absent file can similarly influence behavior even though no value was previously read.
 
-## Exercise 4. Interpret context equivalence
+## Exercise 4. Interpret SDK equivalence
 
-The comparison establishes only the stipulated measurement condition under the specified identities and predicates. Preserve fresh mandatory generation and candidate verification. Establish applicability to the intended source inputs, production context and oracle before transferring a verdict. The successful baseline comparison does not establish equivalence of every output or consumer.
+The bridge establishes a bounded measurement-comparison condition under specific identities and predicates. It is not a proof-verdict transfer. Preserve fresh mandatory generation and candidate verification; verify applicability to the intended base, image, lock and oracle. The successful historical comparison does not prove native equivalence of every artifact or consumer. See the original SDK replay.
 
 ## Exercise 5. Interpret attempt and freshness
 

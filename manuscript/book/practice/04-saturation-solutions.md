@@ -1,8 +1,5 @@
 # Chapter 4: Worked solutions and feedback
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-
 ## Exercise 1. Account for unique scope
 
 Final inventory = 5+20−12−2=11. Twelve unique admitted items is the delivery numerator for the stated boundary. Thirty attempts measure implementation activity, including possible retries and duplicates. Do not count abandoned scope as admitted, or exclude its resource consumption.
@@ -33,7 +30,7 @@ The absolute escape count indicates how many planted faults escaped in the obser
 
 ## Exercise 8. Reason about sustained work
 
-With no modeled interest, feature-first can spend nearly the entire budget on feature work; reservation displaces that work. With positive interest, accumulated liability raises later service demand, so verified maintenance can preserve future capacity. The model assumes divisible work, specific debt creation and retirement costs, perfect maintenance and no uncertainty or fatigue. To calculate a crossover, specify initial liability and unfinished demand, the horizon, period budget, baseline service cost, marginal liability cost, new liability per admitted feature, maintenance cost and retirement efficacy, the reservation rule, operation order and the outcome being compared. Actual liabilities and maintenance efficacy require evidence. Mandatory obligations cannot be deferred to create the comparison.
+With no modeled interest, feature-first can spend nearly the entire budget on feature work; reservation displaces that work. With positive interest, accumulated liability raises later service demand, so verified maintenance can preserve future capacity. The model assumes divisible work, specific debt creation and retirement costs, perfect maintenance and no uncertainty or fatigue; actual liabilities, horizon and maintenance efficacy require evidence. Mandatory obligations cannot be deferred to create the comparison.
 
 ## Exercise 9. Design a real comparison
 

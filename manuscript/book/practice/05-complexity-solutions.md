@@ -1,8 +1,5 @@
 # Chapter 5: Worked solutions and feedback
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-
 ## Exercise 1. Calculate break-even
 
 The per-event benefit net of operation is six units, so 120/6=20 events tie. At thirty events, 30×6−120=60 units of modeled net benefit. When operation rises to ten units, the incremental per-event benefit is zero and the fixed 120 cannot be recovered. The model does not authorize a route that loses mandatory assurance; actual cost and workload require evidence.
@@ -21,7 +18,7 @@ Both consumers agree on the same erroneous required set. The gate can validate r
 
 ## Exercise 5. Interpret refusal and retry
 
-In the constructed comparison, mean occupied duration falls by (60−30)/60 = 50%. Later jobs report refusal as failure and consume less time on average. These are stipulated instructional values, not measured savings. Actual delivery, causal savings, current authority and billing remain unestablished. A retry can be justified for a classified transient failure or legitimate changed-base race under applicable authority. Persistent refusal with unchanged conditions calls for terminal disposition or an authorized remedy, not indefinite repetition.
+The observed later jobs report refusal as failure and the selected cohort occupies less time on average. Actual delivery, causal savings, current authority and billing remain unestablished. A retry can be justified for a classified transient failure or a legitimate changed-base race under the applicable authority. Persistent refusal with unchanged conditions calls for terminal disposition or an authorized remedy, not indefinite repetition.
 
 ## Exercise 6. Recover after lost acknowledgement
 

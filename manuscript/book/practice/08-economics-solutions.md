@@ -1,8 +1,5 @@
 # Chapter 8: Worked solutions and feedback
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-
 ## Exercise 1. Reconcile an invoice
 
 The allocated portions conserve the 1,000-cent line; they are not additional charges. The known signed subtotal is 800 cents. An alias may duplicate the event despite a unique key; establish trusted source identity and completeness. A missing signed credit can lower the total below the known subtotal. Use justified bounds or leave the total unresolved.
@@ -17,7 +14,7 @@ Independent-first takes four units, then producer three and consumer two, finish
 
 ## Exercise 4. Evaluate guarded reuse
 
-25/100 = 25% fewer calls. Guarded reuse nevertheless takes three times the stipulated elapsed duration. The naive mechanism admits three planted faults and cannot be compared as equal assurance. These numbers are teaching assumptions, not measurements. The separate reported sensitivity results do not establish an isolated cause or production crossover.
+22/90≈24.44% fewer calls. Guarded reuse nevertheless has much greater measured wall duration in the cheap-detector fixture, because validation overhead dominates. The naive mechanism incorrectly admits four constructed decisions and cannot be compared as equal assurance. The expensive-detector follow-up reverses the ranking at selected loads, not a measured production crossover.
 
 ## Exercise 5. Preserve quota feasibility
 
@@ -33,7 +30,7 @@ First expected loss is 0.01×1,000=10; worst-five-percent mean is 1,000×0.01/0.
 
 ## Exercise 8. Challenge duplicated activity
 
-Identify actual checkout and effective inputs, event and policy context, detector, oracle, target, attempt, trust and required consumer. Demonstrate that the retained route establishes every required proposition and is authorized as a replacement. Same labels and head metadata do not prove that. The constructed 240 seconds are the sum of two stipulated job intervals, not an avoided-cost counterfactual or invoice.
+Identify actual checkout and effective inputs, event and policy context, detector, oracle, target, attempt, trust and required consumer. Demonstrate that the retained route establishes every required proposition and is authorized as a replacement. Same labels and head metadata do not prove that. The 235 seconds describe two observed occupied intervals, not an avoided-cost counterfactual or invoice.
 
 ## Exercise 9. Evaluate migration
 

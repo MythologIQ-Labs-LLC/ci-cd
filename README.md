@@ -45,13 +45,13 @@ The example rejects failed, skipped, cancelled and missing obligations even when
 
 ## Read the book
 
-The [complete manuscript](manuscript/book/README.md) includes ten chapters, worked solutions, a continuous fictional case, five offline laboratories, glossary, notation, subject index and bibliography. The learning sequence moves from assurance economics through qualification, invalidation, agentic capacity, pipeline resilience, environment equivalence, product quality, portfolio economics and governance, ending with a constructed methods illustration.
+The [working manuscript](manuscript/book/README.md) includes ten chapters, worked solutions, a continuous fictional case, five offline laboratories, glossary, notation, subject index and bibliography. The learning sequence moves from assurance economics through qualification, invalidation, agentic capacity, pipeline resilience, environment equivalence, product quality, portfolio economics and governance, ending with an author-side evaluation of an engineering control.
 
 The manuscript is a **public working draft**, transferred without its private historical corpus. It distinguishes theoretical arguments, reported observations, scholarly sources and constructed teaching fixtures. It is not independently certified anonymous or peer reviewed; its reported historical observations are not reproducible from this repository alone.
 
 ## Workflow patterns
 
-The [catalog](workflows/README.md) contains individual YAML templates for serial and parallel qualification, stable fan-in gates, bounded matrices, selective routing, merge-group checks, cancellation, serialization, reusable workflows, retries, reuse, artifact promotion, platform transfer, recovery, budget admission, authorization, migration and method evaluation.
+The [catalog](workflows/README.md) contains individual YAML templates for serial and parallel qualification, stable fan-in gates, bounded matrices, selective routing, merge-group checks, cancellation, serialization, reusable workflows, retries, reuse, artifact promotion, platform transfer, recovery, budget admission, authorization, migration and method evaluation and interval accounting.
 
 These files are intentionally stored outside `.github/workflows/`. **Nothing runs on GitHub merely because these files are present.** Copy and adapt only a selected pattern in a disposable repository after checking its prerequisites, event triggers, costs and permissions. The templates contain no deployment credentials or production effects. The [chapter coverage map](docs/coverage.md) identifies remaining implementation work rather than claiming exhaustive coverage.
 

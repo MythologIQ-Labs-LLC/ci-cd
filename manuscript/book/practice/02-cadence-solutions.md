@@ -1,8 +1,5 @@
 # Chapter 2: Worked solutions and feedback
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-
 ## Exercise 1. Calculate batch cost
 
 A clean group of four costs 10 + 2×4 = 18 units. A failed group costs 18 initially, 4×12 = 48 for individual isolation and 18 for the full retry: 84 total. Add a clean second group of 18 to obtain 102 units. This agrees with the original enumeration's one-fault, setup-ten, batch-four cell. Repair itself is assumed cost-free in this model. A different isolation algorithm or imperfect repair changes the result.
@@ -21,7 +18,7 @@ The original result refers to the predicted prefix, not necessarily the repaired
 
 ## Exercise 5. Account for a cancelled campaign
 
-720 job-seconds = 12 job-minutes. Adding 240 yields 252 job-minutes; the cancelled share is 240/252, approximately 95.2%. These are constructed selected durations, not actual allocation or billing. The earlier attempt was cancelled and its successful counterfactual is unobserved. Applicable baseline evidence was initially absent, so full fallback was legitimate. Do not infer that cancellation cost was avoidable or add separate log spans to the reported quantities.
+835 seconds = 13 minutes 55 seconds. Adding 573 minutes yields 586 minutes 55 seconds. The cancelled share is about 97.6%. These are selected historically reported costs, not complete allocation/billing. The earlier attempt was cancelled and its successful counterfactual unobserved. Base, workflows and qualified baseline availability changed. The full fallback was legitimate under its original evidence conditions. Do not add the separate selected log spans to these reported quantities.
 
 ## Exercise 6. Evaluate an adaptive policy
 
@@ -39,7 +36,13 @@ For fixed groups, scope costs 24 units and each completely prevented failure cyc
 
 A common wrong answer multiplies the number of detected faults by 42. The cost is incurred per affected group, not per defect. Elapsed time additionally depends on arrival order, runner availability, repair and serialized review. The model's complete final detector, certain repairs, fixed group size, absent false positives and stipulated costs limit transfer.
 
-For the optional [Laboratory 2](labs/cadence.md), run the separately constructed diagnosis model using the instructions supplied with the laboratory. It enumerates fixed-group placements and detection subsets, not the reported successor simulation or its scheduling strata. Compare the work deltas with the fixed-group diagnosis model; do not treat agreement as reproduction of the reported experiment.
+For the optional lab, from the research root run the following command (Node.js, no dependencies, no hosted CI):
+
+~~~sh
+node experiments/02-cadence-f01.mjs > cadence-f01-local.json
+~~~
+
+Compare the original reproduction record with the selected row in the chapter. Inspect the summary for three runners, repair delay twelve, group review, fixed mode. The extrema in the chapter are the expected results. Do not treat counts in the summary as estimated probabilities. The author's successor execution used a V8 tool runtime; standalone Node CLI verification remains a separate qualification step.
 
 ## Self-assessment
 

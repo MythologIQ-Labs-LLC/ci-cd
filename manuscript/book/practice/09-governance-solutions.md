@@ -1,15 +1,12 @@
 # Chapter 9: Worked solutions and feedback
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-
 ## Exercise 1. Classify the obligation
 
 The atomicity invariant is technically necessary regardless of written policy. The two-reviewer rule is binding procedural and may also serve an independent assurance requirement; it cannot be reduced without legitimate supersession or an applicable authorized exception. The report format is discretionary under the stipulated facts. An implementation of atomicity can change if it preserves the invariant. A technical necessity does not automatically mandate a particular implementation.
 
 ## Exercise 2. Investigate a required-check mismatch
 
-The stipulated successful check and retrieved policy use different identities, and admission is subsequently observed. This establishes neither a permanent obstruction nor an unauthorized bypass. Recover the effective rules at the transition, expected check source, exact subject and base, relevant check records, applicable exception authority and actual decision. A context correction is eligible only if it preserves the intended obligations.
+The historical successful contexts and returned rule names differ, and the PR eventually merged. This establishes neither a permanent obstruction nor a historical unauthorized bypass. Recover effective rules at the actual transition, expected check source, exact subject/base, relevant check-suite records, applicable bypass or exception authority and actual decision. A context correction is eligible only if it preserves the intended obligations.
 
 ## Exercise 3. Distinguish absence from invalidity
 
@@ -33,7 +30,7 @@ The selected finite model demonstrates both favorable and unfavorable conditions
 
 ## Exercise 8. Compare mechanisms fairly
 
-The normal decision agreement and timing advantage are stipulated in this constructed exercise, but the input acceptance and diagnostic contracts differ. The narrow predicate is not generally equivalent. It may be an eligible comparator for a fixed, independently validated input domain and narrower advisory requirement where all omitted validation and diagnostics are either demonstrably irrelevant or supplied elsewhere. Include the costs of those prerequisites and compare actual consumer outcomes.
+The normal decision agreement and timing advantage are real within the tested fixture, but the input acceptance and diagnostic contracts differ. The narrow predicate is not generally equivalent. It may be an eligible comparator for a fixed, independently validated input domain and narrower advisory requirement where all omitted validation and diagnostics are either demonstrably irrelevant or supplied elsewhere. Include the costs of those prerequisites and compare actual consumer outcomes.
 
 ## Exercise 9. Interpret structural PASS
 

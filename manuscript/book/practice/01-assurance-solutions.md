@@ -1,8 +1,5 @@
 # Chapter 1: Worked solutions and feedback
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
-
-
 ## Exercise 1. Evaluate a detector
 
 A and B detect the first three distinct cases, so the measured fraction in the constructed equal-weight benchmark is 3/4, or 75%. C detects the fourth case uniquely in this portfolio.
@@ -17,7 +14,7 @@ A terminal authority refusal differs from a retryable concurrency or transient f
 
 An adverse control could be a local remote that rejects a write while the base remains unchanged; observe no landing, truthful refusal and bounded retry. Legitimate positive controls include an allowed write that lands and a valid no-change execution that completes without a write. A supersession control can additionally check that legitimate base movement is not mislabeled as a terminal failure.
 
-These are proposed controls for the fictional refusal scenario, not a universal retry algorithm or evidence that a particular implementation was qualified. Hosted effects would need separate verification.
+These are proposed controls, not a universal retry algorithm. The real Case A E10.8 experiment provides a worked historical analogue. Its authority and clock were stubbed; hosted effects were not tested.
 
 ## Exercise 3. Interpret a reported improvement
 
@@ -35,7 +32,7 @@ The witness satisfies 7=2×4−1, but a remainder of −1 violates the lower bou
 
 ## Exercise 6. Compare mechanisms at the same boundary
 
-Choose the specific process-level regression obligation and exact source/artifact, relevant target environment, expected rejection, status/structured result and actual consumer. Compare existing and candidate routes on the same positive and adverse controls, including a planted status propagation failure. Demonstrate input identity, execution and provenance and actual admission applicability; retain other obligations that the wider hosted campaign covers. Only after equivalent evidence and legitimate mechanism authority are established compare measured assigned time, elapsed path, billing and maintenance/diagnosis cost for that specific obligation. An unavailable target SDK, unknown producer identity, missing consumer evidence or mandatory hosted execution prevents an unqualified substitution. The constructed 12-second and 18,000-job-second figures are not a matched comparison. They are stipulated teaching values, not measurements.
+Choose the specific process-level regression obligation and exact source/artifact, relevant target environment, expected rejection, status/structured result and actual consumer. Compare existing and candidate routes on the same positive and adverse controls, including a planted status propagation failure. Demonstrate input identity, execution and provenance and actual admission applicability; retain other obligations that the wider hosted campaign covers. Only after equivalent evidence and legitimate mechanism authority are established compare measured assigned time, elapsed path, billing and maintenance/diagnosis cost for that specific obligation. An unavailable target SDK, unknown producer identity, missing consumer evidence or mandatory hosted execution prevents an unqualified substitution. The historical 16.6-second and 107,730-second figures are not a matched comparison.
 
 ## Self-assessment
 
