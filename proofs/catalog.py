@@ -216,11 +216,15 @@ def hosted_status(name, entry, data, doc, receipt, problems, root=ROOT):
         if ran != blob((root / "workflows" / callee).read_bytes()):
             return "STALE", f"called template {callee} changed since the hosted run at {candidate}"
     ran = record.get("inputs")
-    for path, current in input_blobs(root, doc).items():
+    inputs = input_blobs(root, doc)
+    for path, current in inputs.items():
         if ran is None or path not in ran:
             return "STALE", f"no hosted record of executed file {path}"
         if ran[path] != current:
             return "STALE", f"executed file {path} changed since the hosted run at {candidate}"
+    for path in sorted(set(ran or {}) - set(inputs)):
+        state = "is no longer reached" if (root / path).is_file() else "was removed"
+        return "STALE", f"executed file {path} {state} since the hosted run at {candidate}"
     required, problem = expected_jobs(root, doc)
     if problem:
         problems.append(f"{name}: hosted receipt cannot be checked: {problem}")

@@ -240,6 +240,23 @@ class CatalogDefects(unittest.TestCase):
         self.edit("proofs/intervals.py")
         self.assertEqual(self.status("34-lifecycle-economics.yml"), "STALE")
 
+    def test_removed_executed_file_is_stale(self):
+        self.receipt("03-required-fanin.yml", self.FANIN)
+        (self.root / "proofs" / "patterns.py").unlink()
+        status, detail = self.hosted("03-required-fanin.yml")
+        self.assertEqual(status, "STALE")
+        self.assertIn("proofs/patterns.py was removed", detail)
+
+    def test_recorded_file_no_longer_reached_is_stale(self):
+        self.receipt("34-lifecycle-economics.yml", {"demonstrate": "success"})
+        path = self.root / "proofs" / "results" / "hosted-catalog.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["templates"]["34-lifecycle-economics.yml"]["inputs"]["proofs/README.md"] = "0" * 40
+        path.write_text(json.dumps(record), encoding="utf-8")
+        status, detail = self.hosted("34-lifecycle-economics.yml")
+        self.assertEqual(status, "STALE")
+        self.assertIn("proofs/README.md is no longer reached", detail)
+
     def test_unrelated_file_change_keeps_pass(self):
         self.receipt("25-interval-accounting.yml", {"demonstrate": "success"})
         self.edit("proofs/patterns.py")
