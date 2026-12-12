@@ -148,7 +148,10 @@ def m4(b, defect=None):
     if stmt is None:
         return "R", why
     predicate = (stmt["predicate"]["type"], stmt["predicate"]["version"])
-    if predicate not in KNOWN_PREDICATES and defect != "unknown_as_pass":
+    # Exact types first: after JSON decoding, true == 1 and 1.0 == 1, so a bare set lookup
+    # would accept predicate versions nobody allowed.
+    well_typed = type(predicate[0]) is str and type(predicate[1]) is int
+    if not (well_typed and predicate in KNOWN_PREDICATES) and defect != "unknown_as_pass":
         return "R", "unknown predicate"
     builder_ok = (stmt["builder"].startswith(min(TRUSTED_BUILDERS)) if defect == "builder_prefix_match"
                   else stmt["builder"] in TRUSTED_BUILDERS)
