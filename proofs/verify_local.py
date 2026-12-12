@@ -64,6 +64,13 @@ def main():
         code, out, _ = run(flags, ["proofs/input_binding.py"])
         record("input_binding.py vs results/input-binding.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "input-binding.json"), f"exit={code}")
+        code, out, _ = run(flags, ["proofs/provenance_equivalence.py"])
+        try:
+            summary = json.loads(out)
+            detail = f"exit={code}; executed={summary['executed']}; not_run={summary['not_run']}"
+        except (ValueError, KeyError):
+            detail = f"exit={code}"
+        record("provenance_equivalence.py executed cases vs registered dispositions", mode, code == 0, detail)
         code, out, _ = run(flags, ["proofs/pipeline_retries.py"])
         record("pipeline_retries.py vs results/pipeline-retries.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "pipeline-retries.json"), f"exit={code}")
