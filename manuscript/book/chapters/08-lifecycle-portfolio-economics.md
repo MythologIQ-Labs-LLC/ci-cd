@@ -40,7 +40,7 @@ A=\sum_j(f_j-s_j),\quad U=\left|\bigcup_j[s_j,f_j]\right|,
 \quad E=\max_j f_j-\min_j s_j.
 $$
 
-Both A and E are at least U. Neither E nor U is necessarily the dependency critical path. Ready time, precedence and actual capacity must be established separately. A is aggregate observed job-seconds, not a bill or CPU time; A−U is multiplicity-weighted overlap and E−U is uncovered time within the job envelope. Use the same algebra for log intervals only when explicitly labeled as log coverage. A provider run-record span (created_at to updated_at) is a separate quantity and must not be substituted for the job envelope. See the [measurement vocabulary and recomputation receipt](../editorial/measurement-reconciliation-v0.17.md).
+Both A and E are at least U. Neither E nor U is necessarily the dependency critical path. Ready time, precedence and actual capacity must be established separately. A is aggregate observed job-seconds, not a bill or CPU time; A−U is multiplicity-weighted overlap and E−U is uncovered time within the job envelope. Use the same algebra for log intervals only when explicitly labeled as log coverage. A provider run-record span (created_at to updated_at) is a separate quantity and must not be substituted for the job envelope. See the measurement vocabulary and recomputation receipt (internal evidence retained).
 
 | Historical returned roster | Aggregate recorded job-seconds | Job envelope (seconds) |
 |---|---:|---:|

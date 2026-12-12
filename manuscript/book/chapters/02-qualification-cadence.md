@@ -129,7 +129,7 @@ The cheapest clean route in this example is also the fastest. But the favorable 
 
 ### A detector's opportunity matters as much as its sensitivity
 
-An [independent AI review](../editorial/independent-manuscript-review-7809ff9c.md) identified this confound. Changing only the detector to recognize odd-numbered IDs produces a reversal, which the author subsequently reproduced from the original source:
+An independent AI review (internal evidence retained) identified this confound. Changing only the detector to recognize odd-numbered IDs produces a reversal, which the author subsequently reproduced from the original source:
 
 | Four dispersed faults, same execution conditions | Occupancy | Elapsed |
 |---|---:|---:|
@@ -204,7 +204,7 @@ The paired outcomes, research claim register and original manuscript retain the 
 
 Returning to the Case B case, the investigation recovered timestamped log spans from two successful scoped gates and selected cancelled jobs. This allows us to distinguish several time quantities that a dashboard may otherwise conflate.
 
-For each observed job, define its observed log interval I between the first and last timestamped log records. Let A be the sum of interval lengths, U the length of their union, E the log-interval envelope from the earliest start to the latest end, O overlap excess and G uncovered envelope time. The same interval arithmetic applies to provider job start/completion timestamps, but log spans and job intervals are different observed quantities. The [measurement vocabulary](../editorial/measurement-reconciliation-v0.17.md) specifies both and distinguishes the provider run-record span.
+For each observed job, define its observed log interval I between the first and last timestamped log records. Let A be the sum of interval lengths, U the length of their union, E the log-interval envelope from the earliest start to the latest end, O overlap excess and G uncovered envelope time. The same interval arithmetic applies to provider job start/completion timestamps, but log spans and job intervals are different observed quantities. The measurement vocabulary (internal evidence retained) specifies both and distinguishes the provider run-record span.
 
 $$
 A=U+O,\qquad E=U+G

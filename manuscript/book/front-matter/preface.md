@@ -1,6 +1,6 @@
 # Preface
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
 
 
 *Author: Kevin Knapp. Public working manuscript; final publication not authorized.*
@@ -33,7 +33,7 @@ The mathematical material is included to make assumptions and tradeoffs explicit
 
 ## Authorship and disclosure
 
-Kevin Knapp is the human author and has approved the attribution and disclosure direction for this edition. AI systems contributed to investigation, experimentation, drafting, editorial review and separate cross-model adversarial review. These activities do not constitute human peer review. The author has a development interest in engineering advisory controls. Chapter 10 presents constructed methodological illustrations rather than an evaluation of an identifiable product. That interest remains relevant to the selection and presentation of the method; it is not an independent comparative endorsement. No qualified human technical or editorial peer review has occurred. Both qualified human technical review and human editorial review, with recorded dispositions and resolution of material findings, are mandatory before publication. No contributed foreword is included in this edition.
+Kevin Knapp is the human author and has approved the attribution and disclosure direction for this edition. AI systems contributed to investigation, experimentation, drafting, editorial review and separate cross-model adversarial review. These activities do not constitute human peer review. The author has a development interest in engineering advisory controls. Chapter 10 presents an author-side evaluation of an anonymized engineering control, including original historical observations, experimental findings and constructed methodological illustrations. That interest remains relevant to the selection and presentation of the method; it is not an independent comparative endorsement. No qualified human technical or editorial peer review has occurred. Both qualified human technical review and human editorial review, with recorded dispositions and resolution of material findings, are mandatory before publication. No contributed foreword is included in this edition.
 
 ## Protected subjects and disclosure limits
 

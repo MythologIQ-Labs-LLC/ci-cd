@@ -1,6 +1,6 @@
 # How to read and use this book
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
 
 
 This book assumes basic familiarity with source control, automated tests and the purpose of CI/CD. Git and GitHub Actions are used in several examples, but the reasoning is intended to transfer where the relevant obligations and platform contracts permit.
@@ -84,7 +84,7 @@ Chapter 8 separates its decision-oriented narrative from the [technical evidence
 
 ## Disclosure and evidence access
 
-Case identities, original source locators and identifying historical measurements are withheld. External case observations without an established disclosure basis are omitted rather than offered as anonymized empirical support. The original records and a transformation ledger remain in restricted custody. Constructed exercises and reported experimental results must not be pooled with historical observations. No substitute measurement is presented as an observation. Publication and independent review remain pending.
+Case identities and original source locators are withheld. Historical measurements, experimental results and methodological limitations are retained in the restored research narrative. Final disclosure and rights acceptance remain pending. The original records and a transformation ledger remain in restricted custody. Constructed exercises and reported experimental results must not be pooled with historical observations. No substitute measurement is presented as an observation. Publication and independent review remain pending.
 
 [Preface](preface.md) · [Introduction](introduction.md) · [Chapter 1](../chapters/01-assurance-opening.md) · [Contents](../README.md)
 
