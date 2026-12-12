@@ -4,6 +4,7 @@ The expected dispositions are written out here by hand from the pre-registration
 on issue 14 and are not imported from the module. Cases whose toolchain or
 interpreter is absent are NOT_RUN and are not compared.
 """
+import io
 import json
 import os
 import platform
@@ -74,8 +75,12 @@ class Registration(unittest.TestCase):
             self.skipTest("NOT_RUN: native toolchain absent")
         self.assertTrue(r["identity"] and r["provenance"])
         self.assertEqual(r["semantics_note"], "output 'count=8 sum=31 max=3'")
-        c2 = self.rows[("C3-gcc-rebuild", "linux-x86_64")]
-        self.assertTrue(c2["differs_from_clang"], "gcc and clang bytes were expected to differ (C2)")
+        c3 = self.rows[("C3-gcc-rebuild", "linux-x86_64")]
+        if self.rows[("C2-clang", "linux-x86_64")]["disposition"] == "NOT_RUN":
+            # Clang absent: the GCC-only cases above still ran; there is nothing to compare.
+            self.assertIsNone(c3["differs_from_clang"])
+        else:
+            self.assertTrue(c3["differs_from_clang"], "gcc and clang bytes were expected to differ (C2)")
 
     def test_c11_names_the_interface(self):
         r = self.rows[("C11-interface-mismatch", "python3.13")]
@@ -83,6 +88,24 @@ class Registration(unittest.TestCase):
             self.skipTest("NOT_RUN: python3.13 absent")
         self.assertEqual(r["semantics_note"], "interface 1, consumer requires 2")
 
+
+
+class SingleCompilerEnvironment(unittest.TestCase):
+    """The registration tests pass on a supported machine that has only one compiler."""
+
+    def test_registration_passes_with_only_one_compiler(self):
+        if not (platform.system() == "Linux" and platform.machine() in ("x86_64", "AMD64")):
+            self.skipTest("NOT_RUN: native platform absent")
+        real = pe.shutil.which
+        for missing in ("clang", "gcc"):
+            if real({"clang": "gcc", "gcc": "clang"}[missing]) is None:
+                continue
+            with self.subTest(missing=missing), \
+                    mock.patch.object(pe.shutil, "which", lambda c, m=missing: None if c == m else real(c)):
+                suite = unittest.defaultTestLoader.loadTestsFromTestCase(Registration)
+                result = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)
+                self.assertTrue(result.wasSuccessful(),
+                                [str(t) + "\n" + tb for t, tb in result.failures + result.errors])
 
 class PlantedDefects(unittest.TestCase):
     def deviations(self, defect):
