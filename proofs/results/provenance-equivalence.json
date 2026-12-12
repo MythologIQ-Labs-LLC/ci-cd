@@ -1,0 +1,191 @@
+{
+ "deviations": [],
+ "executed": 15,
+ "experiment": "R09 artifact identity, provenance and target semantics (local environments only)",
+ "not_run": 3,
+ "oracle": "count=8 sum=31 max=9",
+ "rows": [
+  {
+   "case": "C1-gcc",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "rebuild reproduces the digest",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C2-clang",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "rebuild reproduces the digest",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C3-gcc-rebuild",
+   "differs_from_clang": true,
+   "disposition": "reproduced",
+   "rejected_at": null,
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C6-absent-resource",
+   "disposition": "reject",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "rebuild reproduces the digest",
+   "rejected_at": "semantics",
+   "semantics": false,
+   "semantics_note": "exit 2",
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C8-mislabelled",
+   "disposition": "reject",
+   "identity": true,
+   "provenance": false,
+   "provenance_note": "rebuild under the claimed toolchain does not reproduce the digest",
+   "rejected_at": "provenance",
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C9-untrusted-builder",
+   "disposition": "reject",
+   "identity": true,
+   "provenance": false,
+   "provenance_note": "untrusted builder",
+   "rejected_at": "provenance",
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C10-defective-source",
+   "disposition": "reject",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "rebuild reproduces the digest",
+   "rejected_at": "semantics",
+   "semantics": false,
+   "semantics_note": "output 'count=8 sum=31 max=3'",
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C4-zipapp",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "python3.11"
+  },
+  {
+   "case": "C5-batched",
+   "disposition": "reject",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": "semantics",
+   "semantics": false,
+   "semantics_note": "exit 1",
+   "target": "python3.11"
+  },
+  {
+   "case": "C4-zipapp",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "python3.12"
+  },
+  {
+   "case": "C5-batched",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "python3.12"
+  },
+  {
+   "case": "C4-zipapp",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "python3.13"
+  },
+  {
+   "case": "C5-batched",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "python3.13"
+  },
+  {
+   "case": "C7-truncated",
+   "disposition": "reject",
+   "identity": false,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": "identity",
+   "semantics": false,
+   "semantics_note": "invalid archive: BadZipFile",
+   "target": "python3.13"
+  },
+  {
+   "case": "C11-interface-mismatch",
+   "disposition": "reject",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": "semantics",
+   "semantics": false,
+   "semantics_note": "interface 1, consumer requires 2",
+   "target": "python3.13"
+  },
+  {
+   "case": "all",
+   "disposition": "NOT_RUN",
+   "reason": "platform not available in this environment",
+   "rejected_at": null,
+   "target": "windows-x86_64"
+  },
+  {
+   "case": "all",
+   "disposition": "NOT_RUN",
+   "reason": "platform not available in this environment",
+   "rejected_at": null,
+   "target": "macos-arm64"
+  },
+  {
+   "case": "all",
+   "disposition": "NOT_RUN",
+   "reason": "platform not available in this environment",
+   "rejected_at": null,
+   "target": "linux-arm64"
+  }
+ ]
+}
