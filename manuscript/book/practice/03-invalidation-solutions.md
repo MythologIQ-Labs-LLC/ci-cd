@@ -32,6 +32,12 @@ The scoped trace matched fresh deterministic fixture outputs in the tested finit
 
 For uniform discrete phases and successful polling, the delays range from one to ten units, with mean (10+1)/2=5.5 and maximum ten. Failed polling can make delay unbounded without another effective limit. The timing model does not determine the appropriate real interval or establish an actual revocation mechanism.
 
+## Exercise 9. Bind two related files
+
+Pre/post comparison admits a state that was already mixed before the first observation, such as a writer that stopped after updating one file, because nothing changed during capture. It also admits an A-B-A change: after the left file was read, the right file changed, was read in its changed form, and was restored before the last observation, so the before and after hashes agree while the captured bytes mix two generations. In the constructed experiment M2 admitted both; in the half-written case it even attributed the result correctly to the generations it read, and the input was still mixed.
+
+A manifest written by the producer after both files can hold these states if it records a generation and a content digest for every file and the consumer checks both before using the bytes it actually reads. A label alone is not enough: in the exploratory schedule, content replaced under the same label went through until digests were checked. The manifest itself must be trusted, and a wrong manifest should hold valid files rather than admit them. Even with a correct manifest, the result says which coherent generation was consumed. Whether that generation is still current when the result is used needs its own check at admission, and none of this establishes behaviour under real concurrent writers or a particular filesystem.
+
 ## Self-assessment
 
 A defensible answer identifies the proposition and the relevant evidence before choosing an action. It permits reuse where applicability is established, requalification where it can resolve the gap, and a hold where mandatory conditions remain unknown. It does not treat every change as requiring every rerun or every unchanged hash as permission to proceed.
