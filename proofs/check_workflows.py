@@ -34,6 +34,7 @@ RESULTS = ("success", "failure", "cancelled", "skipped", "")
 NEEDS_OUTPUT = re.compile(r"\$\{\{\s*needs\.([\w-]+)\.outputs\.([\w-]+)\s*\}\}")
 STEP_OUTPUT = re.compile(r"\$\{\{\s*steps\.([\w-]+)\.outputs\.([\w-]+)\s*\}\}")
 CALLER = "<caller-supplied>"
+OUTPUT_CONDITION = re.compile(r"\$\{\{\s*needs\.([\w-]+)\.outputs\.([\w-]+)\s*(==|!=)\s*'([\w-]+)'\s*\}\}")
 
 
 def arg_values(arg, step, job, doc, matrix, supplied):
@@ -288,7 +289,7 @@ def check_expression(expr, job_name, job, jobs, inputs):
     """Return a problem string or None for one expression body."""
     if expr in ("always()",) or expr.startswith("github."):
         return None
-    m = re.fullmatch(r"needs\.([\w-]+)\.(result|outputs\.([\w-]+))(\s*==\s*'[\w-]+')?", expr)
+    m = re.fullmatch(r"needs\.([\w-]+)\.(result|outputs\.([\w-]+))(\s*[!=]=\s*'[\w-]+')?", expr)
     if m:
         target, _, output, _ = m.groups()
         if target not in needs_of(job):
@@ -430,10 +431,48 @@ def dependency_order(jobs):
     return order
 
 
+def entry_state(name, job, jobs, job_state, job_outputs, is_gate, condition_problem):
+    """How a job is entered, from its needs and its condition, as GitHub would decide.
+
+    Returns (state, problem, note). The state is "ran" (entered unconditionally), "branch"
+    (entered only if an upstream outcome the checker did not establish goes one way),
+    "skipped" (GitHub would skip it) or "failed" (an upstream or own problem is reported).
+    Only a condition that compares an upstream job output with a literal is evaluated."""
+    if is_gate:
+        return "branch", None, None
+    upstream = [(need, job_state.get(need, "failed")) for need in needs_of(job) if need in jobs]
+    for need, state in upstream:
+        if state == "failed":
+            return "failed", None, f"needs {need!r}, which the checker could not qualify"
+    for need, state in upstream:
+        if state == "skipped":
+            return "skipped", None, f"needs {need!r}, which is skipped"
+    state = "branch" if any(s == "branch" for _, s in upstream) else "ran"
+    raw = job.get("if")
+    if raw is None:
+        return state, None, None
+    if condition_problem:
+        return "failed", None, None
+    match = OUTPUT_CONDITION.fullmatch(str(raw).strip())
+    if not match or match.group(1) not in needs_of(job):
+        return "failed", f"job condition {raw!r} in {name!r} is not evaluated by the checker; the job is NOT_RUN", None
+    producer, output, op, literal = match.groups()
+    if output not in ((jobs.get(producer) or {}).get("outputs") or {}):
+        value = ""  # GitHub evaluates an undeclared output as empty
+    else:
+        value = job_outputs.get(producer, {}).get(output)
+    if value is None:
+        return "branch", None, (f"condition on needs.{producer}.outputs.{output}, which the checker "
+                                "does not resolve; fixtures run as one branch")
+    if (value == literal) != (op == "=="):
+        return "skipped", None, "condition is false for the locally resolved output"
+    return state, None, None
+
+
 def check_file(path, yaml, names, documented, execute, supplied=None, callers=()):
     """Check one template. ``supplied`` holds a caller's ``with`` inputs when this file is
     checked as a reusable workflow on behalf of ``callers``."""
-    problems, notes, job_outputs = [], {}, {}
+    problems, notes, job_outputs, job_state = [], {}, {}, {}
     text = path.read_text(encoding="utf-8")
     if ".github/workflows" in path.resolve().as_posix():
         problems.append("template is located under an active .github/workflows directory")
@@ -472,6 +511,16 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
         for need in needs_of(job):
             if need not in jobs:
                 problems.append(f"job {name!r} needs unknown job {need!r}")
+        is_gate, condition_problem = job_condition(job.get("if"))
+        if condition_problem:
+            problems.append(f"{name}: {condition_problem}")
+        state, entry_problem, entry_note = entry_state(name, job, jobs, job_state, job_outputs,
+                                                       is_gate, condition_problem)
+        if entry_note and state == "branch":
+            notes.setdefault("branch_jobs", {})[name] = entry_note
+        elif entry_note and state == "skipped":
+            notes.setdefault("skipped_jobs", {})[name] = entry_note
+        blocked = None  # why later fixture steps in this job cannot be executed
         if "uses" in job:
             pattern = (job.get("with") or {}).get("pattern")
             if pattern is not None and pattern not in names:
@@ -492,6 +541,7 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
                     f"{callee.name}: {run}" for run in sub_report["notes"].get("fixture_runs", []))
                 problems.extend(f"{callee.name} via {name!r}: {p}" for p in sub_report["problems"]
                                 if any(k in p for k in ("fixture", "output transport", "binding", "unknown pattern")))
+            state = "failed" if state == "failed" else "branch"  # callee outcome is not modelled
         else:
             if "runs-on" not in job:
                 problems.append(f"job {name!r} has no runs-on")
@@ -520,6 +570,7 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
             script = step.get("run")
             if not script:
                 continue
+            tolerated = step.get("continue-on-error") is True
             if "${{" in script:
                 problems.append(f"expression interpolated directly into a run script in {name!r}")
             if shutil.which("bash"):
@@ -546,21 +597,45 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
                     for value in values:
                         if value not in names and value != CALLER:
                             problems.append(f"unknown pattern {value!r}")
+            if not calls:
+                if not tolerated and not is_gate:
+                    blocked = blocked or f"follows a step the checker does not execute ({script.strip().splitlines()[0]!r})"
+                continue
             if calls and "if" in step:
                 problems.append(f"fixture step {describe_calls(calls, {})} in {name!r} has an if condition, "
                                 "which the checker does not evaluate (NOT_RUN)")
+                blocked = blocked or "follows a fixture step that was not executed"
                 continue
-            if not calls or unsupported or not execute:
+            if unsupported or not execute:
+                blocked = blocked or "follows a fixture step that was not executed"
                 continue
             if any(not (ROOT / module).is_file() for module, _ in calls):
+                blocked = blocked or "follows a fixture step that was not executed"
+                continue
+            if entry_problem:
+                problems.append(entry_problem)
+                entry_problem = None
+            if state in ("failed", "skipped"):
+                notes.setdefault("fixture_not_run", []).append(
+                    f"{describe_calls(calls, {})} in {name!r}: job is not entered "
+                    f"({entry_note or 'its condition is not evaluated'})")
+                continue
+            if blocked:
+                problems.append(f"fixture step {describe_calls(calls, {})} in {name!r} {blocked}, "
+                                "so it is NOT_RUN")
+                if not tolerated:
+                    state = "failed"
                 continue
             environments, unresolved, caller = step_environments(step, job, doc, matrix, supplied, jobs, job_outputs)
             if caller:
                 notes.setdefault("fixture_not_run", []).append(
                     f"{describe_calls(calls, {})} in {name!r}: input is supplied by a caller; executed only through callers")
+                blocked = blocked or "follows a fixture step that was not executed"
                 continue
             if unresolved:
                 problems.append(f"{unresolved} (for {describe_calls(calls, {})} in {name!r})")
+                blocked = blocked or "follows a fixture step that was not executed"
+                state = "failed"
                 continue
             for env in environments:
                 shown = describe_calls(calls, env)
@@ -568,16 +643,22 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
                 notes.setdefault("fixture_runs", []).append(f"{shown} -> {rc}")
                 if rc:
                     problems.append(f"fixture command failed: {shown}")
+                    if not tolerated:
+                        blocked = blocked or "follows a fixture step that failed"
+                        state = "failed"
                 elif step.get("id"):
                     try:
                         step_outputs.setdefault(step["id"], {}).update(parse_github_output(written))
                     except ValueError as exc:
                         problems.append(f"step {step['id']!r} in {name!r} wrote invalid GITHUB_OUTPUT: {exc}")
-        if "uses" not in job:
+        if entry_problem:
+            problems.append(entry_problem)
+            state = "failed"
+        if blocked and state == "ran":
+            state = "branch"  # a step the checker did not execute decides this job's outcome
+        job_state[name] = state
+        if "uses" not in job and state in ("ran", "branch"):
             job_outputs[name] = resolve_job_outputs(job, step_outputs)
-        is_gate, condition_problem = job_condition(job.get("if"))
-        if condition_problem:
-            problems.append(f"{name}: {condition_problem}")
         if is_gate:
             notes.setdefault("gates", {})[name] = gate_truth_table(job, jobs, problems, doc)
     notes["action_pins"] = sorted(pins)

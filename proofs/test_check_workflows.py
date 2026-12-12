@@ -244,6 +244,79 @@ class WorkflowChecks(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn("argument binding NOT_RUN", " | ".join(report["reports"][0]["problems"]))
 
+    def planted(self, template, pairs, *flags_extra):
+        source = (ROOT / "workflows" / template).read_text(encoding="utf-8")
+        for old, new, count in pairs:
+            self.assertEqual(source.count(old), count, old)
+            source = source.replace(old, new)
+        results = []
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / template
+            path.write_text(source, encoding="utf-8")
+            for flags in ([], ["-O"]):
+                results.append((flags, *self.run_checker(flags, *flags_extra, path)))
+        return results
+
+    def test_failing_step_before_a_fixture_is_not_bypassed(self):
+        # A step the checker does not execute could fail and skip the fixture after it, so that
+        # fixture is NOT_RUN, and `compare`, which needs its job, is not run either.
+        observe = "      - id: observe\n"
+        for flags, code, report in self.planted("18-shadow-migration.yml",
+                                                [(observe, "      - run: exit 1\n" + observe, 2)]):
+            with self.subTest(flags=flags):
+                problems = " | ".join(report["reports"][0]["problems"])
+                self.assertEqual(code, 1)
+                notes = report["reports"][0]["notes"]
+                self.assertIn("follows a step the checker does not execute", problems)
+                self.assertFalse(notes.get("fixture_runs"))
+                self.assertTrue(any(n.startswith("proofs/shadow_compare.py compare") for n in notes["fixture_not_run"]))
+
+    def test_unevaluated_job_condition_is_not_qualified(self):
+        # A job condition the checker cannot evaluate leaves the job's fixtures NOT_RUN.
+        timeout = "    timeout-minutes: 5\n    outputs:\n"
+        cond = "    if: ${{ github.event_name == 'push' }}\n" + timeout
+        for flags, code, report in self.planted("18-shadow-migration.yml", [(timeout, cond, 2)]):
+            with self.subTest(flags=flags):
+                problems = " | ".join(report["reports"][0]["problems"])
+                self.assertEqual(code, 1)
+                self.assertIn("is not evaluated by the checker", problems)
+                self.assertFalse(report["reports"][0]["notes"].get("fixture_runs"))
+
+    def test_condition_on_a_resolved_output_is_evaluated(self):
+        needs = "    needs: [incumbent, candidate]\n"
+        for op, runs in (("==", False), ("!=", True)):
+            cond = needs + "    if: ${{ needs.incumbent.outputs.report " + op + " 'never' }}\n"
+            for flags, code, report in self.planted("18-shadow-migration.yml", [(needs, cond, 1)]):
+                with self.subTest(op=op, flags=flags):
+                    self.assertEqual(code, 0, report["reports"][0]["problems"])
+                    ran = " | ".join(report["reports"][0]["notes"]["fixture_runs"])
+                    self.assertEqual("shadow_compare.py compare -> 0" in ran, runs)
+                    if not runs:
+                        self.assertIn("compare", report["reports"][0]["notes"]["skipped_jobs"])
+
+    def test_routed_jobs_run_as_branches(self):
+        # Template 05's route output is computed by a script the checker does not execute,
+        # so each routed job runs as a branch and the report says so.
+        routing = ROOT / "workflows" / "05-scoped-routing.yml"
+        for flags in ([], ["-O"]):
+            with self.subTest(flags=flags):
+                code, report = self.run_checker(flags, routing)
+                self.assertEqual(code, 0, report["reports"][0]["problems"])
+                notes = report["reports"][0]["notes"]
+                self.assertEqual(len(notes["fixture_runs"]), 3)
+                self.assertEqual(sorted(notes["branch_jobs"]), ["docs", "full"])
+
+    def test_dependents_of_an_unqualified_job_are_not_run(self):
+        # When a producer fails, GitHub skips the job that needs it; its fixture is not run.
+        old = "report=$(python proofs/shadow_compare.py incumbent) || exit 1"
+        new = "report=$(python proofs/shadow_compare.py incumbent --bogus) || exit 1"
+        for flags, code, report in self.planted("18-shadow-migration.yml", [(old, new, 1)]):
+            with self.subTest(flags=flags):
+                notes = report["reports"][0]["notes"]
+                self.assertEqual(code, 1)
+                self.assertNotIn("output transport", " | ".join(report["reports"][0]["problems"]))
+                self.assertTrue(any(n.startswith("proofs/shadow_compare.py compare") for n in notes["fixture_not_run"]))
+
     def test_unlisted_template_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "99-unlisted.yml"
