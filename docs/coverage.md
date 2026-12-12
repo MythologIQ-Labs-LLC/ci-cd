@@ -28,3 +28,7 @@ Treat the reference collection as a reproducible companion to the manuscript. Pr
 | Chapters 5 and 10: compare actual observations before transferring a control | [Shadow comparison](../proofs/shadow_compare.py), [workflow](../workflows/18-shadow-migration.yml) | Local constructed positive/adverse comparisons; hosted output transport untested |
 
 Extend this mapping with discriminating tests for additional claims rather than treating the presence of a YAML example as proof. Real historical data, local reproducibility and hosted execution must remain separate evidence classes.
+
+### Input-consumption binding
+
+[Chapter 3 supplement](../manuscript/book/reference/03-input-consumption-binding.md) adds a controlled file-mutation experiment, fifteen schedule-specific observations and [workflow 26](../workflows/26-input-consumption-binding.yml). The fixture exposes A-B-A misbinding under pre/post validation; immutable captured bytes establish only their own subject. Multi-file atomicity, actual concurrent execution and hosted qualification remain open.

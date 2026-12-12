@@ -13,3 +13,7 @@ The shadow-comparison example uses `python proofs/shadow_compare.py incumbent` a
 ## Interval accounting (Chapters 2 and 8)
 
 Run `python proofs/intervals.py` and `python -m unittest discover -s proofs -p test_intervals.py`. A sweep-line implementation is compared with unit-slot enumeration over 1,110 ordered rosters of one to three intervals, plus five invalid rosters. The finite constructed fixture establishes the arithmetic within this tested domain; it does not reconstruct historical job records or measure real billing. The workflow template remains inactive.
+
+## Input consumption binding (Chapters 3 and 6)
+
+Run `python proofs/input_binding.py` and `python -m unittest discover -s proofs -p test_input_binding.py`. Fifteen controlled trials distinguish pinned-input misbinding from live-state staleness. See the [research supplement](../manuscript/book/reference/03-input-consumption-binding.md) and [recorded output](results/input-binding.json).

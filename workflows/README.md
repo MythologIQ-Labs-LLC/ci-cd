@@ -30,8 +30,8 @@ These are **inactive GitHub Actions examples**, not a universal production confi
 | [22-economics-batching.yml](22-economics-batching.yml) | Cadence and cost comparison | 2, 8 | `batching` | Constructed arithmetic; no measured runner cost, queue delay or production throughput. |
 | [23-effect-idempotency.yml](23-effect-idempotency.yml) | Duplicate effect and conflicting request | 5, 9 | `idempotency` | In-memory model only; real durable storage needs atomicity, retention and concurrency controls. |
 | [24-method-evaluation.yml](24-method-evaluation.yml) | Constructed evaluation of advisory decisions | 10 | `assurance, migration` | Method illustration, not evaluation or endorsement of a specific product. |
-
 | [25-interval-accounting.yml](25-interval-accounting.yml) | Aggregate, union, overlap and envelope accounting | 2, 8 | `intervals.py` | Constructed intervals, not actual runner billing, queue delay or critical-path measurement. |
+| [26-input-consumption-binding.yml](26-input-consumption-binding.yml) | Controlled mutable-input binding | 3, 6 | `input_binding.py` | Constructed schedules; not production cache or concurrency qualification. |
 
 ## Try safely
 
