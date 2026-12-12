@@ -64,6 +64,9 @@ def main():
         code, out, _ = run(flags, ["proofs/input_binding.py"])
         record("input_binding.py vs results/input-binding.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "input-binding.json"), f"exit={code}")
+        code, out, _ = run(flags, ["proofs/admission_queues.py"])
+        record("admission_queues.py vs results/admission-queues.json", mode,
+               code == 0 and json_equal(out, ROOT / "proofs" / "results" / "admission-queues.json"), f"exit={code}")
         code, out, _ = run(flags, ["proofs/cadence_treatments.py"])
         record("cadence_treatments.py vs results/cadence-treatments.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "cadence-treatments.json"), f"exit={code}")
