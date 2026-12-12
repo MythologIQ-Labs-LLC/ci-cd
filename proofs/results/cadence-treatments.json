@@ -1,0 +1,6370 @@
+{
+ "cells": [
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 212,
+     "mean_latency": 2.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 214,
+     "mean_latency": 19.0,
+     "mean_wait": 15.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 4,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 218,
+     "mean_latency": 53.0,
+     "mean_wait": 45.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 2,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 226,
+     "mean_latency": 121.0,
+     "mean_wait": 105.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 1,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 212,
+     "mean_latency": 2.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W1-sparse-clean"
+    }
+   ],
+   "setup": 0,
+   "workload": "W1-sparse-clean"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 212,
+     "mean_latency": 2.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 214,
+     "mean_latency": 19.0,
+     "mean_wait": 15.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 4,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 218,
+     "mean_latency": 53.0,
+     "mean_wait": 45.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 2,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 226,
+     "mean_latency": 121.0,
+     "mean_wait": 105.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 1,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 212,
+     "mean_latency": 2.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W1-sparse-clean"
+    }
+   ],
+   "setup": 0,
+   "workload": "W1-sparse-clean"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 222,
+     "mean_latency": 12.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 224,
+     "mean_latency": 29.0,
+     "mean_wait": 15.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 4,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 56,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 228,
+     "mean_latency": 63.0,
+     "mean_wait": 45.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 2,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 36,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 236,
+     "mean_latency": 131.0,
+     "mean_wait": 105.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 1,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 26,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 222,
+     "mean_latency": 12.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W1-sparse-clean"
+    }
+   ],
+   "setup": 10,
+   "workload": "W1-sparse-clean"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 222,
+     "mean_latency": 12.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 224,
+     "mean_latency": 29.0,
+     "mean_wait": 15.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 4,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 56,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 228,
+     "mean_latency": 63.0,
+     "mean_wait": 45.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 2,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 36,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 236,
+     "mean_latency": 131.0,
+     "mean_wait": 105.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 1,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 26,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 222,
+     "mean_latency": 12.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W1-sparse-clean"
+    }
+   ],
+   "setup": 10,
+   "workload": "W1-sparse-clean"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "disfavored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "disfavored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 496,
+     "mean_latency": 174.0,
+     "mean_wait": 112.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 286,
+     "mean_latency": 85.0,
+     "mean_wait": 21.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 4,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 256,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 278,
+     "mean_latency": 113.0,
+     "mean_wait": 45.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 2,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 136,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 286,
+     "mean_latency": 181.0,
+     "mean_wait": 105.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 1,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 76,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 496,
+     "mean_latency": 174.0,
+     "mean_wait": 112.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W1-sparse-clean"
+    }
+   ],
+   "setup": 60,
+   "workload": "W1-sparse-clean"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": []
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 496,
+     "mean_latency": 174.0,
+     "mean_wait": 112.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 286,
+     "mean_latency": 85.0,
+     "mean_wait": 21.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 4,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 256,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 278,
+     "mean_latency": 113.0,
+     "mean_wait": 45.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 2,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 136,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 286,
+     "mean_latency": 181.0,
+     "mean_wait": 105.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 1,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 76,
+     "workload": "W1-sparse-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 272,
+     "mean_latency": 62.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W1-sparse-clean"
+    }
+   ],
+   "setup": 60,
+   "workload": "W1-sparse-clean"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 16,
+     "mean_latency": 9.0,
+     "mean_wait": 7.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 16,
+     "mean_latency": 10.0,
+     "mean_wait": 6.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 4,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 16,
+     "mean_latency": 12.0,
+     "mean_wait": 4.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 2,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 16,
+     "mean_latency": 16.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 1,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 16,
+     "mean_latency": 9.0,
+     "mean_wait": 7.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W2-bursty-clean"
+    }
+   ],
+   "setup": 0,
+   "workload": "W2-bursty-clean"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": []
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 16,
+     "mean_latency": 9.0,
+     "mean_wait": 7.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 16,
+     "mean_latency": 10.0,
+     "mean_wait": 6.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 4,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 16,
+     "mean_latency": 12.0,
+     "mean_wait": 4.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 2,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 16,
+     "mean_latency": 16.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 1,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 6,
+     "mean_latency": 3.75,
+     "mean_wait": 1.75,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W2-bursty-clean"
+    }
+   ],
+   "setup": 0,
+   "workload": "W2-bursty-clean"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "disfavored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "disfavored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 96,
+     "mean_latency": 54.0,
+     "mean_wait": 42.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 56,
+     "mean_latency": 35.0,
+     "mean_wait": 21.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 4,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 56,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 36,
+     "mean_latency": 27.0,
+     "mean_wait": 9.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 2,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 36,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 26,
+     "mean_latency": 26.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 1,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 26,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 96,
+     "mean_latency": 54.0,
+     "mean_wait": 42.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W2-bursty-clean"
+    }
+   ],
+   "setup": 10,
+   "workload": "W2-bursty-clean"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": []
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 96,
+     "mean_latency": 54.0,
+     "mean_wait": 42.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 56,
+     "mean_latency": 35.0,
+     "mean_wait": 21.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 4,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 56,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 36,
+     "mean_latency": 27.0,
+     "mean_wait": 9.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 2,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 36,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 26,
+     "mean_latency": 26.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 1,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 26,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 36,
+     "mean_latency": 22.5,
+     "mean_wait": 10.5,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W2-bursty-clean"
+    }
+   ],
+   "setup": 10,
+   "workload": "W2-bursty-clean"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "disfavored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "disfavored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 496,
+     "mean_latency": 279.0,
+     "mean_wait": 217.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 256,
+     "mean_latency": 160.0,
+     "mean_wait": 96.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 4,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 256,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 136,
+     "mean_latency": 102.0,
+     "mean_wait": 34.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 2,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 136,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 76,
+     "mean_latency": 76.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 1,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 76,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 496,
+     "mean_latency": 279.0,
+     "mean_wait": 217.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W2-bursty-clean"
+    }
+   ],
+   "setup": 60,
+   "workload": "W2-bursty-clean"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "speculative": {
+     "status": "disfavored",
+     "tied_with": []
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 496,
+     "mean_latency": 279.0,
+     "mean_wait": 217.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 256,
+     "mean_latency": 160.0,
+     "mean_wait": 96.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 4,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 256,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 136,
+     "mean_latency": 102.0,
+     "mean_wait": 34.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 2,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 136,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 76,
+     "mean_latency": 76.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 1,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 76,
+     "workload": "W2-bursty-clean"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 186,
+     "mean_latency": 116.25,
+     "mean_wait": 54.25,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W2-bursty-clean"
+    }
+   ],
+   "setup": 60,
+   "workload": "W2-bursty-clean"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 16,
+     "mean_latency": 9.0,
+     "mean_wait": 7.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 20,
+     "mean_latency": 13.75,
+     "mean_wait": 10.25,
+     "obligations": [],
+     "offered": 8,
+     "runs": 6,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 20,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 24,
+     "mean_latency": 18.5,
+     "mean_wait": 13.5,
+     "obligations": [],
+     "offered": 8,
+     "runs": 6,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 24,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 32,
+     "mean_latency": 25.0,
+     "mean_wait": 23.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 32,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 16,
+     "mean_latency": 9.0,
+     "mean_wait": 7.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W3-bursty-one-fault"
+    }
+   ],
+   "setup": 0,
+   "workload": "W3-bursty-one-fault"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": []
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 16,
+     "mean_latency": 9.0,
+     "mean_wait": 7.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 20,
+     "mean_latency": 13.75,
+     "mean_wait": 10.25,
+     "obligations": [],
+     "offered": 8,
+     "runs": 6,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 20,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 24,
+     "mean_latency": 18.5,
+     "mean_wait": 13.5,
+     "obligations": [],
+     "offered": 8,
+     "runs": 6,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 24,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 32,
+     "mean_latency": 25.0,
+     "mean_wait": 23.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 32,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 1,
+     "discarded_work": 2,
+     "held": 1,
+     "makespan": 6,
+     "mean_latency": 4.25,
+     "mean_wait": 2.25,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W3-bursty-one-fault"
+    }
+   ],
+   "setup": 0,
+   "workload": "W3-bursty-one-fault"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 96,
+     "mean_latency": 54.0,
+     "mean_wait": 42.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 80,
+     "mean_latency": 57.5,
+     "mean_wait": 44.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 6,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 80,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 84,
+     "mean_latency": 66.0,
+     "mean_wait": 51.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 6,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 84,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 122,
+     "mean_latency": 80.0,
+     "mean_wait": 68.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 122,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 96,
+     "mean_latency": 54.0,
+     "mean_wait": 42.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W3-bursty-one-fault"
+    }
+   ],
+   "setup": 10,
+   "workload": "W3-bursty-one-fault"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": []
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 96,
+     "mean_latency": 54.0,
+     "mean_wait": 42.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 80,
+     "mean_latency": 57.5,
+     "mean_wait": 44.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 6,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 80,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 84,
+     "mean_latency": 66.0,
+     "mean_wait": 51.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 6,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 84,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 122,
+     "mean_latency": 80.0,
+     "mean_wait": 68.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 122,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 1,
+     "discarded_work": 12,
+     "held": 1,
+     "makespan": 36,
+     "mean_latency": 25.5,
+     "mean_wait": 13.5,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 108,
+     "workload": "W3-bursty-one-fault"
+    }
+   ],
+   "setup": 10,
+   "workload": "W3-bursty-one-fault"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "disfavored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "disfavored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 496,
+     "mean_latency": 279.0,
+     "mean_wait": 217.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 380,
+     "mean_latency": 276.25,
+     "mean_wait": 212.75,
+     "obligations": [],
+     "offered": 8,
+     "runs": 6,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 380,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 384,
+     "mean_latency": 303.5,
+     "mean_wait": 238.5,
+     "obligations": [],
+     "offered": 8,
+     "runs": 6,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 384,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 572,
+     "mean_latency": 355.0,
+     "mean_wait": 293.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 572,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 496,
+     "mean_latency": 279.0,
+     "mean_wait": 217.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W3-bursty-one-fault"
+    }
+   ],
+   "setup": 60,
+   "workload": "W3-bursty-one-fault"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": []
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 496,
+     "mean_latency": 279.0,
+     "mean_wait": 217.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 380,
+     "mean_latency": 276.25,
+     "mean_wait": 212.75,
+     "obligations": [],
+     "offered": 8,
+     "runs": 6,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 380,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 384,
+     "mean_latency": 303.5,
+     "mean_wait": 238.5,
+     "obligations": [],
+     "offered": 8,
+     "runs": 6,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 384,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 1,
+     "makespan": 572,
+     "mean_latency": 355.0,
+     "mean_wait": 293.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 572,
+     "workload": "W3-bursty-one-fault"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 7,
+     "discarded_runs": 1,
+     "discarded_work": 62,
+     "held": 1,
+     "makespan": 186,
+     "mean_latency": 131.75,
+     "mean_wait": 69.75,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 558,
+     "workload": "W3-bursty-one-fault"
+    }
+   ],
+   "setup": 60,
+   "workload": "W3-bursty-one-fault"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 16,
+     "mean_latency": 9.0,
+     "mean_wait": 7.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 32,
+     "mean_latency": 19.0,
+     "mean_wait": 17.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 12,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 32,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 32,
+     "mean_latency": 21.0,
+     "mean_wait": 19.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 10,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 32,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 32,
+     "mean_latency": 25.0,
+     "mean_wait": 23.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 32,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 16,
+     "mean_latency": 9.0,
+     "mean_wait": 7.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W4-bursty-dispersed"
+    }
+   ],
+   "setup": 0,
+   "workload": "W4-bursty-dispersed"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": []
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 16,
+     "mean_latency": 9.0,
+     "mean_wait": 7.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 32,
+     "mean_latency": 19.0,
+     "mean_wait": 17.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 12,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 32,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 32,
+     "mean_latency": 21.0,
+     "mean_wait": 19.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 10,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 32,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 32,
+     "mean_latency": 25.0,
+     "mean_wait": 23.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 32,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 3,
+     "discarded_work": 6,
+     "held": 4,
+     "makespan": 8,
+     "mean_latency": 5.0,
+     "mean_wait": 3.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 11,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 22,
+     "workload": "W4-bursty-dispersed"
+    }
+   ],
+   "setup": 0,
+   "workload": "W4-bursty-dispersed"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 96,
+     "mean_latency": 54.0,
+     "mean_wait": 42.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 152,
+     "mean_latency": 89.0,
+     "mean_wait": 77.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 12,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 152,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 132,
+     "mean_latency": 81.0,
+     "mean_wait": 69.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 10,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 132,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 122,
+     "mean_latency": 80.0,
+     "mean_wait": 68.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 122,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 96,
+     "mean_latency": 54.0,
+     "mean_wait": 42.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W4-bursty-dispersed"
+    }
+   ],
+   "setup": 10,
+   "workload": "W4-bursty-dispersed"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": []
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 96,
+     "mean_latency": 54.0,
+     "mean_wait": 42.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 96,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 152,
+     "mean_latency": 89.0,
+     "mean_wait": 77.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 12,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 152,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 132,
+     "mean_latency": 81.0,
+     "mean_wait": 69.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 10,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 132,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 122,
+     "mean_latency": 80.0,
+     "mean_wait": 68.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 122,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 3,
+     "discarded_work": 36,
+     "held": 4,
+     "makespan": 48,
+     "mean_latency": 30.0,
+     "mean_wait": 18.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 11,
+     "setup": 10,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 132,
+     "workload": "W4-bursty-dispersed"
+    }
+   ],
+   "setup": 10,
+   "workload": "W4-bursty-dispersed"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": [
+      "speculative"
+     ]
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": [
+      "serial"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 496,
+     "mean_latency": 279.0,
+     "mean_wait": 217.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 752,
+     "mean_latency": 439.0,
+     "mean_wait": 377.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 12,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 752,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 632,
+     "mean_latency": 381.0,
+     "mean_wait": 319.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 10,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 632,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 572,
+     "mean_latency": 355.0,
+     "mean_wait": 293.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 572,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 1,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 496,
+     "mean_latency": 279.0,
+     "mean_wait": 217.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W4-bursty-dispersed"
+    }
+   ],
+   "setup": 60,
+   "workload": "W4-bursty-dispersed"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "speculative": {
+     "status": "favored",
+     "tied_with": []
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 496,
+     "mean_latency": 279.0,
+     "mean_wait": 217.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 752,
+     "mean_latency": 439.0,
+     "mean_wait": 377.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 12,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 752,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 632,
+     "mean_latency": 381.0,
+     "mean_wait": 319.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 10,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 632,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 4,
+     "makespan": 572,
+     "mean_latency": 355.0,
+     "mean_wait": 293.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 9,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 572,
+     "workload": "W4-bursty-dispersed"
+    },
+    {
+     "admitted": [
+      "1",
+      "3",
+      "5",
+      "7"
+     ],
+     "capacity": 3,
+     "delivered": 4,
+     "discarded_runs": 3,
+     "discarded_work": 186,
+     "held": 4,
+     "makespan": 248,
+     "mean_latency": 155.0,
+     "mean_wait": 93.0,
+     "obligations": [],
+     "offered": 8,
+     "runs": 11,
+     "setup": 60,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 682,
+     "workload": "W4-bursty-dispersed"
+    }
+   ],
+   "setup": 60,
+   "workload": "W4-bursty-dispersed"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2/cancel": {
+     "status": "disfavored",
+     "tied_with": [
+      "batch2/keep"
+     ]
+    },
+    "batch2/keep": {
+     "status": "disfavored",
+     "tied_with": [
+      "batch2/cancel"
+     ]
+    },
+    "batch4/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8/cancel": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial/cancel": {
+     "status": "favored",
+     "tied_with": [
+      "serial/keep",
+      "speculative/cancel",
+      "speculative/keep"
+     ]
+    },
+    "serial/keep": {
+     "status": "favored",
+     "tied_with": [
+      "serial/cancel",
+      "speculative/cancel",
+      "speculative/keep"
+     ]
+    },
+    "speculative/cancel": {
+     "status": "favored",
+     "tied_with": [
+      "serial/cancel",
+      "serial/keep",
+      "speculative/keep"
+     ]
+    },
+    "speculative/keep": {
+     "status": "favored",
+     "tied_with": [
+      "serial/cancel",
+      "serial/keep",
+      "speculative/cancel"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 9,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 72,
+     "mean_latency": 2.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "keep",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 9,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 72,
+     "mean_latency": 2.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 9,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 72,
+     "mean_latency": 7.666666666666667,
+     "mean_wait": 3.888888888888889,
+     "obligations": [],
+     "offered": 9,
+     "runs": 5,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "keep",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 9,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 72,
+     "mean_latency": 7.666666666666667,
+     "mean_wait": 3.888888888888889,
+     "obligations": [],
+     "offered": 9,
+     "runs": 5,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 8,
+     "held": 0,
+     "makespan": 78,
+     "mean_latency": 22.375,
+     "mean_wait": 14.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 3,
+     "setup": 0,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 24,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 78,
+     "mean_latency": 22.375,
+     "mean_wait": 14.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 2,
+     "setup": 0,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 16,
+     "held": 0,
+     "makespan": 92,
+     "mean_latency": 56.375,
+     "mean_wait": 40.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 2,
+     "setup": 0,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 32,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 86,
+     "mean_latency": 50.375,
+     "mean_wait": 34.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 1,
+     "setup": 0,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 9,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 72,
+     "mean_latency": 2.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "keep",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 9,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 72,
+     "mean_latency": 2.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W5-supersession"
+    }
+   ],
+   "setup": 0,
+   "workload": "W5-supersession"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2/cancel": {
+     "status": "disfavored",
+     "tied_with": [
+      "batch2/keep"
+     ]
+    },
+    "batch2/keep": {
+     "status": "disfavored",
+     "tied_with": [
+      "batch2/cancel"
+     ]
+    },
+    "batch4/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8/cancel": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial/cancel": {
+     "status": "favored",
+     "tied_with": [
+      "serial/keep",
+      "speculative/cancel",
+      "speculative/keep"
+     ]
+    },
+    "serial/keep": {
+     "status": "favored",
+     "tied_with": [
+      "serial/cancel",
+      "speculative/cancel",
+      "speculative/keep"
+     ]
+    },
+    "speculative/cancel": {
+     "status": "favored",
+     "tied_with": [
+      "serial/cancel",
+      "serial/keep",
+      "speculative/keep"
+     ]
+    },
+    "speculative/keep": {
+     "status": "favored",
+     "tied_with": [
+      "serial/cancel",
+      "serial/keep",
+      "speculative/cancel"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 9,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 72,
+     "mean_latency": 2.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "keep",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 9,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 72,
+     "mean_latency": 2.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 9,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 72,
+     "mean_latency": 7.666666666666667,
+     "mean_wait": 3.888888888888889,
+     "obligations": [],
+     "offered": 9,
+     "runs": 5,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "keep",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 9,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 72,
+     "mean_latency": 7.666666666666667,
+     "mean_wait": 3.888888888888889,
+     "obligations": [],
+     "offered": 9,
+     "runs": 5,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 8,
+     "held": 0,
+     "makespan": 78,
+     "mean_latency": 22.375,
+     "mean_wait": 14.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 3,
+     "setup": 0,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 24,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 78,
+     "mean_latency": 22.375,
+     "mean_wait": 14.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 2,
+     "setup": 0,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 16,
+     "held": 0,
+     "makespan": 92,
+     "mean_latency": 56.375,
+     "mean_wait": 40.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 2,
+     "setup": 0,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 32,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 86,
+     "mean_latency": 50.375,
+     "mean_wait": 34.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 1,
+     "setup": 0,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 16,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 9,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 72,
+     "mean_latency": 2.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "keep",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 9,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 72,
+     "mean_latency": 2.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 0,
+     "superseded": 0,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 18,
+     "workload": "W5-supersession"
+    }
+   ],
+   "setup": 0,
+   "workload": "W5-supersession"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch2/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch8/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial/cancel": {
+     "status": "disfavored",
+     "tied_with": [
+      "speculative/cancel"
+     ]
+    },
+    "serial/keep": {
+     "status": "disfavored",
+     "tied_with": [
+      "speculative/keep"
+     ]
+    },
+    "speculative/cancel": {
+     "status": "disfavored",
+     "tied_with": [
+      "serial/cancel"
+     ]
+    },
+    "speculative/keep": {
+     "status": "disfavored",
+     "tied_with": [
+      "serial/keep"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 12,
+     "held": 0,
+     "makespan": 108,
+     "mean_latency": 28.875,
+     "mean_wait": 16.875,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 108,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 3,
+     "held": 0,
+     "makespan": 99,
+     "mean_latency": 21.0,
+     "mean_wait": 9.0,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 99,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 14,
+     "held": 0,
+     "makespan": 84,
+     "mean_latency": 24.375,
+     "mean_wait": 10.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 5,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 70,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 5,
+     "held": 0,
+     "makespan": 84,
+     "mean_latency": 19.625,
+     "mean_wait": 5.625,
+     "obligations": [],
+     "offered": 9,
+     "runs": 5,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 61,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 18,
+     "held": 0,
+     "makespan": 88,
+     "mean_latency": 36.375,
+     "mean_wait": 18.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 3,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 54,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 88,
+     "mean_latency": 32.375,
+     "mean_wait": 14.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 2,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 36,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 26,
+     "held": 0,
+     "makespan": 112,
+     "mean_latency": 76.375,
+     "mean_wait": 50.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 2,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 52,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 96,
+     "mean_latency": 60.375,
+     "mean_wait": 34.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 1,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 26,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 12,
+     "held": 0,
+     "makespan": 108,
+     "mean_latency": 28.875,
+     "mean_wait": 16.875,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 108,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 3,
+     "held": 0,
+     "makespan": 99,
+     "mean_latency": 21.0,
+     "mean_wait": 9.0,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 99,
+     "workload": "W5-supersession"
+    }
+   ],
+   "setup": 10,
+   "workload": "W5-supersession"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch2/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch8/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial/cancel": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "speculative/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "speculative/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 12,
+     "held": 0,
+     "makespan": 108,
+     "mean_latency": 28.875,
+     "mean_wait": 16.875,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 108,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 3,
+     "held": 0,
+     "makespan": 99,
+     "mean_latency": 21.0,
+     "mean_wait": 9.0,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 99,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 14,
+     "held": 0,
+     "makespan": 84,
+     "mean_latency": 24.375,
+     "mean_wait": 10.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 5,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 70,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 5,
+     "held": 0,
+     "makespan": 84,
+     "mean_latency": 19.625,
+     "mean_wait": 5.625,
+     "obligations": [],
+     "offered": 9,
+     "runs": 5,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 61,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 18,
+     "held": 0,
+     "makespan": 88,
+     "mean_latency": 36.375,
+     "mean_wait": 18.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 3,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 54,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 88,
+     "mean_latency": 32.375,
+     "mean_wait": 14.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 2,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 36,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 26,
+     "held": 0,
+     "makespan": 112,
+     "mean_latency": 76.375,
+     "mean_wait": 50.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 2,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 52,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 96,
+     "mean_latency": 60.375,
+     "mean_wait": 34.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 1,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 26,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 3,
+     "discarded_work": 21,
+     "held": 0,
+     "makespan": 82,
+     "mean_latency": 13.125,
+     "mean_wait": 1.125,
+     "obligations": [],
+     "offered": 9,
+     "runs": 11,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 117,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 5,
+     "held": 0,
+     "makespan": 82,
+     "mean_latency": 12.0,
+     "mean_wait": 0.0,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 10,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 101,
+     "workload": "W5-supersession"
+    }
+   ],
+   "setup": 10,
+   "workload": "W5-supersession"
+  },
+  {
+   "capacity": 1,
+   "comparison": {
+    "batch2/cancel": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch2/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch8/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial/cancel": {
+     "status": "disfavored",
+     "tied_with": [
+      "speculative/cancel"
+     ]
+    },
+    "serial/keep": {
+     "status": "disfavored",
+     "tied_with": [
+      "speculative/keep"
+     ]
+    },
+    "speculative/cancel": {
+     "status": "disfavored",
+     "tied_with": [
+      "serial/cancel"
+     ]
+    },
+    "speculative/keep": {
+     "status": "disfavored",
+     "tied_with": [
+      "serial/keep"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 62,
+     "held": 0,
+     "makespan": 558,
+     "mean_latency": 297.625,
+     "mean_wait": 235.625,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 558,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 496,
+     "mean_latency": 243.375,
+     "mean_wait": 181.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 64,
+     "held": 0,
+     "makespan": 330,
+     "mean_latency": 198.375,
+     "mean_wait": 134.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 5,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 320,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 5,
+     "held": 0,
+     "makespan": 271,
+     "mean_latency": 139.375,
+     "mean_wait": 75.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 5,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 261,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 68,
+     "held": 0,
+     "makespan": 224,
+     "mean_latency": 154.375,
+     "mean_wait": 86.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 3,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 204,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 166,
+     "mean_latency": 96.375,
+     "mean_wait": 28.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 2,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 136,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 76,
+     "held": 0,
+     "makespan": 212,
+     "mean_latency": 176.375,
+     "mean_wait": 100.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 2,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 152,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 146,
+     "mean_latency": 110.375,
+     "mean_wait": 34.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 1,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 76,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 62,
+     "held": 0,
+     "makespan": 558,
+     "mean_latency": 297.625,
+     "mean_wait": 235.625,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 558,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 1,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 496,
+     "mean_latency": 243.375,
+     "mean_wait": 181.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W5-supersession"
+    }
+   ],
+   "setup": 60,
+   "workload": "W5-supersession"
+  },
+  {
+   "capacity": 3,
+   "comparison": {
+    "batch2/cancel": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch2/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch4/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch4/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "batch8/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "batch8/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial/cancel": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "serial/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    },
+    "speculative/cancel": {
+     "status": "favored",
+     "tied_with": []
+    },
+    "speculative/keep": {
+     "status": "disfavored",
+     "tied_with": []
+    }
+   },
+   "rows": [
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 62,
+     "held": 0,
+     "makespan": 558,
+     "mean_latency": 297.625,
+     "mean_wait": 235.625,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 558,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 496,
+     "mean_latency": 243.375,
+     "mean_wait": 181.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 8,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "serial",
+     "undecided": 0,
+     "work": 496,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 64,
+     "held": 0,
+     "makespan": 330,
+     "mean_latency": 198.375,
+     "mean_wait": 134.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 5,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 320,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 5,
+     "held": 0,
+     "makespan": 271,
+     "mean_latency": 139.375,
+     "mean_wait": 75.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 5,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch2",
+     "undecided": 0,
+     "work": 261,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 68,
+     "held": 0,
+     "makespan": 224,
+     "mean_latency": 154.375,
+     "mean_wait": 86.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 3,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 204,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 166,
+     "mean_latency": 96.375,
+     "mean_wait": 28.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 2,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch4",
+     "undecided": 0,
+     "work": 136,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 76,
+     "held": 0,
+     "makespan": 212,
+     "mean_latency": 176.375,
+     "mean_wait": 100.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 2,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 152,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 0,
+     "discarded_work": 0,
+     "held": 0,
+     "makespan": 146,
+     "mean_latency": 110.375,
+     "mean_wait": 34.375,
+     "obligations": [],
+     "offered": 9,
+     "runs": 1,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "batch8",
+     "undecided": 0,
+     "work": 76,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 3,
+     "discarded_work": 129,
+     "held": 0,
+     "makespan": 258,
+     "mean_latency": 128.125,
+     "mean_wait": 66.125,
+     "obligations": [],
+     "offered": 9,
+     "runs": 11,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "keep",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 625,
+     "workload": "W5-supersession"
+    },
+    {
+     "admitted": [
+      "1",
+      "2'",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "capacity": 3,
+     "delivered": 8,
+     "discarded_runs": 1,
+     "discarded_work": 5,
+     "held": 0,
+     "makespan": 201,
+     "mean_latency": 91.25,
+     "mean_wait": 29.25,
+     "obligations": [],
+     "offered": 9,
+     "runs": 9,
+     "setup": 60,
+     "superseded": 1,
+     "supersession": "cancel",
+     "treatment": "speculative",
+     "undecided": 0,
+     "work": 501,
+     "workload": "W5-supersession"
+    }
+   ],
+   "setup": 60,
+   "workload": "W5-supersession"
+  }
+ ],
+ "experiment": "R05 qualification cadence treatments (constructed virtual time; execution units, not billing)",
+ "obligation_violations": 0
+}
