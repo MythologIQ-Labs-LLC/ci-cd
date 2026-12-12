@@ -1,0 +1,98 @@
+"""Planted-defect checks for proofs/check_workflows.py in normal and optimized modes."""
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+BASE = ROOT / "workflows" / "03-required-fanin.yml"
+GATE = 'run: test "$ASSURANCE" = success && test "$DEPENDENCIES" = success'
+
+try:
+    import yaml  # noqa: F401
+    HAVE_YAML = True
+except ImportError:
+    HAVE_YAML = False
+
+# name: (old text, new text, expected problem substring)
+DEFECTS = {
+    "malformed_yaml": ("jobs:\n", "jobs:\n  - [unclosed\n", "YAML parse error"),
+    "missing_header": ("# Reference template; inactive until copied into .github/workflows/.\n", "", "header"),
+    "unpinned_action": ("actions/checkout@11d5960a326750d5838078e36cf38b85af677262", "actions/checkout@v4", "unpinned action"),
+    "write_permission": ("  contents: read\n", "  contents: write\n", "top-level permissions"),
+    "job_permission": ("  gate:\n", "  gate:\n    permissions:\n      contents: write\n", "elevates permissions"),
+    "privileged_trigger": ("  workflow_dispatch: {}\n", "  pull_request_target: {}\n", "privileged trigger"),
+    "secret_reference": ("ASSURANCE: ${{ needs.assurance.result }}", "ASSURANCE: ${{ secrets.TOKEN }}", "secret reference"),
+    "unknown_need": ("needs: [assurance, dependencies]", "needs: [assurance, dependencies, absent]", "unknown job"),
+    "run_interpolation": (GATE, 'run: test "${{ needs.assurance.result }}" = success', "interpolated directly"),
+    "gate_admits_failure": (GATE, 'run: test "$ASSURANCE" != cancelled', "gate admits"),
+    "gate_ignores_need": (GATE, 'run: test "$ASSURANCE" = success', "gate admits dependencies='failure'"),
+    "gate_env_missing": ("          DEPENDENCIES: ${{ needs.dependencies.result }}\n", "", "does not inspect"),
+    "unknown_pattern": ("proofs/patterns.py assurance", "proofs/patterns.py assurence", "unknown pattern"),
+    "persisted_credentials": ("persist-credentials: false", "persist-credentials: true", "persists credentials"),
+    "missing_timeout": ("    timeout-minutes: 5\n    steps:\n      - name: Require", "    steps:\n      - name: Require", "timeout-minutes"),
+    "shell_syntax": (GATE, 'run: test "$ASSURANCE" = success && (', "shell syntax"),
+}
+
+
+def check(flags, path):
+    run = subprocess.run([sys.executable, *flags, str(HERE / "check_workflows.py"), "--no-execute", str(path)],
+                         cwd=ROOT, capture_output=True, text=True, timeout=120)
+    return run.returncode, json.loads(run.stdout)
+
+
+@unittest.skipUnless(HAVE_YAML, "NOT_RUN: PyYAML unavailable")
+class WorkflowChecks(unittest.TestCase):
+    def test_catalog_passes_in_both_modes(self):
+        outputs = []
+        for flags in ([], ["-O"]):
+            with self.subTest(flags=flags):
+                run = subprocess.run([sys.executable, *flags, str(HERE / "check_workflows.py")],
+                                     cwd=ROOT, capture_output=True, text=True, timeout=600)
+                self.assertEqual(run.returncode, 0, run.stdout[-2000:])
+                report = json.loads(run.stdout)
+                self.assertEqual(report["templates"], 26)
+                self.assertFalse(report["active_workflow_directory"])
+                outputs.append(report)
+        self.assertEqual(outputs[0], outputs[1])
+
+    def test_planted_defects_fail_in_both_modes(self):
+        source = BASE.read_text(encoding="utf-8")
+        for name, (old, new, expected) in DEFECTS.items():
+            self.assertGreaterEqual(source.count(old), 1, name)
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / BASE.name
+                path.write_text(source.replace(old, new, 1), encoding="utf-8")
+                for flags in ([], ["-O"]):
+                    with self.subTest(defect=name, flags=flags):
+                        code, report = check(flags, path)
+                        self.assertEqual(code, 1)
+                        problems = " | ".join(report["reports"][0]["problems"])
+                        self.assertIn(expected, problems)
+
+    def test_template_in_active_directory_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            active = Path(tmp) / ".github" / "workflows"
+            active.mkdir(parents=True)
+            path = active / BASE.name
+            path.write_text(BASE.read_text(encoding="utf-8"), encoding="utf-8")
+            for flags in ([], ["-O"]):
+                with self.subTest(flags=flags):
+                    code, report = check(flags, path)
+                    self.assertEqual(code, 1)
+                    self.assertIn("active .github/workflows", " ".join(report["reports"][0]["problems"]))
+
+    def test_unlisted_template_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "99-unlisted.yml"
+            path.write_text(BASE.read_text(encoding="utf-8"), encoding="utf-8")
+            code, report = check([], path)
+            self.assertEqual(code, 1)
+            self.assertIn("not listed", " ".join(report["reports"][0]["problems"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
