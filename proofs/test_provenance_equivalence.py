@@ -130,6 +130,23 @@ class InterpreterSelection(unittest.TestCase):
                 ok, why = lab.check_semantics(data, "zipapp", target, pe.ORACLE)
         self.assertTrue(ok, why)
 
+    def test_launcher_that_cannot_start_python_here_is_not_run(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as shims:
+            for interp in pe.INTERPRETERS:
+                shim = os.path.join(shims, interp)
+                with open(shim, "w") as f:
+                    f.write("#!/bin/sh\necho 'version not installed' >&2\nexit 127\n")
+                os.chmod(shim, 0o755)
+            with mock.patch.dict(os.environ, {"PATH": shims + os.pathsep + os.environ.get("PATH", "")}):
+                self.assertIsNone(pe.resolve_interpreter(pe.INTERPRETERS[0]))
+                rows, _ = pe.run_cases()
+        for r in rows:
+            if r["target"] in pe.INTERPRETERS:
+                self.assertEqual(r["disposition"], "NOT_RUN", r)
+                self.assertIn("does not start", r["reason"], r)
+        self.assertEqual(pe.deviations(rows), [])
+
 
 class PlantedDefects(unittest.TestCase):
     def deviations(self, defect):
