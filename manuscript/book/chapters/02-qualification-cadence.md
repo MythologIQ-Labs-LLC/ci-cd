@@ -223,7 +223,7 @@ The earlier cancelled full run for [case record], Case B record, also consumed w
 
 The partial log spans are not additional consumption to add to the reported total. Nor does the cancellation share establish an avoidable-work fraction. A qualified baseline was missing initially; a full fallback was legitimate. The cost of a successful earlier full counterfactual is unknown.
 
-Other historical cases expose different boundaries. Case A [case record] remained open at the recorded December 8 snapshot despite some successful qualification runs; the bootstrap and certified paths had failures. A targeted diagnostic run emitted a timeout, while a repair run recorded a register refusal. Timeout and semantic refusal are different dispositions. Neither demonstrates delivery.
+Other historical cases expose different boundaries. Case A [case record] remained open at the recorded snapshot despite some successful qualification runs; the bootstrap and certified paths had failures. A targeted diagnostic run emitted a timeout, while a repair run recorded a register refusal. Timeout and semantic refusal are different dispositions. Neither demonstrates delivery.
 
 The Case F [case record] historical snapshot shows a 244-second PR age and two successful returned runs. That is not complete development-to-admission lead time; implementation before PR creation is absent. Case B [case record] and Case B record concern other qualification scopes, including the README and provisional banner change in [case record]. They cannot serve as matched full versus scoped controls. The anonymous report in Case G [case record] and proposal Case G record remain reported workload observations and conditional design leads; no consumer identity is inferred.
 
