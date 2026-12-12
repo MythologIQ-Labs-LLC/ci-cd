@@ -1,0 +1,61 @@
+{
+  "artifact": {
+    "changed_content": "reject",
+    "same_content": true,
+    "signer_authenticated": false
+  },
+  "assurance": {
+    "admit_complete": true,
+    "deny_incomplete": true
+  },
+  "authority": {
+    "current_grant": "admit",
+    "stale_or_denied": "hold"
+  },
+  "batching": {
+    "batched_work": 36,
+    "excluded_costs": [
+      "delay",
+      "isolation",
+      "conflicts"
+    ],
+    "individual_work": 96
+  },
+  "capacity": {
+    "capacity_or_budget_exhausted": "defer",
+    "eligible": "admit"
+  },
+  "equivalence": {
+    "contract_equal": true,
+    "different_output": "hold"
+  },
+  "idempotency": {
+    "different_request": "conflict",
+    "same_request": "duplicate"
+  },
+  "invalidation": {
+    "incomplete_graph": "hold",
+    "known_closure": 5
+  },
+  "migration": {
+    "different_outcomes": 12,
+    "policy": "investigate_before_transfer"
+  },
+  "recovery": {
+    "partial_or_unobserved": "hold",
+    "restored_with_readback": true
+  },
+  "retry": {
+    "assertion_retried": false,
+    "limit": 3,
+    "transient_recovery": true
+  },
+  "reuse": {
+    "changed_or_missing": "requalify",
+    "identical": "reuse"
+  },
+  "routing": {
+    "docs_only": "docs",
+    "unknown_or_source": "full"
+  }
+}

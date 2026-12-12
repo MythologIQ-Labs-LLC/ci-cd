@@ -1,0 +1,100 @@
+# Local reproduction and template qualification
+
+This procedure reproduces every executable claim in the reference collection on one machine, offline, without credentials, network effects or hosted CI. It is the R03 verification contract ([#8](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/8)). A pass is local constructed-fixture verification. It is not hosted GitHub Actions qualification, a reproduction of the private historical research, or a production guarantee.
+
+## Requirements
+
+- CPython 3.10 or later. Recorded receipts used CPython 3.13.
+- `git`, `bash` and `sha256sum` on `PATH` (only for source identities, gate checks and the artifact walk-through).
+- PyYAML, optional, for the workflow template check. Without it that check reports `NOT_RUN` and the rest still runs. Nothing else is installed.
+
+## One command
+
+From the repository root:
+
+```sh
+python proofs/verify_local.py > receipt.json
+```
+
+The receipt lists every check in normal and optimized (`-O`) mode, the exact `HEAD`, the interpreter, and the Git blob of every source and expected-output file it relied on. Exit status 0 means every executed check passed; `NOT_RUN` is reported separately and never counts as a pass. It takes under a minute on a laptop.
+
+| Check | Command it runs (both modes) | Oracle |
+|---|---|---|
+| Constructed patterns | `python proofs/patterns.py all` | Internal positive and negative controls, plus [retained output](../proofs/results/patterns.json) |
+| Input consumption binding | `python proofs/input_binding.py` | [Retained output](../proofs/results/input-binding.json) |
+| Proof regression suites | `python -m unittest discover -s proofs -p 'test_*.py'` | Each suite's own oracle and planted defects |
+| Five laboratories | `python <lab>_lab.py` in `manuscript/book/practice/labs/` | Internal controls, plus semantic equality with `<lab>_lab_expected.json` |
+| Workflow templates | `python proofs/check_workflows.py` | Static rules and local fixture execution, below |
+
+Individual commands remain documented in [proofs/README.md](../proofs/README.md) and each laboratory page.
+
+## What detects a wrong result
+
+A passing run is only informative if a wrong implementation fails. The suites include these planted defects, each required to fail in both modes:
+
+- `test_patterns.py`: thirteen monkeypatched faults (one per pattern) and six source-level defects applied to a disposable copy: retry budget overrun, retry count ignoring history length, disabled batch input guard, single-unit admission rejected, wrong reported closure size, permissive policy transfer.
+- `test_check_workflows.py`: eighteen template defects, including malformed YAML, a missing inactive header, an unpinned action, write permission, a privileged trigger, a secret reference, direct expression interpolation into a script, a gate that admits a failed or ignored obligation, persisted checkout credentials, a missing timeout, a shell syntax error, an unknown pattern, a template placed under `.github/workflows/`, and an unlisted template.
+- `test_shadow_compare.py`, `test_intervals.py`, `test_input_binding.py`: as described in [proofs/README.md](../proofs/README.md).
+
+Laboratories are checked against their retained JSON. Changing one expected disposition in a disposable copy makes `verify_local.py` fail.
+
+## Workflow template checks
+
+`proofs/check_workflows.py` checks each template in `workflows/` without contacting GitHub:
+
+- YAML parses to a workflow with a name, trigger and jobs; the inactive header is present; no file is under `.github/workflows/`.
+- Triggers are listed, and automatic triggers (`pull_request`, `merge_group`, `schedule`) are reported. `pull_request_target` and `workflow_run` are rejected.
+- Top-level permissions are exactly `contents: read`; no job elevates them; no secret is referenced.
+- Every external action is pinned to a 40-character commit; checkout does not persist credentials.
+- Every job has a runner and `timeout-minutes`; `needs` refer to existing jobs and form no cycle; every expression refers to a declared job, output, step, matrix key or input; no expression is interpolated directly into a script.
+- Shell steps pass `bash -n`. Each `python proofs/...` command names an existing fixture, and its arguments must be literals or `$VAR` references; any other syntax is reported as NOT_RUN. A step that calls a fixture is executed whole, as GitHub's default `bash -eo pipefail` shell would run it, from the repository root with `python` bound to the checking interpreter and its `-O` setting, so pipes, exit codes and `$GITHUB_OUTPUT` writes count. Its `env` is resolved through the step, job and workflow mappings to a literal, the value of the current matrix job (each matrix job is one assignment of every list-valued matrix key, shared by all of the step's variables; `include`, `exclude` or a non-list value is NOT_RUN), the caller's `with` input, or an upstream job output; a reusable workflow's fixtures run from its caller's check with the caller's inputs, and are NOT_RUN when the reusable file is checked alone. Upstream job outputs reach later steps only through the declared chain: what the step wrote to `$GITHUB_OUTPUT`, then the job's `outputs` entry. A binding or link the checker cannot resolve is reported as NOT_RUN and fails the check. A fixture step with its own `if` is not executed and is reported as NOT_RUN, because the checker does not evaluate step conditions. Jobs and steps are entered as GitHub would enter them: a fixture step that follows a step the checker does not execute, or sits in a job whose condition the checker cannot evaluate, is NOT_RUN and fails the check, a job that needs a failed or skipped job is not run, and a job that needs a job whose success depends on a step the checker does not execute is listed as unsettled and its fixtures are NOT_RUN, because GitHub runs it only if that job succeeds. The one job condition evaluated is a comparison of an upstream job output with a literal: when that output was resolved locally the condition decides whether the job runs, comparing without regard to case as GitHub compares strings (a comparison of non-ASCII text runs as one branch), and otherwise the job runs as one branch and is listed as such. Template 05's routed jobs are NOT_RUN locally, because its classifier is a step the checker does not execute; its hosted run exercises them. A fixture step whose step, job or workflow sets a `working-directory` other than the repository root, or a `shell` other than `bash`, is NOT_RUN, because the checker runs it only from the root with bash. Every problem a reusable workflow has under its caller's inputs is also a problem of the caller.
+- Jobs are checked in `needs` order, not file order. Each aggregate gate (`if: always()`) has its run steps executed in order over every combination of upstream results (`success`, `failure`, `cancelled`, `skipped`, empty) and route values; a combination is admitted only if every step succeeds or has `continue-on-error: true`; any other step `continue-on-error` value, or the setting on the gate job itself, is NOT_RUN. A job is a gate when its `if` is `always()`, written with or without `${{ }}`; any other status function in a job `if`, a job `if` written without `${{ }}`, or an `if` on a gate step is NOT_RUN. It must admit at least one combination, never admit a failed, cancelled or missing obligation, and admit `skipped` only for a job that is itself conditional. A gate with no run step, or whose run step, job or workflow sets a `working-directory` other than the repository root or a `shell` other than `bash`, is NOT_RUN, because the truth table runs gate scripts only from the root with bash.
+- Every template is listed in [workflows/README.md](../workflows/README.md).
+
+Not checked locally: whether the pinned commits still match their upstream tags, hosted runner images and their default Python, merge queue and environment settings, concurrency replacement, artifact transport, and cross-platform behaviour. These are hosted semantics; the register below records which were observed in the hosted run.
+
+## Template qualification register
+
+Status at `47837db` plus this change. "Local" means the static checks passed and every fixture command was executed locally. "Hosted" records one run on 2026-12-12 of the committed template, with only an added `pull_request` trigger, on GitHub-hosted runners (receipt on issue #8, harness PR #29, closed unmerged). PASS means every job reached the conclusion registered in advance; it is one observation on that day's runner images.
+
+| Template | Starts automatically when installed | Local | Hosted | What a copier must replace or configure |
+|---|---|---|---|---|
+| 01 serial baseline | No | PASS | PASS | Replace the fixture command with the real full suite. |
+| 02 parallel fan-out | No | PASS | PASS | Real independent checks; add a gate if a single required check is needed. |
+| 03 required fan-in | No | PASS; gate admits 1 of 25 result combinations (all success) | PASS; a planted failing dependency failed `gate` | Make `gate` the required status check in branch policy. |
+| 04 bounded matrix | No | PASS (3 matrix values) | PASS | Matrix values and `max-parallel` for real suites. |
+| 05 scoped routing | `pull_request` | PASS; gate admits 2 of 500 combinations; classifier walk-through below | PASS (route `full`, `docs` skipped, gate success) | Trusted classifier from the base branch, complete diff and real suites. |
+| 06 merge queue | `pull_request`, `merge_group` | PASS | PASS on `pull_request`; `merge_group` NOT_RUN | Configure merge queue and required checks. |
+| 07 latest advisory | `pull_request` | PASS | PASS; concurrency replacement NOT_RUN | Only for supersedable, effect-free checks. |
+| 08 serialized effect | No | PASS | PASS | Real receiver idempotency; concurrency is not FIFO. |
+| 09 reusable qualify | Only when called | PASS when called from 10 (fixture run with `pattern: assurance`); NOT_RUN alone | PASS (called from 10) | Install with 10 under the same file name. |
+| 10 reusable caller | No | PASS; gate admits 1 of 5 | PASS; a misspelled pattern failed the call and `gate` | Keep the reusable path in step with 09's file name. |
+| 11 classified retry | No | PASS | PASS | Explicit, bounded transient classification. |
+| 12 evidence reuse | No | PASS | PASS | Authenticated receipts and complete identity inputs. |
+| 13 build once, promote | No | PASS; artifact walk-through below | PASS; changed artifact before the checksum stopped `qualify` and skipped `promote` | Pin the digest outside the artifact (see below) and add a real promotion target. |
+| 14 cross-platform | No | PASS on Linux only | PASS on ubuntu, macOS and Windows runners | Pin interpreter version; check each runner's actual toolchain. |
+| 15 simulated rollback | No | PASS | PASS | Real state restoration and readback; staging and readback are independent fixture runs. |
+| 16 agent budget admission | No | PASS | PASS | Atomic reservation and recheck at execution. |
+| 17 authorization recheck | No | PASS | PASS | Receiver-side authority check bound to the effect. |
+| 18 shadow migration | No | PASS (arm outputs passed to compare) | PASS | Authenticated observations from both arms. |
+| 19 scheduled drift | `schedule` (default branch only) | PASS | PASS on `pull_request`; `schedule` NOT_RUN | Real evidence sources; audits never authorize effects. |
+| 20 delivery vs deployment | No | PASS | NOT_RUN (would create a repository environment and deployment records; owner decision) | Create `reference-staging` with required reviewers before use; an unconfigured environment has no protection. A run also records a deployment and its status objects in the repository's deployment history; the mapping form with `deployment: false` suppresses them but cannot be used with custom deployment protection rules. |
+| 21 dependency closure | No | PASS | PASS | Real, complete dependency graph. |
+| 22 economics batching | No | PASS | PASS | Measured costs. |
+| 23 effect idempotency | No | PASS | PASS | Durable atomic storage. |
+| 24 method evaluation | No | PASS | PASS | Real evaluation data. |
+| 25 interval accounting | No | PASS | PASS | Real job interval records. |
+| 26 input consumption binding | No | PASS | PASS | Real input capture and binding. |
+
+All 26 use `contents: read` and no secrets. None deploys anything outside GitHub or writes outside its own run, with one exception: template 20's `environment:` key makes GitHub create `reference-staging` if it does not exist and record a deployment with its status objects in this repository's deployment history. Every template calls a demonstration fixture; a copier must replace those commands with real checks before the workflow means anything.
+
+### Walk-throughs outside the checker
+
+These were run by hand on the recorded baseline; commands are reproducible in a disposable directory.
+
+- **05 classifier.** In a scratch Git repository, the `classify` step returned `docs` for a docs-only change, `full` for a source change, `full` for empty SHAs, and `full` when the tested commit did not descend from the head.
+- **13 artifact chain.** `sha256sum --check` accepted the intact artifact and rejected changed content. It also accepted changed content when the manifest was regenerated alongside it, because `SHA256SUMS` travels inside the same artifact. This matches the stated limitation ("relative to manifest, not signer or independent provenance"). A copier who needs integrity across jobs should publish the digest as a `build` job output and compare it in `qualify` and `promote`.
+
+## Recording a run
+
+Attach the receipt JSON to the issue, or paste its `head`, `python`, `summary` and any non-PASS rows. Keep failing and `NOT_RUN` results; do not rerun until green. A changed result is annotated next to the earlier one, not substituted for it.
