@@ -115,6 +115,31 @@ class Mechanics(unittest.TestCase):
         self.assertIsNone(at.open_envelope(dict(env, payload="!!not base64!!")))
         self.assertIsNone(at.open_envelope({"keyid": "release-key"}))
 
+    def test_predicate_version_type_is_exact(self):
+        # Codex review on PR 43: JSON true and 1.0 compare equal to the allowed version 1.
+        # The envelope is built by hand here, not with the module's helpers.
+        key = b"demo-release-key-not-secret"
+        data = b"VERSION = '1.0'\n"
+
+        def sign(b):
+            return base64.b64encode(hmac.new(key, b, hashlib.sha256).digest()).decode()
+
+        def decide(version):
+            stmt = {"subject": {"name": "pricing.pyz", "digest": hashlib.sha256(data).hexdigest()},
+                    "builder": "https://ci.example.test/builder",
+                    "source": {"repo": "example/pricing", "ref": "refs/heads/main"},
+                    "predicate": {"type": "https://example.test/provenance", "version": version},
+                    "issued": 999_900, "expires": 1_003_600}
+            payload = json.dumps(stmt).encode()
+            b = {"name": "pricing.pyz", "data": data, "artifact_mac": {"keyid": "release-key", "mac": sign(data)},
+                 "provenance": {"keyid": "release-key", "payload": base64.b64encode(payload).decode(),
+                                "mac": sign(payload)}}
+            return at.m4(b)
+
+        self.assertEqual(decide(1), ("A", "policy satisfied"))
+        for version in (True, 1.0, "1", None, [1]):
+            self.assertEqual(decide(version), ("R", "unknown predicate"), repr(version))
+
     def test_expiry_boundaries(self):
         def decide(issued, expires):
             return at.m4(at.bundle(at.V1, issued=issued, expires=expires))[0]
