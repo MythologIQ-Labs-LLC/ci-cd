@@ -94,6 +94,35 @@ If seven of ten equally weighted cases are known detected, one is known missed a
 
 This framework also leaves several important outcomes outside its scalar fraction. A detector may erroneously reject valid work, diagnose a failure earlier, supply more specific information or meet an independent mandatory requirement. Keep those dimensions visible rather than trade them away for a higher detection percentage.
 
+### A constructed test of overlap, duplication and absent results
+
+The formula assumes that each recorded outcome means what the detector's name suggests. A new constructed experiment, separate from the historical cases and from the four-case matrix, tests that assumption on one obligation: Euclidean division on a finite domain. For every `n` from 0 to 29 and `d` from 1 to 5, a producer must return `(q, r)` with `n = d·q + r` and `0 ≤ r < d`. Those conditions determine the pair uniquely, so a brute-force search over the specification supplies the truth without calling the producer's arithmetic.
+
+Six producer variants run on all 150 inputs. One is correct. Four carry planted semantic faults: a quotient one too small when the remainder is zero, which keeps the equality but breaks the upper bound; a quotient one too large when the remainder is positive, which keeps the equality but breaks the lower bound; a quotient off by one on every input, which breaks the equality; and swapped quotient and remainder. The sixth returns no result for the three largest values of `n`. Inputs on which a faulty variant still returns the correct pair count as legitimate output, giving 450 faulty and 450 legitimate combinations. The detectors are an equality check, a second, separately written equality check, a bounds check, a comparison with the reference, and a reference with a planted rounding error. A portfolio admits a combination only when every configured detector reports a pass. A detector given no result reports an error, and a missing detector outcome holds the combination.
+
+| Portfolio | Faulty combinations admitted (of 450) | Legitimate combinations refused (of 450) |
+|---|---:|---:|
+| Reference, equality and bounds | 0 | 0 |
+| Two equality checks | 179 | 0 |
+| Equality and bounds | 0 | 0 |
+| Reference alone | 0 | 0 |
+| Faulty reference and equality | 81 | 244 |
+| Equality and bounds, bounds outcome missing | 0 (all 900 held) | 450 |
+
+![Constructed detector portfolios: faulty combinations admitted and legitimate combinations refused](../../figures/01-detector-overlap.svg)
+
+The second row is a common-mode false success. Two detectors with different names and different code passed 179 faulty results: 69 with the upper-bound fault, 81 with the lower-bound fault and 29 swapped results for `d=1`, where swapping preserves the equality. Counting detectors suggests two observations. Both observed the same proposition, so they failed together.
+
+The third row is a legitimate simplification. Removing the reference comparison from the full portfolio changed no decision on any of the 900 combinations. That is expected rather than fortunate: the equality and bounds checks together state the specification, and the specification has a unique solution. Here the simplification has two justifications, a proof that covers every input and an exhaustive check of this finite domain. Neither transfers to a detector whose obligation is not fully characterized.
+
+The removal contributions show why the baseline matters. In the full portfolio, the removal contribution of each single detector is zero, because at least two detectors hold every faulty combination. Removing the reference and the bounds check together admits 179 faulty combinations; removing the reference and the equality check together admits 190. A zero removal contribution for each detector separately is not evidence that two can be removed.
+
+The fifth row is an oracle error. A reference that rounds the quotient up shares the lower-bound fault's assumption. It passes all 81 of those faulty combinations and refuses 244 correct results that have a positive remainder. A reference is independent of a producer only to the extent that it does not share the producer's assumptions.
+
+The last row and the sixth producer concern absent results. When the bounds outcome was missing, the gate held all 900 combinations rather than deciding on the equality check alone, which would have admitted the same 179 faulty combinations as the duplicate pair. The 15 combinations without producer output were held in every portfolio by an error, not by a semantic finding. A report that counted them as detected faults would overstate what the detectors established.
+
+One author wrote the fixture, producers, detectors, truth and predictions, and the predictions were registered before the run. Agreement between prediction and observation therefore shows that the implementation does what was registered. The independent elements are the brute-force truth, the uniqueness argument and four planted gate and detector defects that the tests require to fail. Cost was recorded only as a count of detector evaluations, a stipulated unit; no timing was measured. The experiment establishes no fault frequency and no production detection rate. The [experiment](../../../proofs/detector_overlap.py), its [tests](../../../proofs/test_detector_overlap.py), the [per-combination dispositions](../../../proofs/results/detector-overlap.json) and an [inactive workflow template](../../../workflows/28-detector-overlap.yml) are retained with the reference collection.
+
 ## What coverage, mutations and historical faults can tell us
 
 Structural coverage answers whether code or branches were exercised, not whether the oracle would recognize an erroneous result. Mutation testing deliberately changes a program to challenge its tests. Historical fault replay asks whether recovered behavior is detected at a specific source and environment. Each method supplies different information.
@@ -260,6 +289,8 @@ An engineer should not make this evaluation more elaborate than the decision req
 
 **Exercise 6: Compare mechanisms at the same boundary.** The local Case B regression took a reported 16.6 seconds; a broader hosted campaign occupied 107,730 job-seconds. Propose a defensible comparison for a decision to move one specific obligation to local verification. List what would prevent an equivalence claim.
 
+**Exercise 7: Simplify without losing an obligation.** In the constructed division experiment, removing the reference comparison from the full portfolio changed no decision. A colleague proposes removing the bounds check as well, because its removal contribution in the full portfolio is also zero. What does the experiment show, and what would you need before accepting a similar simplification for a different obligation?
+
 [Worked solutions and feedback](../practice/01-assurance-solutions.md)
 
 ## Engineering takeaway
@@ -274,8 +305,9 @@ The next chapter asks a different question: even when the necessary verification
 - Chapter 01 bibliography, original synthetic matrix and enumeration. The four-case matrix above is newly constructed for instruction and is not that original dataset.
 - Case A [case record], Case A record, and the E10.8 exact-source receipt.
 - Chapter 08 lifecycle economics and Chapter 09 procedural efficacy for costing and legitimate mechanism substitution.
+- The constructed detector-overlap experiment, its pre-registration and result receipt ([issue #9](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/9)), and the [local reproduction procedure](../../../docs/reproduction.md).
 
-Its six exercises are proposed formative assessments with bounded worked answers; actual reader comprehension and native acceptance remain unestablished.
+Its seven exercises are proposed formative assessments with bounded worked answers; actual reader comprehension and native acceptance remain unestablished.
 
 ## Continue the practical thread
 
