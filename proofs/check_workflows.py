@@ -212,6 +212,25 @@ def run_step(script, env):
         return proc.returncode, output.read_text(encoding="utf-8")
 
 
+def run_context(step, job, doc):
+    """Why a run step's declared context differs from the one ``run_step`` uses (the
+    repository root and GitHub's default bash), or None. The step's own setting wins over
+    the job's ``defaults.run``, which wins over the workflow's."""
+    for key in ("working-directory", "shell"):
+        for where, source in (("step", step), ("job", (job.get("defaults") or {}).get("run") or {}),
+                              ("workflow", (doc.get("defaults") or {}).get("run") or {})):
+            value = source.get(key) if isinstance(source, dict) else None
+            if value is None:
+                continue
+            value = str(value).strip()
+            if key == "working-directory" and value in (".", "./"):
+                break
+            if key == "shell" and value == "bash":
+                break
+            return f"{where} sets {key}: {value!r}"
+    return None
+
+
 def resolve_job_outputs(job, step_outputs):
     """A job's declared outputs as GitHub would evaluate them, or None where this
     checker cannot tell (an expression other than a plain step-output reference)."""
@@ -539,8 +558,13 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
                                         callers=callers + (path.resolve(),))
                 notes.setdefault("fixture_runs", []).extend(
                     f"{callee.name}: {run}" for run in sub_report["notes"].get("fixture_runs", []))
-                problems.extend(f"{callee.name} via {name!r}: {p}" for p in sub_report["problems"]
-                                if any(k in p for k in ("fixture", "output transport", "binding", "unknown pattern")))
+                for n in sub_report["notes"].get("fixture_not_run", []):
+                    notes.setdefault("fixture_not_run", []).append(f"{callee.name} via {name!r}: {n}")
+                # Every problem the callee has under this job's inputs is the caller's problem:
+                # the caller qualifies only if what it calls qualifies.
+                problems.extend(f"{callee.name} via {name!r}: {p}" for p in sub_report["problems"])
+                if sub_report["problems"]:
+                    state = "failed"
             state = "failed" if state == "failed" else "branch"  # callee outcome is not modelled
         else:
             if "runs-on" not in job:
@@ -600,6 +624,14 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
             if not calls:
                 if not tolerated and not is_gate:
                     blocked = blocked or f"follows a step the checker does not execute ({script.strip().splitlines()[0]!r})"
+                continue
+            context = run_context(step, job, doc)
+            if context:
+                problems.append(f"fixture step {describe_calls(calls, {})} in {name!r}: {context}, which the "
+                                "checker does not reproduce (it runs from the repository root with bash); NOT_RUN")
+                blocked = blocked or "follows a fixture step that was not executed"
+                if not tolerated:
+                    state = "failed"
                 continue
             if calls and "if" in step:
                 problems.append(f"fixture step {describe_calls(calls, {})} in {name!r} has an if condition, "

@@ -257,6 +257,46 @@ class WorkflowChecks(unittest.TestCase):
                 results.append((flags, *self.run_checker(flags, *flags_extra, path)))
         return results
 
+    def test_nondefault_working_directory_or_shell_is_not_run(self):
+        # A fixture step's command is executed from the repository root with bash; a step,
+        # job or workflow that sets another working directory or shell is NOT_RUN, not
+        # executed in a context that differs from the declared one.
+        step = '        run: python proofs/patterns.py "$PATTERN"\n'
+        job = "    timeout-minutes: 5\n"
+        top = "jobs:\n"
+        cases = {
+            "step_directory": [(step, "        working-directory: proofs\n" + step, 1)],
+            "job_directory": [(job, job + "    defaults:\n      run:\n        working-directory: proofs\n", 1)],
+            "workflow_directory": [(top, "defaults:\n  run:\n    working-directory: proofs\n" + top, 1)],
+            "step_shell": [(step, "        shell: sh\n" + step, 1)],
+        }
+        for case, pairs in cases.items():
+            for flags, code, report in self.planted("04-bounded-matrix.yml", pairs):
+                with self.subTest(case=case, flags=flags):
+                    problems = " | ".join(report["reports"][0]["problems"])
+                    self.assertEqual(code, 1, report)
+                    self.assertIn("NOT_RUN", problems)
+                    self.assertFalse(report["reports"][0]["notes"].get("fixture_runs"))
+
+    def test_callee_problems_reach_the_caller(self):
+        # A callee whose fixture cannot run under the caller's inputs makes the caller fail,
+        # whatever the callee's problem is called, and its NOT_RUN notes are kept.
+        callee = ROOT / "workflows" / "09-reusable-qualify.yml"
+        caller = ROOT / "workflows" / "10-reusable-caller.yml"
+        runner = "    runs-on: ubuntu-latest\n"
+        blocked = callee.read_text(encoding="utf-8").replace(
+            runner, "    if: ${{ github.event_name == 'push' }}\n" + runner, 1)
+        for flags in ([], ["-O"]):
+            with self.subTest(flags=flags), tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / callee.name).write_text(blocked, encoding="utf-8")
+                (Path(tmp) / caller.name).write_text(caller.read_text(encoding="utf-8"), encoding="utf-8")
+                code, report = self.run_checker(flags, Path(tmp) / caller.name)
+                problems = " | ".join(report["reports"][0]["problems"])
+                self.assertEqual(code, 1, report)
+                self.assertIn("09-reusable-qualify.yml via 'verify'", problems)
+                self.assertIn("is not evaluated by the checker", problems)
+                self.assertFalse(report["reports"][0]["notes"].get("fixture_runs"))
+
     def test_failing_step_before_a_fixture_is_not_bypassed(self):
         # A step the checker does not execute could fail and skip the fixture after it, so that
         # fixture is NOT_RUN, and `compare`, which needs its job, is not run either.
