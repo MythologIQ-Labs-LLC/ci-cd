@@ -1,0 +1,321 @@
+{
+  "schema": "constructed-delivery-case-v1",
+  "scope": "fictional instruction only; not empirical",
+  "jobs": [
+    {
+      "name": "schema_docs",
+      "start": 0,
+      "end": 10
+    },
+    {
+      "name": "linux_tests",
+      "start": 0,
+      "end": 20
+    },
+    {
+      "name": "windows_install",
+      "start": 0,
+      "end": 30
+    },
+    {
+      "name": "migration_integration",
+      "start": 0,
+      "end": 40
+    }
+  ],
+  "unit": "normalized resource units; one job-minute maps to one unit by stipulation; non-runner costs converted by assumed common valuation",
+  "cost": {
+    "full": 100,
+    "scoped_execution": 20,
+    "scoped_overhead": 25,
+    "transition": 400,
+    "maintenance": 100
+  },
+  "rows": [
+    {
+      "id": "C01",
+      "day": 1,
+      "change": "isolated_linux_diagnostic",
+      "route": "scoped",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C02",
+      "day": 1,
+      "change": "isolated_linux_diagnostic",
+      "route": "scoped",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C03",
+      "day": 1,
+      "change": "isolated_linux_diagnostic",
+      "route": "scoped",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C04",
+      "day": 1,
+      "change": "isolated_linux_diagnostic",
+      "route": "scoped",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C05",
+      "day": 2,
+      "change": "isolated_linux_diagnostic",
+      "route": "scoped",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C06",
+      "day": 2,
+      "change": "isolated_linux_diagnostic",
+      "route": "scoped",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C07",
+      "day": 2,
+      "change": "isolated_linux_diagnostic",
+      "route": "scoped",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C08",
+      "day": 2,
+      "change": "isolated_linux_diagnostic",
+      "route": "scoped",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C09",
+      "day": 3,
+      "change": "isolated_linux_diagnostic",
+      "route": "scoped",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C10",
+      "day": 3,
+      "change": "isolated_linux_diagnostic",
+      "route": "scoped",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C11",
+      "day": 3,
+      "change": "isolated_linux_diagnostic",
+      "route": "scoped",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C12",
+      "day": 3,
+      "change": "isolated_linux_diagnostic",
+      "route": "scoped",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C13",
+      "day": 4,
+      "change": "shared_schema",
+      "route": "full",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C14",
+      "day": 4,
+      "change": "unresolved_dependency_then_full",
+      "route": "full",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C15",
+      "day": 4,
+      "change": "windows_installer",
+      "route": "full",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "VERIFIED"
+    },
+    {
+      "id": "C16",
+      "day": 4,
+      "change": "deployment_configuration",
+      "route": "full",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "ATTEMPTED",
+      "candidate_outcome": "FAILED_RESTORED_PRIOR"
+    },
+    {
+      "id": "C17",
+      "day": 5,
+      "change": "linux_runtime",
+      "route": "full",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "NOT_ATTEMPTED",
+      "candidate_outcome": "NOT_OBSERVED"
+    },
+    {
+      "id": "C18",
+      "day": 5,
+      "change": "migration",
+      "route": "full",
+      "qualification": "PASS",
+      "admission": "ADMITTED",
+      "deployment": "NOT_ATTEMPTED",
+      "candidate_outcome": "NOT_OBSERVED"
+    },
+    {
+      "id": "C19",
+      "day": 5,
+      "change": "linux_test_failure",
+      "route": "full",
+      "qualification": "FAIL",
+      "admission": "HOLD",
+      "deployment": "NOT_ATTEMPTED",
+      "candidate_outcome": "NOT_OBSERVED"
+    },
+    {
+      "id": "C20",
+      "day": 5,
+      "change": "decision_authority_unavailable",
+      "route": "full",
+      "qualification": "PASS",
+      "admission": "HOLD",
+      "deployment": "NOT_ATTEMPTED",
+      "candidate_outcome": "NOT_OBSERVED"
+    }
+  ],
+  "canary": {
+    "stop_threshold_per_100": 3,
+    "first": {
+      "requests": 100,
+      "errors": 4
+    },
+    "after_stop_before_effect": {
+      "requests": 50,
+      "errors": 2
+    },
+    "recovery": {
+      "requests": 100,
+      "errors": 0
+    }
+  },
+  "capacity": {
+    "days": 5,
+    "offered_per_day": 4,
+    "implementation_capacity": 8,
+    "admission_capacity": 4,
+    "hypothetical_offered_per_day": 8
+  },
+  "faults": [
+    {
+      "id": "wrong_linux_diagnostic",
+      "detected": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "schema_doc_drift",
+      "detected": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "windows_install_failure",
+      "detected": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "migration_failure",
+      "detected": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "derived": {
+    "offered": 20,
+    "full": 8,
+    "scoped": 12,
+    "admitted": 18,
+    "held": 2,
+    "deployed": 16,
+    "verified": 15,
+    "failedRestored": 1,
+    "admittedNotDeployed": 2,
+    "unfinished": 2,
+    "capacityStressAdditionalWip": 20,
+    "aggregateJobMinutes": 100,
+    "jobEnvelope": 40,
+    "baseline": 2000,
+    "alternative": 1840,
+    "savings": 160,
+    "breakEvenEligible": 10,
+    "stressPrevalidation": 2115,
+    "stressLateFallback": 2240,
+    "canaryErrors": 6,
+    "canaryRequests": 150,
+    "allFaultsDetected": 4,
+    "withoutWindows": 3
+  }
+}

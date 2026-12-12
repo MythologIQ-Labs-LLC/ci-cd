@@ -1,0 +1,21 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: Reusable qualification
+on:
+  workflow_call:
+    inputs:
+      pattern:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - env:
+          PATTERN: ${{ inputs.pattern }}
+        run: python proofs/patterns.py "$PATTERN"

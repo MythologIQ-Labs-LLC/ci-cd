@@ -1,0 +1,167 @@
+{
+  "scope": "constructed virtual-time teaching model",
+  "schedules": [
+    {
+      "batch": 1,
+      "slots": 1,
+      "work": 176,
+      "union": 176,
+      "envelope": 176,
+      "overlap": 0,
+      "gap": 0,
+      "makespan": 176,
+      "mean_lead": 81.5,
+      "formation": 0.0,
+      "admitted": 8
+    },
+    {
+      "batch": 2,
+      "slots": 1,
+      "work": 96,
+      "union": 96,
+      "envelope": 96,
+      "overlap": 0,
+      "gap": 0,
+      "makespan": 101,
+      "mean_lead": 47.5,
+      "formation": 2.5,
+      "admitted": 8
+    },
+    {
+      "batch": 4,
+      "slots": 1,
+      "work": 56,
+      "union": 56,
+      "envelope": 56,
+      "overlap": 0,
+      "gap": 0,
+      "makespan": 71,
+      "mean_lead": 39.5,
+      "formation": 7.5,
+      "admitted": 8
+    },
+    {
+      "batch": 8,
+      "slots": 1,
+      "work": 36,
+      "union": 36,
+      "envelope": 36,
+      "overlap": 0,
+      "gap": 0,
+      "makespan": 71,
+      "mean_lead": 53.5,
+      "formation": 17.5,
+      "admitted": 8
+    },
+    {
+      "batch": 1,
+      "slots": 3,
+      "work": 176,
+      "union": 71,
+      "envelope": 71,
+      "overlap": 105,
+      "gap": 0,
+      "makespan": 71,
+      "mean_lead": 28.125,
+      "formation": 0.0,
+      "admitted": 8
+    },
+    {
+      "batch": 2,
+      "slots": 3,
+      "work": 96,
+      "union": 54,
+      "envelope": 54,
+      "overlap": 42,
+      "gap": 0,
+      "makespan": 59,
+      "mean_lead": 26.5,
+      "formation": 2.5,
+      "admitted": 8
+    },
+    {
+      "batch": 4,
+      "slots": 3,
+      "work": 56,
+      "union": 48,
+      "envelope": 48,
+      "overlap": 8,
+      "gap": 0,
+      "makespan": 63,
+      "mean_lead": 35.5,
+      "formation": 7.5,
+      "admitted": 8
+    },
+    {
+      "batch": 8,
+      "slots": 3,
+      "work": 36,
+      "union": 36,
+      "envelope": 36,
+      "overlap": 0,
+      "gap": 0,
+      "makespan": 71,
+      "mean_lead": 53.5,
+      "formation": 17.5,
+      "admitted": 8
+    }
+  ],
+  "diagnosis": {
+    "comparisons": 1120,
+    "delta_counts": {
+      "-60": 68,
+      "-18": 474,
+      "24": 578
+    }
+  },
+  "queues": [
+    {
+      "arrivals": 20,
+      "admitted": 20,
+      "unfinished": 0,
+      "daily_unfinished": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arrivals": 40,
+      "admitted": 20,
+      "unfinished": 20,
+      "daily_unfinished": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ]
+    },
+    {
+      "arrivals": 40,
+      "admitted": 30,
+      "unfinished": 10,
+      "daily_unfinished": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    {
+      "arrivals": 40,
+      "admitted": 40,
+      "unfinished": 0,
+      "daily_unfinished": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

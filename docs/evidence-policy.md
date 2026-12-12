@@ -1,17 +1,21 @@
 # Evidence and release boundaries
 
-This public repository is being established as a reference collection, not a production pipeline or final book release. Only anonymized, disclosure-cleared manuscript material may enter any public branch, commit or pull request. Identifiable historical records, private mappings and review records remain outside this repository.
+This repository is a public working reference, not a formal book release or a production pipeline. The manuscript restores the full research chapter narratives and detailed Chapter 8 companion from the internal composition, with case identities and source locators withheld. It retains ten chapters, exercises, solutions, the fictional continuous case, references and five teaching labs. The source transfer excludes original research data, subject mappings, private review reports and repository history. Public access does not certify anonymity, empirical replication, rights clearance, or peer review. Qualified human technical and editorial review and separate final publication authorization remain mandatory. Rights are reserved pending clearance; no open license is granted.
+
+Only anonymized, disclosure-cleared manuscript material may enter any public branch, commit or pull request. Before further transfer, review direct and indirect identification risk, rights, technical fidelity and the complete artifact inventory. Unresolved disclosure risk blocks the affected transfer. See [governance](../GOVERNANCE.md).
 
 ## Evidence classes
 
-- Conditional argument: supports an implication under stated assumptions.
-- Constructed model or fixture: supports its defined example, not a field-effect claim.
-- Reported historical observation: remains bounded by its evidence and disclosure permissions; do not substitute invented measurements.
-- Public scholarly source: retain proper attribution when compatible with disclosure.
-- Hosted qualification: requires actual scoped execution evidence bound to the tested revision.
+- Conditional argument: supports the stated implication under the declared assumptions.
+- Constructed model or fixture: supports the behavior of that explicitly defined example; does not establish field effects.
+- Reported same-author observation: not independently reproduced from the public manuscript; underlying records remain restricted.
+- Public scholarly source: attribute the original work and distinguish summary from passage-level appraisal.
+- Hosted qualification: only a documented run bound to the exact workflow and tested revision can establish its scoped outcome.
+
+## Reproduction policy
+
+New public experiments must start from synthetic or otherwise cleared data, specify inputs and expected output, identify the oracle independently where possible, preserve adverse and null outcomes, and state environmental boundaries. Do not backfill simulated results as historical observations. Do not claim a universal workflow ranking from a single fixture. A supported conclusion may remain conditional without the historical corpus, but a historical empirical claim cannot be reconstructed merely from a similar demo. Prior reports remain reported; new evidence must be traceable to the new public implementation.
 
 ## Release gate
 
-Review direct and indirect identification risk, rights, technical fidelity, complete artifact inventory and applicable editorial and technical acceptance before transfer or promotion as appropriate. Final publication requires explicit owner authorization. Public visibility does not grant licensing rights.
-
-New experiments must distinguish proposed, executed and independently reproduced results. Preserve adverse and null observations; do not claim production effectiveness from a constructed demonstration. See [governance](../GOVERNANCE.md).
+The working manuscript has not received independent disclosure acceptance, comprehensive citation appraisal, qualified human technical and editorial acceptance or full rights and disclosure clearance. Do not tag or promote it as an accepted final publication until those gates and explicit owner authorization are satisfied.

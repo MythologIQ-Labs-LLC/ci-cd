@@ -2,51 +2,78 @@
 
 ![CI/CD Engineering: practical workflow patterns for change, qualification, delivery, recovery and evidence](assets/ci-cd-engineering-readme-banner.jpg)
 
-Continuous integration and continuous delivery should make software changes easier to verify, release and recover, not simply produce more green checks. Faster implementation, including AI-assisted development, does not automatically improve delivery or operational outcomes.
+[![Manuscript: working draft](assets/manuscript.svg)](manuscript/book/README.md) [![Workflows: inactive examples](assets/templates.svg)](workflows/README.md) [![Rights: reserved](assets/rights.svg)](docs/evidence-policy.md)
 
-This repository is being developed as a practical engineering reference for conventional and AI-assisted software development. Its intended collection, *Engineering Trustworthy Software Delivery*, will explain how to compare verification strategies, identify bottlenecks and evaluate delivery evidence before adopting workflow changes.
+Software delivery should make changes safer and faster, not just turn checks green. As AI-assisted coding increases the rate of proposed changes, verification, review and deployment capacity can become the real bottlenecks.
+
+This repository brings together **Engineering Trustworthy Software Delivery**, an attributed working manuscript by Kevin Knapp, and a growing collection of individual CI/CD workflow examples and executable constructed demonstrations. Learn a decision principle, inspect its workflow shape, and test a bounded example before adapting it to your own system.
+
+The goal is a practical reference for both conventional and agentic development. The collection is not a turnkey production pipeline, a claim of universal best practice, or an accepted final publication.
 
 ## Contents
 
 - [Start here](#start-here)
-- [Reference collection](#reference-collection)
-- [Governance and evidence](#governance-and-evidence)
-- [Status](#status)
-- [Rights and use](#rights-and-use)
+- [Read the book](#read-the-book)
+- [Workflow patterns](#workflow-patterns)
+- [Evidence and verification](#evidence-and-verification)
+- [Repository structure](#repository-structure)
+- [Governance](#governance)
+- [Status, contribution and rights](#status-contribution-and-rights)
 
 ## Start here
 
-Read the [reference collection architecture](docs/architecture/reference-collection.md) for the planned reader journey, then consult the [evidence policy](docs/evidence-policy.md) to understand which claims and examples can be accepted. You should be able to distinguish a teaching demonstration from actual production qualification.
+**Read:** open the [book contents](manuscript/book/README.md) and start with Chapter 1, or use the [workflow catalog](workflows/README.md) to select a pattern by decision problem.
 
-There is no runnable installation or validated workflow library on the default branch yet.
+**Try:** with Python 3.10+ installed, run this from a checkout of the repository:
 
-## Reference collection
+```sh
+python proofs/patterns.py assurance
+```
 
-Planned material includes:
+Expected output:
 
-- A technical manuscript covering assurance economics, qualification cadence, change propagation, agentic development, pipeline resilience, execution environments, product quality, portfolio economics and governance.
-- Constructed teaching examples and exercises that distinguish theoretical arguments from measured observations.
-- Individual inactive workflow patterns with bounded demonstrations and explicit adoption prerequisites.
+```json
+{
+  "assurance": {
+    "admit_complete": true,
+    "deny_incomplete": true
+  }
+}
+```
 
-The planned collection is not a turnkey production pipeline. Workflow examples must remain inactive until a maintainer explicitly chooses, adapts and qualifies them.
+The example rejects failed, skipped, cancelled and missing obligations even when another check passes. It is a local constructed demonstration and makes no network calls or external changes. Run `python proofs/patterns.py all` to check the other included scenarios. See the [proof scope and limits](proofs/README.md).
 
-## Governance and evidence
+## Read the book
 
-| Document | Purpose |
+The [working manuscript](manuscript/book/README.md) includes ten chapters, worked solutions, a continuous fictional case, five offline laboratories, glossary, notation, subject index and bibliography. The learning sequence moves from assurance economics through qualification, invalidation, agentic capacity, pipeline resilience, environment equivalence, product quality, portfolio economics and governance, ending with an author-side evaluation of an engineering control.
+
+The manuscript is a **public working draft**, transferred without its private historical corpus. It distinguishes theoretical arguments, reported observations, scholarly sources and constructed teaching fixtures. It is not independently certified anonymous or peer reviewed; its reported historical observations are not reproducible from this repository alone.
+
+## Workflow patterns
+
+The [catalog](workflows/README.md) contains individual YAML templates for serial and parallel qualification, stable fan-in gates, bounded matrices, selective routing, merge-group checks, cancellation, serialization, reusable workflows, retries, reuse, artifact promotion, platform transfer, recovery, budget admission, authorization, migration and method evaluation and interval accounting.
+
+These files are intentionally stored outside `.github/workflows/`. **Nothing runs on GitHub merely because these files are present.** Copy and adapt only a selected pattern in a disposable repository after checking its prerequisites, event triggers, costs and permissions. The templates contain no deployment credentials or production effects. The [chapter coverage map](docs/coverage.md) identifies remaining implementation work rather than claiming exhaustive coverage.
+
+## Evidence and verification
+
+The local proof harness uses new synthetic data. Its assertions support the named fixture behavior, not the empirical findings of the private research corpus, a proof of production correctness, or actual hosted scheduling behavior. The [evidence policy](docs/evidence-policy.md) sets the standard for future reproducible experiments and provider-specific qualification. The five manuscript labs are separate instructional fixtures.
+
+## Repository structure
+
+| Location | Purpose |
 |---|---|
-| [Governance](GOVERNANCE.md) | Decisions, authority and disclosure boundaries |
-| [Security](SECURITY.md) | Security handling policy and outstanding owner decisions |
-| [Maintainers](MAINTAINERS.md) | Roles and unresolved appointments |
-| [Architecture index](ARCHITECTURE_INDEX.md) | Canonical architecture routing |
-| [Evidence policy](docs/evidence-policy.md) | Claim, example and publication requirements |
-| [Open governance decisions](docs/governance-open-items.md) | Unresolved owner inputs and runtime qualification |
+| [`manuscript/book/`](manuscript/book/README.md) | Complete manuscript source and practice material |
+| [`manuscript/figures/`](manuscript/figures/) | Manuscript figures |
+| [`workflows/`](workflows/README.md) | Inactive individual GitHub Actions templates and decision guide |
+| [`proofs/`](proofs/README.md) | Executable local constructed demonstrations |
+| [`docs/`](docs/coverage.md) | Coverage map and evidence policy |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contribution and disclosure boundaries |
 
-Only anonymized, disclosure-cleared manuscript material may enter this public repository, including branches and draft pull requests. The governance scaffolding does not establish operational enforcement or independent approval.
+## Governance
 
-## Status
+Read the [repository governance](GOVERNANCE.md), [security policy](SECURITY.md) and [architecture index](ARCHITECTURE_INDEX.md) before making governed changes. The canonical governance documents and agent routing are included; unresolved owner decisions and runtime qualification are tracked in the [governance backlog](docs/governance-open-items.md). Their presence does not establish runtime enforcement or independent acceptance. The [maintainer roster](MAINTAINERS.md) records roles and unresolved appointments. Only anonymized, disclosure-cleared manuscript material may enter any public branch, commit or draft pull request; publication approval and rights clearance remain separate requirements.
 
-The reference collection is in development. No validated workflow library, production pipeline, or final textbook release is available on the default branch. Manuscript publication remains subject to disclosure, rights, technical and editorial review and explicit owner authorization.
+## Status, contribution and rights
 
-## Rights and use
-
-Rights and licensing have not been cleared. No open-source license or final publication approval is implied.
+This is a working reference collection. The manuscript's final publication gates remain open, including neutral identification assessment, qualified human technical and editorial review, rights and disclosure clearance, and owner authorization. Workflow templates have not yet been executed on hosted runners. Public visibility is not a license grant: rights are reserved pending clearance. Please review [contribution guidance](CONTRIBUTING.md) and the [evidence policy](docs/evidence-policy.md) before proposing changes. Repository artwork and the [social preview](assets/social-preview.jpg) are described in the [asset inventory](assets/README.md).
