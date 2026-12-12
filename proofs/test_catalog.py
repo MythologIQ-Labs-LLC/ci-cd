@@ -1,0 +1,178 @@
+"""Planted-defect checks for proofs/catalog.py in normal and optimized modes."""
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+
+try:
+    import yaml  # noqa: F401
+    HAVE_YAML = True
+except ImportError:
+    HAVE_YAML = False
+
+if HAVE_YAML:
+    import catalog
+
+
+@unittest.skipUnless(HAVE_YAML, "PyYAML is not installed")
+class CatalogDefects(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        shutil.copytree(ROOT / "workflows", self.root / "workflows")
+        shutil.copytree(ROOT / "docs", self.root / "docs")
+        shutil.copytree(ROOT / "proofs", self.root / "proofs", ignore=shutil.ignore_patterns("__pycache__"))
+        (self.root / "proofs" / "results").mkdir(parents=True, exist_ok=True)
+        (self.root / "proofs" / "results" / "hosted-catalog.json").unlink(missing_ok=True)
+        self.registry_path = self.root / "workflows" / "catalog.json"
+        self.registry = json.loads(self.registry_path.read_text(encoding="utf-8"))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def save(self):
+        self.registry_path.write_text(json.dumps(self.registry, indent=2), encoding="utf-8")
+
+    def problems(self):
+        rows, problems, _ = catalog.build(self.root)
+        catalog.check_links(problems, self.root)
+        return rows, problems
+
+    def assert_problem(self, fragment):
+        _, problems = self.problems()
+        self.assertTrue(any(fragment in p for p in problems), f"{fragment!r} not in {problems}")
+
+    def receipt(self, name, jobs):
+        data = (self.root / "workflows" / name).read_bytes()
+        record = {"candidate": "0" * 40, "date": "2026-12-12",
+                  "templates": {name: {"blob": catalog.blob(data), "runs": [{"jobs": jobs}]}}}
+        (self.root / "proofs" / "results" / "hosted-catalog.json").write_text(json.dumps(record), encoding="utf-8")
+
+    def status(self, name):
+        rows, _ = self.problems()
+        return next(r["hosted"] for r in rows if r["file"] == name)
+
+    def test_repository_catalog_is_clean(self):
+        rows, problems = self.problems()
+        self.assertEqual(problems, [])
+        self.assertEqual(len(rows), len(list((ROOT / "workflows").glob("*.yml"))))
+
+    def test_blob_matches_git(self):
+        self.assertEqual(catalog.blob(b"hello\n"), "ce013625030ba8dba906f756967f9e9ca394464a")
+
+    def test_template_without_entry(self):
+        shutil.copy(self.root / "workflows" / "01-serial-baseline.yml", self.root / "workflows" / "99-unlisted.yml")
+        self.assert_problem("99-unlisted.yml: template has no registry entry")
+
+    def test_entry_without_template(self):
+        self.registry["templates"]["99-ghost.yml"] = self.registry["templates"]["01-serial-baseline.yml"]
+        self.save()
+        self.assert_problem("99-ghost.yml: registry entry has no template")
+
+    def test_obligation_is_not_a_job(self):
+        self.registry["templates"]["03-required-fanin.yml"]["obligations"].append("absent")
+        self.save()
+        self.assert_problem("obligation 'absent' is not a job")
+
+    def test_effect_template_cancels_in_progress(self):
+        path = self.root / "workflows" / "08-serialized-effect.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("cancel-in-progress: false", text)
+        path.write_text(text.replace("cancel-in-progress: false", "cancel-in-progress: true"), encoding="utf-8")
+        self.assert_problem("effect-shaped template cancels in-progress runs")
+
+    def test_environment_without_effect_flag(self):
+        self.registry["templates"]["20-delivery-vs-deployment.yml"]["effect"] = False
+        self.save()
+        self.assert_problem("binds an environment but the registry does not mark it as an effect")
+
+    def test_broken_link(self):
+        readme = self.root / "workflows" / "README.md"
+        readme.write_text(readme.read_text(encoding="utf-8") + "\n[gone](99-gone.yml)\n", encoding="utf-8")
+        self.assert_problem("workflows/README.md: broken link 99-gone.yml")
+
+    def test_template_installed_as_active_workflow(self):
+        active = self.root / ".github" / "workflows"
+        active.mkdir(parents=True)
+        shutil.copy(self.root / "workflows" / "07-latest-advisory.yml", active / "07-latest-advisory.yml")
+        self.assert_problem("installed as an active workflow")
+
+    def test_related_template_missing(self):
+        self.registry["templates"]["02-parallel-fanout.yml"]["related"]["99-gone.yml"] = "x"
+        self.save()
+        self.assert_problem("related template '99-gone.yml' does not exist")
+
+    def test_hosted_exclusion_needs_reason(self):
+        del self.registry["templates"]["20-delivery-vs-deployment.yml"]["hosted"]["reason"]
+        self.save()
+        self.assert_problem("hosted run excluded without a recorded reason")
+
+    def test_untested_claim(self):
+        self.registry["templates"]["13-build-once-promote.yml"]["hosted"] = {"run": False, "reason": "x"}
+        self.save()
+        self.assert_problem("13-build-once-promote.yml: no local fixture and no hosted run")
+
+    def test_no_receipt_is_not_run(self):
+        self.assertEqual(self.status("01-serial-baseline.yml"), "NOT_RUN")
+
+    def test_matching_receipt_passes(self):
+        self.receipt("01-serial-baseline.yml", {"qualify": "success"})
+        self.assertEqual(self.status("01-serial-baseline.yml"), "PASS")
+
+    def test_expected_skip_passes(self):
+        self.receipt("05-scoped-routing.yml", {"route": "success", "docs": "skipped", "full": "success", "gate": "success"})
+        self.assertEqual(self.status("05-scoped-routing.yml"), "PASS")
+
+    def test_changed_template_is_stale(self):
+        self.receipt("01-serial-baseline.yml", {"qualify": "success"})
+        path = self.root / "workflows" / "01-serial-baseline.yml"
+        path.write_text(path.read_text(encoding="utf-8") + "# edited\n", encoding="utf-8")
+        self.assertEqual(self.status("01-serial-baseline.yml"), "STALE")
+
+    def test_conclusion_differs_from_expectation(self):
+        self.receipt("05-scoped-routing.yml", {"route": "success", "docs": "success", "full": "success", "gate": "success"})
+        self.assertEqual(self.status("05-scoped-routing.yml"), "FAIL")
+        self.assert_problem("hosted conclusions differ")
+
+    def test_failed_job_is_not_a_pass(self):
+        self.receipt("01-serial-baseline.yml", {"qualify": "failure"})
+        self.assertEqual(self.status("01-serial-baseline.yml"), "FAIL")
+
+    def test_receipt_without_jobs_is_not_a_pass(self):
+        self.receipt("01-serial-baseline.yml", {})
+        self.assertEqual(self.status("01-serial-baseline.yml"), "FAIL")
+        self.assert_problem("hosted receipt lists no jobs")
+
+
+@unittest.skipUnless(HAVE_YAML, "PyYAML is not installed")
+class CatalogCommand(unittest.TestCase):
+    def test_rendered_matrix_is_current(self):
+        flags = ["-O"] * sys.flags.optimize
+        result = subprocess.run([sys.executable, *flags, str(HERE / "catalog.py"), "--check"],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(json.loads(result.stdout)["problems"], [])
+
+    def test_edited_matrix_is_out_of_date(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for part in ("workflows", "docs", "proofs"):
+                shutil.copytree(ROOT / part, root / part, ignore=shutil.ignore_patterns("__pycache__"))
+            matrix = root / "docs" / "catalog-qualification.md"
+            matrix.write_text(matrix.read_text(encoding="utf-8").replace("NOT_RUN", "PASS", 1), encoding="utf-8")
+            flags = ["-O"] * sys.flags.optimize
+            result = subprocess.run([sys.executable, *flags, str(root / "proofs" / "catalog.py"), "--check"],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("is out of date", result.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

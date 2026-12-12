@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Check the workflow catalog registry and render the catalog qualification matrix.
+
+The registry (workflows/catalog.json) states what each template claims and how it is
+qualified. This script checks the registry against the templates themselves, checks that
+the templates stay inactive and that documentation links resolve, binds hosted receipts
+(proofs/results/hosted-catalog.json) to the exact bytes of each template, and renders
+docs/catalog-qualification.md.
+
+    python proofs/catalog.py            # check; print a JSON report; exit 1 on any problem
+    python proofs/catalog.py --check    # also fail if the rendered matrix is out of date
+    python proofs/catalog.py --write    # rewrite docs/catalog-qualification.md
+
+A hosted claim is PASS only when a receipt exists for the template's current bytes and
+every observed job conclusion matches the registered expectation. A template whose bytes
+changed since its receipt is STALE; one with no receipt is NOT_RUN. Neither is a pass.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import check_workflows as cw  # noqa: E402
+
+ROOT = HERE.parent
+REGISTRY = ROOT / "workflows" / "catalog.json"
+RECEIPT = ROOT / "proofs" / "results" / "hosted-catalog.json"
+MATRIX = ROOT / "docs" / "catalog-qualification.md"
+LINKED_DOCS = ("workflows/README.md", "docs/catalog-qualification.md", "docs/provider-portability.md")
+KINDS = {"shape", "experiment"}
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def blob(data: bytes) -> str:
+    """Git blob id of these bytes, so a receipt names exactly the file it ran."""
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def triggers(doc):
+    on = doc.get(True, doc.get("on"))
+    if isinstance(on, str):
+        return [on]
+    return list(on or [])
+
+
+def fixtures(doc):
+    found = []
+    for job in (doc.get("jobs") or {}).values():
+        for step in job.get("steps", []) or []:
+            for module, _ in cw.FIXTURE_CALL.findall(step.get("run", "") or ""):
+                name = Path(module).stem
+                if name not in found:
+                    found.append(name)
+    return found
+
+
+def runners(doc):
+    labels = []
+    for job in (doc.get("jobs") or {}).values():
+        if "uses" in job:
+            continue
+        runs_on = job.get("runs-on")
+        matrix = (job.get("strategy") or {}).get("matrix") or {}
+        ref = re.fullmatch(r"\$\{\{\s*matrix\.([\w-]+)\s*\}\}", str(runs_on))
+        for label in (matrix.get(ref.group(1), []) if ref else [runs_on]):
+            if label not in labels:
+                labels.append(label)
+    return labels
+
+
+def gate_jobs(doc):
+    return [name for name, job in (doc.get("jobs") or {}).items() if cw.job_condition(job.get("if"))[0]]
+
+
+def hosted_status(name, entry, data, jobs, receipt, problems):
+    plan = entry["hosted"]
+    if not plan.get("run"):
+        return "NOT_RUN", plan.get("reason", "not run")
+    record = (receipt or {}).get("templates", {}).get(name)
+    if not record:
+        return "NOT_RUN", "no hosted receipt"
+    candidate = receipt.get("candidate", "")[:7]
+    if record.get("blob") != blob(data):
+        return "STALE", f"template changed since the hosted run at {candidate}"
+    expect = plan.get("expect", {})
+    observed = {}
+    for run in record.get("runs", []):
+        observed.update(run.get("jobs", {}))
+    if not observed:
+        problems.append(f"{name}: hosted receipt lists no jobs")
+        return "FAIL", "receipt lists no jobs"
+    wrong = {job: got for job, got in observed.items() if got != expect.get(job, "success")}
+    missing = sorted(set(expect) - set(observed))
+    if wrong or missing:
+        problems.append(f"{name}: hosted conclusions differ from the registered expectation: {wrong or ''}{missing or ''}")
+        return "FAIL", "observed conclusions differ from expectation"
+    shown = ", ".join(f"{job} {got}" for job, got in sorted(observed.items()) if got != "success")
+    return "PASS", f"{candidate}, {receipt.get('date', '')}" + (f"; {shown} as expected" if shown else "")
+
+
+def check_links(problems, root=ROOT):
+    for rel in LINKED_DOCS:
+        path = root / rel
+        if not path.is_file():
+            continue
+        for target in LINK.findall(path.read_text(encoding="utf-8")):
+            if re.match(r"[a-z]+:", target) or target.startswith("#"):
+                continue
+            if not (path.parent / target.split("#", 1)[0]).exists():
+                problems.append(f"{rel}: broken link {target}")
+
+
+def build(root=ROOT, registry_path=None, receipt_path=None):
+    """Return (rows, problems, receipt) for the registry against the templates under root."""
+    yaml = cw.load_yaml()
+    require(yaml is not None, "PyYAML is required")
+    registry = json.loads((registry_path or root / "workflows" / "catalog.json").read_text(encoding="utf-8"))
+    receipt_file = receipt_path or root / "proofs" / "results" / "hosted-catalog.json"
+    receipt = json.loads(receipt_file.read_text(encoding="utf-8")) if receipt_file.is_file() else None
+    entries = registry.get("templates", {})
+    files = sorted(p.name for p in (root / "workflows").glob("*.yml"))
+    problems = [f"{name}: template has no registry entry" for name in files if name not in entries]
+    problems += [f"{name}: registry entry has no template" for name in entries if name not in files]
+    active = root / ".github" / "workflows"
+    if active.is_dir():
+        problems += [f".github/workflows/{p.name}: a catalog template is installed as an active workflow"
+                     for p in sorted(active.iterdir()) if p.name in files]
+    rows = []
+    for name in files:
+        entry = entries.get(name)
+        if entry is None:
+            continue
+        data = (root / "workflows" / name).read_bytes()
+        doc = yaml.safe_load(data)
+        jobs = list((doc.get("jobs") or {}).keys())
+        for key in ("kind", "claim", "obligations", "effect", "platform_features", "related", "hosted"):
+            if key not in entry:
+                problems.append(f"{name}: registry entry lacks {key!r}")
+        if entry.get("kind") not in KINDS:
+            problems.append(f"{name}: kind {entry.get('kind')!r} is not one of {sorted(KINDS)}")
+        if not str(entry.get("claim", "")).strip():
+            problems.append(f"{name}: empty claim")
+        for job in entry.get("obligations", []):
+            if job not in jobs:
+                problems.append(f"{name}: obligation {job!r} is not a job in the template")
+        for other in entry.get("related", {}):
+            if other not in files or other == name:
+                problems.append(f"{name}: related template {other!r} does not exist")
+        gates = gate_jobs(doc)
+        if entry.get("obligations") and not gates and not any("needs" in j for j in doc["jobs"].values()):
+            problems.append(f"{name}: obligations are declared but no job depends on them")
+        found = fixtures(doc)
+        calls = [job["uses"] for job in doc["jobs"].values() if "uses" in job]
+        if not found and not calls and not entry.get("hosted", {}).get("run"):
+            problems.append(f"{name}: no local fixture and no hosted run, so nothing tests the claim")
+        concurrency = doc.get("concurrency") or {}
+        if entry.get("effect") and concurrency.get("cancel-in-progress") not in (None, False):
+            problems.append(f"{name}: effect-shaped template cancels in-progress runs")
+        if not entry.get("effect") and any("environment" in j for j in doc["jobs"].values()):
+            problems.append(f"{name}: a job binds an environment but the registry does not mark it as an effect")
+        plan = entry.get("hosted", {})
+        for job in plan.get("expect", {}):
+            if job.split(" (")[0] not in jobs:
+                problems.append(f"{name}: hosted expectation names unknown job {job!r}")
+        if plan.get("run") is False and not plan.get("reason"):
+            problems.append(f"{name}: hosted run excluded without a recorded reason")
+        status, detail = hosted_status(name, entry, data, jobs, receipt, problems)
+        on = triggers(doc)
+        rows.append(dict(
+            file=name, kind=entry.get("kind"), claim=entry.get("claim"), triggers=on,
+            automatic=sorted(set(on) & cw.AUTOMATIC), runners=runners(doc), gates=gates,
+            obligations=entry.get("obligations", []), fixtures=found, calls=calls, effect=bool(entry.get("effect")),
+            concurrency=concurrency, platform=entry.get("platform_features", []),
+            related=entry.get("related", {}), hosted=status, hosted_detail=detail, blob=blob(data)))
+    return rows, problems, receipt
+
+
+def render(rows, receipt):
+    counts = {}
+    for row in rows:
+        counts[row["hosted"]] = counts.get(row["hosted"], 0) + 1
+    out = [
+        "# Workflow catalog qualification",
+        "",
+        "<!-- Generated by `python proofs/catalog.py --write` from workflows/catalog.json, the templates and "
+        "proofs/results/hosted-catalog.json. Do not edit by hand. -->",
+        "",
+        "Every template in [the catalog](../workflows/README.md) with what it claims, what makes it start, "
+        "where it runs, what its gate requires, and what evidence stands behind it. Local evidence comes from "
+        "`python proofs/check_workflows.py` (static checks, executed fixtures and gate truth tables) and "
+        "`python proofs/verify_local.py`. Hosted evidence is a receipt for a GitHub-hosted run of the template's "
+        "exact bytes; a template edited after its run is shown as STALE, not PASS. Provider differences are in "
+        "[provider portability](provider-portability.md).",
+        "",
+    ]
+    if receipt:
+        harness = receipt.get("harness", {})
+        out += [
+            f"Hosted receipt: candidate `{receipt.get('candidate', '')[:12]}`, run {receipt.get('date', '')} on "
+            f"standard GitHub-hosted runners through harness PR #{harness.get('pr', '?')} "
+            f"(`{str(harness.get('commit', ''))[:12]}`). {harness.get('transformation', '')}",
+            "",
+        ]
+    else:
+        out += ["No hosted receipt is recorded yet; every hosted claim is NOT_RUN.", ""]
+    out += ["Hosted status: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) + ".", ""]
+    out += [
+        "| Template | Kind | Claim | Starts on | Runners | Gate requires | Local fixtures | Hosted | Not covered |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for r in rows:
+        starts = ", ".join(f"**{t}**" if t in r["automatic"] else t for t in r["triggers"])
+        gate = ", ".join(r["obligations"]) if r["obligations"] else "none"
+        if r["gates"]:
+            gate += f" (gate `{', '.join(r['gates'])}`, truth table checked)"
+        hosted = f"{r['hosted']}: {r['hosted_detail']}"
+        extra = list(r["platform"])
+        if r["effect"]:
+            extra.append("effect-shaped: " + ("serialized, no cancellation" if r["concurrency"] else "not serialized"))
+        out.append("| " + " | ".join([
+            f"[{r['file']}](../workflows/{r['file']})", r["kind"], r["claim"], starts,
+            ", ".join(map(str, r["runners"])) or "caller's", gate,
+            ", ".join(f"`{f}`" for f in r["fixtures"])
+            or ("through " + ", ".join(Path(c).name for c in r["calls"]) if r["calls"]
+                else "none; inline steps, tested by the hosted run"), hosted,
+            "; ".join(extra) or "none"]) + " |")
+    out += [
+        "",
+        "Triggers in **bold** start the workflow by themselves once it is installed in `.github/workflows/`.",
+        "",
+        "## Related templates",
+        "",
+        "Earlier templates are short teaching shapes; later ones are experiments that test the same idea "
+        "against an oracle. None is a duplicate: each pair below keeps a distinct teaching or detection value, "
+        "so nothing was consolidated. Removing a template would also change manuscript references, which "
+        "belong to the manuscript workstream.",
+        "",
+    ]
+    for r in rows:
+        for other, why in r["related"].items():
+            out.append(f"- [{r['file']}](../workflows/{r['file']}) and [{other}](../workflows/{other}): {other[:2]} {why}.")
+    out += [
+        "",
+        "## What a status means",
+        "",
+        "- **PASS**: a hosted run of these exact template bytes concluded every job as registered "
+        "(success unless the registry expects otherwise, such as a route that skips a job).",
+        "- **STALE**: the template changed after its hosted run; the old receipt no longer describes it.",
+        "- **NOT_RUN**: no hosted run of this template, with the reason. The local evidence still applies.",
+        "- A hosted PASS shows the template runs on GitHub's runners on that date. It does not qualify branch "
+        "protection, required-check settings, `merge_group` or `schedule` behaviour, concurrency cancellation, "
+        "or the template as installed in another repository with its own settings.",
+        "",
+    ]
+    return "\n".join(out)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--check", action="store_true", help="fail if the rendered matrix is out of date")
+    parser.add_argument("--write", action="store_true", help="rewrite docs/catalog-qualification.md")
+    args = parser.parse_args(argv)
+    if cw.load_yaml() is None:
+        print(json.dumps({"status": "NOT_RUN", "reason": "PyYAML is not installed"}))
+        return 2
+    rows, problems, receipt = build()
+    text = render(rows, receipt) + "\n"
+    if args.write:
+        MATRIX.write_text(text, encoding="utf-8")
+    check_links(problems)
+    if args.check and (not MATRIX.is_file() or MATRIX.read_text(encoding="utf-8") != text):
+        problems.append("docs/catalog-qualification.md is out of date; run python proofs/catalog.py --write")
+    summary = {}
+    for row in rows:
+        summary[row["hosted"]] = summary.get(row["hosted"], 0) + 1
+    report = dict(templates=len(rows), hosted=summary, problems=problems,
+                  rows=[{k: r[k] for k in ("file", "kind", "hosted", "hosted_detail", "blob")} for r in rows])
+    print(json.dumps(report, indent=2))
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
