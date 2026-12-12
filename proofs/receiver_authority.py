@@ -97,7 +97,7 @@ class Receiver:
             CREATE TABLE issuers(name TEXT PRIMARY KEY, key BLOB NOT NULL);
             CREATE TABLE policy(generation INTEGER PRIMARY KEY, text TEXT NOT NULL);
             CREATE TABLE revocation(id INTEGER PRIMARY KEY CHECK (id = 1), epoch INTEGER NOT NULL);
-            CREATE TABLE nonces(nonce TEXT PRIMARY KEY);
+            CREATE TABLE nonces(nonce TEXT PRIMARY KEY NOT NULL);
             CREATE TABLE effects(effect_id TEXT PRIMARY KEY, target TEXT NOT NULL, payload TEXT NOT NULL);
             CREATE TABLE audit(effect_id TEXT NOT NULL, note TEXT NOT NULL CHECK (length(note) > 0));
         """)
@@ -120,7 +120,8 @@ class Receiver:
         if a is None:
             return "deny", "no approval"
         if not all(isinstance(a.get(k), int) and not isinstance(a.get(k), bool)
-                   for k in ("generation", "epoch", "expires")) or a.get("action") not in ACTIONS:
+                   for k in ("generation", "epoch", "expires")) or a.get("action") not in ACTIONS \
+            or not isinstance(a.get("nonce"), str) or not a.get("nonce"):
             return "hold", "malformed or unknown field"
         row = self.db.execute("SELECT key FROM issuers WHERE name = ?", (a.get("issuer"),)).fetchone()
         if row is None:
