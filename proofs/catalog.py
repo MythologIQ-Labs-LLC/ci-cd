@@ -83,7 +83,39 @@ def gate_jobs(doc):
     return [name for name, job in (doc.get("jobs") or {}).items() if cw.job_condition(job.get("if"))[0]]
 
 
-def hosted_status(name, entry, data, jobs, receipt, problems):
+def expected_jobs(root, doc, prefix=""):
+    """Every job name a hosted run of this workflow reports: one per matrix leg, and the callee's jobs
+    under "caller / callee" for a local reusable call. Returns (names, problem)."""
+    names = []
+    for job_id, job in (doc.get("jobs") or {}).items():
+        if "name" in job:
+            return [], f"job {job_id!r} sets a display name, which the receipt check does not derive"
+        uses = job.get("uses")
+        if uses:
+            local = re.fullmatch(r"\./\.github/workflows/([\w.-]+\.ya?ml)", str(uses))
+            if not local or not (root / "workflows" / local.group(1)).is_file():
+                return [], f"job {job_id!r} calls {uses!r}, which is not a catalog template"
+            callee = cw.load_yaml().safe_load((root / "workflows" / local.group(1)).read_bytes())
+            inner, problem = expected_jobs(root, callee, f"{prefix}{job_id} / ")
+            if problem:
+                return [], problem
+            names += inner
+            continue
+        legs, problem = cw.matrix_assignments((job.get("strategy") or {}).get("matrix"))
+        if problem:
+            return [], f"job {job_id!r}: {problem}"
+        for leg in legs:
+            suffix = f" ({', '.join(str(v) for v in leg.values())})" if leg else ""
+            names.append(f"{prefix}{job_id}{suffix}")
+    return names, None
+
+
+def expected_conclusion(job, expect):
+    """The registered conclusion for a reported job name; matrix legs take their job's expectation."""
+    return expect.get(job, expect.get(job.split(" (", 1)[0], "success"))
+
+
+def hosted_status(name, entry, data, doc, receipt, problems, root=ROOT):
     plan = entry["hosted"]
     if not plan.get("run"):
         return "NOT_RUN", plan.get("reason", "not run")
@@ -93,20 +125,35 @@ def hosted_status(name, entry, data, jobs, receipt, problems):
     candidate = receipt.get("candidate", "")[:7]
     if record.get("blob") != blob(data):
         return "STALE", f"template changed since the hosted run at {candidate}"
+    required, problem = expected_jobs(root, doc)
+    if problem:
+        problems.append(f"{name}: hosted receipt cannot be checked: {problem}")
+        return "FAIL", "receipt cannot be checked"
     expect = plan.get("expect", {})
-    observed = {}
-    for run in record.get("runs", []):
-        observed.update(run.get("jobs", {}))
-    if not observed:
-        problems.append(f"{name}: hosted receipt lists no jobs")
-        return "FAIL", "receipt lists no jobs"
-    wrong = {job: got for job, got in observed.items() if got != expect.get(job, "success")}
-    missing = sorted(set(expect) - set(observed))
-    if wrong or missing:
-        problems.append(f"{name}: hosted conclusions differ from the registered expectation: {wrong or ''}{missing or ''}")
-        return "FAIL", "observed conclusions differ from expectation"
-    shown = ", ".join(f"{job} {got}" for job, got in sorted(observed.items()) if got != "success")
-    return "PASS", f"{candidate}, {receipt.get('date', '')}" + (f"; {shown} as expected" if shown else "")
+    runs = record.get("runs", [])
+    if not runs:
+        problems.append(f"{name}: hosted receipt lists no runs")
+        return "FAIL", "receipt lists no runs"
+    failed = False
+    for index, run in enumerate(runs, 1):
+        observed = run.get("jobs", {})
+        if not observed:
+            problems.append(f"{name}: hosted receipt lists no jobs for run {index}")
+            failed = True
+            continue
+        missing = sorted(set(required) - set(observed))
+        extra = sorted(set(observed) - set(required))
+        wrong = {job: got for job, got in observed.items()
+                 if job in required and got != expected_conclusion(job, expect)}
+        if missing or extra or wrong:
+            problems.append(f"{name}: hosted run {index} does not match the registered expectation:"
+                            f" missing {missing}, unexpected {extra}, differing {wrong}")
+            failed = True
+    if failed:
+        return "FAIL", "observed jobs or conclusions differ from expectation"
+    shown = ", ".join(sorted({f"{job} {got}" for run in runs for job, got in run["jobs"].items() if got != "success"}))
+    count = f"{len(runs)} runs, " if len(runs) > 1 else ""
+    return "PASS", f"{count}{candidate}, {receipt.get('date', '')}" + (f"; {shown} as expected" if shown else "")
 
 
 def check_links(problems, root=ROOT):
@@ -181,7 +228,7 @@ def build(root=ROOT, registry_path=None, receipt_path=None):
                 problems.append(f"{name}: hosted expectation names unknown job {job!r}")
         if plan.get("run") is False and not plan.get("reason"):
             problems.append(f"{name}: hosted run excluded without a recorded reason")
-        status, detail = hosted_status(name, entry, data, jobs, receipt, problems)
+        status, detail = hosted_status(name, entry, data, doc, receipt, problems, root)
         on = triggers(doc)
         rows.append(dict(
             file=name, kind=entry.get("kind"), claim=entry.get("claim"), triggers=on,

@@ -49,10 +49,10 @@ class CatalogDefects(unittest.TestCase):
         _, problems = self.problems()
         self.assertTrue(any(fragment in p for p in problems), f"{fragment!r} not in {problems}")
 
-    def receipt(self, name, jobs):
+    def receipt(self, name, *runs):
         data = (self.root / "workflows" / name).read_bytes()
         record = {"candidate": "0" * 40, "date": "2026-12-12",
-                  "templates": {name: {"blob": catalog.blob(data), "runs": [{"jobs": jobs}]}}}
+                  "templates": {name: {"blob": catalog.blob(data), "runs": [{"jobs": jobs} for jobs in runs]}}}
         (self.root / "proofs" / "results" / "hosted-catalog.json").write_text(json.dumps(record), encoding="utf-8")
 
     def status(self, name):
@@ -148,7 +148,54 @@ class CatalogDefects(unittest.TestCase):
     def test_conclusion_differs_from_expectation(self):
         self.receipt("05-scoped-routing.yml", {"route": "success", "docs": "success", "full": "success", "gate": "success"})
         self.assertEqual(self.status("05-scoped-routing.yml"), "FAIL")
-        self.assert_problem("hosted conclusions differ")
+        self.assert_problem("does not match the registered expectation")
+
+    FANIN = {"assurance": "success", "dependencies": "success", "gate": "success"}
+
+    def test_later_run_cannot_hide_a_failure(self):
+        self.receipt("03-required-fanin.yml", dict(self.FANIN, dependencies="failure", gate="failure"), self.FANIN)
+        self.assertEqual(self.status("03-required-fanin.yml"), "FAIL")
+        self.assert_problem("hosted run 1 does not match")
+
+    def test_every_run_matching_passes(self):
+        self.receipt("03-required-fanin.yml", self.FANIN, self.FANIN)
+        self.assertEqual(self.status("03-required-fanin.yml"), "PASS")
+
+    def test_partial_receipt_is_not_a_pass(self):
+        self.receipt("03-required-fanin.yml", {"gate": "success"})
+        self.assertEqual(self.status("03-required-fanin.yml"), "FAIL")
+        self.assert_problem("missing ['assurance', 'dependencies']")
+
+    def test_every_matrix_leg_is_required(self):
+        legs = {f"qualify ({os})": "success" for os in ("ubuntu-latest", "windows-latest", "macos-latest")}
+        self.receipt("14-cross-platform-equivalence.yml", {"qualify (ubuntu-latest)": "success"})
+        self.assertEqual(self.status("14-cross-platform-equivalence.yml"), "FAIL")
+        self.receipt("14-cross-platform-equivalence.yml", legs)
+        self.assertEqual(self.status("14-cross-platform-equivalence.yml"), "PASS")
+
+    def test_reusable_callee_jobs_are_required(self):
+        self.receipt("10-reusable-caller.yml", {"gate": "success"})
+        self.assertEqual(self.status("10-reusable-caller.yml"), "FAIL")
+        self.assert_problem("missing ['verify / qualify']")
+        self.receipt("10-reusable-caller.yml", {"verify / qualify": "success", "gate": "success"})
+        self.assertEqual(self.status("10-reusable-caller.yml"), "PASS")
+
+    def test_unexpected_job_is_not_a_pass(self):
+        self.receipt("01-serial-baseline.yml", {"qualify": "success", "extra": "success"})
+        self.assertEqual(self.status("01-serial-baseline.yml"), "FAIL")
+
+    def test_receipt_without_runs_is_not_a_pass(self):
+        self.receipt("01-serial-baseline.yml")
+        self.assertEqual(self.status("01-serial-baseline.yml"), "FAIL")
+        self.assert_problem("hosted receipt lists no runs")
+
+    def test_underivable_job_name_is_not_a_pass(self):
+        path = self.root / "workflows" / "01-serial-baseline.yml"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text.replace("  qualify:\n", "  qualify:\n    name: Qualify ${{ github.ref }}\n", 1), encoding="utf-8")
+        self.receipt("01-serial-baseline.yml", {"Qualify refs/pull/1/merge": "success"})
+        self.assertEqual(self.status("01-serial-baseline.yml"), "FAIL")
+        self.assert_problem("hosted receipt cannot be checked")
 
     def test_failed_job_is_not_a_pass(self):
         self.receipt("01-serial-baseline.yml", {"qualify": "failure"})
