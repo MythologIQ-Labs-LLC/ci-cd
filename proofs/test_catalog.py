@@ -55,6 +55,13 @@ class CatalogDefects(unittest.TestCase):
                   "templates": {name: {"blob": catalog.blob(data), "runs": [{"jobs": jobs} for jobs in runs]}}}
         (self.root / "proofs" / "results" / "hosted-catalog.json").write_text(json.dumps(record), encoding="utf-8")
 
+    def add_record(self, name, jobs):
+        path = self.root / "proofs" / "results" / "hosted-catalog.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        data = (self.root / "workflows" / name).read_bytes()
+        record["templates"][name] = {"blob": catalog.blob(data), "runs": [{"jobs": jobs}]}
+        path.write_text(json.dumps(record), encoding="utf-8")
+
     def status(self, name):
         rows, _ = self.problems()
         return next(r["hosted"] for r in rows if r["file"] == name)
@@ -175,10 +182,23 @@ class CatalogDefects(unittest.TestCase):
 
     def test_reusable_callee_jobs_are_required(self):
         self.receipt("10-reusable-caller.yml", {"gate": "success"})
+        self.add_record("09-reusable-qualify.yml", {"qualify": "success"})
         self.assertEqual(self.status("10-reusable-caller.yml"), "FAIL")
         self.assert_problem("missing ['verify / qualify']")
         self.receipt("10-reusable-caller.yml", {"verify / qualify": "success", "gate": "success"})
+        self.add_record("09-reusable-qualify.yml", {"qualify": "success"})
         self.assertEqual(self.status("10-reusable-caller.yml"), "PASS")
+
+    def test_changed_callee_makes_caller_stale(self):
+        caller = {"verify / qualify": "success", "gate": "success"}
+        self.receipt("10-reusable-caller.yml", caller)
+        self.assertEqual(self.status("10-reusable-caller.yml"), "STALE")  # no record of the callee's bytes
+        self.add_record("09-reusable-qualify.yml", {"qualify": "success"})
+        callee = self.root / "workflows" / "09-reusable-qualify.yml"
+        self.assertEqual(self.status("10-reusable-caller.yml"), "PASS")
+        callee.write_text(callee.read_text(encoding="utf-8") + "# edited\n", encoding="utf-8")
+        self.assertEqual(self.status("10-reusable-caller.yml"), "STALE")
+        self.assertEqual(self.status("09-reusable-qualify.yml"), "STALE")
 
     def test_unexpected_job_is_not_a_pass(self):
         self.receipt("01-serial-baseline.yml", {"qualify": "success", "extra": "success"})
