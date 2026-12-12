@@ -1,0 +1,529 @@
+{
+  "_about": "Catalog registry for workflows/*.yml: what each template claims and how it is qualified. negative_controls holds, for each hosted negative control, its source template, the planted defect and the job conclusions pre-registered before the run (issue 22 comment 7648577552); every recorded run must show each of them. proofs/catalog.py checks it against the templates and renders docs/catalog-qualification.md.",
+  "templates": {
+    "01-serial-baseline.yml": {
+      "kind": "shape",
+      "claim": "A single job runs every qualification step in sequence; any failing step fails the run.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "02-parallel-fanout.yml": {
+      "kind": "shape",
+      "claim": "Independent checks run as separate parallel jobs, each with its own evidence.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {
+        "03-required-fanin.yml": "adds the fan-in gate that 02 leaves to branch policy"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "03-required-fanin.yml": {
+      "kind": "shape",
+      "claim": "One stable gate admits only when every required upstream job succeeded; skipped, failed, cancelled or missing results do not admit.",
+      "obligations": [
+        "assurance",
+        "dependencies"
+      ],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "04-bounded-matrix.yml": {
+      "kind": "shape",
+      "claim": "A matrix runs a bounded set of variants with a parallelism cap, each variant binding its own input.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [
+        "strategy.max-parallel"
+      ],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "05-scoped-routing.yml": {
+      "kind": "shape",
+      "claim": "A route job selects the docs or full suite from the change; a gate admits only the route's required result, and unknown changes fall back to full.",
+      "obligations": [
+        "route",
+        "docs",
+        "full"
+      ],
+      "effect": false,
+      "platform_features": [
+        "pull_request change set"
+      ],
+      "related": {},
+      "hosted": {
+        "run": true,
+        "expect": {
+          "docs": "skipped"
+        }
+      }
+    },
+    "06-merge-queue.yml": {
+      "kind": "shape",
+      "claim": "The same qualification runs on pull requests and on merge groups so the queued merge result is what is checked.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [
+        "merge_group trigger",
+        "merge queue configuration"
+      ],
+      "related": {
+        "29-cadence-treatments.yml": "models batching and ejection that 06 cannot show"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "07-latest-advisory.yml": {
+      "kind": "shape",
+      "claim": "Advisory, supersedable checks cancel older runs for the same pull request; they must never be required for admission.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [
+        "concurrency cancel-in-progress"
+      ],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "08-serialized-effect.yml": {
+      "kind": "shape",
+      "claim": "An effect-shaped workflow serializes on a fixed concurrency group without cancelling in-flight runs.",
+      "obligations": [],
+      "effect": true,
+      "platform_features": [
+        "concurrency queueing (not FIFO, pending runs can be replaced)"
+      ],
+      "related": {
+        "23-effect-idempotency.yml": "adds receiver-side duplicate handling, which serialization does not replace"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "09-reusable-qualify.yml": {
+      "kind": "shape",
+      "claim": "A reusable workflow exposes a narrow call contract (one named pattern) with read-only permissions.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [
+        "workflow_call"
+      ],
+      "related": {},
+      "hosted": {
+        "run": true,
+        "via": "10-reusable-caller.yml"
+      }
+    },
+    "10-reusable-caller.yml": {
+      "kind": "shape",
+      "claim": "A caller invokes the reusable contract and a final gate admits only on the callee's success.",
+      "obligations": [
+        "verify"
+      ],
+      "effect": false,
+      "platform_features": [
+        "workflow_call",
+        "reusable output and result propagation"
+      ],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "11-classified-retry.yml": {
+      "kind": "shape",
+      "claim": "Retries are bounded and limited to failures classified as transient.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {
+        "31-pipeline-retries.yml": "compares retry policies over a pipeline with an effect"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "12-evidence-reuse.yml": {
+      "kind": "shape",
+      "claim": "Earlier evidence is reused only when its recorded identity matches the current inputs.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {
+        "34-lifecycle-economics.yml": "prices reuse per qualified outcome"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "13-build-once-promote.yml": {
+      "kind": "shape",
+      "claim": "One build produces an artifact and its digest; later jobs verify that exact artifact before a simulated promotion.",
+      "obligations": [
+        "build",
+        "qualify"
+      ],
+      "effect": true,
+      "platform_features": [
+        "upload-artifact / download-artifact within one run"
+      ],
+      "related": {
+        "38-artifact-trust.yml": "adds provenance and consumer policy beyond a digest"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "14-cross-platform-equivalence.yml": {
+      "kind": "shape",
+      "claim": "The same contract check runs on Linux, macOS and Windows runners.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [
+        "hosted runner labels (mutable images)"
+      ],
+      "related": {
+        "32-provenance-equivalence.yml": "separates identity, provenance and target semantics"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "15-simulated-rollback.yml": {
+      "kind": "shape",
+      "claim": "A staged release-shaped flow qualifies, stages and reads back; incomplete restoration is rejected.",
+      "obligations": [],
+      "effect": true,
+      "platform_features": [],
+      "related": {
+        "33-deployment-recovery.yml": "judges recovery by target readback on a real file"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "16-agent-budget-admission.yml": {
+      "kind": "shape",
+      "claim": "Work is admitted only within a declared capacity and budget.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {
+        "30-admission-queues.yml": "adds queues, fairness and a durable admission journal"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "17-authorization-recheck.yml": {
+      "kind": "shape",
+      "claim": "Authorization and effect run as separate jobs to show the window in which authority can go stale.",
+      "obligations": [],
+      "effect": true,
+      "platform_features": [],
+      "related": {
+        "35-receiver-authority.yml": "has the receiver recheck authority at effect time"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "18-shadow-migration.yml": {
+      "kind": "shape",
+      "claim": "An incumbent and a candidate emit observations; a comparison consumes both through declared outputs and never authorizes transfer.",
+      "obligations": [
+        "incumbent",
+        "candidate"
+      ],
+      "effect": false,
+      "platform_features": [],
+      "related": {
+        "36-mechanism-comparison.yml": "widens the comparison to several mechanisms judged against one oracle"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "19-scheduled-drift.yml": {
+      "kind": "shape",
+      "claim": "A periodic audit rechecks reused evidence and dependencies for drift.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [
+        "schedule trigger (default branch only)"
+      ],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "20-delivery-vs-deployment.yml": {
+      "kind": "shape",
+      "claim": "Delivery qualifies an artifact; a separate deployment job is bound to a named environment for owner-configured approval.",
+      "obligations": [
+        "delivery"
+      ],
+      "effect": true,
+      "platform_features": [
+        "environments and protection rules",
+        "deployment records"
+      ],
+      "related": {},
+      "hosted": {
+        "run": false,
+        "reason": "A hosted run creates the reference-staging environment and deployment records in this repository; that is an owner settings decision and has not been granted."
+      }
+    },
+    "21-dependency-closure.yml": {
+      "kind": "shape",
+      "claim": "A change invalidates everything reachable in its dependency graph; an incomplete graph holds instead of passing.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {
+        "36-mechanism-comparison.yml": "judges import-graph selection against an oracle"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "22-economics-batching.yml": {
+      "kind": "shape",
+      "claim": "Cadence and batching choices are compared with constructed arithmetic.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {
+        "29-cadence-treatments.yml": "compares batching treatments at matched obligations",
+        "34-lifecycle-economics.yml": "measures cost per qualified outcome"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "23-effect-idempotency.yml": {
+      "kind": "shape",
+      "claim": "A duplicate effect request is absorbed and a conflicting one rejected by an idempotency key.",
+      "obligations": [],
+      "effect": true,
+      "platform_features": [],
+      "related": {
+        "35-receiver-authority.yml": "tests replay and conflict at the receiver together with authority checks"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "24-method-evaluation.yml": {
+      "kind": "shape",
+      "claim": "An advisory decision method is compared with a baseline before any reliance on it.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {
+        "36-mechanism-comparison.yml": "evaluates six mechanisms on one oracle"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "25-interval-accounting.yml": {
+      "kind": "experiment",
+      "claim": "Summed job time, the covered union, overlap and the elapsed envelope are different quantities.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {
+        "34-lifecycle-economics.yml": "applies the same accounting to recorded hosted intervals"
+      },
+      "hosted": {
+        "run": true
+      }
+    },
+    "26-input-consumption-binding.yml": {
+      "kind": "experiment",
+      "claim": "Validating a mutable input before and after use does not bind what was consumed; captured bytes bind only themselves.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "27-snapshot-coherence.yml": {
+      "kind": "experiment",
+      "claim": "Hashing files one after another is not an atomic snapshot when a writer is active.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "28-detector-overlap.yml": {
+      "kind": "experiment",
+      "claim": "Detectors that share an oracle can fail together; missing results must not count as passes.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "29-cadence-treatments.yml": {
+      "kind": "experiment",
+      "claim": "Serial, batch, speculative and supersession treatments are compared at matched obligations.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "30-admission-queues.yml": {
+      "kind": "experiment",
+      "claim": "Bounded, unbounded and fair admission differ under load; a durable journal survives restart, crash and cancellation.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "31-pipeline-retries.yml": {
+      "kind": "experiment",
+      "claim": "Retry policies are compared over a pipeline with an aggregate gate and one effectful publish.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "32-provenance-equivalence.yml": {
+      "kind": "experiment",
+      "claim": "Identity, provenance and target semantics are separate checks before promotion; absent targets are NOT_RUN.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "33-deployment-recovery.yml": {
+      "kind": "experiment",
+      "claim": "Rollout, migration and recovery are judged by reading the target back, not by exit status.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "34-lifecycle-economics.yml": {
+      "kind": "experiment",
+      "claim": "Full, selective and reuse strategies are compared per qualified outcome with exact arithmetic.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "35-receiver-authority.yml": {
+      "kind": "experiment",
+      "claim": "The receiver rechecks authority, replay and conflict at effect time and reports the effect it actually applied.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "36-mechanism-comparison.yml": {
+      "kind": "experiment",
+      "claim": "Test-selection mechanisms are judged on the same changes and oracle; any miss makes a mechanism ineligible.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "37-end-to-end.yml": {
+      "kind": "experiment",
+      "claim": "A first complete pipeline: build once, test the built artifact, record a release, deploy, read back and roll back.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    },
+    "38-artifact-trust.yml": {
+      "kind": "experiment",
+      "claim": "A consumer accepts an artifact only on evidence that matches an exact policy for builder, source, expiry and predicate.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [],
+      "related": {},
+      "hosted": {
+        "run": true
+      }
+    }
+  },
+  "negative_controls": {
+    "neg-03-required-fanin.yml": {
+      "source": "03-required-fanin.yml",
+      "defect": "the dependencies job runs `exit 1`",
+      "expect": {
+        "dependencies": "failure",
+        "gate": "failure"
+      }
+    },
+    "neg-10-reusable-caller.yml": {
+      "source": "10-reusable-caller.yml",
+      "defect": "the caller passes the misspelled pattern `assurence`",
+      "expect": {
+        "verify / qualify": "failure",
+        "gate": "failure"
+      }
+    },
+    "neg-13-build-once-promote.yml": {
+      "source": "13-build-once-promote.yml",
+      "defect": "`printf tampered > dist/artifact.txt` runs before the checksum is checked",
+      "expect": {
+        "qualify": "failure",
+        "promote": "skipped"
+      }
+    }
+  }
+}
