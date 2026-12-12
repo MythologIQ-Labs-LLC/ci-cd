@@ -136,6 +136,12 @@ def build(root=ROOT, registry_path=None, receipt_path=None):
     if active.is_dir():
         problems += [f".github/workflows/{p.name}: a catalog template is installed as an active workflow"
                      for p in sorted(active.iterdir()) if p.name in files]
+    for name, control in ((receipt or {}).get("negative_controls") or {}).items():
+        if control.get("source") not in files:
+            problems.append(f"{name}: negative control names unknown template {control.get('source')!r}")
+        concluded = [run.get("conclusion") for run in control.get("runs", [])]
+        if not concluded or any(c != "failure" for c in concluded):
+            problems.append(f"{name}: negative control did not fail (concluded {concluded}), so the hosted run could not detect a planted defect")
     rows = []
     for name in files:
         entry = entries.get(name)
@@ -214,6 +220,13 @@ def render(rows, receipt):
         ]
     else:
         out += ["No hosted receipt is recorded yet; every hosted claim is NOT_RUN.", ""]
+    controls = (receipt or {}).get("negative_controls") or {}
+    if controls:
+        out += ["Negative controls in the same hosted run, each planting one defect in a copy of a template:", ""]
+        for name, control in sorted(controls.items()):
+            jobs = ", ".join(f"{job} {got}" for run in control.get("runs", []) for job, got in sorted(run.get("jobs", {}).items()))
+            out.append(f"- `{name}` (from {control.get('source')}): {jobs}.")
+        out.append("")
     out += ["Hosted status: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) + ".", ""]
     out += [
         "| Template | Kind | Claim | Starts on | Runners | Gate requires | Local fixtures | Hosted | Not covered |",

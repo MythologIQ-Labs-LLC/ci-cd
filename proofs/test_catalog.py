@@ -119,6 +119,15 @@ class CatalogDefects(unittest.TestCase):
         self.save()
         self.assert_problem("13-build-once-promote.yml: no local fixture and no hosted run")
 
+    def test_negative_control_that_passed(self):
+        self.receipt("01-serial-baseline.yml", {"qualify": "success"})
+        path = self.root / "proofs" / "results" / "hosted-catalog.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["negative_controls"] = {"neg-03-required-fanin.yml": {
+            "source": "03-required-fanin.yml", "runs": [{"conclusion": "success", "jobs": {"gate": "success"}}]}}
+        path.write_text(json.dumps(record), encoding="utf-8")
+        self.assert_problem("negative control did not fail")
+
     def test_no_receipt_is_not_run(self):
         self.assertEqual(self.status("01-serial-baseline.yml"), "NOT_RUN")
 

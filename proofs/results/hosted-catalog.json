@@ -1,0 +1,1443 @@
+{
+ "_about": "Hosted GitHub Actions runs of the catalog templates. Each template is keyed by the git blob id of workflows/<name> at the candidate; proofs/catalog.py treats a template whose bytes differ as STALE.",
+ "candidate": "0082e40730c02a1964968373caff77fa20ec2f73",
+ "date": "2026-12-12",
+ "harness": {
+  "pr": 45,
+  "commit": "f9fb7a87652cf60f0c481f80c24f43a8fc4eac1d",
+  "branch": "r17/hosted-catalog-harness",
+  "transformation": "Each copy differs from its template only by an added `pull_request: {}` trigger line where none existed; 09 runs as the callee of 10; 20 is excluded."
+ },
+ "preregistration": "issue 22 comment 7648577552",
+ "runner": "standard GitHub-hosted runners, public repository",
+ "runs_total": 39,
+ "reruns": 0,
+ "templates": {
+  "01-serial-baseline.yml": {
+   "blob": "85ae8db0f9e2c9850437ad325980ae3289b20ea0",
+   "harness_blob": "6aa0a9e1ed0badf17be0acfcead0167d234288e2",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033060,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Serial qualification",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033060",
+     "jobs": {
+      "qualify": "success"
+     },
+     "job_detail": [
+      {
+       "name": "qualify",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230655"
+      }
+     ]
+    }
+   ]
+  },
+  "02-parallel-fanout.yml": {
+   "blob": "c5ad748c6ee7885867a4c0902b3ca1d272939cd7",
+   "harness_blob": "9dc2a14fa5d2d3c65eba973e56e9e39f83318038",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032760,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Parallel independent checks",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032760",
+     "jobs": {
+      "dependencies": "success",
+      "assurance": "success",
+      "environment": "success"
+     },
+     "job_detail": [
+      {
+       "name": "assurance",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230659"
+      },
+      {
+       "name": "dependencies",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230658"
+      },
+      {
+       "name": "environment",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230660"
+      }
+     ]
+    }
+   ]
+  },
+  "03-required-fanin.yml": {
+   "blob": "56b3d0bfdfd2acd95bf6b048b77c4af577fd7214",
+   "harness_blob": "43178c09f6ac8792a071f2d42204e3f8fb0442e1",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033052,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Required aggregate gate",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033052",
+     "jobs": {
+      "assurance": "success",
+      "dependencies": "success",
+      "gate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "assurance",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230673"
+      },
+      {
+       "name": "dependencies",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230674"
+      },
+      {
+       "name": "gate",
+       "conclusion": "success",
+       "seconds": 2,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230704"
+      }
+     ]
+    }
+   ]
+  },
+  "04-bounded-matrix.yml": {
+   "blob": "e0f95103bb68e29a923e3ba514801de1d0d3c7e8",
+   "harness_blob": "f7c7bb37578174ee56758d99d425c5e901b5cf14",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032754,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Bounded matrix",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032754",
+     "jobs": {
+      "qualify (equivalence)": "success",
+      "qualify (assurance)": "success",
+      "qualify (invalidation)": "success"
+     },
+     "job_detail": [
+      {
+       "name": "qualify (assurance)",
+       "conclusion": "success",
+       "seconds": 3,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230677"
+      },
+      {
+       "name": "qualify (equivalence)",
+       "conclusion": "success",
+       "seconds": 17,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230648"
+      },
+      {
+       "name": "qualify (invalidation)",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230693"
+      }
+     ]
+    }
+   ]
+  },
+  "05-scoped-routing.yml": {
+   "blob": "1cf8c061c50f3a43003292e50695e003726526a7",
+   "harness_blob": "1cf8c061c50f3a43003292e50695e003726526a7",
+   "added_trigger": false,
+   "runs": [
+    {
+     "run_id": 48954032792,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Scoped qualification",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032792",
+     "jobs": {
+      "route": "success",
+      "full": "success",
+      "docs": "skipped",
+      "gate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "docs",
+       "conclusion": "skipped",
+       "seconds": -1,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": null
+      },
+      {
+       "name": "full",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230699"
+      },
+      {
+       "name": "gate",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230706"
+      },
+      {
+       "name": "route",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230671"
+      }
+     ]
+    }
+   ]
+  },
+  "06-merge-queue.yml": {
+   "blob": "73380ee63c11c19a4e1abfdb53ba4b3164b649dd",
+   "harness_blob": "73380ee63c11c19a4e1abfdb53ba4b3164b649dd",
+   "added_trigger": false,
+   "runs": [
+    {
+     "run_id": 48954032845,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Merge group qualification",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032845",
+     "jobs": {
+      "qualify": "success",
+      "cadence-model": "success"
+     },
+     "job_detail": [
+      {
+       "name": "cadence-model",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230657"
+      },
+      {
+       "name": "qualify",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230646"
+      }
+     ]
+    }
+   ]
+  },
+  "07-latest-advisory.yml": {
+   "blob": "e7fecbc35c57c6aad5166637ae3af1736e587726",
+   "harness_blob": "e7fecbc35c57c6aad5166637ae3af1736e587726",
+   "added_trigger": false,
+   "runs": [
+    {
+     "run_id": 48954032889,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Latest advisory checks",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032889",
+     "jobs": {
+      "advisory": "success"
+     },
+     "job_detail": [
+      {
+       "name": "advisory",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230666"
+      }
+     ]
+    }
+   ]
+  },
+  "08-serialized-effect.yml": {
+   "blob": "424941af8b714ac348272940936a2ff89675ac4e",
+   "harness_blob": "f7720c3c39c7f1157c4944f68ff5af046e84a535",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032783,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Serialized simulated effect",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032783",
+     "jobs": {
+      "simulate": "success",
+      "authorize": "success"
+     },
+     "job_detail": [
+      {
+       "name": "authorize",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230695"
+      },
+      {
+       "name": "simulate",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230672"
+      }
+     ]
+    }
+   ]
+  },
+  "10-reusable-caller.yml": {
+   "blob": "9bb24504b477d12bb2c12beb633aafddc2242725",
+   "harness_blob": "509b082a61f5b255ffb1ec596302a9e3a5583a0d",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033055,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Reusable qualification caller",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033055",
+     "jobs": {
+      "verify / qualify": "success",
+      "gate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "gate",
+       "conclusion": "success",
+       "seconds": 3,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230698"
+      },
+      {
+       "name": "verify / qualify",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230649"
+      }
+     ]
+    }
+   ]
+  },
+  "11-classified-retry.yml": {
+   "blob": "35619ad11a62f27d90ecf9a644164682092b8a5d",
+   "harness_blob": "475887fc54cf531611656bd05c3f4276e4924add",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032751,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Classified retry demonstration",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032751",
+     "jobs": {
+      "retry": "success"
+     },
+     "job_detail": [
+      {
+       "name": "retry",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230645"
+      }
+     ]
+    }
+   ]
+  },
+  "12-evidence-reuse.yml": {
+   "blob": "f77ccfb4e0ed128e0983ade746382f49c628ebf0",
+   "harness_blob": "c65ebb9a50c786cd652f9e9f5dc2cb69acb2af91",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032753,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Evidence reuse demonstration",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032753",
+     "jobs": {
+      "verify-identity": "success"
+     },
+     "job_detail": [
+      {
+       "name": "verify-identity",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230661"
+      }
+     ]
+    }
+   ]
+  },
+  "13-build-once-promote.yml": {
+   "blob": "dcfae58ad99b56ce56188431983d9bb0b8b639d8",
+   "harness_blob": "c0c488ad8fe1c93ffa6187fa5f42b997f04bac2c",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032832,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Build once and promote",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032832",
+     "jobs": {
+      "build": "success",
+      "qualify": "success",
+      "promote": "success"
+     },
+     "job_detail": [
+      {
+       "name": "build",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230678"
+      },
+      {
+       "name": "promote",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230707"
+      },
+      {
+       "name": "qualify",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230700"
+      }
+     ]
+    }
+   ]
+  },
+  "14-cross-platform-equivalence.yml": {
+   "blob": "e7d32edc8e02969c518884de4beb6010f4b3d4ef",
+   "harness_blob": "50b49757183c56bd8136b6b4cf613c544ef7a834",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032774,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Cross-platform contract matrix",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032774",
+     "jobs": {
+      "qualify (macos-latest)": "success",
+      "qualify (windows-latest)": "success",
+      "qualify (ubuntu-latest)": "success"
+     },
+     "job_detail": [
+      {
+       "name": "qualify (macos-latest)",
+       "conclusion": "success",
+       "seconds": 8,
+       "labels": [
+        "macos-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230692"
+      },
+      {
+       "name": "qualify (ubuntu-latest)",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230669"
+      },
+      {
+       "name": "qualify (windows-latest)",
+       "conclusion": "success",
+       "seconds": 15,
+       "labels": [
+        "windows-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230686"
+      }
+     ]
+    }
+   ]
+  },
+  "15-simulated-rollback.yml": {
+   "blob": "00aafbf9e6e8426fdfb21f0f81b1a3a81f0e604e",
+   "harness_blob": "1ad3501f9a7557ef93d2ac0b8112361ce423160e",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032752,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Simulated release and recovery",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032752",
+     "jobs": {
+      "qualify": "success",
+      "staging": "success",
+      "readback": "success"
+     },
+     "job_detail": [
+      {
+       "name": "qualify",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230683"
+      },
+      {
+       "name": "readback",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230708"
+      },
+      {
+       "name": "staging",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230701"
+      }
+     ]
+    }
+   ]
+  },
+  "16-agent-budget-admission.yml": {
+   "blob": "b3aa74266699a54553dc9cdea1f2439ce29cb773",
+   "harness_blob": "8887bc9b40173ef376573799791df58a918bdf31",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032750,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Agent admission demonstration",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032750",
+     "jobs": {
+      "admission": "success"
+     },
+     "job_detail": [
+      {
+       "name": "admission",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230647"
+      }
+     ]
+    }
+   ]
+  },
+  "17-authorization-recheck.yml": {
+   "blob": "1e318fdd752bccfd3eeec9a32f82c61eb39bacc3",
+   "harness_blob": "cc53d29f22fd65a59fca30bf65a517d9032c489b",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032834,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Authority recheck demonstration",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032834",
+     "jobs": {
+      "authorize": "success",
+      "effect": "success"
+     },
+     "job_detail": [
+      {
+       "name": "authorize",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230654"
+      },
+      {
+       "name": "effect",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230703"
+      }
+     ]
+    }
+   ]
+  },
+  "18-shadow-migration.yml": {
+   "blob": "5150b4674445b1495b83cb9f74f019d106fcc9de",
+   "harness_blob": "51cb299cfab3b671021955ec60db3ec16fdd8133",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033017,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Shadow comparison",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033017",
+     "jobs": {
+      "incumbent": "success",
+      "candidate": "success",
+      "compare": "success"
+     },
+     "job_detail": [
+      {
+       "name": "candidate",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230685"
+      },
+      {
+       "name": "compare",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230697"
+      },
+      {
+       "name": "incumbent",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230684"
+      }
+     ]
+    }
+   ]
+  },
+  "19-scheduled-drift.yml": {
+   "blob": "58f2f016541caaba474b3969ed9cd24150a81d54",
+   "harness_blob": "f87074e7d67ac511905b27b21fe601442bfadd02",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032793,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Evidence drift audit",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032793",
+     "jobs": {
+      "drift": "success",
+      "dependencies": "success"
+     },
+     "job_detail": [
+      {
+       "name": "dependencies",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230682"
+      },
+      {
+       "name": "drift",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230681"
+      }
+     ]
+    }
+   ]
+  },
+  "21-dependency-closure.yml": {
+   "blob": "b02f7fdcd049099b3b84424ee775d91680d450f7",
+   "harness_blob": "bdf120f31a75798530153cbdd05ed3d38398d4c1",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032876,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Dependency closure",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032876",
+     "jobs": {
+      "closure": "success"
+     },
+     "job_detail": [
+      {
+       "name": "closure",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230680"
+      }
+     ]
+    }
+   ]
+  },
+  "22-economics-batching.yml": {
+   "blob": "b390798eb23cd199aa86a629727274118cb97ffa",
+   "harness_blob": "f73d64faf17aa610a084397a521a376a3675586c",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032785,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Cadence economics",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032785",
+     "jobs": {
+      "compare": "success"
+     },
+     "job_detail": [
+      {
+       "name": "compare",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230676"
+      }
+     ]
+    }
+   ]
+  },
+  "23-effect-idempotency.yml": {
+   "blob": "a29daecb68936ccc042606a0ad45e80fbeb7c080",
+   "harness_blob": "f2db1ee8fe25240235feefae45878913db9095f7",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033056,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Idempotency demonstration",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033056",
+     "jobs": {
+      "effect": "success"
+     },
+     "job_detail": [
+      {
+       "name": "effect",
+       "conclusion": "success",
+       "seconds": 3,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230663"
+      }
+     ]
+    }
+   ]
+  },
+  "24-method-evaluation.yml": {
+   "blob": "aff62e6c12aa7357e1cbe41f15c810e70d986fae",
+   "harness_blob": "da384ee39bdf6818cdb80d30f5f07fd152ca760c",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033007,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Advisory method evaluation",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033007",
+     "jobs": {
+      "baseline": "success",
+      "compare": "success"
+     },
+     "job_detail": [
+      {
+       "name": "baseline",
+       "conclusion": "success",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230667"
+      },
+      {
+       "name": "compare",
+       "conclusion": "success",
+       "seconds": 3,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230694"
+      }
+     ]
+    }
+   ]
+  },
+  "25-interval-accounting.yml": {
+   "blob": "8a48f502c8451e21bc4a37114275cd2c6e6be879",
+   "harness_blob": "537cb2ebe861c4430a31ac5f00ba759797ad2e19",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033059,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Constructed interval accounting",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033059",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230675"
+      }
+     ]
+    }
+   ]
+  },
+  "26-input-consumption-binding.yml": {
+   "blob": "474984254f4de419cf09c2f1ae63f81ad7a63cf7",
+   "harness_blob": "1d377179786757daddd85fb9781fb3d12753dd78",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032910,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Controlled input consumption binding",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032910",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230662"
+      }
+     ]
+    }
+   ]
+  },
+  "27-snapshot-coherence.yml": {
+   "blob": "bf1d54b7313998ddcd8115cc2713f07a51e59996",
+   "harness_blob": "fa875ed7b30f64b29e0d18c32c44ca137f47cefa",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033112,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Constructed multi-file snapshot coherence",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033112",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 7,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230664"
+      }
+     ]
+    }
+   ]
+  },
+  "28-detector-overlap.yml": {
+   "blob": "c0990413add3ee1f79fdbeca0532c0ea924da91e",
+   "harness_blob": "43032f6758cc2b179ef07f13744005c66c3c33fd",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033164,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Constructed detector overlap and common-mode false success",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033164",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 6,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230679"
+      }
+     ]
+    }
+   ]
+  },
+  "29-cadence-treatments.yml": {
+   "blob": "4457b4e66e8edca0e1a37ea0fdc3acdd613c382b",
+   "harness_blob": "4d30af4dcc2f71a7015871d4452819aa292c28c4",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954032796,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Constructed qualification cadence treatments",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032796",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 8,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230644"
+      }
+     ]
+    }
+   ]
+  },
+  "30-admission-queues.yml": {
+   "blob": "6204ae59a9e70cce13e0880d1bc9278b1d8d7868",
+   "harness_blob": "25b89b19bf90c25c82480afba41bf9b5e2903a2a",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033132,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Constructed queue admission and durable admission",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033132",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230656"
+      }
+     ]
+    }
+   ]
+  },
+  "31-pipeline-retries.yml": {
+   "blob": "8654b03cec6b0140f41b5a43e8c2c52b77e9b854",
+   "harness_blob": "90816c0d4499a41c3c124f91d2be2124175716c5",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033072,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Constructed pipeline retries and aggregation",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033072",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 7,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230668"
+      }
+     ]
+    }
+   ]
+  },
+  "32-provenance-equivalence.yml": {
+   "blob": "4c6b8ab26864bf470227366025e0cb7648b7f8ba",
+   "harness_blob": "669812de2333e36c1fad225950d1eaf7389989f0",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033165,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Artifact identity, provenance and target semantics",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033165",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 16,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230688"
+      }
+     ]
+    }
+   ]
+  },
+  "33-deployment-recovery.yml": {
+   "blob": "6a1fdf6d51c5778a7a27420eed2c071632755c9a",
+   "harness_blob": "25babbf4ea1348ba608a7ae4d81f0a77c0910196",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033158,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Progressive rollout, migration compatibility and verified recovery",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033158",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 36,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230687"
+      }
+     ]
+    }
+   ]
+  },
+  "34-lifecycle-economics.yml": {
+   "blob": "7db417c805cd470b490034fa585c46422ddd1ef1",
+   "harness_blob": "e89635bd40cefb5c2299d2bbf68e5de798e60677",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033106,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Lifecycle economics with consistent denominators",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033106",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 6,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230651"
+      }
+     ]
+    }
+   ]
+  },
+  "35-receiver-authority.yml": {
+   "blob": "71bc30f3ad22e9ac3d28df1315baf4dea76fefe4",
+   "harness_blob": "d4721d28eb00440532eb2bba10724d8491455a5c",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033159,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Receiver-side authority recheck and effect readback",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033159",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 10,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230689"
+      }
+     ]
+    }
+   ]
+  },
+  "36-mechanism-comparison.yml": {
+   "blob": "e05ccfce3367da9e421c612d485a096831b47e76",
+   "harness_blob": "7086ba4210a8b29b0b3a5122a6778211c3dc790f",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033169,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Test-selection mechanisms compared on matched changes",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033169",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 22,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230665"
+      }
+     ]
+    }
+   ]
+  },
+  "37-end-to-end.yml": {
+   "blob": "9b90cd9f6fc44e1582497d39bd085ad9633d4b64",
+   "harness_blob": "968b2f79126530c0e3dfb88fda0215c2d31b484c",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033251,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "End-to-end example from build to deployment readback",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033251",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 15,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230690"
+      }
+     ]
+    }
+   ]
+  },
+  "38-artifact-trust.yml": {
+   "blob": "40be42faf1c6acca868582104daa20af17db76c4",
+   "harness_blob": "92c9c3e2a7526df7b56e93c0da2c98fef84cb3fe",
+   "added_trigger": true,
+   "runs": [
+    {
+     "run_id": 48954033203,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "Artifact trust policies compared on matched evidence",
+     "conclusion": "success",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033203",
+     "jobs": {
+      "demonstrate": "success"
+     },
+     "job_detail": [
+      {
+       "name": "demonstrate",
+       "conclusion": "success",
+       "seconds": 6,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230691"
+      }
+     ]
+    }
+   ]
+  },
+  "09-reusable-qualify.yml": {
+   "blob": "de7e8cc98bb84fe661804470da7d89bbe4d18b6e",
+   "harness_blob": "de7e8cc98bb84fe661804470da7d89bbe4d18b6e",
+   "added_trigger": false,
+   "via": "10-reusable-caller.yml",
+   "runs": [
+    {
+     "run_id": 48954033055,
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033055",
+     "event": "workflow_call",
+     "jobs": {
+      "qualify": "success"
+     }
+    }
+   ]
+  }
+ },
+ "negative_controls": {
+  "neg-03-required-fanin.yml": {
+   "source": "03-required-fanin.yml",
+   "harness_blob": "ea3850f7057c548ed508260a9ab033bc554777e7",
+   "runs": [
+    {
+     "run_id": 48954032805,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "NEGATIVE CONTROL Required aggregate gate",
+     "conclusion": "failure",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032805",
+     "jobs": {
+      "dependencies": "failure",
+      "assurance": "success",
+      "gate": "failure"
+     },
+     "job_detail": [
+      {
+       "name": "assurance",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230653"
+      },
+      {
+       "name": "dependencies",
+       "conclusion": "failure",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230652"
+      },
+      {
+       "name": "gate",
+       "conclusion": "failure",
+       "seconds": 3,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230702"
+      }
+     ]
+    }
+   ]
+  },
+  "neg-10-reusable-caller.yml": {
+   "source": "10-reusable-caller.yml",
+   "harness_blob": "1cf1d4e5da3ae26a46e98f4a86de3ee357a82c4e",
+   "runs": [
+    {
+     "run_id": 48954033058,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "NEGATIVE CONTROL Reusable qualification caller",
+     "conclusion": "failure",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954033058",
+     "jobs": {
+      "verify / qualify": "failure",
+      "gate": "failure"
+     },
+     "job_detail": [
+      {
+       "name": "gate",
+       "conclusion": "failure",
+       "seconds": 3,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230705"
+      },
+      {
+       "name": "verify / qualify",
+       "conclusion": "failure",
+       "seconds": 6,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230650"
+      }
+     ]
+    }
+   ]
+  },
+  "neg-13-build-once-promote.yml": {
+   "source": "13-build-once-promote.yml",
+   "harness_blob": "4074f83436a6c8552a40aa851513f354a51115e0",
+   "runs": [
+    {
+     "run_id": 48954032969,
+     "run_attempt": 1,
+     "event": "pull_request",
+     "workflow": "NEGATIVE CONTROL Build once and promote",
+     "conclusion": "failure",
+     "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/48954032969",
+     "jobs": {
+      "build": "success",
+      "qualify": "failure",
+      "promote": "skipped"
+     },
+     "job_detail": [
+      {
+       "name": "build",
+       "conclusion": "success",
+       "seconds": 5,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230670"
+      },
+      {
+       "name": "promote",
+       "conclusion": "skipped",
+       "seconds": -1,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": null
+      },
+      {
+       "name": "qualify",
+       "conclusion": "failure",
+       "seconds": 4,
+       "labels": [
+        "ubuntu-latest"
+       ],
+       "runner_name": "GitHub Actions 1000230696"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
