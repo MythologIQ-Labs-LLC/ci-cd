@@ -193,11 +193,15 @@ def describe_calls(calls, env):
 
 def run_step(script, env):
     """Run a step script as GitHub's default bash shell would, from the repository root,
-    with ``python`` on PATH bound to this interpreter. Returns (exit status, outputs text)."""
+    with ``python`` on PATH bound to this interpreter and its optimization level, so a check
+    run under ``-O`` runs its fixtures under ``-O`` too. Returns (exit status, outputs text)."""
     with tempfile.TemporaryDirectory() as tmp:
         shim = Path(tmp) / "bin"
         shim.mkdir()
-        (shim / "python").symlink_to(sys.executable)
+        launcher = shim / "python"
+        flags = " -" + "O" * sys.flags.optimize if sys.flags.optimize else ""
+        launcher.write_text(f'#!/bin/sh\nexec {shlex.quote(sys.executable)}{flags} "$@"\n', encoding="utf-8")
+        launcher.chmod(0o755)
         output = Path(tmp) / "github_output"
         output.touch()
         run_env = {**os.environ, **env, "PATH": f"{shim}{os.pathsep}{os.environ.get('PATH', '')}",
@@ -542,6 +546,10 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
                     for value in values:
                         if value not in names and value != CALLER:
                             problems.append(f"unknown pattern {value!r}")
+            if calls and "if" in step:
+                problems.append(f"fixture step {describe_calls(calls, {})} in {name!r} has an if condition, "
+                                "which the checker does not evaluate (NOT_RUN)")
+                continue
             if not calls or unsupported or not execute:
                 continue
             if any(not (ROOT / module).is_file() for module, _ in calls):

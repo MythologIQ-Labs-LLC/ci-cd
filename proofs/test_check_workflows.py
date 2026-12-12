@@ -43,6 +43,9 @@ DEFECTS = {
     "gate_step_condition": ("      - name: Require all obligations\n", "      - name: Require all obligations\n        if: ${{ false }}\n",
                             "has an if condition"),
     "status_condition": ("    if: ${{ always() }}\n", "    if: success() || failure()\n", "status function other than always()"),
+    "fixture_step_condition": ("      - run: python proofs/patterns.py assurance\n",
+                               "      - if: ${{ false }}\n        run: python proofs/patterns.py assurance\n",
+                               "fixture step"),
     "argument_prefix": ("proofs/patterns.py assurance", "proofs/patterns.py assurance2", "unknown pattern 'assurance2'"),
     "unsupported_arguments": ("proofs/patterns.py assurance", "proofs/patterns.py assurance 'two words'",
                               "unsupported fixture command syntax"),
@@ -193,6 +196,17 @@ class WorkflowChecks(unittest.TestCase):
                     self.assertNotEqual(code, 0)
                     self.assertTrue(any("gate admits" in p for p in report["reports"][0]["problems"]),
                                     report["reports"][0]["problems"])
+
+    def test_fixtures_run_in_the_checking_mode(self):
+        # A check run under -O must run its fixtures under -O, or the optimized receipt
+        # would only repeat normal-mode execution.
+        probe = ("import sys; sys.path.insert(0, sys.argv[1]); import check_workflows as c; "
+                 "print(c.run_step(\"python -c 'import sys; sys.exit(sys.flags.optimize)'\", {})[0])")
+        for flags, expected in (([], "0"), (["-O"], "1")):
+            with self.subTest(flags=flags):
+                run = subprocess.run([sys.executable, *flags, "-c", probe, str(HERE)],
+                                     cwd=ROOT, capture_output=True, text=True, timeout=60)
+                self.assertEqual(run.stdout.strip(), expected, run.stderr)
 
     def test_matrix_values_are_shared_across_env(self):
         # Two variables bound to the same matrix key take the same value in each matrix job.
