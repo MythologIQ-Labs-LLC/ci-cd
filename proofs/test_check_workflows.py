@@ -278,6 +278,43 @@ class WorkflowChecks(unittest.TestCase):
                     self.assertIn("NOT_RUN", problems)
                     self.assertFalse(report["reports"][0]["notes"].get("fixture_runs"))
 
+    def test_gate_step_in_another_directory_or_shell_is_not_run(self):
+        # The truth table runs gate scripts from the repository root with bash, so a gate
+        # whose step, job or workflow declares another directory or shell is NOT_RUN.
+        step = "        run: test \"$ASSURANCE\" = success"
+        job = "  gate:\n    if: ${{ always() }}\n"
+        top = "jobs:\n"
+        cases = {
+            "step_directory": [(step, "        working-directory: nonexistent\n" + step, 1)],
+            "job_directory": [(job, job + "    defaults:\n      run:\n        working-directory: nonexistent\n", 1)],
+            "workflow_directory": [(top, "defaults:\n  run:\n    working-directory: nonexistent\n" + top, 1)],
+            "step_shell": [(step, "        shell: sh\n" + step, 1)],
+        }
+        for case, pairs in cases.items():
+            for flags, code, report in self.planted("03-required-fanin.yml", pairs):
+                with self.subTest(case=case, flags=flags):
+                    problems = " | ".join(report["reports"][0]["problems"])
+                    self.assertEqual(code, 1, report)
+                    self.assertIn("gate step", problems)
+                    self.assertIn("NOT_RUN", problems)
+
+    def test_gate_without_a_run_step_is_not_run(self):
+        # A gate with no script checks nothing, so an always() job would pass whatever
+        # its dependencies did; that is a problem, not a note.
+        step = ("      - name: Require all obligations\n"
+                "        env:\n"
+                "          ASSURANCE: ${{ needs.assurance.result }}\n"
+                "          DEPENDENCIES: ${{ needs.dependencies.result }}\n"
+                "        run: test \"$ASSURANCE\" = success && test \"$DEPENDENCIES\" = success\n")
+        checkout = ("      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4\n"
+                    "        with:\n          persist-credentials: false\n")
+        for flags, code, report in self.planted("03-required-fanin.yml", [(step, checkout, 1)]):
+            with self.subTest(flags=flags):
+                problems = " | ".join(report["reports"][0]["problems"])
+                self.assertEqual(code, 1, report)
+                self.assertIn("no run step", problems)
+                self.assertIn("NOT_RUN", problems)
+
     def test_callee_problems_reach_the_caller(self):
         # A callee whose fixture cannot run under the caller's inputs makes the caller fail,
         # whatever the callee's problem is called, and its NOT_RUN notes are kept.

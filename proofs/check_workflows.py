@@ -365,7 +365,14 @@ def gate_truth_table(job, jobs, problems, doc):
     conditional = {n for n in needs if "if" in jobs.get(n, {})}
     steps = [step for step in job.get("steps", []) or [] if step.get("run")]
     if not steps:
-        return "no gate script"
+        problems.append("gate job has no run step, so nothing checks its upstream results (NOT_RUN)")
+        return "NOT_RUN: no gate script"
+    for step in steps:
+        context = run_context(step, job, doc)
+        if context:
+            problems.append(f"gate step {step.get('name') or step['run'][:40]!r}: {context}, which the truth table "
+                            "does not reproduce (it runs from the repository root with bash); NOT_RUN")
+            return "NOT_RUN: gate run context"
     if "continue-on-error" in job:
         problems.append("gate job sets continue-on-error; its result no longer reflects its steps (NOT_RUN)")
         return "NOT_RUN: job continue-on-error"
