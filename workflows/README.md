@@ -34,6 +34,7 @@ These are **inactive GitHub Actions examples**, not a universal production confi
 | [26-input-consumption-binding.yml](26-input-consumption-binding.yml) | Controlled mutable-input binding | 3, 6 | `input_binding.py` | Constructed schedules; not production cache or concurrency qualification. |
 | [27-snapshot-coherence.yml](27-snapshot-coherence.yml) | Multi-file snapshot coherence under injected writes | 3 | `snapshot_coherence.py` | Constructed two-file fixture with a deterministic writer; no real concurrency, filesystem or cache semantics; sequential hashing is not an atomic snapshot. |
 | [28-detector-overlap.yml](28-detector-overlap.yml) | Detector overlap, common-mode false success and missing results | 1 | `detector_overlap.py` | One constructed obligation and fault roster by one author; no fault frequency, production detection rate or timing. A copier must supply real detectors and an independent oracle. |
+| [29-cadence-treatments.yml](29-cadence-treatments.yml) | Serial, batch, speculative and supersession treatments at matched obligations | 2 | `cadence_treatments.py` | Virtual time and execution units, not runner-minutes or bills. A real merge queue still needs its provider checked for grouping, `merge_group` triggering, required-check matching, cancellation and what happens to an ejected change. |
 
 ## Try safely
 
