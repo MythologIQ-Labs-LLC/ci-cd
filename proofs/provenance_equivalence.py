@@ -92,6 +92,26 @@ def tool_version(cmd):
         return None
 
 
+def resolve_interpreter(name):
+    """The executable the selected interpreter really is.
+
+    A launcher such as a version-manager shim chooses its Python from the
+    caller's environment, so it is asked under that environment which
+    executable it runs; the subject then runs that executable directly with
+    a clean environment. A launcher that cannot answer is used as found.
+    """
+    found = shutil.which(name)
+    if found is None:
+        return None
+    try:
+        out = subprocess.run([found, "-c", "import sys; print(sys.executable)"],
+                             capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.TimeoutExpired):
+        return found
+    real = out.stdout.strip()
+    return real if out.returncode == 0 and real and os.path.isfile(real) else found
+
+
 class Lab:
     def __init__(self, root, defect=None):
         self.root, self.defect = root, defect
@@ -166,7 +186,7 @@ class Lab:
                 return False, f"interface {declared}, consumer requires {required_interface}"
             path = os.path.join(d, "subject.pyz")
             open(path, "wb").write(data)
-            cmd = [shutil.which(target), path]
+            cmd = [resolve_interpreter(target), path]
         out = subprocess.run(cmd, cwd=d, capture_output=True, text=True, timeout=30,
                              env={"PATH": os.environ.get("PATH", ""), "PYTHONDONTWRITEBYTECODE": "1"})
         got = out.stdout.strip()
