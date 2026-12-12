@@ -31,6 +31,8 @@ These are **inactive GitHub Actions examples**, not a universal production confi
 | [23-effect-idempotency.yml](23-effect-idempotency.yml) | Duplicate effect and conflicting request | 5, 9 | `idempotency` | In-memory model only; real durable storage needs atomicity, retention and concurrency controls. |
 | [24-method-evaluation.yml](24-method-evaluation.yml) | Constructed evaluation of advisory decisions | 10 | `assurance, migration` | Method illustration, not evaluation or endorsement of a specific product. |
 
+| [25-interval-accounting.yml](25-interval-accounting.yml) | Aggregate, union, overlap and envelope accounting | 2, 8 | `intervals.py` | Constructed intervals, not actual runner billing, queue delay or critical-path measurement. |
+
 ## Try safely
 
 From the repository root, with Python 3.10+ installed:

@@ -9,3 +9,7 @@ To develop a new proof, state the claim, input identity, oracle and adverse case
 The five [manuscript laboratories](../manuscript/book/README.md#practice-and-synthesis) are separate teaching fixtures. Their expected outputs do not validate historical observations or the new workflow templates.
 
 The shadow-comparison example uses `python proofs/shadow_compare.py incumbent` and `python proofs/shadow_compare.py candidate` to emit separate constructed observation rosters. The comparison consumes both through `INCUMBENT` and `CANDIDATE` environment variables. Run `python -m unittest discover -s proofs -p test_shadow_compare.py` to verify matching, divergent and malformed observation handling in normal and optimized modes. A successful comparison means the report was produced, not that policy transfer is authorized.
+
+## Interval accounting (Chapters 2 and 8)
+
+Run `python proofs/intervals.py` and `python -m unittest discover -s proofs -p test_intervals.py`. A sweep-line implementation is compared with unit-slot enumeration over 1,110 ordered rosters of one to three intervals, plus five invalid rosters. The finite constructed fixture establishes the arithmetic within this tested domain; it does not reconstruct historical job records or measure real billing. The workflow template remains inactive.

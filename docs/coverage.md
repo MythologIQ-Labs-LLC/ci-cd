@@ -16,3 +16,15 @@ The initial collection connects the manuscript to actual GitHub Actions template
 | 10 Method evaluation | Constructed advisory evaluation, shadow migration | Prespecified comparison, independent evaluation and alternative strategies |
 
 Additional families to develop as independently qualified patterns include monorepo selective pipelines, reusable composites, immutable provenance and attestations, dependency and security scanning, versioned caches, release signing, canary and blue-green rollout, database expand/contract migration, rollback and roll-forward, progressive deployment, multi-provider CI adapters, and multi-agent scheduling. Their absence is explicitly tracked here; the initial templates are not represented as implementations of these remaining families.
+
+## Claim-to-example qualification
+
+Treat the reference collection as a reproducible companion to the manuscript. Preserve original experiments and their limitations separately from new demonstrations. Each example should identify the claim, assumptions, positive/adverse controls, measured or constructed inputs, oracle, expected result and execution environment. No organization-specific repository, secret, deployment target or paid service is required by the local demonstrations. GitHub Actions templates remain provider-specific adapters, not provider-independent execution guarantees.
+
+| Manuscript proposition | Demonstration | Current boundary |
+|---|---|---|
+| Chapters 2 and 8: summed job intervals are distinct from the elapsed envelope and covered union | [Interval accounting](../proofs/intervals.py), [tests](../proofs/test_intervals.py), [workflow](../workflows/25-interval-accounting.yml) | Local finite constructed cross-check; no actual provider billing or queue inference |
+| Chapter 1: skipped, failed or missing obligations must not admit | [Assurance fixture](../proofs/patterns.py), [fan-in workflow](../workflows/03-required-fanin.yml) | Local fixture; hosted check semantics require separate qualification |
+| Chapters 5 and 10: compare actual observations before transferring a control | [Shadow comparison](../proofs/shadow_compare.py), [workflow](../workflows/18-shadow-migration.yml) | Local constructed positive/adverse comparisons; hosted output transport untested |
+
+Extend this mapping with discriminating tests for additional claims rather than treating the presence of a YAML example as proof. Real historical data, local reproducibility and hosted execution must remain separate evidence classes.
