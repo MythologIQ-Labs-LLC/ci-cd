@@ -1,0 +1,532 @@
+{
+ "combined": "sha256sum runs.json jobs.*.json | sha256sum = 88b261263285d21429aeff02adaeb810a8236d11101d9c0d71e55369b9afdd2d",
+ "jobs": [
+  {
+   "completed_at": "2026-12-12T04:17:28Z",
+   "conclusion": "success",
+   "job": "closure",
+   "label": "ubuntu-latest",
+   "run_id": 48929877238,
+   "started_at": "2026-12-12T04:17:24Z",
+   "workflow": "Dependency closure"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "qualify",
+   "label": "ubuntu-latest",
+   "run_id": 48929877245,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Serial qualification"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:29Z",
+   "conclusion": "success",
+   "job": "qualify (assurance)",
+   "label": "ubuntu-latest",
+   "run_id": 48929877246,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Bounded matrix"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:31Z",
+   "conclusion": "success",
+   "job": "qualify (equivalence)",
+   "label": "ubuntu-latest",
+   "run_id": 48929877246,
+   "started_at": "2026-12-12T04:17:26Z",
+   "workflow": "Bounded matrix"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:37Z",
+   "conclusion": "success",
+   "job": "qualify (invalidation)",
+   "label": "ubuntu-latest",
+   "run_id": 48929877246,
+   "started_at": "2026-12-12T04:17:31Z",
+   "workflow": "Bounded matrix"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:29Z",
+   "conclusion": "success",
+   "job": "assurance",
+   "label": "ubuntu-latest",
+   "run_id": 48929877255,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Required aggregate gate"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "dependencies",
+   "label": "ubuntu-latest",
+   "run_id": 48929877255,
+   "started_at": "2026-12-12T04:17:24Z",
+   "workflow": "Required aggregate gate"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:35Z",
+   "conclusion": "success",
+   "job": "gate",
+   "label": "ubuntu-latest",
+   "run_id": 48929877255,
+   "started_at": "2026-12-12T04:17:32Z",
+   "workflow": "Required aggregate gate"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "baseline",
+   "label": "ubuntu-latest",
+   "run_id": 48929877280,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Advisory method evaluation"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:36Z",
+   "conclusion": "success",
+   "job": "compare",
+   "label": "ubuntu-latest",
+   "run_id": 48929877280,
+   "started_at": "2026-12-12T04:17:32Z",
+   "workflow": "Advisory method evaluation"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:28Z",
+   "conclusion": "success",
+   "job": "advisory",
+   "label": "ubuntu-latest",
+   "run_id": 48929877281,
+   "started_at": "2026-12-12T04:17:24Z",
+   "workflow": "Latest advisory checks"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "admission",
+   "label": "ubuntu-latest",
+   "run_id": 48929877285,
+   "started_at": "2026-12-12T04:17:24Z",
+   "workflow": "Agent admission demonstration"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:28Z",
+   "conclusion": "success",
+   "job": "candidate",
+   "label": "ubuntu-latest",
+   "run_id": 48929877293,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Shadow comparison"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:35Z",
+   "conclusion": "success",
+   "job": "compare",
+   "label": "ubuntu-latest",
+   "run_id": 48929877293,
+   "started_at": "2026-12-12T04:17:31Z",
+   "workflow": "Shadow comparison"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:28Z",
+   "conclusion": "success",
+   "job": "incumbent",
+   "label": "ubuntu-latest",
+   "run_id": 48929877293,
+   "started_at": "2026-12-12T04:17:24Z",
+   "workflow": "Shadow comparison"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "build",
+   "label": "ubuntu-latest",
+   "run_id": 48929877294,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "NEGATIVE CONTROL Build once and promote"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:36Z",
+   "conclusion": "skipped",
+   "job": "promote",
+   "label": "ubuntu-latest",
+   "run_id": 48929877294,
+   "started_at": "2026-12-12T04:17:37Z",
+   "workflow": "NEGATIVE CONTROL Build once and promote"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:36Z",
+   "conclusion": "failure",
+   "job": "qualify",
+   "label": "ubuntu-latest",
+   "run_id": 48929877294,
+   "started_at": "2026-12-12T04:17:32Z",
+   "workflow": "NEGATIVE CONTROL Build once and promote"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:31Z",
+   "conclusion": "success",
+   "job": "cadence-model",
+   "label": "ubuntu-latest",
+   "run_id": 48929877305,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Merge group qualification"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:31Z",
+   "conclusion": "success",
+   "job": "qualify",
+   "label": "ubuntu-latest",
+   "run_id": 48929877305,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Merge group qualification"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:28Z",
+   "conclusion": "success",
+   "job": "assurance",
+   "label": "ubuntu-latest",
+   "run_id": 48929877306,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Parallel independent checks"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "dependencies",
+   "label": "ubuntu-latest",
+   "run_id": 48929877306,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Parallel independent checks"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:28Z",
+   "conclusion": "success",
+   "job": "environment",
+   "label": "ubuntu-latest",
+   "run_id": 48929877306,
+   "started_at": "2026-12-12T04:17:24Z",
+   "workflow": "Parallel independent checks"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "dependencies",
+   "label": "ubuntu-latest",
+   "run_id": 48929877311,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Evidence drift audit"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "drift",
+   "label": "ubuntu-latest",
+   "run_id": 48929877311,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Evidence drift audit"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:28Z",
+   "conclusion": "success",
+   "job": "effect",
+   "label": "ubuntu-latest",
+   "run_id": 48929877314,
+   "started_at": "2026-12-12T04:17:24Z",
+   "workflow": "Idempotency demonstration"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:35Z",
+   "conclusion": "success",
+   "job": "authorize",
+   "label": "ubuntu-latest",
+   "run_id": 48929877344,
+   "started_at": "2026-12-12T04:17:31Z",
+   "workflow": "Serialized simulated effect"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:29Z",
+   "conclusion": "success",
+   "job": "simulate",
+   "label": "ubuntu-latest",
+   "run_id": 48929877344,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Serialized simulated effect"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "compare",
+   "label": "ubuntu-latest",
+   "run_id": 48929877349,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Cadence economics"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:32Z",
+   "conclusion": "success",
+   "job": "qualify",
+   "label": "ubuntu-latest",
+   "run_id": 48929877350,
+   "started_at": "2026-12-12T04:17:27Z",
+   "workflow": "Simulated release and recovery"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:43Z",
+   "conclusion": "success",
+   "job": "readback",
+   "label": "ubuntu-latest",
+   "run_id": 48929877350,
+   "started_at": "2026-12-12T04:17:40Z",
+   "workflow": "Simulated release and recovery"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:38Z",
+   "conclusion": "success",
+   "job": "staging",
+   "label": "ubuntu-latest",
+   "run_id": 48929877350,
+   "started_at": "2026-12-12T04:17:35Z",
+   "workflow": "Simulated release and recovery"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:28Z",
+   "conclusion": "success",
+   "job": "assurance",
+   "label": "ubuntu-latest",
+   "run_id": 48929877360,
+   "started_at": "2026-12-12T04:17:24Z",
+   "workflow": "NEGATIVE CONTROL Required aggregate gate"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "failure",
+   "job": "dependencies",
+   "label": "ubuntu-latest",
+   "run_id": 48929877360,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "NEGATIVE CONTROL Required aggregate gate"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:37Z",
+   "conclusion": "failure",
+   "job": "gate",
+   "label": "ubuntu-latest",
+   "run_id": 48929877360,
+   "started_at": "2026-12-12T04:17:33Z",
+   "workflow": "NEGATIVE CONTROL Required aggregate gate"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "build",
+   "label": "ubuntu-latest",
+   "run_id": 48929877362,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Build once and promote"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:43Z",
+   "conclusion": "success",
+   "job": "promote",
+   "label": "ubuntu-latest",
+   "run_id": 48929877362,
+   "started_at": "2026-12-12T04:17:39Z",
+   "workflow": "Build once and promote"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:36Z",
+   "conclusion": "success",
+   "job": "qualify",
+   "label": "ubuntu-latest",
+   "run_id": 48929877362,
+   "started_at": "2026-12-12T04:17:32Z",
+   "workflow": "Build once and promote"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:28Z",
+   "conclusion": "success",
+   "job": "authorize",
+   "label": "ubuntu-latest",
+   "run_id": 48929877433,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Authority recheck demonstration"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:35Z",
+   "conclusion": "success",
+   "job": "effect",
+   "label": "ubuntu-latest",
+   "run_id": 48929877433,
+   "started_at": "2026-12-12T04:17:31Z",
+   "workflow": "Authority recheck demonstration"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "retry",
+   "label": "ubuntu-latest",
+   "run_id": 48929877438,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Classified retry demonstration"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:29Z",
+   "conclusion": "success",
+   "job": "demonstrate",
+   "label": "ubuntu-latest",
+   "run_id": 48929877444,
+   "started_at": "2026-12-12T04:17:24Z",
+   "workflow": "Controlled input consumption binding"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:34Z",
+   "conclusion": "failure",
+   "job": "gate",
+   "label": "ubuntu-latest",
+   "run_id": 48929877449,
+   "started_at": "2026-12-12T04:17:32Z",
+   "workflow": "NEGATIVE CONTROL Reusable qualification caller"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:29Z",
+   "conclusion": "failure",
+   "job": "verify / qualify",
+   "label": "ubuntu-latest",
+   "run_id": 48929877449,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "NEGATIVE CONTROL Reusable qualification caller"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "verify-identity",
+   "label": "ubuntu-latest",
+   "run_id": 48929877476,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Evidence reuse demonstration"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "demonstrate",
+   "label": "ubuntu-latest",
+   "run_id": 48929877478,
+   "started_at": "2026-12-12T04:17:24Z",
+   "workflow": "Constructed interval accounting"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:29Z",
+   "conclusion": "skipped",
+   "job": "docs",
+   "label": "ubuntu-latest",
+   "run_id": 48929877482,
+   "started_at": "2026-12-12T04:17:29Z",
+   "workflow": "Scoped qualification"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:36Z",
+   "conclusion": "success",
+   "job": "full",
+   "label": "ubuntu-latest",
+   "run_id": 48929877482,
+   "started_at": "2026-12-12T04:17:31Z",
+   "workflow": "Scoped qualification"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:42Z",
+   "conclusion": "success",
+   "job": "gate",
+   "label": "ubuntu-latest",
+   "run_id": 48929877482,
+   "started_at": "2026-12-12T04:17:39Z",
+   "workflow": "Scoped qualification"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:29Z",
+   "conclusion": "success",
+   "job": "route",
+   "label": "ubuntu-latest",
+   "run_id": 48929877482,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Scoped qualification"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:42Z",
+   "conclusion": "success",
+   "job": "qualify (macos-latest)",
+   "label": "macos-latest",
+   "run_id": 48929877516,
+   "started_at": "2026-12-12T04:17:34Z",
+   "workflow": "Cross-platform contract matrix"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:30Z",
+   "conclusion": "success",
+   "job": "qualify (ubuntu-latest)",
+   "label": "ubuntu-latest",
+   "run_id": 48929877516,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Cross-platform contract matrix"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:39Z",
+   "conclusion": "success",
+   "job": "qualify (windows-latest)",
+   "label": "windows-latest",
+   "run_id": 48929877516,
+   "started_at": "2026-12-12T04:17:25Z",
+   "workflow": "Cross-platform contract matrix"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:34Z",
+   "conclusion": "success",
+   "job": "gate",
+   "label": "ubuntu-latest",
+   "run_id": 48929877562,
+   "started_at": "2026-12-12T04:17:31Z",
+   "workflow": "Reusable qualification caller"
+  },
+  {
+   "completed_at": "2026-12-12T04:17:29Z",
+   "conclusion": "success",
+   "job": "verify / qualify",
+   "label": "ubuntu-latest",
+   "run_id": 48929877562,
+   "started_at": "2026-12-12T04:17:24Z",
+   "workflow": "Reusable qualification caller"
+  }
+ ],
+ "raw_files": {
+  "jobs.48929877238.json": "3f9a200df942a4b75d0eae1eaf5f60a19e7b2a46fc17a52a851d3f59b962026f",
+  "jobs.48929877245.json": "8d70c32a006dbe27cbf4b5864674bae14166d7116dfc64618d92a874516b7ae4",
+  "jobs.48929877246.json": "beae1b639a2172466c79d1057df603a12cf90608564cb1eff1fa4d0c7256c911",
+  "jobs.48929877255.json": "c30a8590e37591400a9d8a5620dba34cc047c05d9d55618c4880fdc311fc2ff3",
+  "jobs.48929877280.json": "78211f07dac3ba96dc4387fe50fc818136df788e475d427c89f041d818157ac3",
+  "jobs.48929877281.json": "94ad5a8881d07b5f8252d7857a6122fbddb2c38e6d5b8fbb40bbec9f26265563",
+  "jobs.48929877285.json": "62254824a049032104aeebe725ad45134bb5cf2c2019c3fbd315395c9ca1873c",
+  "jobs.48929877293.json": "44c57a4f88b22e5182010bbcf66c7bb69c1a403f5ad5a722bae0abab592aca81",
+  "jobs.48929877294.json": "e2c3cc83647fe6256f6344840d8f224f98445c82fc546968c93e51a859ca1105",
+  "jobs.48929877305.json": "ba4c3d801034479c1b3a8e0d9854232d739cf6313c1b41eac9ae10771aba04d7",
+  "jobs.48929877306.json": "08ec6a8537a863052a1415e12933fac958652abe768258b0a87857a56e8df836",
+  "jobs.48929877311.json": "9cce5659051d8db02d93a5d65accbcf4c5c1fe2014d1c0e8625f2791d0cc542e",
+  "jobs.48929877314.json": "f1a2eef616cd80e2766f81ee8c7c3c1f9df73f7eb3f3bfda59442273873afa8d",
+  "jobs.48929877344.json": "0d34eec70ee04ea4928ae85e5be708ed0ec1ad92a44f7de5d21964f80856943d",
+  "jobs.48929877349.json": "8d37020df50547a81af8be8082c1b9973336002f0b24a0bfc6a2f9732e585eea",
+  "jobs.48929877350.json": "55c65c7f57e442cda45bb1f498f6ab46f4b713616ca11e0b70d439344e88a360",
+  "jobs.48929877360.json": "57e0569d0e79de14e7429e661b78a00b75ce4bf3869be05d6c71ceced97d9a28",
+  "jobs.48929877362.json": "8ac4f0c3aed606db2602b009873ecea99e4cdf71ed5f01cef0995433294da31c",
+  "jobs.48929877433.json": "64b3caf3867197630de06f21d1340cd3d66d87c0dca2e56a7362863d520c7d6f",
+  "jobs.48929877438.json": "40e7c48f189f6cf655d50de9758fb55f925717c5de0780586156f43f9b05e01e",
+  "jobs.48929877444.json": "8a9b41b6e71957e2cfc954477db91f3196ee404e53a53446eaed85be0e88f34e",
+  "jobs.48929877449.json": "a42c477c4322e16433b02fd10d46e54eb6cc628e1858d7a3b1e533e457d9176b",
+  "jobs.48929877476.json": "28dc5fe91c585e9918e54be3c0a9cd17e0da35f3c8377009e921b8ca9f678eb9",
+  "jobs.48929877478.json": "b3dd4f6dd029bea754bbedb4f00cc5ce12073ba7fc922dcfa57c8670d6915389",
+  "jobs.48929877482.json": "5071b0bec072ded52b9c778941d7874549c909ffdc6e700326d20a5d044b1729",
+  "jobs.48929877516.json": "bbeae38e747875d6a06536f9fbaf9f1c7039b363f968b3b25e9ea727bb13974d",
+  "jobs.48929877562.json": "9c74378dfc4c748966bc863fbf0ffbeaebe3d755cd1cd1dd5517256c7389c975",
+  "runs.json": "800ad9ddfdaf6d8836581f0d6ca2a20dfc1d3555d6e783ef7f7e8ba0d79ff31d"
+ },
+ "runs": 27,
+ "source": "Actions API run and job listings for this repository's draft PR 29 harness (issue 8), 2026-12-12; field-limited extract"
+}
