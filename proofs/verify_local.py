@@ -77,6 +77,9 @@ def main():
         code, out, _ = run(flags, ["proofs/receiver_authority.py"])
         record("receiver_authority.py vs results/receiver-authority.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "receiver-authority.json"), f"exit={code}")
+        code, out, _ = run(flags, ["proofs/artifact_trust.py"])
+        record("artifact_trust.py vs results/artifact-trust.json", mode,
+               code == 0 and json_equal(out, ROOT / "proofs" / "results" / "artifact-trust.json"), f"exit={code}")
         code, out, _ = run(flags, ["proofs/end_to_end.py"])
         record("end_to_end.py vs results/end-to-end.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "end-to-end.json"), f"exit={code}")
