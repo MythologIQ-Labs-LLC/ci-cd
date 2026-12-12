@@ -83,7 +83,7 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
 - Huang, Y. A., da Costa, D. A., Dick, G., El Mezouar, M., & Xiao, L. (2026). Is this build failure related to my patch? An empirical study of unrelated build failures in continuous integration. Empirical Software Engineering, 31, 148. Publisher notes a correction dated 25 June 2026. <https://doi.org/10.1007/s10664-026-10874-8>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
-- Inozemtseva, L., & Holmes, R. (2014). Coverage is not strongly correlated with test suite effectiveness. ICSE 2014. <https://doi.org/10.1145/2568225.2568271>  
+- Inozemtseva, L., & Holmes, R. (2014). Coverage is not strongly correlated with test suite effectiveness. ICSE 2014, 435–445. <https://doi.org/10.1145/2568225.2568271>  
   Reading: [01-assurance-opening](../chapters/01-assurance-opening.md); [07-product-quality](../chapters/07-product-quality.md).
 - ISO & IEC. (2023, November). Systems and software engineering - Systems and software Quality Requirements and Evaluation (SQuaRE) - Product quality model. ISO/IEC 25010:2023, second edition. <https://www.iso.org/standard/78176.html>  
   Reading: [07-product-quality](../chapters/07-product-quality.md).
