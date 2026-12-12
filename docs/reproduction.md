@@ -47,7 +47,7 @@ Laboratories are checked against their retained JSON. Changing one expected disp
 - Top-level permissions are exactly `contents: read`; no job elevates them; no secret is referenced.
 - Every external action is pinned to a 40-character commit; checkout does not persist credentials.
 - Every job has a runner and `timeout-minutes`; `needs` refer to existing jobs and form no cycle; every expression refers to a declared job, output, step, matrix key or input; no expression is interpolated directly into a script.
-- Shell steps pass `bash -n`. Each `python proofs/...` command, with matrix values or reusable inputs expanded, names an existing fixture and is executed locally. Upstream job outputs reach later fixtures only through the declared chain: the fixture's stdout, the step output its script writes to `$GITHUB_OUTPUT`, then the job's `outputs` entry; a link the checker cannot resolve is reported as `output transport NOT_RUN` and fails the check.
+- Shell steps pass `bash -n`. Each `python proofs/...` command names an existing fixture and is executed locally. A `$VAR` argument is resolved through the step, job and workflow `env` mappings to a literal, each `matrix` value, or the caller's `with` input; a reusable workflow's fixtures run from its caller's check with the caller's inputs, and are NOT_RUN when the reusable file is checked alone. Upstream job outputs reach later fixtures only through the declared chain: the fixture's stdout, the step output its script writes to `$GITHUB_OUTPUT`, then the job's `outputs` entry. A binding or link the checker cannot resolve is reported as NOT_RUN and fails the check.
 - Each aggregate gate (`if: always()`) is executed over every combination of upstream results (`success`, `failure`, `cancelled`, `skipped`, empty) and route values. It must admit at least one combination, never admit a failed, cancelled or missing obligation, and admit `skipped` only for a job that is itself conditional.
 - Every template is listed in [workflows/README.md](../workflows/README.md).
 
@@ -67,7 +67,7 @@ Status at `47837db` plus this change. "Local" means the static checks passed and
 | 06 merge queue | `pull_request`, `merge_group` | PASS | PASS on `pull_request`; `merge_group` NOT_RUN | Configure merge queue and required checks. |
 | 07 latest advisory | `pull_request` | PASS | PASS; concurrency replacement NOT_RUN | Only for supersedable, effect-free checks. |
 | 08 serialized effect | No | PASS | PASS | Real receiver idempotency; concurrency is not FIFO. |
-| 09 reusable qualify | Only when called | PASS (input validated from 10) | PASS (called from 10) | Install with 10 under the same file name. |
+| 09 reusable qualify | Only when called | PASS when called from 10 (fixture run with `pattern: assurance`); NOT_RUN alone | PASS (called from 10) | Install with 10 under the same file name. |
 | 10 reusable caller | No | PASS; gate admits 1 of 5 | PASS; a misspelled pattern failed the call and `gate` | Keep the reusable path in step with 09's file name. |
 | 11 classified retry | No | PASS | PASS | Explicit, bounded transient classification. |
 | 12 evidence reuse | No | PASS | PASS | Authenticated receipts and complete identity inputs. |

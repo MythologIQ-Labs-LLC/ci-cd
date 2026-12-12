@@ -39,6 +39,42 @@ def output_writes(script, module, arg):
     return [key for key, var in WRITE_OUTPUT.findall(script) if var in variables]
 
 
+CALLER = "<caller-supplied>"
+
+
+def arg_values(arg, step, job, doc, matrix, supplied):
+    """Values a fixture argument takes, resolved through the declared environment.
+
+    A shell variable is looked up in the step, job and workflow ``env`` mappings in that
+    order. Its value may be a literal, ``${{ matrix.<key> }}`` (one value per matrix entry)
+    or ``${{ inputs.<key> }}`` (the caller's ``with`` value, or CALLER when checked alone).
+    Returns (values, problem); problem is set when the binding cannot be resolved."""
+    if not arg.startswith("$"):
+        return ([arg] if arg else [""]), None
+    var = arg[1:]
+    for scope in (step, job, doc):
+        env = scope.get("env") or {}
+        if var in env:
+            raw = "" if env[var] is None else str(env[var])
+            break
+    else:
+        return [], f"unbound shell variable ${var}"
+    ref = re.fullmatch(r"\$\{\{\s*(matrix|inputs)\.([\w-]+)\s*\}\}", raw)
+    if ref and ref.group(1) == "matrix":
+        if ref.group(2) not in matrix:
+            return [], f"${var} names matrix.{ref.group(2)}, which the matrix does not define"
+        return [str(v) for v in matrix[ref.group(2)]], None
+    if ref:
+        if supplied is None:
+            return [CALLER], None
+        if ref.group(2) not in supplied:
+            return [], f"${var} names inputs.{ref.group(2)}, which the caller does not supply"
+        return [str(supplied[ref.group(2)])], None
+    if "${{" in raw:
+        return [], f"${var} is bound to an expression this checker cannot resolve: {raw!r}"
+    return [raw], None
+
+
 def resolve_job_outputs(job, step_outputs):
     """A job's declared outputs as GitHub would evaluate them, or None where this
     checker cannot tell (an expression other than a plain step-output reference)."""
@@ -183,7 +219,9 @@ def gate_truth_table(job, jobs, problems):
     return "no gate script"
 
 
-def check_file(path, yaml, names, documented, execute):
+def check_file(path, yaml, names, documented, execute, supplied=None, callers=()):
+    """Check one template. ``supplied`` holds a caller's ``with`` inputs when this file is
+    checked as a reusable workflow on behalf of ``callers``."""
     problems, notes, job_outputs = [], {}, {}
     text = path.read_text(encoding="utf-8")
     if ".github/workflows" in path.resolve().as_posix():
@@ -228,8 +266,20 @@ def check_file(path, yaml, names, documented, execute):
                 problems.append(f"unknown pattern {pattern!r} passed to reusable workflow")
             target = job["uses"]
             local = target.startswith("./.github/workflows/")
-            if not local or not (path.parent / Path(target).name).exists():
+            callee = path.parent / Path(target).name
+            if not local or not callee.exists():
                 problems.append(f"job {name!r} calls unresolved reusable workflow {target!r}")
+            elif callee.resolve() in callers or callee.resolve() == path.resolve():
+                problems.append(f"job {name!r} calls a reusable workflow recursively")
+            elif execute:
+                # Run the callee's fixtures with this job's inputs, as GitHub would.
+                sub_report = check_file(callee, yaml, names, documented, execute,
+                                        supplied=dict(job.get("with") or {}),
+                                        callers=callers + (path.resolve(),))
+                notes.setdefault("fixture_runs", []).extend(
+                    f"{callee.name}: {run}" for run in sub_report["notes"].get("fixture_runs", []))
+                problems.extend(f"{callee.name} via {name!r}: {p}" for p in sub_report["problems"]
+                                if any(k in p for k in ("fixture", "output transport", "binding", "unknown pattern")))
         else:
             if "runs-on" not in job:
                 problems.append(f"job {name!r} has no runs-on")
@@ -269,20 +319,19 @@ def check_file(path, yaml, names, documented, execute):
                     problems.append(f"missing fixture {module}")
                     continue
                 arg = arg.strip('"')
-                values = [arg] if arg and not arg.startswith("$") else []
-                if arg.startswith("$"):
-                    values = [str(v) for v in matrix.get("pattern", [])] or [
-                        str((jobs.get(j, {}).get("with") or {}).get("pattern"))
-                        for j in jobs if "uses" in jobs[j]] or []
-                    if not values and inputs:
-                        values = ["<caller-supplied>"]
+                values, unbound = arg_values(arg, step, job, doc, matrix, supplied)
+                if unbound:
+                    problems.append(f"argument binding NOT_RUN for {module} in {name!r}: {unbound}")
+                    continue
                 if module == "proofs/patterns.py":
                     for value in values:
-                        if value not in names and value != "<caller-supplied>":
+                        if value not in names and value != CALLER:
                             problems.append(f"unknown pattern {value!r}")
                 if execute:
-                    for value in (values or [""]):
-                        if value == "<caller-supplied>":
+                    for value in values:
+                        if value == CALLER:
+                            notes.setdefault("fixture_not_run", []).append(
+                                f"{module} {arg}: input is supplied by a caller; executed only through callers")
                             continue
                         cmd = [sys.executable, module] + ([value] if value else [])
                         # Supply upstream job outputs through the declared mapping: the fixture's
@@ -296,11 +345,11 @@ def check_file(path, yaml, names, documented, execute):
                             if output not in ((jobs.get(producer) or {}).get("outputs") or {}):
                                 env[key] = ""  # GitHub evaluates an undeclared output as empty
                                 continue
-                            value = job_outputs.get(producer, {}).get(output)
-                            if value is None:
+                            carried = job_outputs.get(producer, {}).get(output)
+                            if carried is None:
                                 unresolved.append(f"needs.{producer}.outputs.{output}")
                             else:
-                                env[key] = value
+                                env[key] = carried
                         if unresolved:
                             problems.append(f"output transport NOT_RUN for {' '.join(cmd[1:])}: "
                                             f"cannot resolve {', '.join(unresolved)}")

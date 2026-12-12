@@ -108,6 +108,52 @@ class WorkflowChecks(unittest.TestCase):
                         problems = " | ".join(json.loads(run.stdout)["reports"][0]["problems"])
                         self.assertIn(expected, problems)
 
+    def run_checker(self, flags, *paths):
+        run = subprocess.run([sys.executable, *flags, str(HERE / "check_workflows.py"), *map(str, paths)],
+                             cwd=ROOT, capture_output=True, text=True, timeout=300)
+        return run.returncode, json.loads(run.stdout)
+
+    def test_arguments_resolve_through_declared_env(self):
+        # Template 04 passes the matrix value through PATTERN. The checker must use what the
+        # environment binds, not the matrix values it happens to find nearby.
+        matrix = ROOT / "workflows" / "04-bounded-matrix.yml"
+        source = matrix.read_text(encoding="utf-8")
+        breaks = {
+            "literal_binding": ("PATTERN: ${{ matrix.pattern }}", "PATTERN: nonexistent",
+                                "fixture command failed: proofs/patterns.py nonexistent"),
+            "unbound_variable": ("PATTERN: ${{ matrix.pattern }}", "OTHER: ${{ matrix.pattern }}",
+                                 "argument binding NOT_RUN"),
+        }
+        for name, (old, new, expected) in breaks.items():
+            self.assertEqual(source.count(old), 1, name)
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / matrix.name
+                path.write_text(source.replace(old, new), encoding="utf-8")
+                for flags in ([], ["-O"]):
+                    with self.subTest(defect=name, flags=flags):
+                        code, report = self.run_checker(flags, path)
+                        self.assertEqual(code, 1)
+                        self.assertIn(expected, " | ".join(report["reports"][0]["problems"]))
+
+    def test_reusable_fixture_runs_with_caller_inputs(self):
+        callee = ROOT / "workflows" / "09-reusable-qualify.yml"
+        caller = ROOT / "workflows" / "10-reusable-caller.yml"
+        for flags in ([], ["-O"]):
+            with self.subTest(case="pair", flags=flags):
+                code, report = self.run_checker(flags, callee, caller)
+                self.assertEqual(code, 0, report)
+                alone, called = report["reports"]
+                self.assertEqual(alone["notes"].get("fixture_runs"), None)
+                self.assertTrue(alone["notes"]["fixture_not_run"])
+                self.assertEqual(called["notes"]["fixture_runs"], ["09-reusable-qualify.yml: proofs/patterns.py assurance -> 0"])
+            with self.subTest(case="callee_reads_wrong_input", flags=flags), tempfile.TemporaryDirectory() as tmp:
+                broken = callee.read_text(encoding="utf-8").replace("inputs.pattern }}", "inputs.patern }}")
+                (Path(tmp) / callee.name).write_text(broken, encoding="utf-8")
+                (Path(tmp) / caller.name).write_text(caller.read_text(encoding="utf-8"), encoding="utf-8")
+                code, report = self.run_checker(flags, Path(tmp) / caller.name)
+                self.assertEqual(code, 1)
+                self.assertIn("argument binding NOT_RUN", " | ".join(report["reports"][0]["problems"]))
+
     def test_unlisted_template_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "99-unlisted.yml"
