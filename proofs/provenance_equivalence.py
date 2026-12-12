@@ -98,7 +98,10 @@ def resolve_interpreter(name):
     A launcher such as a version-manager shim chooses its Python from the
     caller's environment, so it is asked under that environment which
     executable it runs; the subject then runs that executable directly with
-    a clean environment. A launcher that cannot answer is used as found.
+    a clean environment. A launcher that cannot start Python even in the
+    caller's environment (a shim for a version that is not selected or not
+    installed) gives None, so its cases are NOT_RUN rather than executed.
+    A Python that runs but does not name its executable is used as found.
     """
     found = shutil.which(name)
     if found is None:
@@ -107,9 +110,20 @@ def resolve_interpreter(name):
         out = subprocess.run([found, "-c", "import sys; print(sys.executable)"],
                              capture_output=True, text=True, timeout=20)
     except (OSError, subprocess.TimeoutExpired):
-        return found
+        return None
+    if out.returncode != 0:
+        return None
     real = out.stdout.strip()
-    return real if out.returncode == 0 and real and os.path.isfile(real) else found
+    return real if real and os.path.isfile(real) else found
+
+
+def interpreter_state(name):
+    """(usable, reason when not usable) for one target interpreter."""
+    if shutil.which(name) is None:
+        return False, "interpreter not present"
+    if resolve_interpreter(name) is None:
+        return False, "interpreter launcher present but does not start Python here"
+    return True, None
 
 
 class Lab:
@@ -218,7 +232,10 @@ def not_run(case, target, why, defect):
 def run_cases(defect=None):
     rows = []
     native_ok = platform.system() == "Linux" and platform.machine() in ("x86_64", "AMD64")
-    have = {c: shutil.which(c) is not None for c in ("gcc", "clang") + INTERPRETERS}
+    have = {c: shutil.which(c) is not None for c in ("gcc", "clang")}
+    why_not = {}
+    for i in INTERPRETERS:
+        have[i], why_not[i] = interpreter_state(i)
     with tempfile.TemporaryDirectory() as root:
         lab = Lab(root, defect)
         # Each native case needs only the compilers it uses; C8 alone needs both.
@@ -264,8 +281,8 @@ def run_cases(defect=None):
         batch, batch_st = lab.build_zipapp(BATCH_APP)
         for interp in INTERPRETERS:
             if not have[interp]:
-                rows.append(not_run("C4-zipapp", interp, "interpreter not present", defect))
-                rows.append(not_run("C5-batched", interp, "interpreter not present", defect))
+                rows.append(not_run("C4-zipapp", interp, why_not[interp], defect))
+                rows.append(not_run("C5-batched", interp, why_not[interp], defect))
                 continue
             rows.append(lab.gate("C4-zipapp", interp, plain, plain_st, "zipapp", ORACLE))
             rows.append(lab.gate("C5-batched", interp, batch, batch_st, "zipapp", BATCH_ORACLE))
@@ -275,8 +292,8 @@ def run_cases(defect=None):
             rows.append(lab.gate("C11-interface-mismatch", target, plain, plain_st, "zipapp", ORACLE,
                                  required_interface=2))
         else:
-            rows.append(not_run("C7-truncated", "python3.13", "interpreter not present", defect))
-            rows.append(not_run("C11-interface-mismatch", "python3.13", "interpreter not present", defect))
+            rows.append(not_run("C7-truncated", "python3.13", why_not["python3.13"], defect))
+            rows.append(not_run("C11-interface-mismatch", "python3.13", why_not["python3.13"], defect))
         for p in NOT_RUN_PLATFORMS:
             rows.append(not_run("all", p, "platform not available in this environment", defect))
         evidence = dict(lab.evidence, platform=f"{platform.system()} {platform.machine()}",
