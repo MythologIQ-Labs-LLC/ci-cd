@@ -12,9 +12,11 @@ import itertools
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,21 +26,13 @@ AUTOMATIC = {"push", "pull_request", "pull_request_target", "merge_group", "sche
 FORBIDDEN_EVENTS = {"pull_request_target", "workflow_run"}
 PIN = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[^@]+)?@[0-9a-f]{40}$")
 EXPR = re.compile(r"\$\{\{\s*(.*?)\s*\}\}")
-PROOF_CALL = re.compile(r"python\s+(proofs/[A-Za-z0-9_]+\.py)(?:\s+(\"?\$?[A-Za-z_]+\"?))?")
+# A fixture call and the rest of its simple command, up to a shell operator or line end.
+FIXTURE_CALL = re.compile(r"\bpython\s+(proofs/[A-Za-z0-9_]+\.py)([^\n|;&)]*)")
+LITERAL_TOKEN = re.compile(r"[A-Za-z0-9_.:=/-]+")
+VARIABLE_TOKEN = re.compile(r'"?\$([A-Za-z_]\w*)"?')
 RESULTS = ("success", "failure", "cancelled", "skipped", "")
 NEEDS_OUTPUT = re.compile(r"\$\{\{\s*needs\.([\w-]+)\.outputs\.([\w-]+)\s*\}\}")
 STEP_OUTPUT = re.compile(r"\$\{\{\s*steps\.([\w-]+)\.outputs\.([\w-]+)\s*\}\}")
-CAPTURE = re.compile(r"(\w+)=\$\(python\s+(proofs/[A-Za-z0-9_]+\.py)(?:\s+(\"?\$?[A-Za-z_]+\"?))?\)")
-WRITE_OUTPUT = re.compile(r"printf\s+'([\w-]+)=%s\\n'\s+\"\$(\w+)\"\s+>>\s+\"\$GITHUB_OUTPUT\"")
-
-
-def output_writes(script, module, arg):
-    """Step outputs that a script sets from this fixture call: ``v=$(python m a)`` then
-    ``printf 'k=%s\\n' "$v" >> "$GITHUB_OUTPUT"``. Returns the output names."""
-    variables = {var for var, mod, a in CAPTURE.findall(script) if mod == module and a.strip('"') == arg}
-    return [key for key, var in WRITE_OUTPUT.findall(script) if var in variables]
-
-
 CALLER = "<caller-supplied>"
 
 
@@ -73,6 +67,118 @@ def arg_values(arg, step, job, doc, matrix, supplied):
     if "${{" in raw:
         return [], f"${var} is bound to an expression this checker cannot resolve: {raw!r}"
     return [raw], None
+
+
+def fixture_calls(script):
+    """Each ``python proofs/<m>.py`` call in a script with its whole argument list.
+
+    Returns (calls, unsupported): calls are (module, tokens); a call whose arguments are not
+    plain literals or ``$VAR`` references is reported instead of being guessed at."""
+    calls, unsupported = [], []
+    for module, rest in FIXTURE_CALL.findall(script):
+        try:
+            tokens = shlex.split(rest, posix=False)
+        except ValueError:
+            tokens = None
+        if tokens is None or not all(LITERAL_TOKEN.fullmatch(t) or VARIABLE_TOKEN.fullmatch(t) for t in tokens):
+            unsupported.append(f"python {module}{rest}".strip())
+            continue
+        calls.append((module, tokens))
+    return calls, unsupported
+
+
+def parse_github_output(text):
+    """Parse a $GITHUB_OUTPUT file: ``name=value`` lines and ``name<<DELIM`` blocks."""
+    values, lines, i = {}, text.split("\n"), 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
+        if not line:
+            continue
+        if "<<" in line and ("=" not in line or line.index("<<") < line.index("=")):
+            key, delim = line.split("<<", 1)
+            body = []
+            while i < len(lines) and lines[i] != delim:
+                body.append(lines[i])
+                i += 1
+            if i == len(lines):
+                raise ValueError(f"unterminated {key}<<{delim}")
+            i += 1
+            values[key] = "\n".join(body)
+        elif "=" in line:
+            key, value = line.split("=", 1)
+            values[key] = value
+        else:
+            raise ValueError(f"malformed line {line!r}")
+    return values
+
+
+def step_environments(step, job, doc, matrix, supplied, jobs, job_outputs):
+    """Every environment a step runs with, resolved as GitHub would evaluate its ``env``.
+
+    Returns (environments, problem, caller): caller is True when a value comes from a
+    workflow_call input and the file is checked without a caller."""
+    merged = {**(doc.get("env") or {}), **(job.get("env") or {}), **(step.get("env") or {})}
+    choices, caller = [], False
+    for key, raw in merged.items():
+        raw = "" if raw is None else str(raw)
+        if "${{" not in raw:
+            choices.append([(key, raw)])
+            continue
+        ref = re.fullmatch(r"\$\{\{\s*(matrix|inputs)\.([\w-]+)\s*\}\}", raw)
+        out = NEEDS_OUTPUT.fullmatch(raw)
+        if ref and ref.group(1) == "matrix":
+            if ref.group(2) not in matrix:
+                return [], f"argument binding NOT_RUN: {key} names undefined matrix.{ref.group(2)}", False
+            choices.append([(key, str(v)) for v in matrix[ref.group(2)]])
+        elif ref:
+            if supplied is None:
+                caller = True
+                choices.append([(key, CALLER)])
+            elif ref.group(2) not in supplied:
+                return [], f"argument binding NOT_RUN: {key} names inputs.{ref.group(2)}, which the caller does not supply", False
+            else:
+                choices.append([(key, str(supplied[ref.group(2)]))])
+        elif out:
+            producer, output = out.groups()
+            if output not in ((jobs.get(producer) or {}).get("outputs") or {}):
+                choices.append([(key, "")])  # GitHub evaluates an undeclared output as empty
+                continue
+            carried = job_outputs.get(producer, {}).get(output)
+            if carried is None:
+                return [], f"output transport NOT_RUN: cannot resolve needs.{producer}.outputs.{output}", False
+            choices.append([(key, carried)])
+        else:
+            return [], f"env binding NOT_RUN: {key} is bound to {raw!r}, which this checker cannot evaluate", False
+    return [dict(combo) for combo in itertools.product(*choices)], None, caller
+
+
+def describe_calls(calls, env):
+    """The fixture commands a run executes, with $VAR arguments shown at their values."""
+    parts = []
+    for module, tokens in calls:
+        shown = []
+        for t in tokens:
+            var = VARIABLE_TOKEN.fullmatch(t)
+            shown.append(env[var.group(1)] if var and var.group(1) in env else t)
+        parts.append(" ".join([module] + shown))
+    return "; ".join(parts)
+
+
+def run_step(script, env):
+    """Run a step script as GitHub's default bash shell would, from the repository root,
+    with ``python`` on PATH bound to this interpreter. Returns (exit status, outputs text)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        shim = Path(tmp) / "bin"
+        shim.mkdir()
+        (shim / "python").symlink_to(sys.executable)
+        output = Path(tmp) / "github_output"
+        output.touch()
+        run_env = {**os.environ, **env, "PATH": f"{shim}{os.pathsep}{os.environ.get('PATH', '')}",
+                   "GITHUB_OUTPUT": str(output)}
+        proc = subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
+                              cwd=ROOT, env=run_env, capture_output=True, text=True, timeout=300)
+        return proc.returncode, output.read_text(encoding="utf-8")
 
 
 def resolve_job_outputs(job, step_outputs):
@@ -314,57 +420,49 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
                 syntax = subprocess.run(["bash", "-n", "-c", script], capture_output=True, text=True)
                 if syntax.returncode:
                     problems.append(f"shell syntax error in {name!r}: {syntax.stderr.strip()}")
-            for module, arg in PROOF_CALL.findall(script):
+            calls, unsupported = fixture_calls(script)
+            for call in unsupported:
+                problems.append(f"unsupported fixture command syntax NOT_RUN in {name!r}: {call}")
+            for module, tokens in calls:
                 if not (ROOT / module).is_file():
                     problems.append(f"missing fixture {module}")
-                    continue
-                arg = arg.strip('"')
-                values, unbound = arg_values(arg, step, job, doc, matrix, supplied)
-                if unbound:
-                    problems.append(f"argument binding NOT_RUN for {module} in {name!r}: {unbound}")
-                    continue
-                if module == "proofs/patterns.py":
+                positional = [t for t in tokens if not t.startswith("-")]
+                for token in tokens:
+                    if VARIABLE_TOKEN.fullmatch(token):
+                        values, unbound = arg_values("$" + VARIABLE_TOKEN.fullmatch(token).group(1),
+                                                     step, job, doc, matrix, supplied)
+                        if unbound:
+                            problems.append(f"argument binding NOT_RUN for {module} in {name!r}: {unbound}")
+                if module == "proofs/patterns.py" and len(positional) == 1:
+                    token = positional[0]
+                    var = VARIABLE_TOKEN.fullmatch(token)
+                    values = arg_values("$" + var.group(1), step, job, doc, matrix, supplied)[0] if var else [token]
                     for value in values:
                         if value not in names and value != CALLER:
                             problems.append(f"unknown pattern {value!r}")
-                if execute:
-                    for value in values:
-                        if value == CALLER:
-                            notes.setdefault("fixture_not_run", []).append(
-                                f"{module} {arg}: input is supplied by a caller; executed only through callers")
-                            continue
-                        cmd = [sys.executable, module] + ([value] if value else [])
-                        # Supply upstream job outputs through the declared mapping: the fixture's
-                        # stdout, the step output its script writes, then the job's outputs entry.
-                        env, unresolved = dict(os.environ), []
-                        for key, raw in (step.get("env") or {}).items():
-                            ref = NEEDS_OUTPUT.fullmatch(str(raw))
-                            if not ref:
-                                continue
-                            producer, output = ref.groups()
-                            if output not in ((jobs.get(producer) or {}).get("outputs") or {}):
-                                env[key] = ""  # GitHub evaluates an undeclared output as empty
-                                continue
-                            carried = job_outputs.get(producer, {}).get(output)
-                            if carried is None:
-                                unresolved.append(f"needs.{producer}.outputs.{output}")
-                            else:
-                                env[key] = carried
-                        if unresolved:
-                            problems.append(f"output transport NOT_RUN for {' '.join(cmd[1:])}: "
-                                            f"cannot resolve {', '.join(unresolved)}")
-                            continue
-                        proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
-                        rc = proc.returncode
-                        notes.setdefault("fixture_runs", []).append(f"{' '.join(cmd[1:])} -> {rc}")
-                        if rc:
-                            problems.append(f"fixture command failed: {' '.join(cmd[1:])}")
-                        elif step.get("id"):
-                            out = proc.stdout.rstrip("\n")  # $(...) strips trailing newlines only
-                            for key in output_writes(script, module, arg):
-                                if "\n" in out:
-                                    problems.append(f"multi-line value for step output {key!r} in {name!r}")
-                                step_outputs.setdefault(step["id"], {})[key] = out
+            if not calls or unsupported or not execute:
+                continue
+            if any(not (ROOT / module).is_file() for module, _ in calls):
+                continue
+            environments, unresolved, caller = step_environments(step, job, doc, matrix, supplied, jobs, job_outputs)
+            if caller:
+                notes.setdefault("fixture_not_run", []).append(
+                    f"{describe_calls(calls, {})} in {name!r}: input is supplied by a caller; executed only through callers")
+                continue
+            if unresolved:
+                problems.append(f"{unresolved} (for {describe_calls(calls, {})} in {name!r})")
+                continue
+            for env in environments:
+                shown = describe_calls(calls, env)
+                rc, written = run_step(script, env)
+                notes.setdefault("fixture_runs", []).append(f"{shown} -> {rc}")
+                if rc:
+                    problems.append(f"fixture command failed: {shown}")
+                elif step.get("id"):
+                    try:
+                        step_outputs.setdefault(step["id"], {}).update(parse_github_output(written))
+                    except ValueError as exc:
+                        problems.append(f"step {step['id']!r} in {name!r} wrote invalid GITHUB_OUTPUT: {exc}")
         if "uses" not in job:
             job_outputs[name] = resolve_job_outputs(job, step_outputs)
         if job.get("if") == "${{ always() }}":

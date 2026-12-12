@@ -35,6 +35,9 @@ DEFECTS = {
     "persisted_credentials": ("persist-credentials: false", "persist-credentials: true", "persists credentials"),
     "missing_timeout": ("    timeout-minutes: 5\n    steps:\n      - name: Require", "    steps:\n      - name: Require", "timeout-minutes"),
     "shell_syntax": (GATE, 'run: test "$ASSURANCE" = success && (', "shell syntax"),
+    "argument_prefix": ("proofs/patterns.py assurance", "proofs/patterns.py assurance2", "unknown pattern 'assurance2'"),
+    "unsupported_arguments": ("proofs/patterns.py assurance", "proofs/patterns.py assurance 'two words'",
+                              "unsupported fixture command syntax"),
 }
 
 
@@ -134,6 +137,22 @@ class WorkflowChecks(unittest.TestCase):
                         code, report = self.run_checker(flags, path)
                         self.assertEqual(code, 1)
                         self.assertIn(expected, " | ".join(report["reports"][0]["problems"]))
+
+    def test_declared_command_is_executed_whole(self):
+        # The whole simple command runs, including arguments after the first, through the
+        # step's own shell script rather than a reconstructed command line.
+        source = BASE.read_text(encoding="utf-8")
+        old, new = "proofs/patterns.py assurance", "proofs/patterns.py assurance --bogus"
+        self.assertEqual(source.count(old), 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / BASE.name
+            path.write_text(source.replace(old, new), encoding="utf-8")
+            for flags in ([], ["-O"]):
+                with self.subTest(flags=flags):
+                    code, report = self.run_checker(flags, path)
+                    self.assertEqual(code, 1)
+                    self.assertIn("fixture command failed: proofs/patterns.py assurance --bogus",
+                                  " | ".join(report["reports"][0]["problems"]))
 
     def test_reusable_fixture_runs_with_caller_inputs(self):
         callee = ROOT / "workflows" / "09-reusable-qualify.yml"
