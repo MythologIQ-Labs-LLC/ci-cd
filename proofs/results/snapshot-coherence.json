@@ -1,0 +1,582 @@
+{
+  "experiment": "R06 multi-file snapshot coherence (constructed; no real concurrency)",
+  "exploratory": {
+    "results": {
+      "X1-relabelled-tamper": {
+        "M1-sequential": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": false,
+          "output": "ALPHA:ONE-TAMPERED",
+          "stale": false,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M2-pre-post": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": false,
+          "output": "ALPHA:ONE-TAMPERED",
+          "stale": false,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M3-manifest": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "digest differs from manifest"
+        },
+        "M4-conservative": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "write journal records a write during capture"
+        }
+      }
+    },
+    "summary": {
+      "M1-sequential": {
+        "accepted": 1,
+        "coherent_input_held": 0,
+        "holds": 0,
+        "misattributed": 0,
+        "mixed": 0,
+        "oracle_failures": 1,
+        "stale": 0
+      },
+      "M2-pre-post": {
+        "accepted": 1,
+        "coherent_input_held": 0,
+        "holds": 0,
+        "misattributed": 0,
+        "mixed": 0,
+        "oracle_failures": 1,
+        "stale": 0
+      },
+      "M3-manifest": {
+        "accepted": 0,
+        "coherent_input_held": 0,
+        "holds": 1,
+        "misattributed": 0,
+        "mixed": 0,
+        "oracle_failures": 0,
+        "stale": 0
+      },
+      "M4-conservative": {
+        "accepted": 0,
+        "coherent_input_held": 0,
+        "holds": 1,
+        "misattributed": 0,
+        "mixed": 0,
+        "oracle_failures": 0,
+        "stale": 0
+      }
+    }
+  },
+  "registered": {
+    "results": {
+      "S1-stable": {
+        "M1-sequential": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": false,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M2-pre-post": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": false,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M3-manifest": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": false,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M4-conservative": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": false,
+          "subject": [
+            1,
+            1
+          ]
+        }
+      },
+      "S2-update-between-reads": {
+        "M1-sequential": {
+          "consumed": [
+            1,
+            2
+          ],
+          "decision": "accept",
+          "misattributed": true,
+          "mixed": true,
+          "oracle_ok": false,
+          "output": "ALPHA:TWO",
+          "stale": true,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M2-pre-post": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "changed during capture"
+        },
+        "M3-manifest": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "generation label differs from manifest"
+        },
+        "M4-conservative": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "write journal records a write during capture"
+        }
+      },
+      "S3-writer-stopped-midway": {
+        "M1-sequential": {
+          "consumed": [
+            2,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": true,
+          "mixed": true,
+          "oracle_ok": false,
+          "output": "BETA:ONE",
+          "stale": false,
+          "subject": [
+            2,
+            2
+          ]
+        },
+        "M2-pre-post": {
+          "consumed": [
+            2,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": true,
+          "oracle_ok": false,
+          "output": "BETA:ONE",
+          "stale": false,
+          "subject": [
+            2,
+            1
+          ]
+        },
+        "M3-manifest": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "generation label differs from manifest"
+        },
+        "M4-conservative": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "captured labels disagree"
+        }
+      },
+      "S4-aba-right": {
+        "M1-sequential": {
+          "consumed": [
+            1,
+            2
+          ],
+          "decision": "accept",
+          "misattributed": true,
+          "mixed": true,
+          "oracle_ok": false,
+          "output": "ALPHA:TWO",
+          "stale": true,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M2-pre-post": {
+          "consumed": [
+            1,
+            2
+          ],
+          "decision": "accept",
+          "misattributed": true,
+          "mixed": true,
+          "oracle_ok": false,
+          "output": "ALPHA:TWO",
+          "stale": true,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M3-manifest": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "generation label differs from manifest"
+        },
+        "M4-conservative": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "write journal records a write during capture"
+        }
+      },
+      "S5-right-missing": {
+        "M1-sequential": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "missing"
+        },
+        "M2-pre-post": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "missing"
+        },
+        "M3-manifest": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "missing"
+        },
+        "M4-conservative": {
+          "coherent_input_held": false,
+          "decision": "hold",
+          "reason": "missing"
+        }
+      },
+      "S6-update-after-decision": {
+        "M1-sequential": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": true,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M2-pre-post": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": true,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M3-manifest": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": true,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M4-conservative": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": true,
+          "subject": [
+            1,
+            1
+          ]
+        }
+      },
+      "S7-identical-rewrite": {
+        "M1-sequential": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": false,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M2-pre-post": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": false,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M3-manifest": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": false,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M4-conservative": {
+          "coherent_input_held": true,
+          "decision": "hold",
+          "reason": "write journal records a write during capture"
+        }
+      },
+      "S8-update-before-capture": {
+        "M1-sequential": {
+          "consumed": [
+            2,
+            2
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "BETA:TWO",
+          "stale": false,
+          "subject": [
+            2,
+            2
+          ]
+        },
+        "M2-pre-post": {
+          "consumed": [
+            2,
+            2
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "BETA:TWO",
+          "stale": false,
+          "subject": [
+            2,
+            2
+          ]
+        },
+        "M3-manifest": {
+          "consumed": [
+            2,
+            2
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "BETA:TWO",
+          "stale": false,
+          "subject": [
+            2,
+            2
+          ]
+        },
+        "M4-conservative": {
+          "consumed": [
+            2,
+            2
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "BETA:TWO",
+          "stale": false,
+          "subject": [
+            2,
+            2
+          ]
+        }
+      },
+      "S9-incorrect-manifest": {
+        "M1-sequential": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": false,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M2-pre-post": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": false,
+          "subject": [
+            1,
+            1
+          ]
+        },
+        "M3-manifest": {
+          "coherent_input_held": true,
+          "decision": "hold",
+          "reason": "generation label differs from manifest"
+        },
+        "M4-conservative": {
+          "consumed": [
+            1,
+            1
+          ],
+          "decision": "accept",
+          "misattributed": false,
+          "mixed": false,
+          "oracle_ok": true,
+          "output": "ALPHA:ONE",
+          "stale": false,
+          "subject": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "summary": {
+      "M1-sequential": {
+        "accepted": 8,
+        "coherent_input_held": 0,
+        "holds": 1,
+        "misattributed": 3,
+        "mixed": 3,
+        "oracle_failures": 3,
+        "stale": 3
+      },
+      "M2-pre-post": {
+        "accepted": 7,
+        "coherent_input_held": 0,
+        "holds": 2,
+        "misattributed": 1,
+        "mixed": 2,
+        "oracle_failures": 2,
+        "stale": 2
+      },
+      "M3-manifest": {
+        "accepted": 4,
+        "coherent_input_held": 1,
+        "holds": 5,
+        "misattributed": 0,
+        "mixed": 0,
+        "oracle_failures": 0,
+        "stale": 1
+      },
+      "M4-conservative": {
+        "accepted": 4,
+        "coherent_input_held": 1,
+        "holds": 5,
+        "misattributed": 0,
+        "mixed": 0,
+        "oracle_failures": 0,
+        "stale": 1
+      }
+    }
+  }
+}
