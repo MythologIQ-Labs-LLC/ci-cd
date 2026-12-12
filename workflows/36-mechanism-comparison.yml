@@ -1,0 +1,18 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: Test-selection mechanisms compared on matched changes
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  demonstrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Apply nine changes to a constructed package and judge six selection mechanisms against the full suite
+        run: python proofs/mechanism_comparison.py
+      - run: python -m unittest discover -s proofs -p test_mechanism_comparison.py
+      - run: python -O -m unittest discover -s proofs -p test_mechanism_comparison.py
