@@ -34,6 +34,7 @@ A passing run is only informative if a wrong implementation fails. The suites in
 
 - `test_patterns.py`: thirteen monkeypatched faults (one per pattern) and six source-level defects applied to a disposable copy: retry budget overrun, retry count ignoring history length, disabled batch input guard, single-unit admission rejected, wrong reported closure size, permissive policy transfer.
 - `test_check_workflows.py`: eighteen template defects, including malformed YAML, a missing inactive header, an unpinned action, write permission, a privileged trigger, a secret reference, direct expression interpolation into a script, a gate that admits a failed or ignored obligation, persisted checkout credentials, a missing timeout, a shell syntax error, an unknown pattern, a template placed under `.github/workflows/`, and an unlisted template.
+- `test_cadence_treatments.py`: eight hand-derived oracle cells and the chapter's clean batching arithmetic, obligation and conservation checks over all 30 cells, and four planted scheduler defects (admitting a failed batch, keeping a result after its prefix changed, admitting a superseded revision, dropping a held change), plus a check that the completion-time prefix guard still holds when the hold's own invalidation is switched off.
 - `test_detector_overlap.py`: the pre-registered portfolio table, fault roster and removal counts, plus a gate that treats a missing outcome as a pass, a gate that treats a detector error as a pass, an inclusive upper bound and a rounding-up reference.
 - `test_snapshot_coherence.py`: the pre-registered 9-schedule by 4-mechanism table and totals, an M2 that compares the first observation with itself, an M4 that ignores its write journal, and an oracle that accepts any output. Removing M3's digest check is **not** detected by the registered schedules; an exploratory schedule added afterwards detects it.
 - `test_shadow_compare.py`, `test_intervals.py`, `test_input_binding.py`: as described in [proofs/README.md](../proofs/README.md).
@@ -89,8 +90,9 @@ Status at `47837db` plus this change. "Local" means the static checks passed and
 | 26 input consumption binding | No | PASS | PASS | Real input capture and binding. |
 | 27 snapshot coherence | No | PASS | NOT_RUN (added after the hosted run) | Real multi-file capture with a generation manifest written by the producer. |
 | 28 detector overlap | No | PASS | NOT_RUN (added after the hosted run) | Real detectors, a fault roster for the product and an oracle independent of the producer. |
+| 29 cadence treatments | No | PASS | NOT_RUN (added after the hosted run) | Measured setup and run costs; the provider's own merge queue behaviour (grouping, `merge_group`, required checks, cancellation, ejection). |
 
-All 28 use `contents: read` and no secrets. None deploys anything outside GitHub or writes outside its own run, with one exception: template 20's `environment:` key makes GitHub create `reference-staging` if it does not exist and record a deployment with its status objects in this repository's deployment history. Every template calls a demonstration fixture; a copier must replace those commands with real checks before the workflow means anything.
+All 29 use `contents: read` and no secrets. None deploys anything outside GitHub or writes outside its own run, with one exception: template 20's `environment:` key makes GitHub create `reference-staging` if it does not exist and record a deployment with its status objects in this repository's deployment history. Every template calls a demonstration fixture; a copier must replace those commands with real checks before the workflow means anything.
 
 ### Walk-throughs outside the checker
 
