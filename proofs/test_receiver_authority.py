@@ -149,6 +149,55 @@ class Receiver(unittest.TestCase):
         self.rx.apply_checked(ra.request("e2", ra.approval("n2")), 13)
         self.assertEqual(len(ra.readback(self.rx.path)), 2)
 
+    def second_connection(self):
+        # Another receiver process on the same database, which gives up at once on a held lock.
+        other = ra.Receiver.__new__(ra.Receiver)
+        other.path = self.rx.path
+        other.db = sqlite3.connect(self.rx.path, isolation_level=None, timeout=0.05)
+        self.addCleanup(other.db.close)
+        return other
+
+    def test_concurrent_delivery_cannot_replay_one_approval(self):
+        # Codex review on PR 39: two connections could both pass the nonce check before
+        # either wrote, and the second nonce insert was silently ignored.
+        other, a = self.second_connection(), ra.approval("n1")
+        first, second = ra.request("e1", a), ra.request("e2", a)
+        outcomes, real = [], self.rx.db
+
+        class Interleave:
+            fired = False
+
+            def __getattr__(self, name):
+                return getattr(real, name)
+
+            def execute(self, sql, *args):
+                if not Interleave.fired and "INTO effects" in sql:
+                    Interleave.fired = True  # first has passed every check; second arrives now
+                    try:
+                        outcomes.append(other.apply_checked(second, 12))
+                    except sqlite3.OperationalError as exc:
+                        outcomes.append(("busy", str(exc)))
+                return real.execute(sql, *args)
+
+        self.rx.db = Interleave()
+        try:
+            outcomes.insert(0, self.rx.apply_checked(first, 12))
+        finally:
+            self.rx.db = real
+        if outcomes[1][0] == "busy":
+            outcomes.append(other.apply_checked(second, 12))  # retried once the lock is free
+        decisions = [o[0] for o in outcomes]
+        self.assertEqual(decisions.count("allow"), 1, outcomes)
+        self.assertEqual(outcomes[-1], ("deny", "approval already consumed"))
+        self.assertEqual([e for e, _, _ in ra.readback(self.rx.path)], ["e1"])
+        self.assertFalse(real.in_transaction)
+
+    def test_duplicate_nonce_insert_fails_instead_of_being_ignored(self):
+        self.rx.db.execute("INSERT INTO nonces VALUES ('n1')")
+        req = ra.request("e1", ra.approval("n1"))
+        self.assertEqual(self.rx.apply_checked(req, 12), ("deny", "approval already consumed"))
+        self.assertEqual(ra.readback(self.rx.path), [])
+
     def test_readback_connection_is_read_only(self):
         con = sqlite3.connect(f"file:{self.rx.path}?mode=ro", uri=True)
         with self.assertRaises(sqlite3.OperationalError):
