@@ -462,7 +462,9 @@ def entry_state(name, job, jobs, job_state, job_outputs, is_gate, condition_prob
 
     Returns (state, problem, note). The state is "ran" (entered unconditionally), "branch"
     (entered only if an upstream outcome the checker did not establish goes one way),
-    "skipped" (GitHub would skip it) or "failed" (an upstream or own problem is reported).
+    "unsettled" (entered only if a job it needs succeeds, which depends on a step the checker
+    does not execute, so its fixtures are NOT_RUN), "skipped" (GitHub would skip it) or
+    "failed" (an upstream or own problem is reported).
     Only a condition that compares an upstream job output with a literal is evaluated."""
     if is_gate:
         return "branch", None, None
@@ -473,6 +475,10 @@ def entry_state(name, job, jobs, job_state, job_outputs, is_gate, condition_prob
     for need, state in upstream:
         if state == "skipped":
             return "skipped", None, f"needs {need!r}, which is skipped"
+    for need, state in upstream:
+        if state == "unsettled":
+            return "unsettled", None, (f"needs {need!r}, whose success depends on a step the checker "
+                                       "does not execute")
     state = "branch" if any(s == "branch" for _, s in upstream) else "ran"
     raw = job.get("if")
     if raw is None:
@@ -576,7 +582,7 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
                 problems.extend(f"{callee.name} via {name!r}: {p}" for p in sub_report["problems"])
                 if sub_report["problems"]:
                     state = "failed"
-            state = "failed" if state == "failed" else "branch"  # callee outcome is not modelled
+            state = state if state in ("failed", "unsettled") else "branch"  # callee outcome is not modelled
         else:
             if "runs-on" not in job:
                 problems.append(f"job {name!r} has no runs-on")
@@ -658,6 +664,11 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
             if entry_problem:
                 problems.append(entry_problem)
                 entry_problem = None
+            if state == "unsettled":
+                notes.setdefault("fixture_not_run", []).append(
+                    f"{describe_calls(calls, {})} in {name!r}: job runs only if a job it needs succeeds "
+                    f"({entry_note})")
+                continue
             if state in ("failed", "skipped"):
                 notes.setdefault("fixture_not_run", []).append(
                     f"{describe_calls(calls, {})} in {name!r}: job is not entered "
@@ -697,8 +708,13 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
         if entry_problem:
             problems.append(entry_problem)
             state = "failed"
-        if blocked and state == "ran":
-            state = "branch"  # a step the checker did not execute decides this job's outcome
+        if blocked and state in ("ran", "branch"):
+            # A step the checker did not execute decides whether this job succeeds, and so
+            # whether GitHub runs the jobs that need it: those are NOT_RUN, not run on its outputs.
+            state = "unsettled"
+            notes.setdefault("unsettled_jobs", {})[name] = blocked
+        elif state == "unsettled":
+            notes.setdefault("unsettled_jobs", {})[name] = entry_note
         job_state[name] = state
         if "uses" not in job and state in ("ran", "branch"):
             job_outputs[name] = resolve_job_outputs(job, step_outputs)

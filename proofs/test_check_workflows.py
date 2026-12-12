@@ -348,6 +348,23 @@ class WorkflowChecks(unittest.TestCase):
                 self.assertFalse(notes.get("fixture_runs"))
                 self.assertTrue(any(n.startswith("proofs/shadow_compare.py compare") for n in notes["fixture_not_run"]))
 
+    def test_failing_step_after_a_producer_fixture_holds_back_dependents(self):
+        # A step the checker does not execute after a producer's fixture decides whether the
+        # producer succeeds, and GitHub runs `compare` only if both producers succeed, so
+        # `compare` is NOT_RUN rather than executed on the captured outputs.
+        write = "          printf 'report=%s\\n' \"$report\" >> \"$GITHUB_OUTPUT\"\n"
+        for flags, code, report in self.planted("18-shadow-migration.yml",
+                                                [(write, write + "      - run: exit 1\n", 2)]):
+            with self.subTest(flags=flags):
+                notes = report["reports"][0]["notes"]
+                ran = " | ".join(notes.get("fixture_runs", []))
+                self.assertIn("shadow_compare.py incumbent -> 0", ran)
+                self.assertNotIn("shadow_compare.py compare", ran)
+                held = [n for n in notes["fixture_not_run"] if n.startswith("proofs/shadow_compare.py compare")]
+                self.assertTrue(held, notes)
+                self.assertIn("does not execute", held[0])
+                self.assertIn("compare", notes["unsettled_jobs"])
+
     def test_unevaluated_job_condition_is_not_qualified(self):
         # A job condition the checker cannot evaluate leaves the job's fixtures NOT_RUN.
         timeout = "    timeout-minutes: 5\n    outputs:\n"
@@ -388,17 +405,19 @@ class WorkflowChecks(unittest.TestCase):
                     ran = " | ".join(report["reports"][0]["notes"]["fixture_runs"])
                     self.assertEqual("shadow_compare.py compare -> 0" in ran, runs, ran)
 
-    def test_routed_jobs_run_as_branches(self):
-        # Template 05's route output is computed by a script the checker does not execute,
-        # so each routed job runs as a branch and the report says so.
+    def test_routed_jobs_wait_on_the_unexecuted_classifier(self):
+        # Template 05's route job computes its output with a script the checker does not
+        # execute, so whether `route` succeeds, and GitHub runs the routed jobs at all, is not
+        # established: their fixtures are NOT_RUN and the report says why.
         routing = ROOT / "workflows" / "05-scoped-routing.yml"
         for flags in ([], ["-O"]):
             with self.subTest(flags=flags):
                 code, report = self.run_checker(flags, routing)
                 self.assertEqual(code, 0, report["reports"][0]["problems"])
                 notes = report["reports"][0]["notes"]
-                self.assertEqual(len(notes["fixture_runs"]), 3)
-                self.assertEqual(sorted(notes["branch_jobs"]), ["docs", "full"])
+                self.assertFalse(notes.get("fixture_runs"))
+                self.assertEqual(sorted(notes["unsettled_jobs"]), ["docs", "full", "route"])
+                self.assertEqual(len(notes["fixture_not_run"]), 3)
 
     def test_dependents_of_an_unqualified_job_are_not_run(self):
         # When a producer fails, GitHub skips the job that needs it; its fixture is not run.
