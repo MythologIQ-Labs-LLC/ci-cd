@@ -2,7 +2,7 @@
 
 **Status:** proposed
 
-The current repository layout is described here; owner acceptance is NOT_ESTABLISHED.
+The reference collection candidate layout is described here; owner acceptance is NOT_ESTABLISHED. The default-branch governance baseline does not establish publication approval. The reader journey is to understand a decision principle, examine a relevant example, and assess applicability before adapting it to a real system.
 
 ## Components
 
@@ -14,6 +14,6 @@ The current repository layout is described here; owner acceptance is NOT_ESTABLI
 
 ## Boundaries
 
-No automatic hosted execution, production deployment, historical evidence import or final book publication is authorized by the current layout. Record new reproducible evidence separately from the manuscript and distinguish provider-specific observations from synthetic examples.
+No automatic hosted execution, production deployment, identifiable historical evidence import or final book publication is authorized by the current layout. Record new reproducible evidence separately from the manuscript and distinguish provider-specific observations from synthetic examples.
 
 The root [architecture index](../../ARCHITECTURE_INDEX.md) points to the [canonical owner register](../README.md). Governance and security decisions require actual owner acceptance.

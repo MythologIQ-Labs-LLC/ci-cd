@@ -72,7 +72,7 @@ The local proof harness uses new synthetic data. Its assertions support the name
 
 ## Governance
 
-Read the [repository governance](GOVERNANCE.md), [security policy](SECURITY.md) and [architecture index](ARCHITECTURE_INDEX.md) before making governed changes. The canonical governance documents and agent routing are included; unresolved owner decisions and runtime qualification are tracked in the [governance backlog](docs/governance-open-items.md). Their presence does not establish runtime enforcement or independent acceptance. The [maintainer roster](MAINTAINERS.md) records roles and unresolved appointments. Only anonymized, disclosure-cleared manuscript material may enter any public branch; publication approval and rights clearance remain separate requirements.
+Read the [repository governance](GOVERNANCE.md), [security policy](SECURITY.md) and [architecture index](ARCHITECTURE_INDEX.md) before making governed changes. The canonical governance documents and agent routing are included; unresolved owner decisions and runtime qualification are tracked in the [governance backlog](docs/governance-open-items.md). Their presence does not establish runtime enforcement or independent acceptance. The [maintainer roster](MAINTAINERS.md) records roles and unresolved appointments. Only anonymized, disclosure-cleared manuscript material may enter any public branch, commit or draft pull request; publication approval and rights clearance remain separate requirements.
 
 ## Status, contribution and rights
 

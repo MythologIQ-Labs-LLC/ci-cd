@@ -2,6 +2,8 @@
 
 This repository is a public working reference, not a formal book release or a production pipeline. The manuscript is derived from attributed review candidate v0.20. It retains ten chapters, exercises, solutions, the fictional continuous case, references and five teaching labs. The source transfer excludes original research data, subject mappings, private review reports and repository history. Public access does not certify anonymity, empirical replication, rights clearance, or peer review. Qualified human technical and editorial review and separate final publication authorization remain mandatory. Rights are reserved pending clearance; no open license is granted.
 
+Only anonymized, disclosure-cleared manuscript material may enter any public branch, commit or pull request. Before further transfer, review direct and indirect identification risk, rights, technical fidelity and the complete artifact inventory. Unresolved disclosure risk blocks the affected transfer. See [governance](../GOVERNANCE.md).
+
 ## Evidence classes
 
 - Conditional argument: supports the stated implication under the declared assumptions.
