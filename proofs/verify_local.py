@@ -77,6 +77,9 @@ def main():
         code, out, _ = run(flags, ["proofs/receiver_authority.py"])
         record("receiver_authority.py vs results/receiver-authority.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "receiver-authority.json"), f"exit={code}")
+        code, out, _ = run(flags, ["proofs/mechanism_comparison.py"])
+        record("mechanism_comparison.py vs results/mechanism-comparison.json", mode,
+               code == 0 and json_equal(out, ROOT / "proofs" / "results" / "mechanism-comparison.json"), f"exit={code}")
         code, out, _ = run(flags, ["proofs/lifecycle_economics.py"])
         record("lifecycle_economics.py vs results/lifecycle-economics.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "lifecycle-economics.json"), f"exit={code}")
