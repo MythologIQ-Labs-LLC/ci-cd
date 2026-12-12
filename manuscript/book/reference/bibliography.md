@@ -3,7 +3,7 @@
 *Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
 
 
-References are arranged alphabetically by author or institutional author. All public locators were retained and reconciled; duplicate locators and sections of the same specification are grouped by work. Metadata checked on 10 December 2026; this is not a full-text claim audit. For versionless preprint URLs, the stated version is the one observed during metadata checking, not necessarily the version consulted in the original research. Preprints and drafts are not treated as peer-reviewed or approved standards. Undated documentation is marked n.d. Where a venue is not established, that uncertainty is stated. Original case-source records are not part of this edition.
+References are arranged alphabetically by author or institutional author. All public locators were retained and reconciled; duplicate locators and sections of the same specification are grouped by work. Metadata checked on 10 December 2026; this is not a full-text claim audit. Eight works cited in the chapters but missing from that list were added on 12 December 2026; one of them, the Bazel 8.3 command-line reference, could not be retrieved for metadata verification. For versionless preprint URLs, the stated version is the one observed during metadata checking, not necessarily the version consulted in the original research. Preprints and drafts are not treated as peer-reviewed or approved standards. Undated documentation is marked n.d. Where a venue is not established, that uncertainty is stated. Original case-source records are not part of this edition.
 
 ## References
 
@@ -15,6 +15,8 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
 - Bacchelli, A., & Bird, C. (2013). Expectations, outcomes, and challenges of modern code review. ICSE 2013, 712–721. <https://doi.org/10.1109/ICSE.2013.6606617>  
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
+- Bazel. (n.d.). Bazel 8.3 command-line reference. Versioned Bazel documentation; page metadata could not be retrieved for verification on 12 December 2026. <https://bazel.build/versions/8.3.0/reference/command-line-reference>  
+  Reading: [03-input-consumption-binding (reference)](03-input-consumption-binding.md).
 - Becker, J., Rush, N., Barnes, E., & Rein, D. (2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv:2507.09089v1. Preprint. <https://arxiv.org/html/2507.09089v1>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Becker, J., Rush, N., Cunningham, T., Rein, D., & Mahamud, K. (2026, February 24). We are Changing our Developer Productivity Experiment Design. METR project update. <https://metr.org/blog/2026-02-24-uplift-update/>  
@@ -81,7 +83,7 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
 - Huang, Y. A., da Costa, D. A., Dick, G., El Mezouar, M., & Xiao, L. (2026). Is this build failure related to my patch? An empirical study of unrelated build failures in continuous integration. Empirical Software Engineering, 31, 148. Publisher notes a correction dated 25 June 2026. <https://doi.org/10.1007/s10664-026-10874-8>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
-- Inozemtseva, L., & Holmes, R. (2014). Coverage is not strongly correlated with test suite effectiveness. ICSE 2014. <https://doi.org/10.1145/2568225.2568271>  
+- Inozemtseva, L., & Holmes, R. (2014). Coverage is not strongly correlated with test suite effectiveness. ICSE 2014, 435–445. <https://doi.org/10.1145/2568225.2568271>  
   Reading: [01-assurance-opening](../chapters/01-assurance-opening.md); [07-product-quality](../chapters/07-product-quality.md).
 - ISO & IEC. (2023, November). Systems and software engineering - Systems and software Quality Requirements and Evaluation (SQuaRE) - Product quality model. ISO/IEC 25010:2023, second edition. <https://www.iso.org/standard/78176.html>  
   Reading: [07-product-quality](../chapters/07-product-quality.md).
@@ -117,6 +119,8 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [07-product-quality](../chapters/07-product-quality.md).
 - Mokhov, A., Mitchell, N., & Peyton Jones, S. (2018). Build Systems à la Carte. Proceedings of the ACM on Programming Languages (ICFP). <https://doi.org/10.1145/3236774>  
   Reading: [03-change-propagation](../chapters/03-change-propagation.md).
+- Mokhov, A., Mitchell, N., & Peyton Jones, S. (2020). Build systems à la carte: Theory and practice. Journal of Functional Programming, 30, e11. <https://doi.org/10.1017/S0956796820000088>  
+  Reading: [03-input-consumption-binding (reference)](03-input-consumption-binding.md).
 - Moriconi, F., Durieux, T., Falleri, J.-R., Troncy, R., & Francillon, A. (2025). GHALogs: Large-scale dataset of GitHub Actions runs. MSR 2025, Data and Tool Showcase. <https://2025.msrconf.org/details/msr-2025-data-and-tool-showcase-track/1/GHALogs-Large-scale-dataset-of-GitHub-Actions-runs>  
   Reading: [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
 - NASA. (2022, September 8). Software Assurance and Software Safety Standard. NASA-STD-8739.8B, Change 0. <https://standards.nasa.gov/standard/nasa/nasa-std-87398>  
@@ -135,16 +139,20 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [03-change-propagation](../chapters/03-change-propagation.md).
 - Peralta, S. R. O., Hoshi, F., Washizaki, H., Ubayashi, N., Kondo, I., Higo, Y., Mukai, H., Yoshida, N., Kusama, K., Tanaka, H., & Fan, Y. (2026). Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study. arXiv:2605.22534v1. Preprint. <https://arxiv.org/html/2605.22534v1>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
-- Petrović, G., Ivanković, M., Fraser, G., & Just, R. (2021). Does Mutation Testing Improve Testing Practices? ICSE 2021, 910–921. <https://homes.cs.washington.edu/~rjust/publ/PetrovicIFJ2021b-abstract.html>  
+- Petrović, G., Ivanković, M., Fraser, G., & Just, R. (2021). Does Mutation Testing Improve Testing Practices? ICSE 2021, 910–921. <https://homes.cs.washington.edu/~rjust/publ/PetrovicIFJ2021b-abstract.html>; also listed by Google Research under the title "Long Term Effects of Mutation Testing" with the same venue and pages <https://research.google/pubs/long-term-effects-of-mutation-testing/>  
   Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
 - Pokkunuri, S. (2019, December 5). Ensuring rollback safety during deployments. AWS Builder Center. <https://builder.aws.com/content/3F04j2yRAAMBuPSPs50xwXZqg01/ensuring-rollback-safety-during-deployments>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
-- Rae, I., Rollins, E., Shute, J., Sodhi, S., & Vingralek, R. (2013). Online, Asynchronous Schema Change in F1. Proceedings of the VLDB Endowment, 6. <https://www.vldb.org/pvldb/vol6/p1045-rae.pdf>  
+- Prince, M. (2025, November 18). Cloudflare outage on November 18, 2025. The Cloudflare Blog. <https://blog.cloudflare.com/18-november-2025-outage/>  
+  Reading: [07-product-quality](../chapters/07-product-quality.md).
+- Rae, I., Rollins, E., Shute, J., Sodhi, S., & Vingralek, R. (2013). Online, Asynchronous Schema Change in F1. Proceedings of the VLDB Endowment, 6(11), 1045–1056. <https://www.vldb.org/pvldb/vol6/p1045-rae.pdf>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
 - Reproducible Builds project. (n.d.). Definitions: When is a build reproducible? Reproducible Builds documentation. <https://reproducible-builds.org/docs/definition/>  
   Reading: [06-execution-environment-equivalence](../chapters/06-execution-environment-equivalence.md).
 - Rostami Mazrae, P., Decan, A., Mens, T., & Wessel, M. (2026). An Empirical Study of the Evolution of GitHub Actions Workflows. arXiv:2602.14572v3. Preprint. <https://arxiv.org/abs/2602.14572>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
+- Rust Project. (n.d.). Testing with CI. Rust Compiler Development Guide. <https://rustc-dev-guide.rust-lang.org/tests/ci.html>  
+  Reading: [02-qualification-cadence](../chapters/02-qualification-cadence.md).
 - Sadowski, C., Söderberg, E., Church, L., Sipko, M., & Bacchelli, A. (2018). Modern Code Review: A Case Study at Google. ICSE 2018, Software Engineering in Practice. <https://research.google/pubs/modern-code-review-a-case-study-at-google/>  
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
 - Shakhabov, A. (2026). Autonomous Code Review: Hidden-Test Results on GitHub Issues. arXiv:2611.10098v1. Preprint. <https://arxiv.org/abs/2611.10098>  
@@ -153,12 +161,16 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - SLSA project. (n.d.). Supply-chain Levels for Software Artifacts (SLSA) specification, version 1.2; Build: Requirements for producing artifacts; Build: Verifying artifacts. <https://slsa.dev/spec/v1.2/>; <https://slsa.dev/spec/v1.2/build-requirements>; <https://slsa.dev/spec/v1.2/verifying-artifacts>  
   Reading: [03-change-propagation](../chapters/03-change-propagation.md); [06-execution-environment-equivalence](../chapters/06-execution-environment-equivalence.md).
+- Smythe, W., & Gripper, L. (2024, March 6). How GitHub uses merge queue to ship hundreds of changes every day. The GitHub Blog. <https://github.blog/engineering/engineering-principles/how-github-uses-merge-queue-to-ship-hundreds-of-changes-every-day/>  
+  Reading: [02-qualification-cadence](../chapters/02-qualification-cadence.md).
 - Solarin, O. (2026). It's Not Just Timestamps: A Study on Docker Reproducibility. arXiv:2602.17678v1. Preprint. <https://arxiv.org/html/2602.17678v1>  
   Reading: [06-execution-environment-equivalence](../chapters/06-execution-environment-equivalence.md).
 - Song, T.-E. (2026). When Does a Second Model Help? Cross-Model Review in LLM Verification. arXiv:2610.01471v2. Preprint. <https://arxiv.org/abs/2610.01471>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Souppaya, M., Scarfone, K., & Dodson, D. (2022, February). Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities. NIST SP 800-218. DOI 10.6028/NIST.SP.800-218. <https://csrc.nist.gov/pubs/sp/800/218/final>  
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
+- Stephens, J. (2026, October 12). Fresh Eyes Beat a Second Family: A Preregistered Replay Study of Cross-Family AI Code Review in an Unattended Coding Pipeline. Self-published research paper; venue not established; not peer reviewed. <https://stephens.page/blog/fresh-eyes-beat-a-second-family/paper/>  
+  Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Sulír, M., Porubän, J., & Chodarev, S. (2026). Local software buildability across Java versions. Empirical Software Engineering, 31, 78. <https://doi.org/10.1007/s10664-026-10806-6>  
   Reading: [06-execution-environment-equivalence](../chapters/06-execution-environment-equivalence.md).
 - Talebzadeh Bardsiri, A., Mens, T., Decan, A., Degueule, T., & Falleri, J.-R. (2026). Stuck on Red? Understanding GitHub Actions Failing Streaks. arXiv:2610.41863v1. Preprint. <https://arxiv.org/abs/2610.41863>  
@@ -167,6 +179,8 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [07-product-quality](../chapters/07-product-quality.md).
 - U.S. Food and Drug Administration. (2026, February). Computer Software Assurance for Production and Quality Management System Software. Final guidance, docket FDA-2022-D-0795. <https://www.fda.gov/regulatory-information/search-fda-guidance-documents/computer-software-assurance-production-and-quality-management-system-software>  
   Reading: [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md); [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
+- U.S. Securities and Exchange Commission. (2013, October 16). In the Matter of Knight Capital Americas LLC: Order Instituting Administrative and Cease-and-Desist Proceedings, Making Findings, and Imposing Remedial Sanctions and a Cease-and-Desist Order. Release No. 70694; File No. 3-15570. Settled order, as filed on EDGAR. <https://www.sec.gov/Archives/edgar/data/1569391/000119312513401173/d613486dex101.htm>  
+  Reading: [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
 - Valenzuela-Toledo, P., Bergel, A., Kehrer, T., & Nierstrasz, O. (2024). The Hidden Costs of Automation: An Empirical Study on GitHub Actions Workflow Maintenance. arXiv:2409.02366v1. Preprint. <https://arxiv.org/abs/2409.02366>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
 - Warner, A., & Davidovič, Š., with Hidalgo, A., Beyer, B., Smith, K., & Duftler, M. (2018). Canarying Releases. The Site Reliability Workbook, chapter 16. O’Reilly. <https://sre.google/workbook/canarying-releases/>  
