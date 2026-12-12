@@ -64,6 +64,9 @@ def main():
         code, out, _ = run(flags, ["proofs/input_binding.py"])
         record("input_binding.py vs results/input-binding.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "input-binding.json"), f"exit={code}")
+        code, out, _ = run(flags, ["proofs/pipeline_retries.py"])
+        record("pipeline_retries.py vs results/pipeline-retries.json", mode,
+               code == 0 and json_equal(out, ROOT / "proofs" / "results" / "pipeline-retries.json"), f"exit={code}")
         code, out, _ = run(flags, ["proofs/admission_queues.py"])
         record("admission_queues.py vs results/admission-queues.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "admission-queues.json"), f"exit={code}")
