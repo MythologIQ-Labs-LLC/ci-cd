@@ -1,5 +1,5 @@
 {
-  "_about": "Catalog registry for workflows/*.yml: what each template claims and how it is qualified. proofs/catalog.py checks it against the templates and renders docs/catalog-qualification.md.",
+  "_about": "Catalog registry for workflows/*.yml: what each template claims and how it is qualified. negative_controls holds, for each hosted negative control, its source template, the planted defect and the job conclusions pre-registered before the run (issue 22 comment 7648577552); every recorded run must show each of them. proofs/catalog.py checks it against the templates and renders docs/catalog-qualification.md.",
   "templates": {
     "01-serial-baseline.yml": {
       "kind": "shape",
@@ -497,6 +497,32 @@
       "related": {},
       "hosted": {
         "run": true
+      }
+    }
+  },
+  "negative_controls": {
+    "neg-03-required-fanin.yml": {
+      "source": "03-required-fanin.yml",
+      "defect": "the dependencies job runs `exit 1`",
+      "expect": {
+        "dependencies": "failure",
+        "gate": "failure"
+      }
+    },
+    "neg-10-reusable-caller.yml": {
+      "source": "10-reusable-caller.yml",
+      "defect": "the caller passes the misspelled pattern `assurence`",
+      "expect": {
+        "verify / qualify": "failure",
+        "gate": "failure"
+      }
+    },
+    "neg-13-build-once-promote.yml": {
+      "source": "13-build-once-promote.yml",
+      "defect": "`printf tampered > dist/artifact.txt` runs before the checksum is checked",
+      "expect": {
+        "qualify": "failure",
+        "promote": "skipped"
       }
     }
   }

@@ -6,11 +6,11 @@ Every template in [the catalog](../workflows/README.md) with what it claims, wha
 
 Hosted receipt: candidate `0082e40730c0`, run 2026-12-12 on standard GitHub-hosted runners through harness PR #45 (`f9fb7a87652c`). Each copy differs from its template only by an added `pull_request: {}` trigger line where none existed; 09 runs as the callee of 10; 20 is excluded.
 
-Negative controls in the same hosted run, each planting one defect in a copy of a template:
+Negative controls in the same hosted run, each planting one defect in a copy of a template. The pre-registered job conclusions are checked against every recorded run:
 
-- `neg-03-required-fanin.yml` (from 03-required-fanin.yml): assurance success, dependencies failure, gate failure.
-- `neg-10-reusable-caller.yml` (from 10-reusable-caller.yml): gate failure, verify / qualify failure.
-- `neg-13-build-once-promote.yml` (from 13-build-once-promote.yml): build success, promote skipped, qualify failure.
+- `neg-03-required-fanin.yml` (from 03-required-fanin.yml): planted defect: the dependencies job runs `exit 1`; expected dependencies failure, gate failure; observed assurance success, dependencies failure, gate failure.
+- `neg-10-reusable-caller.yml` (from 10-reusable-caller.yml): planted defect: the caller passes the misspelled pattern `assurence`; expected gate failure, verify / qualify failure; observed gate failure, verify / qualify failure.
+- `neg-13-build-once-promote.yml` (from 13-build-once-promote.yml): planted defect: `printf tampered > dist/artifact.txt` runs before the checksum is checked; expected promote skipped, qualify failure; observed build success, promote skipped, qualify failure.
 
 Hosted status: NOT_RUN 1, PASS 34, STALE 3.
 

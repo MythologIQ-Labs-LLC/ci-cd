@@ -283,12 +283,36 @@ def build(root=ROOT, registry_path=None, receipt_path=None):
     if active.is_dir():
         problems += [f".github/workflows/{p.name}: a catalog template is installed as an active workflow"
                      for p in sorted(active.iterdir()) if p.name in files]
-    for name, control in ((receipt or {}).get("negative_controls") or {}).items():
+    registered = registry.get("negative_controls", {})
+    for name, spec in registered.items():
+        expect = spec.get("expect") or {}
+        if spec.get("source") not in files:
+            problems.append(f"{name}: registered negative control names unknown template {spec.get('source')!r}")
+        if not any(v == "failure" for v in expect.values()):
+            problems.append(f"{name}: registered negative control expects no failing job, so nothing names the job that detects the defect")
+    recorded = (receipt or {}).get("negative_controls") or {}
+    if receipt is not None:
+        problems += [f"{name}: registered negative control has no hosted run" for name in registered if name not in recorded]
+    for name, control in recorded.items():
         if control.get("source") not in files:
             problems.append(f"{name}: negative control names unknown template {control.get('source')!r}")
         concluded = [run.get("conclusion") for run in control.get("runs", [])]
         if not concluded or any(c != "failure" for c in concluded):
             problems.append(f"{name}: negative control did not fail (concluded {concluded}), so the hosted run could not detect a planted defect")
+        spec = registered.get(name)
+        if spec is None:
+            problems.append(f"{name}: negative control has no registered expectation, so its job conclusions are not checked")
+            continue
+        if control.get("source") != spec.get("source"):
+            problems.append(f"{name}: receipt source {control.get('source')!r} differs from registered {spec.get('source')!r}")
+        # The workflow conclusion alone does not show detection: a planted failing job fails the run even
+        # when the gate wrongly passes, so every pre-registered job conclusion must appear in every run.
+        for run in control.get("runs", []):
+            jobs = run.get("jobs") or {}
+            for job, want in sorted((spec.get("expect") or {}).items()):
+                if jobs.get(job) != want:
+                    problems.append(f"{name}: run {run.get('run_id', '?')} job {job!r} concluded {jobs.get(job)!r}, "
+                                    f"expected {want!r}, so the receipt does not show the planted defect detected")
     rows = []
     for name in files:
         entry = entries.get(name)
@@ -339,7 +363,7 @@ def build(root=ROOT, registry_path=None, receipt_path=None):
     return rows, problems, receipt
 
 
-def render(rows, receipt):
+def render(rows, receipt, registry=None):
     counts = {}
     for row in rows:
         counts[row["hosted"]] = counts.get(row["hosted"], 0) + 1
@@ -370,10 +394,14 @@ def render(rows, receipt):
         out += ["No hosted receipt is recorded yet; every hosted claim is NOT_RUN.", ""]
     controls = (receipt or {}).get("negative_controls") or {}
     if controls:
-        out += ["Negative controls in the same hosted run, each planting one defect in a copy of a template:", ""]
+        out += ["Negative controls in the same hosted run, each planting one defect in a copy of a template. "
+                "The pre-registered job conclusions are checked against every recorded run:", ""]
         for name, control in sorted(controls.items()):
+            spec = (registry or {}).get("negative_controls", {}).get(name, {})
             jobs = ", ".join(f"{job} {got}" for run in control.get("runs", []) for job, got in sorted(run.get("jobs", {}).items()))
-            out.append(f"- `{name}` (from {control.get('source')}): {jobs}.")
+            expect = ", ".join(f"{job} {want}" for job, want in sorted((spec.get("expect") or {}).items())) or "none registered"
+            planted = f" planted defect: {spec['defect']};" if spec.get("defect") else ""
+            out.append(f"- `{name}` (from {control.get('source')}):{planted} expected {expect}; observed {jobs}.")
         out.append("")
     out += ["Hosted status: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) + ".", ""]
     out += [
@@ -437,7 +465,8 @@ def main(argv=None):
         print(json.dumps({"status": "NOT_RUN", "reason": "PyYAML is not installed"}))
         return 2
     rows, problems, receipt = build()
-    text = render(rows, receipt) + "\n"
+    registry = json.loads((ROOT / "workflows" / "catalog.json").read_text(encoding="utf-8"))
+    text = render(rows, receipt, registry) + "\n"
     if args.write:
         MATRIX.write_text(text, encoding="utf-8")
     check_links(problems)
