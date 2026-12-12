@@ -40,6 +40,9 @@ DEFECTS = {
                                "gate admits assurance='failure'"),
     "gate_job_tolerates_failure": ("    if: ${{ always() }}\n", "    if: ${{ always() }}\n    continue-on-error: true\n",
                                    "gate job sets continue-on-error"),
+    "gate_step_condition": ("      - name: Require all obligations\n", "      - name: Require all obligations\n        if: ${{ false }}\n",
+                            "has an if condition"),
+    "status_condition": ("    if: ${{ always() }}\n", "    if: success() || failure()\n", "status function other than always()"),
     "argument_prefix": ("proofs/patterns.py assurance", "proofs/patterns.py assurance2", "unknown pattern 'assurance2'"),
     "unsupported_arguments": ("proofs/patterns.py assurance", "proofs/patterns.py assurance 'two words'",
                               "unsupported fixture command syntax"),
@@ -175,6 +178,21 @@ class WorkflowChecks(unittest.TestCase):
                     code, report = self.run_checker(flags, path)
                     self.assertEqual(code, 0, report["reports"][0]["problems"])
                     self.assertIn("proofs/shadow_compare.py compare -> 0", report["reports"][0]["notes"]["fixture_runs"])
+
+    def test_unwrapped_always_is_still_a_gate(self):
+        # GitHub accepts `if: always()` without ${{ }}; the gate must still be checked.
+        source = BASE.read_text(encoding="utf-8")
+        planted = source.replace("    if: ${{ always() }}\n", "    if: always()\n", 1).replace(GATE, "run: exit 0", 1)
+        self.assertNotEqual(planted, source)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / BASE.name
+            path.write_text(planted, encoding="utf-8")
+            for flags in ([], ["-O"]):
+                with self.subTest(flags=flags):
+                    code, report = self.run_checker(flags, "--no-execute", path)
+                    self.assertNotEqual(code, 0)
+                    self.assertTrue(any("gate admits" in p for p in report["reports"][0]["problems"]),
+                                    report["reports"][0]["problems"])
 
     def test_matrix_values_are_shared_across_env(self):
         # Two variables bound to the same matrix key take the same value in each matrix job.

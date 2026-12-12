@@ -306,6 +306,29 @@ def check_expression(expr, job_name, job, jobs, inputs):
     return f"{expr}: expression outside the checked subset"
 
 
+STATUS_CALL = re.compile(r"\b(always|success|failure|cancelled)\s*\(")
+
+
+def job_condition(raw):
+    """Classify a job's ``if``. Returns (is_gate, problem).
+
+    ``always()`` is a gate however it is spelled (with or without ``${{ }}``, any spacing).
+    Any other status function, or a condition written without ``${{ }}``, is outside the
+    checked subset and reported rather than treated as an ordinary dependent job."""
+    if raw is None:
+        return False, None
+    text = str(raw).strip()
+    wrapped = re.fullmatch(r"\$\{\{(.*)\}\}", text, re.S)
+    body = re.sub(r"\s+", "", wrapped.group(1) if wrapped else text)
+    if body == "always()":
+        return True, None
+    if STATUS_CALL.search(body):
+        return False, f"job condition {raw!r} uses a status function other than always() (NOT_RUN)"
+    if not wrapped:
+        return False, f"job condition {raw!r} is not written as ${{{{ ... }}}}, so it is not checked (NOT_RUN)"
+    return False, None
+
+
 def gate_truth_table(job, jobs, problems, doc):
     """Execute a gate's whole step sequence over every combination of upstream values.
 
@@ -322,6 +345,11 @@ def gate_truth_table(job, jobs, problems, doc):
     if "continue-on-error" in job:
         problems.append("gate job sets continue-on-error; its result no longer reflects its steps (NOT_RUN)")
         return "NOT_RUN: job continue-on-error"
+    for step in job.get("steps", []) or []:
+        if "if" in step:
+            problems.append(f"gate step {step.get('name') or step.get('run', '')[:40]!r} has an if condition, "
+                            "which the truth table does not evaluate (NOT_RUN)")
+            return "NOT_RUN: conditional gate step"
     for step in steps:
         if step.get("continue-on-error", False) not in (True, False):
             problems.append(f"gate step continue-on-error {step['continue-on-error']!r} is outside the checked subset (NOT_RUN)")
@@ -539,7 +567,10 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
                         problems.append(f"step {step['id']!r} in {name!r} wrote invalid GITHUB_OUTPUT: {exc}")
         if "uses" not in job:
             job_outputs[name] = resolve_job_outputs(job, step_outputs)
-        if job.get("if") == "${{ always() }}":
+        is_gate, condition_problem = job_condition(job.get("if"))
+        if condition_problem:
+            problems.append(f"{name}: {condition_problem}")
+        if is_gate:
             notes.setdefault("gates", {})[name] = gate_truth_table(job, jobs, problems, doc)
     notes["action_pins"] = sorted(pins)
     if path.name not in documented:
