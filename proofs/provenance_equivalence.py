@@ -201,28 +201,45 @@ def run_cases(defect=None):
     have = {c: shutil.which(c) is not None for c in ("gcc", "clang") + INTERPRETERS}
     with tempfile.TemporaryDirectory() as root:
         lab = Lab(root, defect)
-        native = native_ok and have["gcc"] and have["clang"]
-        if native:
+        # Each native case needs only the compilers it uses; C8 alone needs both.
+        gcc_ok, clang_ok = native_ok and have["gcc"], native_ok and have["clang"]
+        missing = lambda need: (f"{need} not present" if native_ok else "native platform not present")
+        gcc = clang = gcc_st = clang_st = None
+        if gcc_ok:
             gcc, gcc_st = lab.build_native("gcc", C_SOURCE)
+        if clang_ok:
             clang, clang_st = lab.build_native("clang", C_SOURCE)
+        if gcc_ok:
             rows.append(lab.gate("C1-gcc", "linux-x86_64", gcc, gcc_st, "native", ORACLE))
+        else:
+            rows.append(not_run("C1-gcc", "linux-x86_64", missing("gcc"), defect))
+        if clang_ok:
             rows.append(lab.gate("C2-clang", "linux-x86_64", clang, clang_st, "native", ORACLE))
+        else:
+            rows.append(not_run("C2-clang", "linux-x86_64", missing("clang"), defect))
+        if gcc_ok:
             again, _ = lab.build_native("gcc", C_SOURCE)
             rows.append(dict(case="C3-gcc-rebuild", target="linux-x86_64", rejected_at=None,
                              disposition="reproduced" if sha(again) == sha(gcc) else "not reproduced",
-                             differs_from_clang=sha(gcc) != sha(clang)))
+                             differs_from_clang=(sha(gcc) != sha(clang)) if clang_ok else None))
             rows.append(lab.gate("C6-absent-resource", "linux-x86_64", gcc, gcc_st, "native", ORACLE,
                                  resource=False))
+        else:
+            for case in ("C3-gcc-rebuild", "C6-absent-resource"):
+                rows.append(not_run(case, "linux-x86_64", missing("gcc"), defect))
+        if gcc_ok and clang_ok:
             rows.append(lab.gate("C8-mislabelled", "linux-x86_64", clang,
                                  dict(gcc_st, subject=dict(name="subject", sha256=sha(clang))), "native", ORACLE))
+        else:
+            rows.append(not_run("C8-mislabelled", "linux-x86_64", missing("gcc and clang"), defect))
+        if gcc_ok:
             rows.append(lab.gate("C9-untrusted-builder", "linux-x86_64", gcc,
                                  dict(gcc_st, builder="unknown-runner"), "native", ORACLE))
             bad, bad_st = lab.build_native("gcc", C_DEFECTIVE)
             rows.append(lab.gate("C10-defective-source", "linux-x86_64", bad, bad_st, "native", ORACLE))
         else:
-            for case in ("C1-gcc", "C2-clang", "C3-gcc-rebuild", "C6-absent-resource", "C8-mislabelled",
-                         "C9-untrusted-builder", "C10-defective-source"):
-                rows.append(not_run(case, "linux-x86_64", "native toolchain or platform not present", defect))
+            for case in ("C9-untrusted-builder", "C10-defective-source"):
+                rows.append(not_run(case, "linux-x86_64", missing("gcc"), defect))
         plain, plain_st = lab.build_zipapp(PLAIN_APP)
         batch, batch_st = lab.build_zipapp(BATCH_APP)
         for interp in INTERPRETERS:

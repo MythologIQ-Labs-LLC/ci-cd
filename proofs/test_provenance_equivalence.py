@@ -6,6 +6,7 @@ interpreter is absent are NOT_RUN and are not compared.
 """
 import json
 import os
+import platform
 import subprocess
 import sys
 import unittest
@@ -126,6 +127,24 @@ class Guards(unittest.TestCase):
         self.assertEqual(r[("C4-zipapp", "python3.11")]["disposition"], "NOT_RUN")
         self.assertEqual(r[("C5-batched", "python3.11")]["disposition"], "NOT_RUN")
         self.assertEqual(pe.deviations(rows), [])
+
+    def test_native_cases_follow_their_own_compiler(self):
+        # With only one compiler present, the cases that need only that compiler still run;
+        # only the cases that need both are NOT_RUN.
+        if not (platform.system() == "Linux" and platform.machine() in ("x86_64", "AMD64")):
+            self.skipTest("NOT_RUN: native platform absent")
+        real = pe.shutil.which
+        gcc_only = {"C1-gcc", "C3-gcc-rebuild", "C6-absent-resource", "C9-untrusted-builder", "C10-defective-source"}
+        for missing, runs in (("clang", gcc_only), ("gcc", {"C2-clang"})):
+            if real({"clang": "gcc", "gcc": "clang"}[missing]) is None:
+                continue
+            with self.subTest(missing=missing), \
+                    mock.patch.object(pe.shutil, "which", lambda c, m=missing: None if c == m else real(c)):
+                rows = {r["case"]: r for r in pe.run_cases()[0] if r["target"] == "linux-x86_64"}
+            for case, row in rows.items():
+                with self.subTest(missing=missing, case=case):
+                    self.assertEqual(row["disposition"] != "NOT_RUN", case in runs, row)
+            self.assertEqual(pe.deviations(list(rows.values())), [])
 
     def test_deviations_reports_a_wrong_rejecting_check(self):
         row = dict(case="C8-mislabelled", target="linux-x86_64", disposition="reject", rejected_at="semantics")
