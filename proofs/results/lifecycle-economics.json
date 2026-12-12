@@ -1,0 +1,432 @@
+{
+ "defect": null,
+ "deviations": [],
+ "dispositions": {
+  "M1": "reuse 24 vs full 60",
+  "M2": "reuse 14 vs full 10",
+  "M3": "break-even h = 1/5",
+  "M4": "selective 67/2 vs full 60",
+  "M5": "ineligible",
+  "M6": "total 1380, per qualified 230/3",
+  "M7": "indeterminate"
+ },
+ "experiment": "R11 lifecycle economics and evidence reuse (local, exact arithmetic)",
+ "hosted": {
+  "all_ran": {
+   "aggregate": 245,
+   "envelope": 19,
+   "union": 19
+  },
+  "billing": "not observed: public-repository standard runners per the program owner; no invoice inspected; metered minutes use the chapter's illustrative per-job rounding",
+  "by_label": {
+   "macos-latest": {
+    "aggregate": 8,
+    "envelope": 8,
+    "jobs": 1,
+    "metered_minutes_illustrative": 1,
+    "union": 8
+   },
+   "ubuntu-latest": {
+    "aggregate": 223,
+    "envelope": 19,
+    "jobs": 51,
+    "metered_minutes_illustrative": 51,
+    "union": 18
+   },
+   "windows-latest": {
+    "aggregate": 14,
+    "envelope": 14,
+    "jobs": 1,
+    "metered_minutes_illustrative": 1,
+    "union": 14
+   }
+  },
+  "combined": "sha256sum runs.json jobs.*.json | sha256sum = 88b261263285d21429aeff02adaeb810a8236d11101d9c0d71e55369b9afdd2d",
+  "conclusions": {
+   "failure": 5,
+   "skipped": 2,
+   "success": 48
+  },
+  "excluded": [
+   {
+    "conclusion": "skipped",
+    "job": "promote",
+    "seconds": -1,
+    "workflow": "NEGATIVE CONTROL Build once and promote"
+   },
+   {
+    "conclusion": "skipped",
+    "job": "docs",
+    "seconds": 0,
+    "workflow": "Scoped qualification"
+   }
+  ],
+  "jobs": 55,
+  "receipt_spend_seconds": {
+   "macos-latest": 8,
+   "ubuntu-latest": 223,
+   "windows-latest": 14
+  },
+  "runs": 27
+ },
+ "model": {
+  "M1": {
+   "enumerated": 24,
+   "full": 60,
+   "reuse": 24
+  },
+  "M2": {
+   "enumerated": 14,
+   "full": 10,
+   "reuse": 14
+  },
+  "M3": {
+   "break_even_h": "1/5",
+   "full": 60,
+   "reuse_at_break_even": 60
+  },
+  "M4": {
+   "eligible": true,
+   "full": 60,
+   "selective": "67/2"
+  },
+  "M5": {
+   "eligible": false,
+   "full": 60,
+   "selective": null
+  },
+  "M6": {
+   "per_qualified": "230/3",
+   "total": 1380
+  },
+  "M7": {
+   "full": 60,
+   "note": "maintenance unobserved; reuse cost indeterminate",
+   "reuse": null
+  }
+ },
+ "published": [
+  {
+   "computed": 14791,
+   "disposition": "reproduces",
+   "id": "P01",
+   "published": 14791,
+   "source": "chapters/08-lifecycle-portfolio-economics.md",
+   "statement": "Case B envelope = union 14,785 + 6"
+  },
+  {
+   "computed": true,
+   "disposition": "reproduces",
+   "id": "P02",
+   "published": true,
+   "source": "chapters/08-lifecycle-portfolio-economics.md",
+   "statement": "Case B aggregate 107,399 >= union 14,785"
+  },
+  {
+   "computed": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "disposition": "reproduces",
+   "id": "P03",
+   "published": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "source": "chapters/08-lifecycle-portfolio-economics.md",
+   "statement": "table consistency: each roster's aggregate >= envelope; Case G 377 <= 13 jobs x 74 s"
+  },
+  {
+   "computed": [
+    4,
+    3
+   ],
+   "disposition": "reproduces",
+   "id": "P04",
+   "published": [
+    4,
+    3
+   ],
+   "source": "chapters/08-lifecycle-portfolio-economics.md / practice/08-economics-solutions.md",
+   "statement": "two 61 s jobs meter 4 minutes; one 122 s job meters 3"
+  },
+  {
+   "computed": [
+    11,
+    8,
+    10
+   ],
+   "disposition": "reproduces",
+   "id": "P05",
+   "published": [
+    11,
+    8,
+    10
+   ],
+   "source": "proofs/intervals.py",
+   "statement": "(0,5),(2,6),(8,10): A, U, E"
+  },
+  {
+   "computed": "18.75%",
+   "disposition": "reproduces",
+   "id": "P06",
+   "published": "18.75%",
+   "source": "chapters/08-lifecycle-portfolio-economics.md",
+   "statement": "naive 190 vs union 160 overstates by 18.75%"
+  },
+  {
+   "computed": [
+    1000,
+    800,
+    1800
+   ],
+   "disposition": "reproduces",
+   "id": "P07",
+   "published": [
+    1000,
+    800,
+    1800
+   ],
+   "source": "chapters/08-lifecycle-portfolio-economics.md / practice/08-economics-solutions.md",
+   "statement": "600 + 400 = 1,000; known subtotal after a 200 credit = 800; forged 1,800"
+  },
+  {
+   "computed": [
+    50,
+    100
+   ],
+   "disposition": "reproduces",
+   "id": "P08",
+   "published": [
+    50,
+    100
+   ],
+   "source": "chapters/08-lifecycle-portfolio-economics.md",
+   "statement": "known 100 with credit in [-50, 0] lies in [50, 100]"
+  },
+  {
+   "computed": 88,
+   "disposition": "reproduces",
+   "id": "P09",
+   "published": 88,
+   "source": "chapters/08-lifecycle-portfolio-economics.md",
+   "statement": "88 contrasts = 46 + 22 + 20"
+  },
+  {
+   "computed": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "disposition": "reproduces",
+   "id": "P10",
+   "published": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "source": "chapters/08-lifecycle-portfolio-economics.md",
+   "statement": "each policy row sums to 100 workloads"
+  },
+  {
+   "computed": [
+    500,
+    12000
+   ],
+   "disposition": "reproduces",
+   "id": "P11",
+   "published": [
+    500,
+    12000
+   ],
+   "source": "chapters/08-lifecycle-portfolio-economics.md",
+   "statement": "5 policies x 100 = 500 trajectories; x 24 = 12,000 records"
+  },
+  {
+   "computed": [
+    22,
+    "24.44%"
+   ],
+   "disposition": "reproduces",
+   "id": "P12",
+   "published": [
+    22,
+    "24.44%"
+   ],
+   "source": "chapters/08-lifecycle-portfolio-economics.md / practice/08-economics-solutions.md",
+   "statement": "90 - 68 = 22 calls, 24.44%"
+  },
+  {
+   "computed": 84,
+   "disposition": "reproduces",
+   "id": "P13",
+   "published": 84,
+   "source": "chapters/08-lifecycle-portfolio-economics.md",
+   "statement": "84 holds = 78 + 6"
+  },
+  {
+   "computed": [
+    "0.6",
+    "1",
+    "0.84"
+   ],
+   "disposition": "reproduces",
+   "id": "P14",
+   "published": [
+    "0.6",
+    "1",
+    "0.84"
+   ],
+   "source": "chapters/08-lifecycle-portfolio-economics.md",
+   "statement": "two 0.6 detectors: union in [0.6, 1], 0.84 if independent"
+  },
+  {
+   "computed": [
+    2,
+    -7
+   ],
+   "disposition": "reproduces",
+   "id": "P15",
+   "published": [
+    2,
+    -7
+   ],
+   "source": "chapters/08-lifecycle-portfolio-economics.md / practice/08-economics-solutions.md",
+   "statement": "expected gain 2 at p=0.02, -7 at p=0.005"
+  },
+  {
+   "computed": [
+    10,
+    200,
+    15,
+    15
+   ],
+   "disposition": "reproduces",
+   "id": "P16",
+   "published": [
+    10,
+    200,
+    15,
+    15
+   ],
+   "source": "chapters/08-lifecycle-portfolio-economics.md / practice/08-economics-solutions.md",
+   "statement": "expected loss 10, CVaR95 200; fixed alternative 15 / 15"
+  },
+  {
+   "computed": [
+    1152,
+    289
+   ],
+   "disposition": "reproduces",
+   "id": "P17",
+   "published": [
+    1152,
+    289
+   ],
+   "source": "chapters/08-lifecycle-portfolio-economics.md",
+   "statement": "288 x 4 = 1,152; memberships 187 + 6 + 23 + 73 = 288 cells + 1 tie"
+  },
+  {
+   "computed": 235,
+   "disposition": "reproduces",
+   "id": "P18",
+   "published": 235,
+   "source": "chapters/08-lifecycle-portfolio-economics.md / practice/08-economics-solutions.md",
+   "statement": "Case I 122 + 113 = 235 s"
+  },
+  {
+   "computed": [
+    9,
+    5,
+    9
+   ],
+   "disposition": "reproduces",
+   "id": "P19",
+   "published": [
+    9,
+    5,
+    9
+   ],
+   "source": "practice/08-economics-solutions.md",
+   "statement": "Exercise 3: consumer at 9 or 5; both orders end at 9"
+  },
+  {
+   "computed": 1,
+   "disposition": "reproduces",
+   "id": "P20",
+   "published": 1,
+   "source": "practice/08-economics-solutions.md",
+   "statement": "Exercise 5: required-first leaves 1 unit"
+  },
+  {
+   "computed": [
+    -40,
+    20
+   ],
+   "disposition": "reproduces",
+   "id": "P21",
+   "published": [
+    -40,
+    20
+   ],
+   "source": "practice/08-economics-solutions.md",
+   "statement": "Exercise 9: net -40 at year 2, +20 at year 4"
+  },
+  {
+   "computed": [
+    70,
+    "50.00%"
+   ],
+   "disposition": "reproduces",
+   "id": "P22",
+   "published": [
+    70,
+    "50.00%"
+   ],
+   "source": "reference/08-evidence-companion.md",
+   "statement": "both families avoid 70 of 140 candidate detector executions (half)"
+  },
+  {
+   "computed": {
+    "a_minus_e_range": [
+     29.52,
+     29.54
+    ],
+    "consistent": true,
+    "stated_uncovered_seconds": 2,
+    "uncovered_seconds_consistent_range": [
+     1.5,
+     3.3
+    ]
+   },
+   "disposition": "consistent within rounding; inputs not checkable",
+   "id": "P23",
+   "note": "A - E alone lies between 29.52 and 29.54, so the chapter's figures alone do not give 29.57. With the companion's two-second uncovered interval, A - U falls inside the rounding range of 29.57. The raw records are not public, so the 2 s itself is not checked. Pre-registration expected indeterminate.",
+   "published": 29.57,
+   "source": "chapters/08-lifecycle-portfolio-economics.md / reference/08-evidence-companion.md",
+   "statement": "B5: sum 32.60 min, envelope 3.07 min, overlap excess 29.57 min, uncovered 2 s"
+  },
+  {
+   "computed": {
+    "partial_sum": 18517,
+    "remaining": 5186,
+    "within": true
+   },
+   "disposition": "indeterminate without raw data",
+   "id": "P24",
+   "note": "The six attempts named account for 18,517 s; the remaining 5,186 s belongs to the other measurable attempts and cannot be checked here.",
+   "published": 23703,
+   "source": "reference/08-evidence-companion.md",
+   "statement": "B7: four partial sums within the 23,703 s measurable total"
+  }
+ ],
+ "scope": "Part 1 published arithmetic; Part 2 this program's own hosted demonstration run; Part 3 synthetic stipulated units. Nothing here is an invoice, a measured price or a saving."
+}
