@@ -78,7 +78,7 @@ Status at `47837db` plus this change. "Local" means the static checks passed and
 | 17 authorization recheck | No | PASS | PASS | Receiver-side authority check bound to the effect. |
 | 18 shadow migration | No | PASS (arm outputs passed to compare) | PASS | Authenticated observations from both arms. |
 | 19 scheduled drift | `schedule` (default branch only) | PASS | PASS on `pull_request`; `schedule` NOT_RUN | Real evidence sources; audits never authorize effects. |
-| 20 delivery vs deployment | No | PASS | NOT_RUN (would create a repository environment; owner decision) | Create `reference-staging` with required reviewers before use; an unconfigured environment has no protection. |
+| 20 delivery vs deployment | No | PASS | NOT_RUN (would create a repository environment and deployment records; owner decision) | Create `reference-staging` with required reviewers before use; an unconfigured environment has no protection. A run also records a deployment and its status objects in the repository's deployment history; the mapping form with `deployment: false` suppresses them but cannot be used with custom deployment protection rules. |
 | 21 dependency closure | No | PASS | PASS | Real, complete dependency graph. |
 | 22 economics batching | No | PASS | PASS | Measured costs. |
 | 23 effect idempotency | No | PASS | PASS | Durable atomic storage. |
@@ -86,7 +86,7 @@ Status at `47837db` plus this change. "Local" means the static checks passed and
 | 25 interval accounting | No | PASS | PASS | Real job interval records. |
 | 26 input consumption binding | No | PASS | PASS | Real input capture and binding. |
 
-All 26 use `contents: read`, no secrets and no deployment. None writes outside its own run. Every template calls a demonstration fixture; a copier must replace those commands with real checks before the workflow means anything.
+All 26 use `contents: read` and no secrets. None deploys anything outside GitHub or writes outside its own run, with one exception: template 20's `environment:` key makes GitHub create `reference-staging` if it does not exist and record a deployment with its status objects in this repository's deployment history. Every template calls a demonstration fixture; a copier must replace those commands with real checks before the workflow means anything.
 
 ### Walk-throughs outside the checker
 
