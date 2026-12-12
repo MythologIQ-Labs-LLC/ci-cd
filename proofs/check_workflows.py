@@ -26,6 +26,31 @@ PIN = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[^@]+)?@[0-9a-f]{40}$")
 EXPR = re.compile(r"\$\{\{\s*(.*?)\s*\}\}")
 PROOF_CALL = re.compile(r"python\s+(proofs/[A-Za-z0-9_]+\.py)(?:\s+(\"?\$?[A-Za-z_]+\"?))?")
 RESULTS = ("success", "failure", "cancelled", "skipped", "")
+NEEDS_OUTPUT = re.compile(r"\$\{\{\s*needs\.([\w-]+)\.outputs\.([\w-]+)\s*\}\}")
+STEP_OUTPUT = re.compile(r"\$\{\{\s*steps\.([\w-]+)\.outputs\.([\w-]+)\s*\}\}")
+CAPTURE = re.compile(r"(\w+)=\$\(python\s+(proofs/[A-Za-z0-9_]+\.py)(?:\s+(\"?\$?[A-Za-z_]+\"?))?\)")
+WRITE_OUTPUT = re.compile(r"printf\s+'([\w-]+)=%s\\n'\s+\"\$(\w+)\"\s+>>\s+\"\$GITHUB_OUTPUT\"")
+
+
+def output_writes(script, module, arg):
+    """Step outputs that a script sets from this fixture call: ``v=$(python m a)`` then
+    ``printf 'k=%s\\n' "$v" >> "$GITHUB_OUTPUT"``. Returns the output names."""
+    variables = {var for var, mod, a in CAPTURE.findall(script) if mod == module and a.strip('"') == arg}
+    return [key for key, var in WRITE_OUTPUT.findall(script) if var in variables]
+
+
+def resolve_job_outputs(job, step_outputs):
+    """A job's declared outputs as GitHub would evaluate them, or None where this
+    checker cannot tell (an expression other than a plain step-output reference)."""
+    resolved = {}
+    for key, raw in (job.get("outputs") or {}).items():
+        raw = "" if raw is None else str(raw)
+        ref = STEP_OUTPUT.fullmatch(raw)
+        if ref:
+            resolved[key] = step_outputs.get(ref.group(1), {}).get(ref.group(2))
+        else:
+            resolved[key] = None if "${{" in raw else raw
+    return resolved
 
 
 def load_yaml():
@@ -159,7 +184,7 @@ def gate_truth_table(job, jobs, problems):
 
 
 def check_file(path, yaml, names, documented, execute):
-    problems, notes, captured = [], {}, {}
+    problems, notes, job_outputs = [], {}, {}
     text = path.read_text(encoding="utf-8")
     if ".github/workflows" in path.resolve().as_posix():
         problems.append("template is located under an active .github/workflows directory")
@@ -216,6 +241,7 @@ def check_file(path, yaml, names, documented, execute):
                 if p:
                     problems.append(p)
         matrix = (job.get("strategy") or {}).get("matrix") or {}
+        step_outputs = {}
         for step in job.get("steps", []) or []:
             uses = step.get("uses")
             if uses:
@@ -259,18 +285,39 @@ def check_file(path, yaml, names, documented, execute):
                         if value == "<caller-supplied>":
                             continue
                         cmd = [sys.executable, module] + ([value] if value else [])
-                        # Supply upstream job outputs as the job graph would; GitHub transport is not simulated.
-                        env = dict(os.environ)
+                        # Supply upstream job outputs through the declared mapping: the fixture's
+                        # stdout, the step output its script writes, then the job's outputs entry.
+                        env, unresolved = dict(os.environ), []
                         for key, raw in (step.get("env") or {}).items():
-                            ref = re.fullmatch(r"\$\{\{\s*needs\.([\w-]+)\.outputs\.[\w-]+\s*\}\}", str(raw))
-                            if ref:
-                                env[key] = captured.get(ref.group(1), "")
+                            ref = NEEDS_OUTPUT.fullmatch(str(raw))
+                            if not ref:
+                                continue
+                            producer, output = ref.groups()
+                            if output not in ((jobs.get(producer) or {}).get("outputs") or {}):
+                                env[key] = ""  # GitHub evaluates an undeclared output as empty
+                                continue
+                            value = job_outputs.get(producer, {}).get(output)
+                            if value is None:
+                                unresolved.append(f"needs.{producer}.outputs.{output}")
+                            else:
+                                env[key] = value
+                        if unresolved:
+                            problems.append(f"output transport NOT_RUN for {' '.join(cmd[1:])}: "
+                                            f"cannot resolve {', '.join(unresolved)}")
+                            continue
                         proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
                         rc = proc.returncode
-                        captured.setdefault(name, proc.stdout.strip())
                         notes.setdefault("fixture_runs", []).append(f"{' '.join(cmd[1:])} -> {rc}")
                         if rc:
                             problems.append(f"fixture command failed: {' '.join(cmd[1:])}")
+                        elif step.get("id"):
+                            out = proc.stdout.rstrip("\n")  # $(...) strips trailing newlines only
+                            for key in output_writes(script, module, arg):
+                                if "\n" in out:
+                                    problems.append(f"multi-line value for step output {key!r} in {name!r}")
+                                step_outputs.setdefault(step["id"], {})[key] = out
+        if "uses" not in job:
+            job_outputs[name] = resolve_job_outputs(job, step_outputs)
         if job.get("if") == "${{ always() }}":
             notes.setdefault("gates", {})[name] = gate_truth_table(job, jobs, problems)
     notes["action_pins"] = sorted(pins)

@@ -85,6 +85,29 @@ class WorkflowChecks(unittest.TestCase):
                     self.assertEqual(code, 1)
                     self.assertIn("active .github/workflows", " ".join(report["reports"][0]["problems"]))
 
+    def test_output_transport_is_resolved_not_bypassed(self):
+        # Template 18 hands each fixture's report to `compare` through a step output and a job
+        # output. Breaking either link must fail the check rather than reuse the fixture's stdout.
+        shadow = ROOT / "workflows" / "18-shadow-migration.yml"
+        source = shadow.read_text(encoding="utf-8")
+        breaks = {
+            "empty_job_outputs": ("report: ${{ steps.observe.outputs.report }}", 'report: ""',
+                                  "fixture command failed: proofs/shadow_compare.py compare"),
+            "renamed_step_output": ("printf 'report=%s", "printf 'rep=%s", "output transport NOT_RUN"),
+        }
+        for name, (old, new, expected) in breaks.items():
+            self.assertEqual(source.count(old), 2, name)
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / shadow.name
+                path.write_text(source.replace(old, new), encoding="utf-8")
+                for flags in ([], ["-O"]):
+                    with self.subTest(defect=name, flags=flags):
+                        run = subprocess.run([sys.executable, *flags, str(HERE / "check_workflows.py"), str(path)],
+                                             cwd=ROOT, capture_output=True, text=True, timeout=300)
+                        self.assertEqual(run.returncode, 1, run.stdout[-2000:])
+                        problems = " | ".join(json.loads(run.stdout)["reports"][0]["problems"])
+                        self.assertIn(expected, problems)
+
     def test_unlisted_template_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "99-unlisted.yml"

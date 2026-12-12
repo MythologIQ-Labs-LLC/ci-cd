@@ -47,7 +47,7 @@ Laboratories are checked against their retained JSON. Changing one expected disp
 - Top-level permissions are exactly `contents: read`; no job elevates them; no secret is referenced.
 - Every external action is pinned to a 40-character commit; checkout does not persist credentials.
 - Every job has a runner and `timeout-minutes`; `needs` refer to existing jobs and form no cycle; every expression refers to a declared job, output, step, matrix key or input; no expression is interpolated directly into a script.
-- Shell steps pass `bash -n`. Each `python proofs/...` command, with matrix values or reusable inputs expanded, names an existing fixture and is executed locally; upstream job outputs are passed as environment values.
+- Shell steps pass `bash -n`. Each `python proofs/...` command, with matrix values or reusable inputs expanded, names an existing fixture and is executed locally. Upstream job outputs reach later fixtures only through the declared chain: the fixture's stdout, the step output its script writes to `$GITHUB_OUTPUT`, then the job's `outputs` entry; a link the checker cannot resolve is reported as `output transport NOT_RUN` and fails the check.
 - Each aggregate gate (`if: always()`) is executed over every combination of upstream results (`success`, `failure`, `cancelled`, `skipped`, empty) and route values. It must admit at least one combination, never admit a failed, cancelled or missing obligation, and admit `skipped` only for a job that is itself conditional.
 - Every template is listed in [workflows/README.md](../workflows/README.md).
 
