@@ -1,0 +1,8187 @@
+{
+ "budget": 3,
+ "durations": {
+  "build": 4,
+  "publish": 2,
+  "test-a": 6,
+  "test-b": 6,
+  "test-c": 6
+ },
+ "experiment": "R08 pipeline retries, aggregation and duplicate effects (constructed virtual time)",
+ "invariant_violations": 0,
+ "parallel_summary": {
+  "blind": {
+   "delivered_clean": 3,
+   "duplicate_effects": 1,
+   "false_failure": 1,
+   "false_success": 2,
+   "held": 0,
+   "occupancy": 208,
+   "unacknowledged": 0
+  },
+  "classified": {
+   "delivered_clean": 3,
+   "duplicate_effects": 1,
+   "false_failure": 1,
+   "false_success": 1,
+   "held": 0,
+   "occupancy": 188,
+   "unacknowledged": 0
+  },
+  "classified-idempotent": {
+   "delivered_clean": 3,
+   "duplicate_effects": 0,
+   "false_failure": 1,
+   "false_success": 1,
+   "held": 0,
+   "occupancy": 188,
+   "unacknowledged": 0
+  },
+  "none": {
+   "delivered_clean": 1,
+   "duplicate_effects": 0,
+   "false_failure": 2,
+   "false_success": 0,
+   "held": 0,
+   "occupancy": 158,
+   "unacknowledged": 1
+  },
+  "review": {
+   "delivered_clean": 2,
+   "duplicate_effects": 0,
+   "false_failure": 1,
+   "false_success": 0,
+   "held": 2,
+   "occupancy": 184,
+   "unacknowledged": 0
+  }
+ },
+ "rows": [
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 12,
+   "occupancy": 24,
+   "outcome": "delivered",
+   "policy": "none",
+   "route": "parallel",
+   "scenario": "S1-clean",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 10,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 12
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 24,
+   "occupancy": 24,
+   "outcome": "delivered",
+   "policy": "none",
+   "route": "serial",
+   "scenario": "S1-clean",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 22
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 24
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 12,
+   "occupancy": 24,
+   "outcome": "delivered",
+   "policy": "blind",
+   "route": "parallel",
+   "scenario": "S1-clean",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 10,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 12
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 24,
+   "occupancy": 24,
+   "outcome": "delivered",
+   "policy": "blind",
+   "route": "serial",
+   "scenario": "S1-clean",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 22
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 24
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 12,
+   "occupancy": 24,
+   "outcome": "delivered",
+   "policy": "classified",
+   "route": "parallel",
+   "scenario": "S1-clean",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 10,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 12
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 24,
+   "occupancy": 24,
+   "outcome": "delivered",
+   "policy": "classified",
+   "route": "serial",
+   "scenario": "S1-clean",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 22
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 24
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 12,
+   "occupancy": 24,
+   "outcome": "delivered",
+   "policy": "classified-idempotent",
+   "route": "parallel",
+   "scenario": "S1-clean",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 10,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 12
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 24,
+   "occupancy": 24,
+   "outcome": "delivered",
+   "policy": "classified-idempotent",
+   "route": "serial",
+   "scenario": "S1-clean",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 22
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 24
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 12,
+   "occupancy": 24,
+   "outcome": "delivered",
+   "policy": "review",
+   "route": "parallel",
+   "scenario": "S1-clean",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 10,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 12
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 24,
+   "occupancy": 24,
+   "outcome": "delivered",
+   "policy": "review",
+   "route": "serial",
+   "scenario": "S1-clean",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 22
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 24
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 4,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": true,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "failed",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 10,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "none",
+   "route": "parallel",
+   "scenario": "S2-transient",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "failed",
+      "test-c": "success"
+     },
+     "time": 10,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": true,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "failed",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "none",
+   "route": "serial",
+   "scenario": "S2-transient",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "transient",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "failed",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 18,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "blind",
+   "route": "parallel",
+   "scenario": "S2-transient",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 16,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 18
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 30,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "blind",
+   "route": "serial",
+   "scenario": "S2-transient",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "transient",
+     "time": 16
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-b",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 28
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 28,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 28
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 30
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 18,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "classified",
+   "route": "parallel",
+   "scenario": "S2-transient",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 16,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 18
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 30,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "classified",
+   "route": "serial",
+   "scenario": "S2-transient",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "transient",
+     "time": 16
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-b",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 28
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 28,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 28
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 30
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 18,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "classified-idempotent",
+   "route": "parallel",
+   "scenario": "S2-transient",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 16,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 18
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 30,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "classified-idempotent",
+   "route": "serial",
+   "scenario": "S2-transient",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "transient",
+     "time": 16
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-b",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 28
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 28,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 28
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 30
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 16,
+   "occupancy": 28,
+   "outcome": "held",
+   "policy": "review",
+   "route": "parallel",
+   "scenario": "S2-transient",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 16,
+     "verdict": "hold"
+    }
+   ],
+   "verdict": "hold"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 28,
+   "occupancy": 28,
+   "outcome": "held",
+   "policy": "review",
+   "route": "serial",
+   "scenario": "S2-transient",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "transient",
+     "time": 16
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-b",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 28
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 28,
+     "verdict": "hold"
+    }
+   ],
+   "verdict": "hold"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 10,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "none",
+   "route": "parallel",
+   "scenario": "S3-flaky-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 10,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "none",
+   "route": "serial",
+   "scenario": "S3-flaky-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": true,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 18,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "blind",
+   "route": "parallel",
+   "scenario": "S3-flaky-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-c",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 16,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 18
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": true,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 30,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "blind",
+   "route": "serial",
+   "scenario": "S3-flaky-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-c",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 28
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 28,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 28
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 30
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 10,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "classified",
+   "route": "parallel",
+   "scenario": "S3-flaky-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 10,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "classified",
+   "route": "serial",
+   "scenario": "S3-flaky-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 10,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "classified-idempotent",
+   "route": "parallel",
+   "scenario": "S3-flaky-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 10,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "classified-idempotent",
+   "route": "serial",
+   "scenario": "S3-flaky-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 10,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "review",
+   "route": "parallel",
+   "scenario": "S3-flaky-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 10,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "review",
+   "route": "serial",
+   "scenario": "S3-flaky-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 10,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "none",
+   "route": "parallel",
+   "scenario": "S4-deterministic-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 10,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "none",
+   "route": "serial",
+   "scenario": "S4-deterministic-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 34,
+   "outcome": "rejected",
+   "policy": "blind",
+   "route": "parallel",
+   "scenario": "S4-deterministic-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-c",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "event": "retry",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 34,
+   "occupancy": 34,
+   "outcome": "rejected",
+   "policy": "blind",
+   "route": "serial",
+   "scenario": "S4-deterministic-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-c",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "event": "retry",
+     "job": "test-c",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 34
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 34,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 10,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "classified",
+   "route": "parallel",
+   "scenario": "S4-deterministic-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 10,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "classified",
+   "route": "serial",
+   "scenario": "S4-deterministic-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 10,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "classified-idempotent",
+   "route": "parallel",
+   "scenario": "S4-deterministic-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 10,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "classified-idempotent",
+   "route": "serial",
+   "scenario": "S4-deterministic-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 10,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "review",
+   "route": "parallel",
+   "scenario": "S4-deterministic-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 10,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "review",
+   "route": "serial",
+   "scenario": "S4-deterministic-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "assertion",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": true,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "failed",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 10,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "none",
+   "route": "parallel",
+   "scenario": "S5-outage",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "failed",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 10,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": true,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "failed",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "none",
+   "route": "serial",
+   "scenario": "S5-outage",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "failed",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": true,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "failed",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 34,
+   "outcome": "rejected",
+   "policy": "blind",
+   "route": "parallel",
+   "scenario": "S5-outage",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-a",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "event": "retry",
+     "job": "test-a",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "failed",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": true,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "failed",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 34,
+   "occupancy": 34,
+   "outcome": "rejected",
+   "policy": "blind",
+   "route": "serial",
+   "scenario": "S5-outage",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-a",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "event": "retry",
+     "job": "test-a",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 34
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "failed",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 34,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": true,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "failed",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 34,
+   "outcome": "rejected",
+   "policy": "classified",
+   "route": "parallel",
+   "scenario": "S5-outage",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-a",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "event": "retry",
+     "job": "test-a",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "failed",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": true,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "failed",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 34,
+   "occupancy": 34,
+   "outcome": "rejected",
+   "policy": "classified",
+   "route": "serial",
+   "scenario": "S5-outage",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-a",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "event": "retry",
+     "job": "test-a",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 34
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "failed",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 34,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": true,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "failed",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 34,
+   "outcome": "rejected",
+   "policy": "classified-idempotent",
+   "route": "parallel",
+   "scenario": "S5-outage",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-a",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "event": "retry",
+     "job": "test-a",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "failed",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": true,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "failed",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 34,
+   "occupancy": 34,
+   "outcome": "rejected",
+   "policy": "classified-idempotent",
+   "route": "serial",
+   "scenario": "S5-outage",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-a",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "event": "retry",
+     "job": "test-a",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 34
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "failed",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 34,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": true,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "failed",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 34,
+   "outcome": "rejected",
+   "policy": "review",
+   "route": "parallel",
+   "scenario": "S5-outage",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-a",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "event": "retry",
+     "job": "test-a",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 16
+    },
+    {
+     "attempt": 3,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "failed",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": true,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "failed",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 34,
+   "occupancy": 34,
+   "outcome": "rejected",
+   "policy": "review",
+   "route": "serial",
+   "scenario": "S5-outage",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-a",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "event": "retry",
+     "job": "test-a",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 28
+    },
+    {
+     "attempt": 3,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "transient",
+     "time": 34
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "failed",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 34,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "failed",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 12,
+   "occupancy": 24,
+   "outcome": "unacknowledged-effect",
+   "policy": "none",
+   "route": "parallel",
+   "scenario": "S6-lost-ack",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 10,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "lost-ack",
+     "time": 12
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 5,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "failed",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 24,
+   "occupancy": 24,
+   "outcome": "unacknowledged-effect",
+   "policy": "none",
+   "route": "serial",
+   "scenario": "S6-lost-ack",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 22
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "lost-ack",
+     "time": 24
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 1,
+   "effects": 2,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 14,
+   "occupancy": 26,
+   "outcome": "delivered",
+   "policy": "blind",
+   "route": "parallel",
+   "scenario": "S6-lost-ack",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 10,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "lost-ack",
+     "time": 12
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "publish",
+     "time": 12
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 12
+    },
+    {
+     "attempt": 2,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 14
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 1,
+   "effects": 2,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 26,
+   "occupancy": 26,
+   "outcome": "delivered",
+   "policy": "blind",
+   "route": "serial",
+   "scenario": "S6-lost-ack",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 22
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "lost-ack",
+     "time": 24
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "publish",
+     "time": 24
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 24
+    },
+    {
+     "attempt": 2,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 26
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 1,
+   "effects": 2,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 14,
+   "occupancy": 26,
+   "outcome": "delivered",
+   "policy": "classified",
+   "route": "parallel",
+   "scenario": "S6-lost-ack",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 10,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "lost-ack",
+     "time": 12
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "publish",
+     "time": 12
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 12
+    },
+    {
+     "attempt": 2,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 14
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 1,
+   "effects": 2,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 26,
+   "occupancy": 26,
+   "outcome": "delivered",
+   "policy": "classified",
+   "route": "serial",
+   "scenario": "S6-lost-ack",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 22
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "lost-ack",
+     "time": 24
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "publish",
+     "time": 24
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 24
+    },
+    {
+     "attempt": 2,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 26
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 14,
+   "occupancy": 26,
+   "outcome": "delivered",
+   "policy": "classified-idempotent",
+   "route": "parallel",
+   "scenario": "S6-lost-ack",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 10,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "lost-ack",
+     "time": 12
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "publish",
+     "time": 12
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 12
+    },
+    {
+     "attempt": 2,
+     "effect": "found existing",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 14
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 26,
+   "occupancy": 26,
+   "outcome": "delivered",
+   "policy": "classified-idempotent",
+   "route": "serial",
+   "scenario": "S6-lost-ack",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 22
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "lost-ack",
+     "time": 24
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "publish",
+     "time": 24
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 24
+    },
+    {
+     "attempt": 2,
+     "effect": "found existing",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 26
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 14,
+   "occupancy": 26,
+   "outcome": "delivered",
+   "policy": "review",
+   "route": "parallel",
+   "scenario": "S6-lost-ack",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 10,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "lost-ack",
+     "time": 12
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "publish",
+     "time": 12
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 12
+    },
+    {
+     "attempt": 2,
+     "effect": "found existing",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 14
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": false,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 26,
+   "occupancy": 26,
+   "outcome": "delivered",
+   "policy": "review",
+   "route": "serial",
+   "scenario": "S6-lost-ack",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 22,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 22
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "lost-ack",
+     "time": 24
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "publish",
+     "time": 24
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 24
+    },
+    {
+     "attempt": 2,
+     "effect": "found existing",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 26
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 10,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "none",
+   "route": "parallel",
+   "scenario": "S7-misreported-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 10,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 4,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "failed"
+   },
+   "invariants": [],
+   "makespan": 22,
+   "occupancy": 22,
+   "outcome": "rejected",
+   "policy": "none",
+   "route": "serial",
+   "scenario": "S7-misreported-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "transient",
+     "time": 22
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "failed"
+     },
+     "time": 22,
+     "verdict": "fail"
+    }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "attempts": 6,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": true,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 18,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "blind",
+   "route": "parallel",
+   "scenario": "S7-misreported-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-c",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 16,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 18
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": true,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 30,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "blind",
+   "route": "serial",
+   "scenario": "S7-misreported-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "transient",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-c",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 28
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 28,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 28
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 30
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": true,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 18,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "classified",
+   "route": "parallel",
+   "scenario": "S7-misreported-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-c",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 16,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 18
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": true,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 30,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "classified",
+   "route": "serial",
+   "scenario": "S7-misreported-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "transient",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-c",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 28
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 28,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 28
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 30
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": true,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 18,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "classified-idempotent",
+   "route": "parallel",
+   "scenario": "S7-misreported-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-c",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 16,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 18
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 6,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 1,
+   "false_failure": false,
+   "false_success": true,
+   "final_status": {
+    "build": "success",
+    "publish": "success",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 30,
+   "occupancy": 30,
+   "outcome": "delivered",
+   "policy": "classified-idempotent",
+   "route": "serial",
+   "scenario": "S7-misreported-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "transient",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-c",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 28
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 28,
+     "verdict": "pass"
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "publish",
+     "time": 28
+    },
+    {
+     "attempt": 1,
+     "effect": "written",
+     "event": "end",
+     "job": "publish",
+     "outcome": "success",
+     "time": 30
+    }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "attempts": 5,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 16,
+   "occupancy": 28,
+   "outcome": "held",
+   "policy": "review",
+   "route": "parallel",
+   "scenario": "S7-misreported-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 2,
+     "event": "start",
+     "job": "test-b",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 3,
+     "event": "start",
+     "job": "test-c",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "transient",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-c",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 10
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 16,
+     "verdict": "hold"
+    }
+   ],
+   "verdict": "hold"
+  },
+  {
+   "attempts": 5,
+   "defective": true,
+   "duplicate_effects": 0,
+   "effects": 0,
+   "false_failure": false,
+   "false_success": false,
+   "final_status": {
+    "build": "success",
+    "publish": "skipped",
+    "test-a": "success",
+    "test-b": "success",
+    "test-c": "success"
+   },
+   "invariants": [],
+   "makespan": 28,
+   "occupancy": 28,
+   "outcome": "held",
+   "policy": "review",
+   "route": "serial",
+   "scenario": "S7-misreported-defect",
+   "trace": [
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "build",
+     "time": 0
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "build",
+     "outcome": "success",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-a",
+     "time": 4
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-a",
+     "outcome": "success",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-b",
+     "time": 10
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-b",
+     "outcome": "success",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 16
+    },
+    {
+     "attempt": 1,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "transient",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "event": "retry",
+     "job": "test-c",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "busy": 1,
+     "event": "start",
+     "job": "test-c",
+     "time": 22
+    },
+    {
+     "attempt": 2,
+     "effect": null,
+     "event": "end",
+     "job": "test-c",
+     "outcome": "success",
+     "time": 28
+    },
+    {
+     "event": "gate",
+     "finals": {
+      "test-a": "success",
+      "test-b": "success",
+      "test-c": "success"
+     },
+     "time": 28,
+     "verdict": "hold"
+    }
+   ],
+   "verdict": "hold"
+  }
+ ]
+}
