@@ -220,6 +220,10 @@ Freshness monitoring has a cost of its own. In the constructed polling model, re
 
 Case G [case record] and the pinned advisory/staged source contrast in the identity audit provide an internal example of scope and freshness rechecking. The staged code is not evidence of live authorization. The anonymous historical consumer must remain anonymous, as must the external account in Case F [case record].
 
+### Challenge input identity during execution
+
+A separate [mutable-input experiment](../reference/03-input-consumption-binding.md) extends the dependency question to the time between validation and consumption. In fifteen constructed local trials, equal pre/post bytes did not exclude an intervening A-B-A mutation. Capturing and consuming the same immutable byte string eliminated incorrect attribution to the pinned input in all five snapshot controls, but three accepted snapshot outputs were stale relative to the final live file. These are distinct propositions. A snapshot is not an authorization or freshness guarantee, nor is a sequence of file reads automatically an atomic snapshot. The supplement preserves every schedule, result, source contract and reproducible test.
+
 ## 8. Dependency-aware qualification has a cost
 
 A selective strategy must pay for discovering dependencies, maintaining the model, evaluating applicability, collecting and verifying receipts, handling holds and repairing incorrect decisions.

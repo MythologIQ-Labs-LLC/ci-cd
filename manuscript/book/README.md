@@ -31,3 +31,7 @@
 [Glossary](reference/glossary.md) · [Notation](reference/notation.md) · [Subject index](reference/subject-index.md) · [Bibliography](reference/bibliography.md) · [Chapter 8 technical companion](reference/08-evidence-companion.md)
 
 Original evidence and the transformation ledger are held separately in restricted custody. Case-specific source links and identities are withheld. The restored chapter narratives and companion retain original experimental results and limitations. Constructed exercises are not empirical observations. This edition is not independent qualification, operational policy or publication authorization.
+
+### Subsequent research supplements
+
+- [Chapter 3: Identity checks and mutable inputs](reference/03-input-consumption-binding.md)

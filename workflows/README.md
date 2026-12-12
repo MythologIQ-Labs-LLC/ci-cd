@@ -33,6 +33,8 @@ These are **inactive GitHub Actions examples**, not a universal production confi
 
 | [25-interval-accounting.yml](25-interval-accounting.yml) | Aggregate, union, overlap and envelope accounting | 2, 8 | `intervals.py` | Constructed intervals, not actual runner billing, queue delay or critical-path measurement. |
 
+| [26-input-consumption-binding.yml](26-input-consumption-binding.yml) | Controlled mutable-input binding | 3, 6 | `input_binding.py` | Constructed schedules; not production cache or concurrency qualification. |
+
 ## Try safely
 
 From the repository root, with Python 3.10+ installed:
