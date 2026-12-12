@@ -121,8 +121,15 @@ def main():
             checks.append(dict(check="workflow templates", mode=mode, status="NOT_RUN", detail="PyYAML unavailable"))
         else:
             record("workflow templates (static + local fixtures)", mode, code == 0, f"exit={code}")
+        code, out, _ = run(flags, ["proofs/catalog.py", "--check"])
+        if code == 2:
+            checks.append(dict(check="workflow catalog", mode=mode, status="NOT_RUN", detail="PyYAML unavailable"))
+        else:
+            hosted = json.loads(out).get("hosted", {}) if code in (0, 1) else {}
+            record("workflow catalog (registry, links, rendered matrix)", mode, code == 0,
+                   f"exit={code}; hosted " + ", ".join(f"{k} {v}" for k, v in sorted(hosted.items())))
     sources = sorted([*ROOT.glob("proofs/*.py"), *ROOT.glob("proofs/results/*.json"), *LABS.glob("*_lab*"),
-                      *ROOT.glob("workflows/*.yml")])
+                      *ROOT.glob("workflows/*.yml"), *ROOT.glob("workflows/catalog.json")])
     receipt = dict(
         scope="offline constructed-fixture verification; hosted GitHub Actions NOT_RUN",
         head=head(),
