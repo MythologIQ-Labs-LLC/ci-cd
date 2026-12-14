@@ -119,6 +119,18 @@ These were run by hand on the recorded baseline; commands are reproducible in a 
 - **05 classifier.** In a scratch Git repository, the `classify` step returned `docs` for a docs-only change, `full` for a source change, `full` for empty SHAs, and `full` when the tested commit did not descend from the head.
 - **13 artifact chain.** `sha256sum --check` accepted the intact artifact and rejected changed content. It also accepted changed content when the manifest was regenerated alongside it, because `SHA256SUMS` travels inside the same artifact. This matches the stated limitation ("relative to manifest, not signer or independent provenance"). A copier who needs integrity across jobs should publish the digest as a `build` job output and compare it in `qualify` and `promote`.
 
+## Catalog qualification
+
+`python proofs/catalog.py --check` checks [workflows/catalog.json](../workflows/catalog.json), the registry that states each template's claim, the jobs its gate requires, whether it is effect-shaped, related templates and its hosted plan:
+
+- Every template has exactly one registry entry and every entry has a template; no template is installed under `.github/workflows/`.
+- Each required job, related template and hosted expectation names a real job or file; an effect-shaped template does not cancel in-progress runs; a job that binds an environment is registered as effect-shaped; a template excluded from hosted runs records why; a template with no local fixture must have a hosted run.
+- Relative links in the catalog README, the qualification matrix and the provider guide resolve.
+- Hosted receipts in `proofs/results/hosted-catalog.json` are bound to each template's git blob id. Each receipt also records the blob of every repository file the template's steps execute or read, found by following the files its `run` steps name, the modules they import and the proofs files they name. A template edited after its run is STALE, and so is a caller whose local reusable workflow was edited and a template whose executed file was edited or removed, one with no receipt is NOT_RUN, and only a receipt in which every run reports every job the template defines (each matrix leg, and the callee jobs of a reusable call) with its registered conclusion is PASS; one failed run is not hidden by a later passing one.
+- [docs/catalog-qualification.md](catalog-qualification.md) is rendered from these inputs; `--check` fails when it is out of date and `--write` regenerates it.
+
+The register above records the issue #8 hosted run at its candidate. The catalog matrix records hosted status against the templates' current bytes, and [provider portability](provider-portability.md) compares the mechanisms with GitLab CI/CD and Azure Pipelines.
+
 ## Recording a run
 
 Attach the receipt JSON to the issue, or paste its `head`, `python`, `summary` and any non-PASS rows. Keep failing and `NOT_RUN` results; do not rerun until green. A changed result is annotated next to the earlier one, not substituted for it.
