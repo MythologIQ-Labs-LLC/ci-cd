@@ -93,6 +93,10 @@ Case A and Case B illustrate different engineering outcomes: a bounded correctio
 
 A more truthful status, lower resource consumption, shorter elapsed time and more successful delivery are all potentially useful improvements. They are not interchangeable claims.
 
+![Conceptual diagram: a central CI/CD choice, not a fixed optimum, connected to development velocity, qualification cadence, security and safety, lifecycle economics, product quality and software architecture](../../figures/00-interactions.svg)
+
+*Conceptual diagram, no quantities. A change to the delivery system can move several of these considerations at once, in different directions, so no single setting is best for every product. Each later chapter examines one of these connections with its own evidence.*
+
 ## The investigation and the reader's journey
 
 The book proceeds from establishing evidence to designing delivery systems, then to evaluating their actual consequences.

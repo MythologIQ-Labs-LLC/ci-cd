@@ -165,6 +165,10 @@ The apparent redundancy was conditional on the earlier fault population. A new f
 
 The concern is not restricted to AI-generated tests. [Knight and Leveson (1986)](https://doi.org/10.1109/TSE.1986.6312924) studied correlated failures in multiversion programming. A 2026 [preprint by Konstantinou, Tambon and Papadakis](https://arxiv.org/abs/2607.05139) reports 14% versus 25% fault detection under its selected faulty-code and independently generated test workflows. The underlying study's selected Python tasks, exclusion criteria and matching procedure constrain the comparison; the aggregate eligible-task denominators were not independently reconstructed, and the study was not reproduced here. Treat those values as reported study summaries, not a rate for all agents or proof of statistical independence. Different agents may share a specification, model, retrieval source or faulty assumption. A distinct reference may come from the same author. Independence must be investigated, not inferred from a head count.
 
+![Reported fault detection of 25 percent with independent tests and 14 percent with faulty-code context, above a diagram in which one incorrect assumption feeds the implementation, unit tests and agent review, and a second diagram in which requirements, a reference model and real behavior feed a comparison](../../figures/01-assurance.svg)
+
+*The two bars restate the preprint's reported summaries, not a rate for all agents: 25 percent versus 14 percent, an 11 percentage-point difference and a 44 percent relative decrease. The lower two panels are conceptual. When the implementation, its tests and its review share one source of expected behavior, their agreement can carry the same error. Sources with different origins can expose it only if their independence is demonstrated.*
+
 ## Separate the failure mechanisms before prescribing a fix
 
 The Case A writer example is one manifestation of a wider problem. Other recorded repositories show how evidence can fail at different links in the chain.
