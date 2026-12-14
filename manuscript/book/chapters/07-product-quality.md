@@ -357,7 +357,7 @@ Choose one intended user or consumer journey and one transition. Begin with a re
 4. Trace eligible demand and telemetry. Distinguish absent signal, failed observation, unknown cohort, legitimate empty result and actual success. Preserve retries and censored outcomes.
 5. If evaluating progressive delivery, require pre-exposure assurance, representative signals, permitted cohort and a valid stopping and recovery contract. Test missing and delayed signals, shared dependencies and write-only faults.
 6. Verify recovery at the required state and user boundary. Check for lost or duplicate records, compatibility and residual effects, not only version readback.
-7. Compare eligible alternatives using actual delivered outcomes and lifecycle costs. If evidence or authority is insufficient, identify the next required observation rather than manufacture a ranking.
+7. Compare eligible alternatives using actual realized outcomes and lifecycle costs. If evidence or authority is insufficient, identify the next required observation rather than manufacture a ranking.
 
 A small real installation exercise and a discriminating oracle may be enough to establish a bounded requirement. A production experiment, actual customer exposure or protected service operation requires separate legitimate authorization. The exercises do not grant it.
 

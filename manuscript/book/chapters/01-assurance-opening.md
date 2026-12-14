@@ -234,7 +234,7 @@ Consider an illustrative workflow with two independent jobs, each occupying an a
 
 If we remove one of the jobs, summed runner duration falls to ten minutes. The simplified workflow still completes in ten minutes. The removal would reduce the measured assigned execution resource, not the elapsed workflow duration in this stipulated example. Whether the removed job was redundant or whether actual cash spending decreases remains a separate question.
 
-This distinction becomes important in later chapters. When a pipeline optimization claims to save 50% of its runner work, ask what unit was measured and what changed at the decision or delivery boundary. See Chapter 01, section 1.4 and Chapter 08.
+This distinction becomes important in later chapters. When a pipeline optimization claims to save 50% of its runner work, ask what unit was measured and what changed at the decision or delivery boundary. See [Chapter 8, section 2](08-lifecycle-portfolio-economics.md#2-three-economic-views-of-the-same-activity).
 
 ## Evaluate the complete marginal cost
 

@@ -418,7 +418,7 @@ Full research Chapter 08 v0.4.1 · Formal model · Historical ledger · Mechanis
 
 - The constructed lifecycle-economics experiment, its pre-registration and result receipt ([issue #16](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/16)) and the [local reproduction procedure](../../../docs/reproduction.md). It compares full, selective and reuse strategies on equal mandatory obligations and a per-qualified-outcome denominator in stipulated units, sweeps the hit rate against obligation cost, recomputes this chapter's arithmetic and applies the interval algebra to this repository's own hosted demonstration run. It adds no invoice, price, measured hit rate or saving.
 
-The bounded research supports six conditional propositions and meaningful adverse controls. Actual matched native/production process economics, invoices, active labor, actual agent usage, independent acceptance and delivered outcomes remain open. Actual reader comprehension remains unestablished.
+The bounded research supports six conditional propositions and meaningful adverse controls. Actual matched native/production process economics, invoices, active labor, actual agent usage, independent acceptance and realized outcomes remain open. Actual reader comprehension remains unestablished.
 
 ## Continue the practical thread
 
