@@ -1,12 +1,17 @@
-"""Build the Chapter 1 and Chapter 3 experiment figures from retained raw output.
+"""Build the experiment figures from retained raw output.
 
 Reads proofs/results/detector-overlap.json and proofs/results/snapshot-coherence.json
 and writes 01-detector-overlap.svg and 03-snapshot-coherence.svg beside this file.
+Each sibling module named fig_*.py adds further figures: it defines
+FIGURES = {"<output>.svg": ("<results file>", builder)}, where builder takes the
+parsed results (JSON, or CSV text for .csv files) and returns the SVG text, usually
+via the text() and svg() helpers imported from this module.
 Every number and cell in the figures comes from those files; nothing is typed in.
 
     python manuscript/figures/build_experiment_figures.py          # write
     python manuscript/figures/build_experiment_figures.py --check  # compare only
 """
+import importlib.util
 import json
 import sys
 from html import escape
@@ -132,11 +137,31 @@ def snapshot_figure(data):
                " | ".join(desc_rows) + ". Constructed, deterministic, no real concurrency.", body)
 
 
+def load_results(name):
+    raw = (RESULTS / name).read_text()
+    return json.loads(raw) if name.endswith(".json") else raw
+
+
+def module_figures(reserved):
+    sys.modules.setdefault("build_experiment_figures", sys.modules[__name__])
+    found = {}
+    for path in sorted(HERE.glob("fig_*.py")):
+        spec = importlib.util.spec_from_file_location(path.stem, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for output, (results, builder) in module.FIGURES.items():
+            if HERE / output in found or HERE / output in reserved:
+                raise SystemExit(f"duplicate figure {output} in {path.name}")
+            found[HERE / output] = builder(load_results(results))
+    return found
+
+
 def main(argv):
     outputs = {
-        HERE / "01-detector-overlap.svg": detector_figure(json.loads((RESULTS / "detector-overlap.json").read_text())),
-        HERE / "03-snapshot-coherence.svg": snapshot_figure(json.loads((RESULTS / "snapshot-coherence.json").read_text())),
+        HERE / "01-detector-overlap.svg": detector_figure(load_results("detector-overlap.json")),
+        HERE / "03-snapshot-coherence.svg": snapshot_figure(load_results("snapshot-coherence.json")),
     }
+    outputs.update(module_figures(set(outputs)))
     if "--check" in argv:
         stale = [p.name for p, body in outputs.items() if not p.exists() or p.read_text() != body]
         print("figures current" if not stale else "figures differ from raw output: " + ", ".join(stale))
