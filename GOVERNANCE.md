@@ -5,10 +5,10 @@ The owner recorded these decisions on 14 December 2026 in [issue 7](https://gith
 ## Roles
 Kevin Knapp (GitHub `Knapp-Kevin`) is the sole accountable owner and maintainer (A1). [MAINTAINERS.md](MAINTAINERS.md) lists the roles; the roster records decisions and grants no permission by itself.
 
-AI assistants (Claude, Codex and ChatGPT) act through the owner's GitHub account and hold no authority of their own (A8). A commit, comment or review posted under that account by an assistant is the assistant's work, not the owner's approval.
+AI assistants (Claude, Codex and ChatGPT) act through the owner's GitHub account within bounded permissions and hold no authority of their own (A8). Authenticated agent-principal and host bindings remain NOT_ESTABLISHED; see the [architecture owner register](docs/README.md). A commit, comment or review posted under that account by an assistant is the assistant's work, not the owner's approval.
 
 ## Decisions
-Ordinary changes: when Codex's automated review of the exact head commit completes with no unresolved findings, the agent that authored the pull request may merge it (A2). A clean Codex review counts as the independent review for ordinary changes (A8). Local checks must pass at that head, and no failing check may be bypassed.
+Ordinary changes: when Codex's automated review of the exact head commit completes with no unresolved findings, the agent that authored the pull request may merge it (A2). A clean Codex review counts as the independent review for ordinary changes (A8). It is an owner-approved review mechanism, not proof of an authenticated independent principal and not a substitute for qualified human acceptance. Local checks must pass at that head, and no failing check may be bypassed.
 
 Owner-merged changes: the owner merges any change to governance, security, rights or publication files (A2). These are `GOVERNANCE.md`, `MAINTAINERS.md`, `SECURITY.md`, `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, the license and rights files, [docs/README.md](docs/README.md), [docs/governance-open-items.md](docs/governance-open-items.md), [docs/evidence-policy.md](docs/evidence-policy.md), anything under `.qortara/`, and any change that releases or publishes the manuscript.
 

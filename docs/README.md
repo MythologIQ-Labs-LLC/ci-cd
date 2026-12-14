@@ -12,6 +12,8 @@ This is the canonical navigation register for the repository's architecture. The
 
 No owner-accepted architecture decisions have been recorded yet.
 
-Agent principals (decision A8): Claude, Codex and ChatGPT have no principal of their own. They act through the owner's GitHub account (`Knapp-Kevin`) and hold no authority of their own. A clean Codex review at the exact head counts as the independent review for ordinary changes only. Do not infer publication approval or any other authority from this register.
+Agent authority (decision A8): Claude, Codex and ChatGPT act through the owner's GitHub account (`Knapp-Kevin`) within bounded permissions and hold no authority of their own. A clean Codex review at the exact head counts as the independent review for ordinary changes only.
+
+Authenticated agent-principal and host bindings remain NOT_ESTABLISHED: no agent identity has been verified, and an account label is not a binding. Do not infer independent reviewer identity, publication approval or elevated authority from this register.
 
 See [open governance decisions](governance-open-items.md) for outstanding owner actions.
