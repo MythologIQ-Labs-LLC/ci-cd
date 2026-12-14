@@ -4,7 +4,8 @@ Reads proofs/results/detector-overlap.json and proofs/results/snapshot-coherence
 and writes 01-detector-overlap.svg and 03-snapshot-coherence.svg beside this file.
 Each sibling module named fig_*.py adds further figures: it defines
 FIGURES = {"<output>.svg": ("<results file>", builder)}, where builder takes the
-parsed results (JSON, or CSV text for .csv files) and returns the SVG text, usually
+parsed results (a name under data/ is read from this directory, any other name
+from proofs/results; JSON, or CSV text for .csv files) and returns the SVG text, usually
 via the text() and svg() helpers imported from this module.
 Every number and cell in the figures comes from those files; nothing is typed in.
 
@@ -138,7 +139,8 @@ def snapshot_figure(data):
 
 
 def load_results(name):
-    raw = (RESULTS / name).read_text()
+    # Names under data/ are figure inputs kept beside the figures; all others are experiment results.
+    raw = (HERE / name if name.startswith("data/") else RESULTS / name).read_text()
     return json.loads(raw) if name.endswith(".json") else raw
 
 
