@@ -89,6 +89,19 @@ class Parsing(unittest.TestCase):
             with self.assertRaises(sc.Hold):
                 sc.label(bad)
 
+    def test_every_malformed_label_holds_in_either_file(self):
+        # Malformed or incomplete generation fails closed: any label that is not g=<digits>,
+        # in the left or the right file, is a hold, never an exception or an acceptance.
+        for bad in (b"g=x;alpha", b"g=;alpha", b"g=-1;alpha", b"g=\xd9\xa1;alpha", b"\xff;alpha", b"alpha"):
+            with self.subTest(label=bad):
+                with self.assertRaises(sc.Hold):
+                    sc.label(bad)
+            for name in ("left.txt", "right.txt"):
+                corrupt = {"after_P0": [lambda s, n=name, b=bad: s.put(n, b)]}
+                for mechanism in sc.MECHANISMS:
+                    with self.subTest(label=bad, file=name, mechanism=mechanism):
+                        self.assertEqual(sc.trial(mechanism, corrupt)["decision"], "hold")
+
 
 class Exploratory(unittest.TestCase):
     """Added after the registered run; not part of the registered claim."""
