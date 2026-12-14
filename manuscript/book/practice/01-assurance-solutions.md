@@ -34,6 +34,14 @@ The witness satisfies 7=2×4−1, but a remainder of −1 violates the lower bou
 
 Choose the specific process-level regression obligation and exact source/artifact, relevant target environment, expected rejection, status/structured result and actual consumer. Compare existing and candidate routes on the same positive and adverse controls, including a planted status propagation failure. Demonstrate input identity, execution and provenance and actual admission applicability; retain other obligations that the wider hosted campaign covers. Only after equivalent evidence and legitimate mechanism authority are established compare measured assigned time, elapsed path, billing and maintenance/diagnosis cost for that specific obligation. An unavailable target SDK, unknown producer identity, missing consumer evidence or mandatory hosted execution prevents an unqualified substitution. The historical 16.6-second and 107,730-second figures are not a matched comparison.
 
+## Exercise 7. Simplify without losing an obligation
+
+The experiment shows the opposite. Removal contributions are measured against a baseline. Against the full portfolio, each detector's contribution is zero because another detector also holds every case it holds. Once the reference is gone, the bounds check is the only detector holding the upper- and lower-bound faults, and removing it admits 179 faulty combinations: 69 upper-bound, 81 lower-bound and 29 swapped results for `d=1`. Evaluate each removal against the portfolio that will remain, not the one you started with.
+
+For a different obligation, ask whether the remaining detectors jointly state the whole obligation. In the division example a uniqueness proof showed that equality and bounds determine the answer, and an exhaustive check of the finite domain confirmed it. Without such an argument you need a justified fault population with truth that does not share the producer's assumptions, including faults that each remaining detector cannot see. Keep the rule that a missing outcome holds: the simplified portfolio is acceptable only if an absent bounds result still prevents admission.
+
+**Common mistake:** adding up single-detector removal contributions, or treating two zero contributions as permission to remove both.
+
 ## Self-assessment
 
 A successful answer distinguishes the observation, the proposition that follows, the assumptions and the missing evidence. A justified safe hold is acceptable when evidence or authority is absent; an unnecessary hold in a case with established applicable evidence is not automatically correct. Revisit the explanations and source links if your answer relies on status alone, assumes unknown cost is zero or counts overlapping observations twice.
