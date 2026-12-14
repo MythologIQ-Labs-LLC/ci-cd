@@ -159,6 +159,78 @@ The 18-case constructed retry experiment compares no retry, immediate bounded re
 
 Published [failure-streak research](https://arxiv.org/abs/2610.41863) reports many failures following failures, including cases with unchanged source. The [unrelated build failures study](https://doi.org/10.1007/s10664-026-10874-8) finds variable diagnostic recall. A predicted unrelated failure is an investigation lead, not an automatic waiver of required evidence. The appraised studies are not calibrated retry probabilities for the repositories in this book.
 
+### A constructed pipeline: when a retry hides a defect or repeats an effect
+
+The retry results above concern one job at a time. In a pipeline, a retry policy also meets the gate that aggregates test results and any step that writes an effect. A new constructed experiment, separate from the historical cases and from the 18-case retry model, asks one question of a single pipeline: with the same gate and the same outcome accounting, which retry policies deliver clean changes, which deliver defects and which write an effect twice?
+
+The pipeline has five jobs. `build` (4 virtual minutes) precedes three tests, `test-a`, `test-b` and `test-c` (6 each). A gate aggregates the tests' final statuses and passes only when all three succeeded. `publish` (2) runs only after a pass and writes one effect to a local store. On the *parallel route* a pool of three runners lets the tests run together; on the *serial route* one runner runs every job in turn. Each job follows a scripted outcome per attempt: success, a transient failure, an assertion failure or, for `publish` only, a lost acknowledgement, in which the effect commits and the attempt then reports a transient failure. Each scenario also fixes whether the change is defective. Policies that retry allow at most three attempts per job.
+
+| Scenario | Scripted attempts | Change |
+|---|---|---|
+| S1 clean | every attempt succeeds | clean |
+| S2 transient | `test-b`: transient, then success | clean |
+| S3 flaky detection of a defect | `test-c`: assertion, then success | defective |
+| S4 deterministic defect | `test-c`: assertion on every attempt | defective |
+| S5 outage beyond the budget | `test-a`: transient on every attempt | clean |
+| S6 lost acknowledgement | `publish`: lost acknowledgement, then success | clean |
+| S7 misreported defect | `test-c`: transient, then success | defective |
+
+S7 is the adverse control. Everything the pipeline can observe about it matches S2: a test reported a transient failure and then passed. Only the stipulated truth differs.
+
+The five policies are:
+
+- **none**: no retries.
+- **blind**: retry any failure.
+- **classified**: retry only transient failures and lost acknowledgements.
+- **classified-idempotent**: as classified, and `publish` carries an idempotency key, so a retried publish finds the earlier effect instead of writing another.
+- **review**: as classified-idempotent, and the gate holds the change for review, instead of passing it, when any test passed only after a failed attempt.
+
+Every run ends in exactly one outcome: delivered, rejected, held, an effect without acknowledgement, or not delivered. Seven scenarios, five policies and two routes give 70 rows, and each row keeps its full trace of starts, ends, retries and the gate decision. Eighteen cells were worked out by hand and registered on the issue before any code was written; all eighteen match. A checker reads each trace separately from the scheduler's bookkeeping and confirms that attempts stay within the budget, the pool is never over capacity, `publish` starts only after every test has passed, and the effects in the store equal the publish attempts that wrote one. It found 0 violations in 70 rows.
+
+![Outcome grid for the constructed pipeline: seven scenarios by five retry policies. Blind retry delivers the flaky-detected and misreported defects; classified retry delivers the misreported defect; any retry without an idempotency key writes two effects after a lost acknowledgement; review holds the clean transient and misreported cases; the outage is rejected under every policy; each cell gives elapsed virtual minutes on the parallel and serial routes and the runner-minutes, which are equal on both routes](../../figures/05-pipeline-retries.svg)
+
+Totals on the parallel route, over the seven scenarios (four clean, three defective):
+
+| Policy | Clean changes delivered (of 4) | Defects delivered | Clean changes rejected | Held | Duplicate effects | Runner-minutes |
+|---|---:|---:|---:|---:|---:|---:|
+| none | 1 | 0 | 2 | 0 | 0 | 158 |
+| blind | 3 | 2 | 1 | 0 | 1 | 208 |
+| classified | 3 | 1 | 1 | 0 | 1 | 188 |
+| classified-idempotent | 3 | 1 | 1 | 0 | 0 | 188 |
+| review | 2 | 0 | 1 | 2 | 0 | 184 |
+
+No policy delivers every clean change and never delivers a defect. S5 explains part of that: the outage outlasts the budget, so every policy rejects that clean change, and retrying it only spends 12 more runner-minutes (34 against 22) and 12 more elapsed minutes (22 against 10). The trade remains with S5 set aside. Without retries, the transient case S2 is rejected and the lost-acknowledgement case S6 is not delivered. Every policy that delivers both of them also delivers a defect.
+
+**Blind retry turns a detected defect into a delivery.** In S3 the first attempt of `test-c` found the defect and the second passed; the gate saw only the final status and published. In S4, blind retry repeated the failing test twice, rejected the change at 22 minutes instead of 10, and caught nothing that one attempt had not caught.
+
+**Classified retry stops that, but cannot see a misreported failure.** It rejects S3 and S4 after one attempt, at 10 minutes and 22 runner-minutes, and delivers S7. The S7 gate record lists all three tests as successful, exactly as S1 does; only the trace shows the retry. Classification is a heuristic over the failure a tool reports, so it can be no better than that report. It is not a safety property.
+
+**A lost acknowledgement plus a retry repeats the effect unless the destination recognises it.** Blind and classified retry both wrote the S6 effect twice. With the idempotency key, the second attempt found the first effect and the store held one. Without any retry, the store held the effect while the pipeline reported that publish had failed. These are the same shapes as the keyed and unkeyed sinks in the local durable-state experiment of section 7, here in a simpler model with no transactions. As section 7 shows, a key prevents a duplicate only if the destination honours it, and it does not establish current authority.
+
+**Review masks nothing and repeats nothing, at a cost.** It holds S7, and it also holds the clean S2, which must then wait for a person; a held run is neither delivered nor rejected. The model stops at the hold. It does not represent the reviewer's time, or whether the reviewer can tell S2 from S7, which the pipeline itself could not.
+
+**The serial route cost elapsed time only.** In all 35 matched pairs, the two routes reached the same outcome and the same effects and used the same runner-minutes. The serial route finished 12 virtual minutes later in every pair, for example 24 against 12 in the clean case. This is the distinction drawn in section 4 between occupied resource-time and elapsed time: in this fixture, parallel tests bought elapsed time, not less work, and changed no decision. The fixture has one pipeline on its own pool, with no other tenants, no queueing behind other work and no per-job setup cost, so it says nothing about contention between pipelines on a shared pool.
+
+The unit tests also plant unsafe behaviour and require that it be caught: a gate that passes when any test passes, which delivers the S4 defect; a gate that counts an unfinished test as passed, which starts `publish` before every test has finished; a classifier that retries assertion failures, which delivers the S3 defect; a publish that ignores its idempotency key, which writes the S6 effect twice; and a pool that admits a second job at capacity one. Two of these differ in wording from the registration and are recorded on the issue. No scenario skips a job, so "counts a skipped job as success" was implemented as "counts an unfinished job as success". No scenario has four jobs ready at once, so the over-capacity pool is exercised on the serial route. A mutation run on disposable copies killed 89 of 109 mutants; two survivors exposed checker paths that now have their own tests, and the remainder are explained in the [experiment's pull request](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/35).
+
+The relation to the historical evidence is narrow. The Case A cohort and replay above found jobs and routes that reported success after a refused write or a failed lookup; this fixture shows a different route to the same kind of false success, through retry and aggregation rather than exit-code handling. The 18-case retry model showed that retries can amplify load during an outage; S5 shows the smaller, single-pipeline version, where the extra attempts change no outcome. The public retry cohort warned that an attempt count is not a count of executed work; here every attempt executes by construction, which is exactly what a real cohort cannot assume. None of this adds a historical observation or estimates how often a misreported defect occurs.
+
+One author wrote the fixture, scripts, policies, oracle and predictions. Agreement with the registered cells therefore shows that the implementation does what was registered. The independent elements are the hand-derived cells, the trace checker and the planted defects. Outcomes are scripted, not observed failure rates. Minutes are virtual, not measured runner times or billing. The model does not represent a provider's own re-run of failed jobs, whose effect on recorded statuses an adopter must check; it gives the gate the full attempt history, which a provider's aggregate status may not.
+
+The [inactive workflow template](../../../workflows/31-pipeline-retries.yml) runs the experiment once and its unit tests in normal and `-O` mode, with `contents: read` and on manual dispatch only. Its exact bytes ran once on GitHub-hosted runners on 14 December 2026 in the repository's [catalog qualification run](../../../docs/catalog-qualification.md), with a `pull_request` trigger added to the copy, and its one job concluded success. That shows the commands run on a hosted runner on that date. It does not change the virtual-time results or qualify any provider retry behaviour. Before copying the template, an adopter must replace the fixture with the pipeline's real jobs; confirm that the real tools report transient and deterministic failures distinctly, and how; confirm that the real destination honours an idempotency key; make sure the gate can see retry history, including manual re-runs; grant write permission only to the publishing job that needs it; and configure the required checks and branch rules that the template does not touch.
+
+The [experiment](../../../proofs/pipeline_retries.py), its [tests](../../../proofs/test_pipeline_retries.py), the [raw results with every row's trace](../../../proofs/results/pipeline-retries.json) (`rows[].trace`) and the [figure module](../../figures/fig_05_pipeline_retries.py) are retained with the reference collection. The pre-registration and result receipt are on [issue #13](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/13). To reproduce from the repository root with Python 3.10 or later and the standard library:
+
+```sh
+python proofs/pipeline_retries.py > /tmp/pipeline-retries.json
+cmp /tmp/pipeline-retries.json proofs/results/pipeline-retries.json
+python -m unittest discover -s proofs -p test_pipeline_retries.py
+python -O -m unittest discover -s proofs -p test_pipeline_retries.py
+python manuscript/figures/build_experiment_figures.py --check
+```
+
+On 14 December 2026, with CPython 3.13 on Linux x86-64, normal and `-O` runs reproduced the retained results byte for byte, the twelve unit tests passed in both modes and the figure check reported the figures current. No hosted execution beyond the catalog run above is claimed.
+
 ## 7. Distributed state: a duplicate is not always the same operation
 
 A coordinator may receive the same event twice, receive messages out of order or lose an acknowledgement after a destination has applied an effect. Each situation requires a precise contract.
@@ -266,6 +338,8 @@ The goal is a defensible, understandable decision, not a large optimization proj
 
 **Exercise 8. Evaluate operator evidence.** Two incidents present identical visible status and receipt fields but one has an invalid oracle. What does the identifiability result imply? How would you evaluate whether a proposed interface actually helps an operator?
 
+**Exercise 9. Read a retry policy grid.** In the constructed pipeline, blind retry uses 208 runner-minutes over the seven parallel scenarios and classified retry 188. Which two scenarios account for the difference, and did either extra retry improve a decision? Classified retry delivers the misreported defect S7; review holds it. What does review cost in the clean transient case S2, and why can no failure classifier remove that cost? A colleague proposes the serial route to save runner-minutes. What does the roster show?
+
 [Worked solutions and feedback](../practice/05-complexity-solutions.md)
 
 ## Engineering takeaway
@@ -279,6 +353,8 @@ Chapter 6 examines where evidence is produced and what must hold before it can s
 ## Evidence and further study
 
 Full research Chapter 05 v0.3 · Claim register · Historical ledger · Formal model · Experiment protocols and raw results · Bibliography · Adversarial review · Native validation handoff.
+
+- The constructed pipeline-retry experiment, its pre-registration and result receipt ([issue #13](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/13)), and the [local reproduction procedure](../../../docs/reproduction.md). It adds a single-pipeline comparison of five retry policies at one gate, with full traces, showing a misreported defect delivered under classified retry, a duplicate effect after a lost acknowledgement without an idempotency key, and, in this fixture, serial and parallel routes that differ only in elapsed time.
 
 The original models and source replays establish bounded mechanisms under different assumptions. They do not constitute one comparable statistical population. Native equivalent-assurance architecture comparison, actual billing, operator comprehension, independent review and live migration/recovery remain open.
 

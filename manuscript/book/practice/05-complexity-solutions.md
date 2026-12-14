@@ -32,4 +32,12 @@ The restored reader must understand relevant existing state and mandatory proof,
 
 Identical observable fields cannot support different deterministic actions without additional information. The wrong oracle requires independent challenge or another justified source, not merely a different presentation. Compare the existing and proposed views on matched positive and adverse tasks, measure correct next actions, time, active effort, safe abstention and recovery. Account for familiarity and unfinished tasks. The fixture's lower error bound is not an observed operator error rate.
 
+## Exercise 9. Read a retry policy grid
+
+Compare the two policies scenario by scenario in the raw results. S3 costs 30 runner-minutes under blind retry and 22 under classified retry; S4 costs 34 and 22. Those 8 and 12 minutes make up the 20. In S3 the extra attempt made the decision worse: `test-c` found the defect, the retry passed, and the change was delivered. In S4 both retries failed again and the change was rejected either way. Neither retry improved a decision.
+
+Under review, S2 ends held at 16 virtual minutes and 28 runner-minutes, where classified retry delivered it at 18 and 30. The clean change waits for a person whose time the model does not count. A classifier sees only the reported failure type and the later pass, and S2 and S7 report the same sequence: a transient failure, then success. Only the stipulated truth differs, and the pipeline never observes it. Holding S7 therefore means holding S2.
+
+The serial route reached the same outcome and effects as the parallel route in all 35 pairs, with the same runner-minutes, and finished 12 virtual minutes later in every pair. It saves no runner-minutes here. The fixture has one pipeline, no other tenants and no setup cost per job, so it cannot show whether serialization would change contention on a shared pool. The counts are scripted constructed outcomes, not failure rates.
+
 [Return to Chapter 5](../chapters/05-pipeline-complexity.md)
