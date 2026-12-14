@@ -264,6 +264,8 @@ sequenceDiagram
 
 A more reliable effect boundary must enforce an applicable current authority condition in the operation that commits the effect, or use a justified coordination contract. [Chubby's lock service](https://www.usenix.org/legacy/event/osdi06/tech/full_papers/burrows/burrows_html/index.html) illustrates recipient-side sequencer validation, not a general guarantee for external provider mutations. An atomic check against a stale mirror is still a stale check.
 
+The [Amazon Builders' Library discussion of idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) describes client-scoped request identifiers and the need to commit the record of an identifier together with its associated mutation. This supplies an industrial design rationale for the local counterexample above. The guarantee remains bounded by the receiving system's transactional and identity contract; a retry token is not an authorization grant or evidence of exactly-once delivery across independent services.
+
 ## 8. Migration and rollback preserve effects and authority
 
 A new coordinator or receipt format does not replace the old system instantaneously. In-flight work, old readers, retained receipts, deduplication state and external effects may survive a code deployment.

@@ -125,11 +125,15 @@ One author wrote the fixture, producers, detectors, truth and predictions, and t
 
 ## What coverage, mutations and historical faults can tell us
 
+[Barr et al. (2015)](https://doi.org/10.1109/TSE.2014.2372785) survey the test-oracle problem: deciding whether an observed behavior meets the expected requirement. Automating test execution is distinct from automating that judgment. Specifications, inferred models and other oracle techniques can help, but their suitability depends on the information and assumptions they embody. This is background for the constructed common-mode examples, not an independent validation of their detection rates.
+
 Structural coverage answers whether code or branches were exercised, not whether the oracle would recognize an erroneous result. Mutation testing deliberately changes a program to challenge its tests. Historical fault replay asks whether recovered behavior is detected at a specific source and environment. Each method supplies different information.
 
 The literature reviewed in the underlying chapter illustrates why these distinctions are necessary. [Inozemtseva and Holmes (2014)](https://doi.org/10.1145/2568225.2568271) examine the relationship between coverage and test-suite effectiveness. [Just et al. (2014)](https://doi.org/10.1145/2635868.2635929) investigate the relationship between mutants and real faults. [Chen et al. (2020)](https://doi.org/10.1145/3324884.3416667) revisit the relationship among fault detection, adequacy and test-set size using 231 Defects4J faults, with a different selection and probabilistic coupling method. Their methodological disagreement matters: we cannot convert results from one selected benchmark into a general probability of correctness, or average incompatible estimates simply because they share a metric name.
 
 [Petrović et al. (2021), Does Mutation Testing Improve Testing Practices?](https://research.google/pubs/long-term-effects-of-mutation-testing/) provide evidence about mutation testing across evolving suites. That work motivates studying how a detector changes over time, not a requirement to run exhaustive mutation testing on every commit. Equivalent mutants, unrealistic changes, shared assumptions and the representativeness of historical cases remain consequential.
+
+Test reduction also requires evidence about future faults. [Shi et al. (2018)](https://doi.org/10.1145/3213846.3213875) analyzed 1,478 failed builds from 32 GitHub projects that ran their tests on Travis CI, using historical test failures and explicit mappings from failures to faults to assess the loss of detection after suite reduction. This provides a different empirical context from the GitHub Actions examples. A reduced suite that retains a conventional adequacy measure does not thereby establish that it preserves fault detection. The study's selected population and fault-mapping assumptions limit transfer; its observations are not a universal probability of regression escape or an authorization to retire a required test.
 
 The retained Chapter 01 bibliography and appraisal distinguishes directly reviewed source portions from abstracts and leads that still require full methods review. For an external edition, complete those appraisals before treating these works as fully reviewed support. The lesson here is narrower: use complementary evidence and retain the design and population with the result.
 
@@ -269,7 +273,7 @@ $$
 
 Here `p_k` is the scenario probability in a defined exposure unit, $p_\mathrm{escape,k}$ the conditional escape probability, and `L_k` the expected consequence of escape, assumed invariant for this simplified model. If timing, exposure or consequences change between portfolios, the joint loss must be modeled instead. Do not count the same consequence in multiple cost categories. The research does not supply calibrated production probabilities or losses for these repositories. No actual ROI follows.
 
-Industrial oracle and maintenance studies appraised for this work (not individually cited in this edition) identify relevant acquisition, training, false-positive and maintenance dimensions, but their transfer requires contextual appraisal. That is why a useful recommendation includes a plan to measure actual cost and behavior over time, rather than a promise of a particular savings percentage.
+[Nguyen, Marchetto and Tonella (2013)](https://doi.org/10.1145/2491411.2491434) compared three automated oracle approaches using seven industrial application subjects, considering training effort, false alarms and detection of real faults. Their study motivates measuring acquisition and operating costs alongside assurance outcomes. Other maintenance studies appraised for the original work require contextual appraisal before transfer. Measure actual lifecycle cost and behavior rather than promise a particular savings percentage.
 
 ## When to retain, add or retire a detector
 

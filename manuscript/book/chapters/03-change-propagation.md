@@ -144,6 +144,8 @@ The fixture's read wrapper refuses undeclared access during execution. When a ne
 
 Actual OS tracing, concurrency, nondeterminism and ambient inputs were not modeled. The 252 comparisons are same-author constructed cases. Output equality is the evaluation criterion, not complete assurance equivalence. Stored experiment results preserve the other measures and limits.
 
+[Fan et al. (2020)](https://doi.org/10.1145/3395363.3397388) investigate dependency errors in build scripts using a graph that incorporates declared relationships and dependencies observed during execution. Their evaluation of VeriBuild across 42 open-source projects provides empirical context for checking the graph itself rather than assuming its correctness. This is not proof that the finite fixture above implements VeriBuild or captures every dependency of a real pipeline, including unseen contexts or authority conditions.
+
 ### Challenge the graph itself
 
 The graph invalidation experiment evaluates five strategies across twenty-four constructed scenarios. It also removes individual edges to test whether changes can propagate to missed obligations.
