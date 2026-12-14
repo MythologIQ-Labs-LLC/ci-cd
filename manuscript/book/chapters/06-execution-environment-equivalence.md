@@ -198,6 +198,87 @@ The compiler/cache controls also show why recomputing a checksum and presenting 
 
 A provenance statement about building an artifact does not automatically establish that a required test executed. A test statement does not establish current release permission. Each required proposition needs applicable evidence and authority.
 
+### A constructed test: identity, provenance and target behavior as separate checks
+
+The controls above test identity, provenance and behavior in different fixtures. A new constructed experiment puts all three in front of one promotion gate. It was registered before it was run and is separate from the original campaigns and their counts. It asks whether an artifact's identity or its provenance can stand in for observing its behavior in the target, and whether the reverse holds.
+
+There are two subjects. The native subject is a small C program that reads the integers 3, 1, 4, 1, 5, 9, 2 and 6 from `table.txt` in its working directory and prints `count=8 sum=31 max=9`. That oracle was worked out by hand. The portable subject is a Python zipapp with the same contract. A variant of it also prints a batch count using `itertools.batched`, which Python added in version 3.12; its oracle appends `batches=3`.
+
+Each case carries a provenance statement: the artifact's SHA-256, the builder, the toolchain, the build parameters, the source digest and a declared interface version. The statement is a plain local record, not a signed attestation. The gate records three checks for every case and promotes only if all three pass.
+
+| Check | Question | How the fixture decides it |
+|---|---|---|
+| Identity | Are these the bytes the statement describes? | The artifact's SHA-256 equals the statement's subject digest |
+| Provenance | Did a trusted builder make them as stated? | The builder is on a local trusted list. For the native subject, the source digest must also be known and a rebuild under the claimed toolchain must reproduce the digest. For the zipapp, only the builder is checked |
+| Target semantics | Does the artifact do the required thing where it will run? | It runs in the target with its input and its output equals the oracle; the zipapp consumer also requires a declared interface version |
+
+The run used the toolchains present on one Linux x86_64 machine: gcc 13.3.0, clang 18.1.3 and Python 3.11.18, 3.12.3 and 3.13.18. The eleven registered cases produced 15 executed rows, because the zipapp cases ran under each interpreter. All 15 matched their registered disposition. Windows, macOS on arm64 and Linux arm64 were not available and are recorded as NOT_RUN. Nothing is claimed for them.
+
+| Case | Target | Identity | Provenance | Semantics | Disposition |
+|---|---|---|---|---|---|
+| C1 gcc build | Linux x86_64 | pass | pass | pass | promote |
+| C2 clang build | Linux x86_64 | pass | pass | pass | promote |
+| C3 second gcc build in another directory | Linux x86_64 | not gated | not gated | not gated | same digest as C1; differs from C2 |
+| C4 zipapp | Python 3.11, 3.12, 3.13 | pass | pass | pass | promote on each |
+| C5 `batched` variant | Python 3.11 | pass | pass | fail: exit 1 | reject at semantics |
+| C5 `batched` variant | Python 3.12, 3.13 | pass | pass | pass | promote on each |
+| C6 gcc binary without `table.txt` | Linux x86_64 | pass | pass | fail: exit 2 | reject at semantics |
+| C7 truncated zipapp, original statement | Python 3.13 | fail | pass | fail: invalid archive | reject at identity |
+| C8 clang binary labelled as a gcc build | Linux x86_64 | pass | fail: rebuild differs | pass | reject at provenance |
+| C9 gcc binary from an untrusted builder | Linux x86_64 | pass | fail: untrusted builder | pass | reject at provenance |
+| C10 defective source, honest statement | Linux x86_64 | pass | pass | fail: `max=3` | reject at semantics |
+| C11 interface 1 to a consumer requiring 2 | Python 3.13 | pass | pass | fail: interface | reject at semantics |
+| All cases | Windows x86_64, macOS arm64, Linux arm64 | not run | not run | not run | NOT_RUN |
+
+![Constructed promotion gate: identity, provenance and target-semantics outcome for each case and target, with NOT_RUN platforms shown separately](../../figures/06-provenance-equivalence.svg)
+
+Four readings follow. Each is bounded to this fixture.
+
+**Byte identity was not necessary.** The gcc and clang binaries have different digests, and both passed all three checks. This repeats, in a new public fixture, what the historical compiler experiment in Section 6 reported. A second gcc build in another directory reproduced the first gcc digest.
+
+**Byte identity was not sufficient.** One zipapp, with the same digest under every interpreter, was promoted on Python 3.12 and 3.13 and rejected on 3.11. There it exited with status 1 because `itertools` has no `batched`. Identity and provenance were the same in all three rows; only the target changed. Section 4's archive fixture showed the same with a configuration and timezone change.
+
+**Identity and provenance can both pass on a wrong artifact.** C10 was built from a defective source. Its statement was honest and the rebuild reproduced its digest. Only the semantic check caught it: the binary printed `count=8 sum=31 max=3`. A gate without the target check would have promoted it. The wrong-result wheel in Section 5 is the historical counterpart.
+
+**Provenance catches what semantics cannot.** C8 is the clang binary carrying the gcc build's builder and toolchain. It runs correctly and its digest matches its own statement, so identity and semantics pass. It is rejected because a gcc rebuild of the stated source does not reproduce that digest. C9 is rejected because its builder is not on the trusted list, again while its output is correct. Correct output says nothing about who built an artifact or how.
+
+The remaining rejections belong to the consumer. C6 ran the gcc binary without its input file. C7 cut the zipapp in half but kept the original statement; identity rejected it, and because the gate records all three checks, the row also shows that the consumer refused it as an invalid archive. C11 gave an interface-1 artifact to a consumer that requires interface 2. Note that C7 passed provenance: for the zipapp, that check only confirms the builder's name.
+
+The tests plant five defective gates and require each to be caught. A gate that skips semantics would promote C5 on 3.11, C6, C10 and C11. A provenance check that accepts the label without rebuilding would promote C8. A consumer that ignores the interface version would promote C11. A gate that reports a NOT_RUN platform as promoted is caught for each such platform. With the identity check switched off, C7 must still be rejected at semantics.
+
+**Scope.** The experiment shows that, in this fixture, the three checks are separable. Passing one did not imply passing another: semantics passed C8 and C9, which provenance rejected, and identity and provenance passed C10, which semantics rejected. It tests a gate's logic against registered controls. It is not a measurement of how often such defects occur, and it records no timing or cost.
+
+**Limitations.**
+
+- One author wrote the subjects, oracle, gate, cases and predictions. Agreement with the registration shows that the implementation does what was registered. The independent elements are the hand-derived oracle and the planted defects.
+- Everything ran on one machine with one version of each compiler. Rebuild reproducibility here means that one compiler version reproduced its own output on the same machine. The digests in the evidence file are observations of that machine and are not expected to match elsewhere.
+- Provenance is a local stand-in. The statement is unsigned, the trusted-builder list lives in the same program, and the rebuild runs in the same job as the original build. There is no signature, no key, and no builder isolated from the job that produced the artifact.
+- The interface check exists only in the zipapp consumer. The native subject declares interface 1, but no consumer reads it. This gap is recorded, not closed.
+- Nothing is claimed for Windows, macOS, arm64, or any compiler or interpreter version other than those listed.
+- These 15 rows are separate local observations. They do not change the original campaign counts in this chapter or establish native equivalence.
+
+A hosted run of the template's exact bytes concluded successfully on a standard GitHub-hosted Ubuntu runner on 14 December 2026; see the [catalog qualification receipt](../../../docs/catalog-qualification.md). That receipt records the job's conclusion, not which cases executed. It is not evidence that any particular case ran on the hosted runner.
+
+**Before copying the workflow.** The [inactive template](../../../workflows/32-provenance-equivalence.yml) starts only on `workflow_dispatch`, reads repository contents only, pins its checkout action by commit and does not persist credentials. It promotes and uploads nothing. Check these points before adapting it:
+
+- A successful run does not mean every case ran. The script exits non-zero only when an executed case deviates from its registration. A missing compiler or interpreter produces NOT_RUN rows, the run still succeeds, and the dependent tests are skipped. A stock runner may lack clang or the extra Python versions. Read the `executed` and `not_run` counts in the output, or make the job fail when an expected target did not run.
+- Replace the stand-ins. The trusted-builder list, the unsigned statement and the in-job rebuild must become verified provenance from your build platform, under a trust root and policy you have chosen.
+- Replace the subjects, oracle and targets with your artifact, its real consumer and the environments it must run in. A target you cannot execute stays NOT_RUN; it is never a promotion.
+- Any real promotion step needs its own permissions and authority, which this template does not request.
+
+Templates [13](../../../workflows/13-build-once-promote.yml) and [14](../../../workflows/14-cross-platform-equivalence.yml) check an archive digest or a matrix label. Template 32 keeps the three checks apart.
+
+Reproduce from the repository root with gcc, clang and Python 3.11, 3.12 and 3.13 on `PATH`. Any that are absent are reported as NOT_RUN.
+
+```sh
+python proofs/provenance_equivalence.py
+python proofs/provenance_equivalence.py --evidence
+python -m unittest discover -s proofs -p test_provenance_equivalence.py
+python -O -m unittest discover -s proofs -p test_provenance_equivalence.py
+```
+
+On 14 December 2026, in an environment with the same tool versions, both outputs matched the retained files byte for byte, and the tests passed in normal and `-O` mode. On a machine with different toolchains, the NOT_RUN rows and digests differ by design. Compare the executed dispositions with the registration instead of comparing the files. The [experiment](../../../proofs/provenance_equivalence.py), its [tests](../../../proofs/test_provenance_equivalence.py), the [dispositions](../../../proofs/results/provenance-equivalence.json) and the [machine evidence](../../../proofs/results/provenance-equivalence-evidence.json) are retained with the reference collection. The figure is generated from the dispositions by [its figure module](../../figures/fig_06_provenance_equivalence.py). The pre-registration and result receipt are on [issue #14](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/14).
+
 ### Time and the authority boundary
 
 Suppose authority is checked before a protected operation. Between the check and the actual effect, authorization may be revoked. A valid earlier observation does not by itself establish permission at the later transition.
@@ -315,6 +396,8 @@ Use existing records and disposable local fixtures for the initial investigation
 
 **Exercise 10. Find the missing environmental input.** Using the outcomes reported in Section 4 (the fixture itself is not part of this edition), predict which classification fails when `core.eol=crlf` is injected into the historical fixture. State what you would inspect in both hashes, clean status and tree identity, and what the successor must show under the four documented configuration combinations. Explain why the corrected experiment does not establish native Windows or macOS qualification, and identify one additional real consumer for which exact bytes matter.
 
+**Exercise 11. Read a three-check gate.** In the constructed experiment in Section 7, use the retained dispositions to name the check that rejected C8, C10 and C5 on Python 3.11, and say which of the other two checks passed each. Which executed rows would a gate that skips the semantic check promote, and which would a provenance check that accepts the label without rebuilding promote? The template then concludes successfully on a hosted runner. What must you check before treating that as evidence for your three Python targets?
+
 [Worked solutions and feedback](../practice/06-equivalence-solutions.md)
 
 ## Engineering takeaway
@@ -330,6 +413,8 @@ Chapter 7 turns from evidence for an engineering transition to the actual produc
 Full research Chapter 06 v0.4 · Claim register · Historical ledger · Bibliography · Adversarial review · Closure crosswalk · Native validation handoff.
 
 The original execution campaigns contain 96 evaluations, with 95 matching stated expectations and one retained adverse prediction. They combine actual sandbox execution and constructed predicates, not independent population observations or an empirical success probability. The 2,354 placement assignments are separate constructed sensitivity evaluations. Full native target coverage, independent administrative trust, actual matched alternative qualification, billing, labor and delivered outcomes remain open. The original campaign counts are historical. The F-02 exact-source replay and successor add separate local observations; they do not replace the original data or establish native equivalence. Actual reader comprehension and rendering validation remain open.
+
+- The constructed identity, provenance and target-semantics experiment in Section 7, with its pre-registration and result receipt ([issue #14](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/14)) and the [local reproduction procedure](../../../docs/reproduction.md). It adds 15 locally executed rows and three NOT_RUN platforms from one machine, showing that identity, provenance and target behavior are separate checks: correct output did not establish provenance, and verified identity and provenance did not establish correct output. It does not change the original campaign counts above.
 
 ## Continue the practical thread
 

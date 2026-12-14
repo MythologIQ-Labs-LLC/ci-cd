@@ -40,6 +40,24 @@ The Nix study establishes high reported rebuildability for its sampled historica
 
 Predict the same-tree-clean-different-worktree classification will fail under CRLF injection: both clones can be clean with the same tree while their physical bytes are identical CRLF. Candidate/integrated exits remain 0/1; both normalized consumer checks still pass. The successor explicitly assigns each clone its checkout attribute and checks the literal bytes before accepting the control. For a byte-sensitive consumer, such as a checksum-based manifest verifier, normalized equality is insufficient. Linux configuration injection is a causal mechanism control, not execution on Windows or macOS. Native successor receipts must independently record source identity, platform, Git version, exact observations and exit status. Full credit requires distinguishing the historical failure, controlled remediation and outstanding native evidence; partial credit for identifying only the missing configuration.
 
+## Exercise 11. Read a three-check gate
+
+Read the rows in [`provenance-equivalence.json`](../../../proofs/results/provenance-equivalence.json).
+
+| Row | Rejected at | Other checks | Recorded reason |
+|---|---|---|---|
+| C8 mislabelled, Linux x86_64 | provenance | identity and semantics pass | the rebuild under the claimed toolchain does not reproduce the digest; the output matches the oracle |
+| C10 defective source, Linux x86_64 | semantics | identity and provenance pass | output `count=8 sum=31 max=3` |
+| C5 batched, Python 3.11 | semantics | identity and provenance pass | exit 1 |
+
+A gate that skips the semantic check promotes every row whose only failed check is semantics. In the file those are C5 on 3.11, C6, C10 and C11: four rows, each with identity and provenance true. C7 is still rejected, because its identity check fails. This agrees with the result receipt on [issue #14](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/14), which reports that the planted skip-semantics defect fails C6, C10, C5 on 3.11 and C11.
+
+A provenance check that accepts the label without rebuilding promotes C8 alone. Its identity and semantics are both true, and the rebuild was the only thing that failed. C9 stays rejected, because the trusted-builder check runs before the rebuild. Note what C8 shows: the artifact works, so a gate that only observes behavior cannot tell that its stated origin is false.
+
+The successful hosted run shows that no executed case deviated from its registration and that the tests passed. It does not show which cases executed. The script exits 0 when a compiler or interpreter is absent, recording those rows as NOT_RUN, and the dependent tests are skipped. The hosted receipt records the job's conclusion, not its rows. Before using the run for your targets, read the `executed` and `not_run` counts and the per-row targets in its output, confirm that Python 3.11, 3.12 and 3.13 each produced rows rather than NOT_RUN, or make the job fail when an expected target did not run. Then remember the remaining limits: the provenance check here is an unsigned local stand-in, and nothing was established for other platforms.
+
+**Common mistake:** treating a green run, or a correct output, as evidence that every check ran and passed.
+
 ## Self-assessment
 
 A strong answer states exactly what the source evidence establishes, identifies the target obligation and explains which mapping conditions hold. It distinguishes successful portable evidence from missing complementary evidence rather than choose local or hosted by preference. It recognizes both justified reuse and justified refusal.
