@@ -40,8 +40,10 @@ Read [Chapters 1](../chapters/01-assurance-opening.md), [3](../chapters/03-chang
 |---|---|---|
 | Development boundary | Manuscript shorthand for turning accepted scope into an implemented candidate with applicable implementation evidence. | Not an industry-standard metric; acceleration requires a comparator. |
 | Delivery boundary | Manuscript shorthand for unique eligible scope qualified and legitimately admitted as a deliverable. | Not a token count, PR count or deployment metric. |
+| Artifact | The identified bytes a build produces and later steps consume. | A name or version label is not an identity. |
 | Attempt | A distinct effort or provider-recorded attempt within a declared identity scheme. | An increased attempt number does not prove repeated executed work. |
 | Baseline | The actual reference route, population, subject or state used for a comparison. | Not an imagined inefficient incumbent. |
+| Build | Producing an artifact once from identified inputs and recording its digest. | Building is not qualification; a reproducible build can reproduce a wrong artifact. |
 | Candidate | A proposed unit of change subject to qualification and decision. | Attempts at the same scope need not be new arrivals. |
 | Cadence | Timing and grouping of qualification work relative to decisions. | Distinct from which detectors or obligations are selected. |
 | Deployment | Placement at an intended target; record authorization and actual target state separately from the attempt. | Artifact creation, placement, exposure and verification are distinct events. |
@@ -49,8 +51,12 @@ Read [Chapters 1](../chapters/01-assurance-opening.md), [3](../chapters/03-chang
 | Exposure | The extent to which intended or unintended consumers can encounter the candidate behavior. | Deployment alone does not measure exposure. |
 | Full fallback | Broader qualification used when narrower applicability cannot be established. | Cannot repair a wrong oracle or manufacture authority. |
 | Idempotency | Under a specified effect contract, repeated application does not introduce an unintended additional effect. | Duplicate event IDs alone do not establish correct effect semantics. |
+| Promotion | Moving the same verified bytes to a further environment or channel. | Rebuilding per environment is not promotion. |
+| Readback | Observing, through the target itself, what it serves after a deployment. | A step's own exit status is not readback. |
 | Realized value | Observed user or organizational outcomes against the intended objective and applicable comparator. | Learning may have value without release; deployment count is not benefit. |
 | Recovery | Verified restoration of required behavior, state and access after an adverse event. | Rollback completion alone does not prove recovery. |
+| Release | Identified bytes recorded for an intended channel, with version and interface. | Not installation or deployment. |
+| Rollback | Returning a target to a prior release. | Not by itself recovery of state, data or effects. |
 | Speculation | Starting work before its eventual subject or admission position is settled. | Superseded speculative work remains a resource cost. |
 | Supersession | Replacement of an earlier candidate, decision or evidence context by a later one. | Does not erase earlier consumption or establish cancellation of remote effects. |
 | Verified deployment | Authorized placement at the intended target with applicable operational verification, the book's accelerated-deployment endpoint. | Neither a rollout attempt nor placement alone establishes this endpoint; not necessarily sustained user value. |
