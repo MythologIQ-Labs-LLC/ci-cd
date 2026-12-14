@@ -18,4 +18,4 @@ New public experiments must start from synthetic or otherwise cleared data, spec
 
 ## Release gate
 
-The working manuscript has not received independent disclosure acceptance, comprehensive citation appraisal, qualified human technical and editorial acceptance or full rights and disclosure clearance. Do not tag or promote it as an accepted final publication until those gates and explicit owner authorization are satisfied. An authorized release is published as Markdown and PDF. Third-party material without a verified license is held out of any release until it is replaced or properly cited.
+The working manuscript has not received independent disclosure acceptance, comprehensive citation appraisal, qualified human technical and editorial acceptance or full rights and disclosure clearance. Do not tag or promote it as an accepted final publication until those gates and explicit owner authorization are satisfied. An authorized release is published as Markdown and PDF. Third-party material is held out of any release until permission to redistribute it is verified, or it is removed or replaced; a citation alone does not give that permission.
