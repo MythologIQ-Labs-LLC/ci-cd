@@ -39,7 +39,7 @@ A *miss* is an accept where the correct decision is reject. A *false positive* i
 
 ## Results
 
-![Constructed artifact-trust fixture: twelve evidence cases by four consumer policies. Each cell gives the decision and the policy's recorded reason. Cells are coloured by whether the decision is correct, a miss or a false positive. Totals are 4 misses and 1 false positive for M1, 7 misses for M2, 5 misses for M3, and none for M4.](../../figures/06-artifact-trust.svg)
+![Constructed artifact-trust fixture: twelve evidence cases by four consumer policies. Each cell gives the decision and the policy's recorded reason. Cells are colored by whether the decision is correct, a miss or a false positive. Totals are 4 misses and 1 false positive for M1, 7 misses for M2, 5 misses for M3, and none for M4.](../../figures/06-artifact-trust.svg)
 
 | Case | Evidence | Correct | M1 | M2 | M3 | M4 (reason) | Own test |
 |---|---|---|---|---|---|---|---|
@@ -81,7 +81,7 @@ Five planted defects in M4 each change a registered decision and make the tests 
 
 The four policies form a ladder, and each rung catches cases that the rung below it misses. A digest pin detects changed bytes, but a legitimate new release looks the same to it as a substituted one. It rejected S9, and it accepted the pinned bytes whatever their evidence said (S3, S4, S5, S10). A MAC over the artifact shows that a key holder produced these bytes. It says nothing about how, where or from what source they were built. Verified provenance binds a statement to these exact bytes. Without a policy, though, it accepts any statement that is true about the bytes: a developer machine, a fork, an expired statement, an unknown predicate. Only the policy rung decides whether the build that produced the bytes is acceptable.
 
-Three details carry most of the weight. First, exact matching: a prefix match on the builder admitted the look-alike id `https://ci.example.test/builder.evil.test`. Second, explicit unknowns: missing or unrecognised evidence must be a reject, not a pass, as the `missing_as_pass` and `unknown_as_pass` defects show. Third, binding by digest, not by name: matching the subject by file name admitted tampered bytes. The predicate check also compares types exactly, because after JSON decoding `true == 1` and `1.0 == 1`. The test `test_predicate_version_type_is_exact` covers this.
+Three details carry most of the weight. First, exact matching: a prefix match on the builder admitted the look-alike id `https://ci.example.test/builder.evil.test`. Second, explicit unknowns: missing or unrecognized evidence must be a reject, not a pass, as the `missing_as_pass` and `unknown_as_pass` defects show. Third, binding by digest, not by name: matching the subject by file name admitted tampered bytes. The predicate check also compares types exactly, because after JSON decoding `true == 1` and `1.0 == 1`. The test `test_predicate_version_type_is_exact` covers this.
 
 S12 is the boundary. M2, M3 and M4 accept a release whose code fails its own functional test. Verified provenance says who built what, from where. It does not say that what they built is correct. A release decision that needs correctness needs separate evidence of qualification, bound to the same digest, and a policy that requires it. Chapter 6 makes the same point from the historical side: a provenance statement does not establish that a required test executed.
 
@@ -93,13 +93,13 @@ S12 is the boundary. M2, M3 and M4 accept a release whose code fails its own fun
 - **One author.** The same author wrote the fixture, the oracle and the policies. The independent parts are the hand-written per-case oracle in the [tests](../../../proofs/test_artifact_trust.py) and the planted defects.
 - **What is complementary to Chapter 6.** The Chapter 6 controls ran actual Ed25519 verification with two generated keys controlled by one principal. This fixture uses a symmetric MAC instead, so it is weaker on that axis. It adds consumer-policy cases that the historical controls did not separate. Neither one establishes independent administrative trust. The fixture also does not close the outstanding consumer attestation that Chapter 6 records for a historical case.
 
-## Dependency and licence boundaries
+## Dependency and license boundaries
 
 - The experiment imports only the Python standard library (`base64`, `hashlib`, `hmac`, `json`, `sys`). It downloads, installs and calls nothing external, and no network or real key is involved.
-- The synthetic artifact has no dependencies. The fixture does not model dependency resolution or the provenance field `resolvedDependencies`. It also produces no dependency inventory, SBOM, vulnerability scan or licence scan. Those obligations are open. A dependency or security-scanning template was deliberately deferred, because it would execute third-party scanner code that has not been qualified (see [issue #20](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/20)).
-- The workflow template uses one external action, `actions/checkout`, pinned to a full commit SHA. Its own licence and security terms apply to anyone who adopts it, and they were not reviewed for this page. The [workflow catalog notes](../../../workflows/README.md) say a pin is not a security audit.
+- The synthetic artifact has no dependencies. The fixture does not model dependency resolution or the provenance field `resolvedDependencies`. It also produces no dependency inventory, SBOM, vulnerability scan or license scan. Those obligations are open. A dependency or security-scanning template was deliberately deferred, because it would execute third-party scanner code that has not been qualified (see [issue #20](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/20)).
+- The workflow template uses one external action, `actions/checkout`, pinned to a full commit SHA. Its own license and security terms apply to anyone who adopts it, and they were not reviewed for this page. The [workflow catalog notes](../../../workflows/README.md) say a pin is not a security audit.
 - The workflow checker, [check_workflows.py](../../../proofs/check_workflows.py), needs the third-party package PyYAML. Without it, the check reports NOT_RUN and exits 2.
-- This page, the fixture and the template are covered by the repository's rights-reserved notice, and no open licence is granted. See the [evidence policy](../../../docs/evidence-policy.md).
+- This page, the fixture and the template are covered by the repository's rights-reserved notice, and no open license is granted. See the [evidence policy](../../../docs/evidence-policy.md).
 
 ## Secure reference patterns in the templates
 
@@ -163,7 +163,7 @@ EOF
 python proofs/artifact_trust.py builder_prefix_match   # exits 1; deviation lists S11
 ```
 
-**Common mistake:** treating a valid signature or MAC as evidence about the build or the behaviour. It establishes which key produced these bytes, and nothing more.
+**Common mistake:** treating a valid signature or MAC as evidence about the build or the behavior. It establishes which key produced these bytes, and nothing more.
 
 ## Reproduce
 

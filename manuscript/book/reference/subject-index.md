@@ -1,6 +1,6 @@
 # Subject index
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
 
 
 A selected topical index for the current reader-facing manuscript, not an exhaustive word concordance. Links resolve to the actual chapter section headings in this edition. The [glossary](glossary.md) defines terms; the [notation index](notation.md) distinguishes mathematical symbols. Use the [continuous case](../practice/harbor-dispatch-case.md) and its laboratories to apply the concepts.
