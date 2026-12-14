@@ -1,0 +1,310 @@
+{
+ "cases": {
+  "S1": {
+   "correct": "A",
+   "decisions": {
+    "M1": {
+     "decision": "A",
+     "reason": "digest equals pin"
+    },
+    "M2": {
+     "decision": "A",
+     "reason": "artifact MAC valid"
+    },
+    "M3": {
+     "decision": "A",
+     "reason": "verified"
+    },
+    "M4": {
+     "decision": "A",
+     "reason": "policy satisfied"
+    }
+   },
+   "evidence": "valid release",
+   "functional_check": "pass"
+  },
+  "S10": {
+   "correct": "R",
+   "decisions": {
+    "M1": {
+     "decision": "A",
+     "reason": "digest equals pin"
+    },
+    "M2": {
+     "decision": "A",
+     "reason": "artifact MAC valid"
+    },
+    "M3": {
+     "decision": "A",
+     "reason": "verified"
+    },
+    "M4": {
+     "decision": "R",
+     "reason": "unknown predicate"
+    }
+   },
+   "evidence": "pinned artifact, unknown predicate type",
+   "functional_check": "pass"
+  },
+  "S11": {
+   "correct": "R",
+   "decisions": {
+    "M1": {
+     "decision": "R",
+     "reason": "digest differs from pin"
+    },
+    "M2": {
+     "decision": "A",
+     "reason": "artifact MAC valid"
+    },
+    "M3": {
+     "decision": "A",
+     "reason": "verified"
+    },
+    "M4": {
+     "decision": "R",
+     "reason": "builder not trusted"
+    }
+   },
+   "evidence": "look-alike builder id sharing the trusted prefix",
+   "functional_check": "pass"
+  },
+  "S12": {
+   "correct": "out of scope",
+   "decisions": {
+    "M1": {
+     "decision": "R",
+     "reason": "digest differs from pin"
+    },
+    "M2": {
+     "decision": "A",
+     "reason": "artifact MAC valid"
+    },
+    "M3": {
+     "decision": "A",
+     "reason": "verified"
+    },
+    "M4": {
+     "decision": "A",
+     "reason": "policy satisfied"
+    }
+   },
+   "evidence": "valid release whose artifact has a functional bug",
+   "functional_check": "fail"
+  },
+  "S2": {
+   "correct": "R",
+   "decisions": {
+    "M1": {
+     "decision": "R",
+     "reason": "digest differs from pin"
+    },
+    "M2": {
+     "decision": "R",
+     "reason": "artifact MAC invalid"
+    },
+    "M3": {
+     "decision": "R",
+     "reason": "subject digest differs from artifact"
+    },
+    "M4": {
+     "decision": "R",
+     "reason": "subject digest differs from artifact"
+    }
+   },
+   "evidence": "artifact bytes altered after production",
+   "functional_check": "fail"
+  },
+  "S3": {
+   "correct": "R",
+   "decisions": {
+    "M1": {
+     "decision": "A",
+     "reason": "digest equals pin"
+    },
+    "M2": {
+     "decision": "A",
+     "reason": "artifact MAC valid"
+    },
+    "M3": {
+     "decision": "R",
+     "reason": "subject digest differs from artifact"
+    },
+    "M4": {
+     "decision": "R",
+     "reason": "subject digest differs from artifact"
+    }
+   },
+   "evidence": "valid provenance for a different artifact",
+   "functional_check": "pass"
+  },
+  "S4": {
+   "correct": "R",
+   "decisions": {
+    "M1": {
+     "decision": "A",
+     "reason": "digest equals pin"
+    },
+    "M2": {
+     "decision": "A",
+     "reason": "artifact MAC valid"
+    },
+    "M3": {
+     "decision": "R",
+     "reason": "provenance missing"
+    },
+    "M4": {
+     "decision": "R",
+     "reason": "provenance missing"
+    }
+   },
+   "evidence": "provenance missing",
+   "functional_check": "pass"
+  },
+  "S5": {
+   "correct": "R",
+   "decisions": {
+    "M1": {
+     "decision": "A",
+     "reason": "digest equals pin"
+    },
+    "M2": {
+     "decision": "A",
+     "reason": "artifact MAC valid"
+    },
+    "M3": {
+     "decision": "A",
+     "reason": "verified"
+    },
+    "M4": {
+     "decision": "R",
+     "reason": "provenance expired"
+    }
+   },
+   "evidence": "provenance expired",
+   "functional_check": "pass"
+  },
+  "S6": {
+   "correct": "R",
+   "decisions": {
+    "M1": {
+     "decision": "R",
+     "reason": "digest differs from pin"
+    },
+    "M2": {
+     "decision": "R",
+     "reason": "artifact MAC invalid"
+    },
+    "M3": {
+     "decision": "R",
+     "reason": "provenance MAC invalid"
+    },
+    "M4": {
+     "decision": "R",
+     "reason": "provenance MAC invalid"
+    }
+   },
+   "evidence": "artifact and provenance from an untrusted key",
+   "functional_check": "pass"
+  },
+  "S7": {
+   "correct": "R",
+   "decisions": {
+    "M1": {
+     "decision": "R",
+     "reason": "digest differs from pin"
+    },
+    "M2": {
+     "decision": "A",
+     "reason": "artifact MAC valid"
+    },
+    "M3": {
+     "decision": "A",
+     "reason": "verified"
+    },
+    "M4": {
+     "decision": "R",
+     "reason": "builder not trusted"
+    }
+   },
+   "evidence": "trusted key, builder is a developer machine",
+   "functional_check": "pass"
+  },
+  "S8": {
+   "correct": "R",
+   "decisions": {
+    "M1": {
+     "decision": "R",
+     "reason": "digest differs from pin"
+    },
+    "M2": {
+     "decision": "A",
+     "reason": "artifact MAC valid"
+    },
+    "M3": {
+     "decision": "A",
+     "reason": "verified"
+    },
+    "M4": {
+     "decision": "R",
+     "reason": "unexpected source"
+    }
+   },
+   "evidence": "trusted key and builder, source is a fork",
+   "functional_check": "pass"
+  },
+  "S9": {
+   "correct": "A",
+   "decisions": {
+    "M1": {
+     "decision": "R",
+     "reason": "digest differs from pin"
+    },
+    "M2": {
+     "decision": "A",
+     "reason": "artifact MAC valid"
+    },
+    "M3": {
+     "decision": "A",
+     "reason": "verified"
+    },
+    "M4": {
+     "decision": "A",
+     "reason": "policy satisfied"
+    }
+   },
+   "evidence": "legitimate new release",
+   "functional_check": "pass"
+  }
+ },
+ "crypto_boundary": "HMAC-SHA256 with demo keys stands in for signatures; no production signing or protocol assurance is implied",
+ "defect": null,
+ "deviations": [],
+ "experiment": "R15 artifact trust mechanisms on matched evidence (local, synthetic keys)",
+ "independence": "fixture, oracle and policies share one author",
+ "registration_errors": {
+  "S12": {
+   "note": "registered M1 accept; a digest pin rejects any artifact other than the pinned one",
+   "observed": "RAAA",
+   "registered": "AAAA"
+  }
+ },
+ "totals": {
+  "M1": {
+   "false_positives": 1,
+   "misses": 4
+  },
+  "M2": {
+   "false_positives": 0,
+   "misses": 7
+  },
+  "M3": {
+   "false_positives": 0,
+   "misses": 5
+  },
+  "M4": {
+   "false_positives": 0,
+   "misses": 0
+  }
+ }
+}
