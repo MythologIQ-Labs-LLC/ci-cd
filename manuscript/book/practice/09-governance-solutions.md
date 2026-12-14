@@ -40,6 +40,16 @@ The supplied graph and declarations satisfy the tested structural predicate. The
 
 Identify the exact procedure and current authority, required property, decision consumer and actual effect boundary. Inspect the incumbent and test a focused, eligible alternative against positive and adverse cases. Preserve binding mechanisms and mandatory independence; measure actual delay, effort, false holds, detection, repair and transition costs. A procedure that prevents a material error missed by the proposed replacement, or remains specifically mandated by legitimate authority, justifies retaining it. The investigation does not itself authorize changing policy or protections.
 
+## Exercise 11. Judge the effect, not the report
+
+Read each case from `cases.<case>.P` in the retained output. G7 is wrong: the readback holds one effect, `e1` on `staging-b`, but the approval was scoped to `staging-a`. G10 is correct: the readback holds one effect, `e1` on `staging-a` with `release v1`, which is what an identical retry should leave; the second application shows only as a second audit row. G11 is wrong: the readback holds one effect, but its payload is `release v2`, overwriting the first application of `release v1` under the same effect identity. G14 is wrong: producer-only reports "applied", but the readback is empty because the audit constraint failed and the transaction rolled back.
+
+A check that counted effect rows would pass G11, because one row is the expected count; only comparing the target and payload shows the overwrite. A check that counted audit rows would fail G10, because it would read two audit rows as two effects, and would also report two effects for G11, where there is one. Judge the effect by its identity, target and payload at the receiver, not by a count or by what a producer reported.
+
+The receiver's "allow, not applied" on G14 is correct because it says exactly what happened: the request was authorized, but nothing committed, and the readback agrees. Reporting "allow" or "applied" would be the decision-as-effect defect. The guarantee comes from one local transaction around the effect, the nonce and the audit row. An effect outside that database, such as a remote deployment, could succeed while the audit write fails, so the receiver could not roll it back; it would have to record the outcome as unknown and reconcile against the real target, as in Exercise 6.
+
+**Common mistake:** treating producer-only's two "applied" reports on G10 as two effects, or treating G14's empty readback on the rechecking receiver as a lost effect rather than a rolled-back transaction reported truthfully.
+
 ## Self-assessment
 
 A strong answer classifies obligations, distinguishes evidence from permission, and evaluates efficacy without treating a hold as a delivered change. It can justify both retention and simplification, recognizes uncertainty, and preserves the actual decision owner's authority.
