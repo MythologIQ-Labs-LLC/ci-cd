@@ -152,6 +152,88 @@ In the independent base control, FIFO admits 35.875 mean items, coarse locking a
 
 A useful coordination mechanism can be harmful outside its appropriate domain. The lesson is to distinguish real interference from artificial serialization, and test the cost of the control itself.
 
+### A constructed queue: when faster arrival stops producing useful output
+
+The campaigns above model whole delivery systems. A separate, much smaller constructed experiment isolates one question: when work arrives faster than it can be served, does more arrival produce more useful output, or only a longer queue? It also asks what bounded admission, cancellation and per-tenant fairness change. It is not part of the six campaigns counted at the end of this chapter, and it is not historical evidence. The plan, ten hand-derived result cells and the event roster used below were registered on [issue #12](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/12) before any code was written; the result receipt is on the same issue.
+
+Time is virtual minutes. Every request needs 10 worker-minutes of service. A delivered request is *useful* if it completes within 30 minutes of arriving and *late* otherwise; a request that was withdrawn but served anyway is *wasted*. The 30-minute deadline is a modelling choice that stands in for "still worth having", not a measured service objective. Four policies are compared:
+
+- **Unbounded intake** admits everything, serves first in, first out, and honours withdrawal: a queued request is removed, and a request in service is cancelled, its worker freed and the minutes already spent charged.
+- **Unbounded, no cancellation** admits everything and serves withdrawn requests anyway.
+- **Bounded** admits a request only while fewer than two requests per worker are admitted and unfinished, and otherwise rejects it at once (fails closed). It honours withdrawal.
+- **Fair** is unbounded intake with round-robin dispatch: a free worker serves the next tenant, in cyclic order after the last tenant served, that has queued work. With a single tenant it behaves exactly like unbounded intake, and its rows are identical.
+
+Nine constructed workloads run under every policy with one and with two workers, giving 72 result rows. Each row must account for every offered request exactly once: offered = rejected + withdrawn while queued + cancelled in service + useful + late + wasted. All 72 rows reconcile. Comparisons below use useful delivered requests and service minutes, not admitted or offered counts.
+
+The "accelerated coding" case is a rate sweep at fixed capacity. The base rate is one request every 20 virtual minutes over the first 120 minutes, which is half of one worker's capacity. At 2× the arrival rate equals one worker's capacity exactly; at 4× it is twice that capacity. A fourth workload has the same mean rate as the 2× sweep but arrives in three bursts of four, at minutes 0, 40 and 80.
+
+![Constructed admission queue with one worker: useful, late and rejected requests under unbounded and bounded intake for the steady 1x, 2x and 4x rate sweep and the bursty workload](../../figures/04-admission-queues.svg)
+
+| One worker | Offered | Unbounded: useful / late | Unbounded service minutes | Bounded: useful / rejected | Bounded service minutes |
+|---|---:|---:|---:|---:|---:|
+| Steady, 1× | 6 | 6 / 0 | 60 | 6 / 0 | 60 |
+| Steady, 2× | 12 | 12 / 0 | 120 | 12 / 0 | 120 |
+| Steady, 4× | 24 | 5 / 19 | 240 | 13 / 11 | 130 |
+| Bursty, mean 2× | 12 | 9 / 3 | 120 | 6 / 6 | 60 |
+| One burst of six at minute 0 | 6 | 3 / 3 | 60 | 2 / 4 | 20 |
+| Steady overload, one every 5 minutes for 60 minutes | 12 | 5 / 7 | 120 | 7 / 5 | 70 |
+
+Up to capacity, faster arrival raised useful output in proportion: 6 at 1×, 12 at 2×. Beyond capacity it did not merely stop helping. With unbounded first-in-first-out intake at 4×, the queue grew until almost every request waited past its deadline: 5 useful and 19 late, for all 240 minutes of service. The bound kept the queue short and delivered 13 useful requests for 130 minutes, but it did so by refusing 11. Those 11 are not delivered; they are unfinished demand returned to whoever offered it, which is the conservation identity of section 3 with the rejected work moved outside the system boundary rather than removed.
+
+The bound is not a general improvement. Under light load it changed nothing, the registered null result: at 1× both policies delivered the same 6 useful requests. Under bursts it was the worse choice. With the same mean rate as the 2× sweep, bursty arrival cost unbounded intake 3 useful requests against steady arrival (9 against 12), and the bound cut useful output further, to 6, by rejecting half of each burst. In a single burst of six it delivered 2 useful requests against unbounded intake's 3. A bound sized for sustained overload discards work that a short queue would have absorbed. A stable-rate model, which sees only the mean, would show neither the cost of the bursts nor this reversal.
+
+Capacity changed the picture more than policy did. With two workers, every policy delivered all 24 requests at 4× and all 12 bursty requests as useful, and the bound rejected nothing in either. The bound still rejected work in the single burst of six (4 useful against 6) and in the two-tenant workload below (4 useful against 6), so with two workers it never delivered more useful requests than unbounded intake in this roster.
+
+Cancellation saves service, not output, in this fixture. Six requests arrive together and three are withdrawn at minute 15, one of them while in service. With one worker, honouring withdrawal and not honouring it both delivered 2 useful and 1 late request. Honouring it used 35 service minutes, including the 5 minutes charged to the cancelled request; serving the withdrawn requests anyway used 60 and produced 3 wasted results. With two workers the totals were 4 useful either way, for 45 against 60 service minutes.
+
+Fairness moves delay between tenants; it does not create output. Tenant A offers six requests at minute 0 and tenant B two at minute 1. With one worker, first-in-first-out service gave B a mean arrival-to-completion time of 74 minutes and A 35; round-robin dispatch gave B 29 and A 50. Both policies delivered 3 useful requests. With two workers the round-robin policy changed B from 39 to 24 minutes and A from 20 to 25, with 6 useful requests either way. The bound, which counts admitted work globally rather than per tenant, rejected both of B's requests with one worker and with two. The results record B's latency under the bound as absent, not zero: a tenant that is excluded has not been served quickly.
+
+The fairness result rests on stated assumptions. Tenants are trusted labels with equal weight and equal service demand; there are no priorities, quotas or per-tenant bounds; fairness acts only on which queued request a free worker takes, not on admission; and only one two-tenant workload was run. A bounded policy with per-tenant shares was not tested, so nothing here says how a fair bound would behave.
+
+### A constructed durable admission journal
+
+Admission decisions must survive the admitting process. The same experiment includes a small file-backed admission store. Each decision is appended to a journal as one line of JSON carrying a sequence number and a CRC-32 checksum, and written to disk with `fsync` before the call returns. The store enforces a capacity of two active requests, admits each idempotency key at most once ever (a completed or cancelled key is not re-admitted), and records cancellation and completion as journal records. On opening, it rebuilds its state only from the journal. A torn or failed-checksum *final* record is discarded and the file truncated to the last good record; a bad record anywhere else makes the store refuse to open.
+
+The registered fifteen-step roster drives it:
+
+| Step | Event | Outcome |
+|---:|---|---|
+| 1–2 | Admit `a`, then admit `a` again | Admitted; then reported as a duplicate of the same admission |
+| 3–4 | Admit `b`, then `c` | `b` admitted; `c` rejected at capacity |
+| 5 | Reopen the store from disk, admit `c` | Rejected: capacity state recovered from the journal |
+| 6–7 | Cancel `a`, admit `c` | Cancelled; `c` admitted |
+| 8–9 | Complete `b`, admit `b` | Completed; reported as a duplicate, not re-admitted |
+| 10 | A separate process writes half of an admission record for `d` and exits with status 137; the store is reopened | Torn record discarded; `d` not admitted; active set `{c}` |
+| 11–13 | Admit `d`, cancel `b`, cancel unknown `z` | Admitted; `already-completed`; `unknown` |
+| 14 | Reopen and read the journal | Six records, one admission per key, active set `{c, d}` |
+| 15 | Damage the second record, reopen | Open refused |
+
+Restart and cancellation are executed, not described. Every reopen constructs a new store that has only the file to go on. The crash in step 10 is a real child process that exits mid-write without cleanup. Cancellation in the store appends a real record, and cancellation in the queue frees the worker in the simulation. The tests that check this are `Durable.test_registered_event_roster` (the whole roster above), `Oracle.test_hand_derived_cells` (including the two withdrawal cells), `PlantedDefects.test_queue_defects_are_caught` (a cancellation that frees the request but keeps the worker busy must change the result) and `PlantedDefects.test_store_defects_are_caught`. The last of these requires three planted store defects to change the roster: ignoring idempotency keys, keeping a torn final record, and opening past a corrupt middle record. Keeping the torn record silently lost the admitted request `d` after restart. `Guards.test_failed_checksum_on_a_complete_final_record_is_discarded` covers a complete final record whose checksum fails. Four planted queue defects (a bound that admits at the limit, the cancellation that keeps its worker, a first-in-first-out pick that skips the head, and accounting that drops withdrawals) are also caught.
+
+What the journal does not establish is as important. It has one writer and no locking, so it says nothing about concurrent admitters. The crash is injected at one point, half-way through an admission record; crashes during truncation or during a cancel or complete record were not injected, and power loss was not tested, so durability rests on the filesystem honouring `fsync`. CRC-32 detects accidental damage, not deliberate tampering. A corrupt middle record stops the store, and recovery from that state is left to an operator. The queue simulation and the store are separate: the store is not driven by the simulated workloads.
+
+### What the queue experiment does and does not establish
+
+It shows, for constructed requests with a fixed service time and a single deadline, that useful output can fall when arrival passes capacity under unbounded first-in-first-out intake, that a fail-closed bound can recover useful output under sustained overload by refusing work, and that the same bound loses useful output under bursts. It shows cancellation saving service and fairness redistributing delay, both without changing useful output in this roster.
+
+It does not establish any of those effects for real work. Service time never varies, so variability enters only through arrivals; the stationary approximation in section 3 suggests that service variability would lengthen waits further, but this fixture does not test it. Rejected requests never return, whereas real rejected work is often retried and becomes retry demand. Withdrawal is scheduled in advance and cancellation is instantaneous and free. The bound of two per worker was fixed in the registration, not tuned. All quantities are virtual minutes and constructed requests: not measured runtime, not billing and not a production frequency. One author wrote the fixture, the policies, the oracle cells and the predictions, so agreement shows that the implementation does what was registered; the independent elements are the hand-derived cells and the planted defects that the tests require to fail.
+
+The historical cases at the start of this chapter show constraints that this model cannot represent: a defective reconciliation mechanism, an explicit priority and authority hold, and external proof and dependency requirements. The queue has only capacity and arrival. It complements those cases, and the staged-dispatch result in this section, by showing one mechanism in isolation: past capacity, additional arrivals can turn into lateness or rejection rather than delivered scope.
+
+To reproduce from the repository root with Python 3 and only the standard library:
+
+```sh
+python proofs/admission_queues.py > /tmp/admission-queues.json
+cmp /tmp/admission-queues.json proofs/results/admission-queues.json
+python -m unittest discover -s proofs -p test_admission_queues.py
+python -O -m unittest discover -s proofs -p test_admission_queues.py
+python manuscript/figures/build_experiment_figures.py --check
+```
+
+The output was reproduced byte for byte on 14 December 2026 with CPython 3.13 on Linux, in normal and `-O` modes, and all fourteen tests passed in both modes. The [experiment](../../../proofs/admission_queues.py), its [tests](../../../proofs/test_admission_queues.py), the [raw results](../../../proofs/results/admission-queues.json) (every row, including the null and unfavourable ones), the [figure module](../../figures/fig_04_admission_queues.py) and an [inactive workflow template](../../../workflows/30-admission-queues.yml) are retained with the reference collection. The [catalog qualification record](../../../docs/catalog-qualification.md) holds one hosted run of the template's exact bytes, with an added `pull_request` trigger, that concluded successfully on 14 December 2026. That run shows that the fixture executes on a hosted runner, nothing about the performance of a real admission service.
+
+The template runs this fixture with read-only repository permissions and a pinned checkout action. It does not admit anything. Before adapting it, an adopter must replace the fixture with tests of their own admission service; establish that service's storage durability and concurrency control between writers; measure real service times and decide what a deadline means for their work; decide where rejected and withdrawn work goes and how retries are limited; set per-tenant shares if tenants compete; verify the pinned action revision; and decide whether the job should become a required check, which the template alone does not make it.
+
 ## 6. Speculative attempts and independent verification
 
 A delayed hedge starts another attempt when an original attempt takes unusually long and spare capacity is available. An eager race starts competing attempts immediately. In either case, only one winning admission can count for a unique item.
@@ -289,6 +371,8 @@ The historical cases in the ledger establish specific failures, corrections and 
 
 **Exercise 9. Design a real comparison.** Select a proposed concurrency increase. Describe an eligible matched comparison with the incumbent, including item identity, unfinished demand, shared capacity, oracle, authority, costs and a meaningful operational endpoint. State a result that would justify no change.
 
+**Exercise 10. Read a bounded queue result.** In the constructed one-worker queue at four times the base arrival rate, unbounded intake delivers 5 useful and 19 late requests for 240 service minutes; the bound of two delivers 13 useful requests and rejects 11 for 130 service minutes. Check that both rows account for all 24 offered requests and compute useful requests per 100 service minutes for each. A colleague proposes installing the bound everywhere. Use the bursty row and the single-burst row of the table to answer, and say what the model does not count about the 11 rejected requests.
+
 [Worked solutions and feedback](../practice/04-saturation-solutions.md)
 
 ## Engineering takeaway
@@ -304,6 +388,8 @@ Chapter 5 examines the cost of the delivery mechanisms used to manage these cons
 Full research Chapter 04 v0.6 · Claim register · Historical ledger · Bibliography and source appraisal · Native and independent-review handoff.
 
 The six campaigns comprise 4,416 + 1,632 + 1,088 + 3,168 + 1,980 = 12,284 stochastic treatment evaluations and 48 deterministic trajectories. They are different constructed models with different units and assumptions, not a pooled population or independent empirical sample. Native matched experiments, independent oracle evidence, longitudinal organizational measurements and reader comprehension remain open.
+
+- The constructed admission-queue and durable-journal experiment, its pre-registration and result receipt ([issue #12](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/12)) and the [local reproduction procedure](../../../docs/reproduction.md). It is separate from the six campaigns above and adds a deterministic queue in virtual time, in which useful output falls past capacity under unbounded intake and a fail-closed bound helps under sustained overload but not under bursts, and a journal whose restart, crash and cancellation paths are executed by its tests.
 
 ## Continue the practical thread
 
