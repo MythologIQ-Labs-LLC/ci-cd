@@ -18,7 +18,7 @@ That example introduces the central question of this book: how can an engineerin
 
 Continuous integration (CI) concerns integrating changes and collecting evidence about their behavior. Continuous delivery (CD) aims to maintain changes in a state suitable for release under the applicable qualification and decision conditions. Continuous deployment generally refers to automatically deploying qualifying changes under authorized conditions. Teams use these terms in different ways, so this book specifies the outcome and transition under discussion rather than infer meaning from the initials alone.
 
-We distinguish four measurement boundaries, following the definitions and conditional flow model in Chapter 02, Chapter 04 and Chapter 07.
+We distinguish four measurement boundaries, following the definitions in [Chapter 04](../chapters/04-agentic-development-saturation.md) and [Chapter 07](../chapters/07-product-quality.md); the [end-to-end example](../reference/end-to-end-example.md) applies them to one change.
 
 | Boundary | What is counted or established | What it does not establish |
 |---|---|---|

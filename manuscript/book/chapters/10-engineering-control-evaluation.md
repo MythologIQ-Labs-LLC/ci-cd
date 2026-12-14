@@ -60,16 +60,16 @@ The following method applies equally to a CI advisor, test selector, cache, merg
 | Step | Investigation question | Required output before advancing |
 |---|---|---|
 | 1. Define the intended effect | What failure or burden is this supposed to change, for which exact subject and decision? | Scoped proposition, applicable technical and procedural obligations, authorized boundary |
-| 2. Observe the incumbent | What actually happens today, including valid success, failure, hold, retries and delivered outcomes? | Source-bound baseline, denominator and unresolved observations |
+| 2. Observe the incumbent | What actually happens today, including valid success, failure, hold, retries and realized outcomes? | Source-bound baseline, denominator and unresolved observations |
 | 3. Choose comparators | Could a simpler script, native check, manual procedure or no change establish the same obligation? | Comparable eligible alternatives and explicit exclusions |
 | 4. Try to falsify the mechanism | Can a missing dependency, wrong input, unreachable oracle, malformed receipt or wrong principal produce false assurance? Does a healthy control still pass? | Prospectively defined positive/adverse tests, actual execution receipts, retained nulls and counterexamples |
 | 5. Check the effect boundary | Is the observed result sufficient for the intended target and actual authority? Can the operator interpret it? | Native or complementary evidence where required; explicit hold if absent |
-| 6. Measure incremental value | Does the alternative improve lifecycle burden at equivalent assurance and delivered outcome? | Matched measurements or a bounded sensitivity analysis explicitly identified as a model |
+| 6. Measure incremental value | Does the alternative improve lifecycle burden at equivalent assurance and realized outcome? | Matched measurements or a bounded sensitivity analysis explicitly identified as a model |
 | 7. Decide and requalify | Is retention, simplification, supplementation, replacement or no change justified? | Conditional recommendation, named residual risks, authorized change/rollback and independent adjudication where required |
 
 For a small verified defect, several steps may collapse into a single safe reproduction and narrow correction. For a consequential admission or release mechanism, they may require separate evidence producers, native verification and an explicit transition. Do not impose a larger method than the question requires, and do not omit a binding obligation to make a mechanism look cheaper.
 
-Use this method as the reading spine for the case: sections 1–2 establish the baseline and implementation; 3–6 challenge the mechanisms; 7 examines a real bounded correction; 8 compares costs; 9 examines interpretation; 10 returns to the decision. The worked examples preserve the difference between a property of the tested component, the contribution of the procedure, and the actual delivered outcome.
+Use this method as the reading spine for the case: sections 1–2 establish the baseline and implementation; 3–6 challenge the mechanisms; 7 examines a real bounded correction; 8 compares costs; 9 examines interpretation; 10 returns to the decision. The worked examples preserve the difference between a property of the tested component, the contribution of the procedure, and the actual realized outcome.
 
 ## 1. An improvement that did not deliver the artifact
 
@@ -463,7 +463,7 @@ Full research Chapter 10 v1.0 · Launch brief · Hypotheses · Claim qualificati
 
 - The constructed test-selection comparison, its pre-registration and result receipt ([issue #18](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/18)), and the [local reproduction procedure](../../../docs/reproduction.md): six mechanisms judged on nine matched changes against one oracle, with unassessed comparators kept out of the ranking. It adds an executed counterpart to the stipulated cost model in section 8, not a measurement of real costs.
 
-Independent adjudication, full installed and native behavior, representative diagnostic effectiveness, actual lifecycle economics, recurrence, reader comprehension and delivered outcomes remain open. A research result does not authorize changes to policy, implementation, release or deployment.
+Independent adjudication, full installed and native behavior, representative diagnostic effectiveness, actual lifecycle economics, recurrence, reader comprehension and realized outcomes remain open. A research result does not authorize changes to policy, implementation, release or deployment.
 
 ## Continue the practical thread
 
