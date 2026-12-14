@@ -2,6 +2,8 @@
 
 The owner recorded these decisions on 14 December 2026 in [issue 23](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/23). The codes B1 to B6 refer to that issue's decision list.
 
+MythologIQ Labs LLC is the copyright holder named in the [MIT License](LICENSES/MIT.txt), as the owner confirmed on 14 December 2026. The attribution below is a separate credit line.
+
 ## What is licensed, and how
 
 | Material | Terms |
