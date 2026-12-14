@@ -569,8 +569,18 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
             elif callee.resolve() in callers or callee.resolve() == path.resolve():
                 problems.append(f"job {name!r} calls a reusable workflow recursively")
             elif execute:
-                # Run the callee's fixtures with this job's inputs, as GitHub would.
-                sub_report = check_file(callee, yaml, names, documented, execute,
+                # Run the callee's fixtures with this job's inputs, as GitHub would. GitHub does
+                # not run the call when this job is not entered, or is entered only if a job it
+                # needs succeeds and the checker cannot establish that: then the callee is checked
+                # without executing its fixtures, which are NOT_RUN.
+                held = state in ("failed", "skipped", "unsettled")
+                if held:
+                    reason = ("job runs only if a job it needs succeeds" if state == "unsettled"
+                              else "job is not entered")
+                    notes.setdefault("fixture_not_run", []).append(
+                        f"{callee.name} via {name!r}: callee fixtures not executed: {reason} "
+                        f"({entry_note or 'its condition is not evaluated'})")
+                sub_report = check_file(callee, yaml, names, documented, execute and not held,
                                         supplied=dict(job.get("with") or {}),
                                         callers=callers + (path.resolve(),))
                 notes.setdefault("fixture_runs", []).extend(
@@ -582,7 +592,7 @@ def check_file(path, yaml, names, documented, execute, supplied=None, callers=()
                 problems.extend(f"{callee.name} via {name!r}: {p}" for p in sub_report["problems"])
                 if sub_report["problems"]:
                     state = "failed"
-            state = state if state in ("failed", "unsettled") else "branch"  # callee outcome is not modelled
+            state = state if state in ("failed", "skipped", "unsettled") else "branch"  # callee outcome is not modelled
         else:
             if "runs-on" not in job:
                 problems.append(f"job {name!r} has no runs-on")

@@ -334,6 +334,37 @@ class WorkflowChecks(unittest.TestCase):
                 self.assertIn("is not evaluated by the checker", problems)
                 self.assertFalse(report["reports"][0]["notes"].get("fixture_runs"))
 
+    def test_reusable_call_respects_the_caller_entry_state(self):
+        # GitHub skips a reusable call whose job needs a job that failed, was skipped or whose
+        # success the checker cannot establish, so the callee's fixtures are NOT_RUN.
+        callee = ROOT / "workflows" / "09-reusable-qualify.yml"
+        caller = ROOT / "workflows" / "10-reusable-caller.yml"
+        source = caller.read_text(encoding="utf-8")
+        verify = "  verify:\n    uses: ./.github/workflows/09-reusable-qualify.yml\n"
+        self.assertEqual(source.count(verify), 1)
+        cases = {
+            "unsettled": ("", "does not execute"),
+            "failed": ("    if: ${{ github.event_name == 'push' }}\n", "is not entered"),
+        }
+        for case, (condition, reason) in cases.items():
+            prepare = ("  prepare:\n" + condition + "    runs-on: ubuntu-latest\n"
+                       "    timeout-minutes: 5\n    steps:\n      - run: exit 1\n")
+            planted = source.replace(verify, prepare + verify.replace("    uses:", "    needs: prepare\n    uses:"))
+            for flags in ([], ["-O"]):
+                with self.subTest(case=case, flags=flags), tempfile.TemporaryDirectory() as tmp:
+                    (Path(tmp) / callee.name).write_text(callee.read_text(encoding="utf-8"), encoding="utf-8")
+                    (Path(tmp) / caller.name).write_text(planted, encoding="utf-8")
+                    code, report = self.run_checker(flags, Path(tmp) / caller.name)
+                    notes = report["reports"][0]["notes"]
+                    self.assertFalse(notes.get("fixture_runs"), notes)
+                    held = [n for n in notes.get("fixture_not_run", [])
+                            if n.startswith("09-reusable-qualify.yml via 'verify'")]
+                    self.assertTrue(held, notes)
+                    self.assertIn(reason, held[0])
+                    if case == "unsettled":
+                        self.assertEqual(code, 0, report["reports"][0]["problems"])
+                        self.assertIn("verify", notes["unsettled_jobs"])
+
     def test_failing_step_before_a_fixture_is_not_bypassed(self):
         # A step the checker does not execute could fail and skip the fixture after it, so that
         # fixture is NOT_RUN, and `compare`, which needs its job, is not run either.
