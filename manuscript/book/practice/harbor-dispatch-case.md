@@ -1,6 +1,6 @@
 # Continuous engineering case: the Harbor Dispatch delivery system
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
 
 *Constructed instructional scenario*
 

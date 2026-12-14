@@ -1,6 +1,6 @@
 # Bibliography and reader source guide
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
 
 
 References are arranged alphabetically by author or institutional author. All public locators were retained and reconciled; duplicate locators and sections of the same specification are grouped by work. Metadata checked on 10 December 2026; this is not a full-text claim audit. Eight works cited in the chapters but missing from that list were added on 12 December 2026; one of them, the Bazel 8.3 command-line reference, could not be retrieved for metadata verification. Three more cited works (Kingman, actionlint and zizmor) were added on 14 December 2026 during claim validation. For versionless preprint URLs, the stated version is the one observed during metadata checking, not necessarily the version consulted in the original research. Preprints and drafts are not treated as peer-reviewed or approved standards. Undated documentation is marked n.d. Where a venue is not established, that uncertainty is stated. Original case-source records are not part of this edition.

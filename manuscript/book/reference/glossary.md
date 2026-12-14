@@ -1,6 +1,6 @@
 # Glossary of engineering terms
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
 
 
 These definitions describe how this book uses its terms. They are not an external standards glossary or adopted organizational policy. Consult the linked chapters for conditions, examples and counterexamples. The [notation index](notation.md) covers mathematical symbols separately.

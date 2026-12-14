@@ -22,7 +22,7 @@ The goal is a practical reference for both conventional and agentic development.
 
 ## Start here
 
-**Read:** open the [book contents](manuscript/book/README.md) and start with Chapter 1, or use the [workflow catalog](workflows/README.md) to select a pattern by decision problem.
+**Read:** open the [book contents](manuscript/book/README.md) and start with Chapter 1, read the whole book in [one file](manuscript/build/engineering-trustworthy-software-delivery.md) or as a [PDF print candidate](manuscript/build/engineering-trustworthy-software-delivery.pdf), or use the [workflow catalog](workflows/README.md) to select a pattern by decision problem.
 
 **Try:** with Python 3.10+ installed, run this from a checkout of the repository:
 

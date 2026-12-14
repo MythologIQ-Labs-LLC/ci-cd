@@ -61,7 +61,7 @@ The three original per-attempt charts carry case labels and per-job detail, so t
 
 ## Rights and disclosure
 
-Every figure was authored for this work: by the owner's original research or by code in this repository from its own results. None reproduces third-party artwork or a third-party figure. `01-assurance.svg` restates two summary values reported by a cited preprint, with the citation on the figure. No figure names a source organization or repository, and the field aggregates carry no project, run, job or timestamp identifiers. As for the rest of the repository, public visibility is not a licence grant: rights are reserved pending the owner's final rights and disclosure clearance, which remains a publication gate.
+Every figure was authored for this work: by the owner's original research or by code in this repository from its own results. None reproduces third-party artwork or a third-party figure. `01-assurance.svg` restates two summary values reported by a cited preprint, with the citation on the figure. No figure names a source organization or repository, and the field aggregates carry no project, run, job or timestamp identifiers. As for the rest of the repository, public visibility is not a license grant: rights are reserved pending the owner's final rights and disclosure clearance, which remains a publication gate.
 
 ## Accessibility
 
@@ -73,16 +73,16 @@ Checked on 2026-12-14 at the head of #64:
 
 - **Desktop:** every SVG converted to PNG at its native size with the LibreOffice already installed (`soffice --headless --convert-to png`) and inspected. Every linked figure rendered without clipping after the fixes made in its PR.
 - **Narrow:** SVGs scale with their `viewBox`. At a 360-pixel screen width, the smallest text in the 720-pixel figures falls to about 6 pixels, and in the wide grid figures (02-cadence-treatments, 03, 05, 06, 07, 09, 10, 00-end-to-end) to about 3 pixels. Those figures need zooming or opening the SVG on a phone; their data is also in the text and the `<desc>`.
-- **Print:** inspected in greyscale for the figures that use colour most. Figures that mark outcomes by colour also print the outcome as text (for example "accept (miss)", or the scores beside each row), so greyscale keeps the meaning.
+- **Print:** inspected in grayscale for the figures that use color most. Figures that mark outcomes by color also print the outcome as text (for example "accept (miss)", or the scores beside each row), so grayscale keeps the meaning.
 - **Mermaid:** both restored diagrams validated with a Mermaid renderer. Rendering of all fifteen depends on the viewer; a viewer without Mermaid support shows the source text.
 
 ### Logged defects
 
 | Figure | Defect | Proposed fix |
 |---|---|---|
-| `02-cadence.svg` | The legend names the curves by colour ("Blue", "orange", "dark"). In greyscale the curves still differ by shape and dash, but the legend no longer identifies them. | Label each curve directly. It is an original figure, so this waits for the owner's agreement. |
+| `02-cadence.svg` | The legend names the curves by color ("Blue", "orange", "dark"). In grayscale the curves still differ by shape and dash, but the legend no longer identifies them. | Label each curve directly. It is an original figure, so this waits for the owner's agreement. |
 | Wide grid figures listed above | Text about 3 pixels high on a 360-pixel screen. | A narrow layout, or a link to the result table beside each figure. Not done. |
-| `10-mechanism-comparison.svg` | Hit and miss cells differ mainly by colour; in greyscale the misses are only slightly darker. The text beside each row names the misses. | Add a mark inside miss cells. |
+| `10-mechanism-comparison.svg` | Hit and miss cells differ mainly by color; in grayscale the misses are only slightly darker. The text beside each row names the misses. | Add a mark inside miss cells. |
 | Chapter 7 lifecycle diagram | Laid out left to right with eleven nodes, so it is wide on narrow screens. | Accept, or switch to top-down if readers find it hard to follow. |
 | Mermaid diagrams | No static image for print or for viewers without Mermaid. | Export static SVGs if a print edition needs them. |
 
