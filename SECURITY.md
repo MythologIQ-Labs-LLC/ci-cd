@@ -1,11 +1,15 @@
 # Security policy
 
+The owner recorded these decisions on 14 December 2026 in [issue 7](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/7) (A4 to A6).
+
 ## Reporting vulnerabilities
-The private vulnerability reporting channel is NOT_ESTABLISHED.
-Do not publish sensitive vulnerability details in an issue.
+The owner decided to use GitHub's private vulnerability reporting (A4): open this repository's **Security** tab and choose **Report a vulnerability**. Turning the setting on is an owner action that has not yet been confirmed by a read-back of the repository settings. If the **Report a vulnerability** button is not shown, open an issue that asks the owner for a private contact channel, and put no vulnerability details in it.
+Do not publish sensitive vulnerability details in an issue, pull request or discussion.
 
 ## Response
-The incident triage owner and responsible disclosure process are NOT_ESTABLISHED.
+The owner, Kevin Knapp, is the security response owner (A5). The targets are acknowledgement within 7 days and coordinated disclosure within 90 days, both adjusted for severity.
 
 ## Supported versions
-Supported versions and the security-fix policy are NOT_ESTABLISHED.
+Only the `main` branch is supported until formal releases exist and a supported-release policy is set; there are no releases (A6). Security fixes land on `main`.
+
+The workflow templates in `workflows/` are teaching examples. They are inactive in this repository, use constructed demonstration data, and are not hardened for any particular production system. Review a template's permissions and pinned actions before copying it.
