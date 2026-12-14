@@ -46,6 +46,18 @@ One example is a cache reuse gate. The required proposition is that the reused a
 
 Full credit requires a falsifiable proposition, actual incumbent, comparable alternatives, a valid positive and discriminating negative, effect/authority boundary, matching cost and outcome denominators, and a credible result that defeats the preferred candidate. Partial credit for an explicit test without the effect or comparison boundary. No measured reader-study result is implied by this worked answer.
 
+## Exercise 12. Rank test-selection mechanisms on matched changes
+
+From `proofs/results/mechanism-comparison.json`, the eligible mechanisms are those with no misses: full suite, path routing, guarded import graph and guarded coverage. Their costs at k = 2 are 27 (27 runs), 24 (24 runs), 17 (17 runs) and (13 + 3) × 2 = 32, where 3 is the traced baseline run of each test file. The guarded import graph wins at 17. Guarded coverage ties it when 16k = 17, so k = 17/16 = 1.0625, and wins only below that. The retained timing file gives a ratio of 1.168 on one machine, which would leave the import graph ahead (16 × 1.168 ≈ 18.7), but that ratio is whole-subprocess time dominated by interpreter start-up, is machine-dependent, and is not part of the registered decision.
+
+Naive coverage runs nine test files but misses C5 (the data-file fault, which no code-only record connects to the fmt test) and C8 (the plugins fault, whose test has no coverage record and is therefore never selected). Both faults are detected by the full suite, so it is ineligible however cheap it is; priced with its traces it would cost (9 + 3) × 2 = 24 anyway. Adopting it would trade a lower run count for two missed faults.
+
+Listing the NOT_ASSESSED comparators at zero cost is one of the planted evaluator defects: with that defect all three win, which is a verdict about mechanisms that never ran. Keep them outside the ranking as NOT_ASSESSED, with the reason each could not run offline, and qualify any of them separately on the same changes and oracle before comparing. Their absence from the ranking is not evidence that they are worse.
+
+C9 is a real fault in a function no test calls. The full suite does not detect it, so no mechanism misses it by this experiment's definition, and every mechanism lets it through. "No misses" means no misses relative to the full suite. The escape is visible only because the fault roster was written separately; with the oracle taken from the incumbent's failures, another planted defect, it disappears.
+
+**Common mistakes:** ranking by run count alone; giving an unassessed comparator a score; treating the stipulated k as a measured cost; reading the result as a general ranking of selection mechanisms rather than a result about one constructed package with one author.
+
 ## Self-assessment
 
 A strong response recognizes real strengths and limitations without treating the advisory control as either a universal solution or a failed product. It distinguishes bounded tests from independent outcomes, preserves legitimate positive routes, and ties recommendations to actual evidence rather than the desired conclusion.
