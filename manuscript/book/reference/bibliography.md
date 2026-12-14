@@ -3,7 +3,7 @@
 *Public working manuscript, based on v0.20. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
 
 
-References are arranged alphabetically by author or institutional author. All public locators were retained and reconciled; duplicate locators and sections of the same specification are grouped by work. Metadata checked on 10 December 2026; this is not a full-text claim audit. Eight works cited in the chapters but missing from that list were added on 12 December 2026; one of them, the Bazel 8.3 command-line reference, could not be retrieved for metadata verification. For versionless preprint URLs, the stated version is the one observed during metadata checking, not necessarily the version consulted in the original research. Preprints and drafts are not treated as peer-reviewed or approved standards. Undated documentation is marked n.d. Where a venue is not established, that uncertainty is stated. Original case-source records are not part of this edition.
+References are arranged alphabetically by author or institutional author. All public locators were retained and reconciled; duplicate locators and sections of the same specification are grouped by work. Metadata checked on 10 December 2026; this is not a full-text claim audit. Eight works cited in the chapters but missing from that list were added on 12 December 2026; one of them, the Bazel 8.3 command-line reference, could not be retrieved for metadata verification. Three more cited works (Kingman, actionlint and zizmor) were added on 14 December 2026 during claim validation. For versionless preprint URLs, the stated version is the one observed during metadata checking, not necessarily the version consulted in the original research. Preprints and drafts are not treated as peer-reviewed or approved standards. Undated documentation is marked n.d. Where a venue is not established, that uncertainty is stated. Original case-source records are not part of this edition.
 
 ## References
 
@@ -29,7 +29,7 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [03-change-propagation](../chapters/03-change-propagation.md).
 - Borg, M., Hewett, D., Hagatulah, N., Couderc, N., Söderberg, E., Graham, D., Kini, U., & Farley, D. (2026). Echoes of AI: Investigating the downstream effects of AI assistants on software maintainability. Empirical Software Engineering, 31, 161. <https://doi.org/10.1007/s10664-026-10889-1>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md); [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
-- Bouzenia, I., & Pradel, M. (2024). Resource Usage and Optimization Opportunities in Workflows of GitHub Actions. ICSE 2024. <https://doi.org/10.1145/3597503.3623303>; <https://software-lab.org/publications/icse2024_workflows.pdf>  
+- Bouzenia, I., & Pradel, M. (2024). Resource Usage and Optimization Opportunities in Workflows of GitHub Actions. ICSE 2024. <https://doi.org/10.1145/3597503.3623303>; <https://software-lab.org/publications/icse2024_workflows.pdf> The paper reports 1.3 million total runs but also 9.9 million paid-tier runs (75.4%); this internal inconsistency is retained here, not resolved.  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md); [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
 - Burrows, M. (2006). The Chubby lock service for loosely-coupled distributed systems. OSDI 2006, 335–350. <https://www.usenix.org/legacy/event/osdi06/tech/full_papers/burrows/burrows_html/index.html>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
@@ -95,6 +95,8 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
 - Khatua, A., Zhu, H., Tran, P., Prabhudesai, A., Sadrieh, F., Lieberwirth, J. K., Yu, X., Fu, Y., Ryan, M. J., Pei, J., & Yang, D. (2026). CooperBench: Why Coding Agents Cannot be Your Teammates Yet. arXiv:2601.13295v1. Preprint. <https://arxiv.org/html/2601.13295v1>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
+- Kingman, J. F. C. (1961). The single server queue in heavy traffic. Mathematical Proceedings of the Cambridge Philosophical Society, 57(4), 902–904. <https://doi.org/10.1017/S0305004100036094>  
+  Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Knight, J. C., & Leveson, N. G. (1986). An Experimental Evaluation of the Assumption of Independence in Multiversion Programming. IEEE Transactions on Software Engineering, 12(1), 96–109. <https://doi.org/10.1109/TSE.1986.6312924>  
   Reading: [01-assurance-opening](../chapters/01-assurance-opening.md); [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Kohavi, R., Tang, D., Xu, Y., Hemkens, L. G., & Ioannidis, J. P. A. (2020). Online randomized controlled experiments at scale: lessons and extensions to medicine. Trials, 21, 150. <https://doi.org/10.1186/s13063-020-4084-y>  
@@ -149,6 +151,8 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
 - Reproducible Builds project. (n.d.). Definitions: When is a build reproducible? Reproducible Builds documentation. <https://reproducible-builds.org/docs/definition/>  
   Reading: [06-execution-environment-equivalence](../chapters/06-execution-environment-equivalence.md).
+- rhysd. (n.d.). actionlint: Static checker for GitHub Actions workflow files. GitHub repository, usage documentation. <https://github.com/rhysd/actionlint/blob/main/docs/usage.md>  
+  Reading: [10-engineering-control-evaluation](../chapters/10-engineering-control-evaluation.md).
 - Rostami Mazrae, P., Decan, A., Mens, T., & Wessel, M. (2026). An Empirical Study of the Evolution of GitHub Actions Workflows. arXiv:2602.14572v3. Preprint. <https://arxiv.org/abs/2602.14572>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
 - Rust Project. (n.d.). Testing with CI. Rust Compiler Development Guide. <https://rustc-dev-guide.rust-lang.org/tests/ci.html>  
@@ -191,6 +195,8 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [06-execution-environment-equivalence](../chapters/06-execution-environment-equivalence.md).
 - Xiang, Z., Zhang, Y., Zhang, Y., & Xu, H. (2026). Cross-Model LLM Code Review: Should you use Claude to review Codex or vice versa? arXiv:2607.21656v1. Preprint. <https://arxiv.org/html/2607.21656v1>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
+- zizmor project. (n.d.). Usage. zizmor documentation (exit codes and SARIF output). <https://docs.zizmor.sh/usage/>  
+  Reading: [10-engineering-control-evaluation](../chapters/10-engineering-control-evaluation.md).
 - Özaytürk, H., & Buzluca, F. (2026). Coordinating Agents on a Shared Git Workspace: An Empirical Study of Action-Space Observation for Agentic Software Engineering. ESEM 2026, LIPIcs 394, 18:1–18:20. DOI 10.4230/LIPIcs.ESEM.2026.18. <https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.18>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 

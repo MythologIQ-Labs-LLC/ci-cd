@@ -113,7 +113,7 @@ The exact original script reproduced the failure on Linux when `core.eol=crlf` w
 | Corrected replay: fixture bytes | `73 61 6d 65 0a` | `73 61 6d 65 0d 0a` |
 | Corrected replay: normalized text | `same` plus newline | `same` plus newline |
 
-The failure is itself an example of the chapter's method: verify the fixture's environmental assumptions before transferring the result. A passing normalized oracle does not demonstrate that an intended byte-sensitive adverse control was actually created. See the correction record and local reproduction instructions.
+The failure is itself an example of the chapter's method: verify the fixture's environmental assumptions before transferring the result. A passing normalized oracle does not demonstrate that an intended byte-sensitive adverse control was actually created. The correction record and its local reproduction instructions are kept with the withheld research materials and are not part of this edition.
 
 These results are compatible rather than contradictory. If the required proposition is byte-sensitive, tree identity and clean status are insufficient. If a justified normalized-text contract is the relevant requirement, both observations may support it. The raw Git results preserve the commit, tree and file identities.
 
@@ -313,7 +313,7 @@ Use existing records and disposable local fixtures for the initial investigation
 
 **Exercise 9. Interpret a favorable rebuild study.** Explain why a high rebuildability rate using historical cached dependencies does not establish bitwise reproducibility, independent provenance or operational success. Identify a fair claim from the actual study.
 
-**Exercise 10. Find the missing environmental input (runnable laboratory).** Run the historical fixture, then inject `core.eol=crlf` as described in the correction record. Predict which classification fails before running. Inspect both hashes, clean status and tree identity. Run the successor under the four documented configuration combinations. Explain why the corrected experiment does not establish native Windows or macOS qualification, and identify one additional real consumer for which exact bytes matter.
+**Exercise 10. Find the missing environmental input.** Using the outcomes reported in Section 4 (the fixture itself is not part of this edition), predict which classification fails when `core.eol=crlf` is injected into the historical fixture. State what you would inspect in both hashes, clean status and tree identity, and what the successor must show under the four documented configuration combinations. Explain why the corrected experiment does not establish native Windows or macOS qualification, and identify one additional real consumer for which exact bytes matter.
 
 [Worked solutions and feedback](../practice/06-equivalence-solutions.md)
 
@@ -333,4 +333,4 @@ The original execution campaigns contain 96 evaluations, with 95 matching stated
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 6](../practice/harbor-dispatch-case.md[case record]-equivalence-test-the-actual-distribution) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-equivalence). [Laboratory 3](../practice/labs/environment.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 6](../practice/harbor-dispatch-case.md#6-equivalence-test-the-actual-distribution) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#6-equivalence). [Laboratory 3](../practice/labs/environment.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

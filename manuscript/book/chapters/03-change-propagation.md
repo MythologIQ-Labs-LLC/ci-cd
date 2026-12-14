@@ -306,4 +306,4 @@ The research does not establish independent oracle or reviewer acceptance, full 
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 3](../practice/harbor-dispatch-case.md[case record]-invalidation-decide-which-receipts-survive) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-invalidation). [Laboratory 1](../practice/labs/assurance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 3](../practice/harbor-dispatch-case.md#3-invalidation-decide-which-receipts-survive) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#3-invalidation). [Laboratory 1](../practice/labs/assurance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

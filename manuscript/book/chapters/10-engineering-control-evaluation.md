@@ -49,7 +49,7 @@ A user can begin with a request to diagnose a CI problem using the skill's instr
 python scripts/ci_strategy_fit.py --input examples/ci-strategy-fit-fixture.json
 ~~~
 
-The result ranks declared options for investigation and explicitly labels qualification NOT_QUALIFIED and savings NOT_MEASURED_BY_THIS_TOOL. That is a useful distinction: an advisory calculation is not a passed test. The category classifier supports `--repo`, `--base`, `--head` and a trusted `--policy`; the separate planner provides `plan`, `execute`, `receipt` and `qualify` subcommands. The source reconciler consumes a root, scenario input and source map and can require a supported static pass. See the exact classifier, planner and reference workflow. The command is illustrative, source-verified, and not rerun for this editorial correction; compatible Python/Git and trusted fixture inputs are required for the relevant tools.
+The result ranks declared options for investigation and explicitly labels qualification NOT_QUALIFIED and savings NOT_MEASURED_BY_THIS_TOOL. That is a useful distinction: an advisory calculation is not a passed test. The category classifier supports `--repo`, `--base`, `--head` and a trusted `--policy`; the separate planner provides `plan`, `execute`, `receipt` and `qualify` subcommands. The source reconciler consumes a root, scenario input and source map and can require a supported static pass. The exact classifier, planner and reference workflow are kept with the withheld research materials and are not part of this edition. The command is illustrative, source-verified, and not rerun for this editorial correction; compatible Python/Git and trusted fixture inputs are required for the relevant tools.
 
 Case G is a separate product integration. The transfer record records two pure evaluator subsets from advisory control v1.6.2 (strategy and overlap), a file-loading/CLI adapter and product-specific wrappers. Its `product interface` interface uses those evaluators; the whole authored skill, classifier, planner and source reconciler were not imported by that transfer. A host's actual invocation, provider permissions and effects remain separate evidence. The component table in section 2 identifies precisely which surfaces the research tested.
 
@@ -172,11 +172,11 @@ All successful reports explicitly disclaim authenticated Git source, effective Y
 
 ### Refusal can be the correct result
 
-In E10.7, six purposively selected exact workflow files from the independently maintained actionlint repository are screened. The literal parser correctly refuses all six outside its supported domain. A strict YAML inventory retrieves twelve job definitions, 71 steps and 34 run steps and refuses the duplicate-key negative control.
+In E10.7, six purposively selected exact workflow files from the independently maintained [actionlint](https://github.com/rhysd/actionlint/blob/main/docs/usage.md) repository are screened. The literal parser correctly refuses all six outside its supported domain. A strict YAML inventory retrieves twelve job definitions, 71 steps and 34 run steps and refuses the duplicate-key negative control.
 
 Those counts do not establish workflow executions, detector recall or actual obligation completeness. The six-file selection is not a representative public-project sample. The independent source maintainer is not an independent adjudicator of the experiment.
 
-The pinned Case N reusable lint workflow configures actionlint, separate composite-shell checks and zizmor with SARIF upload. The research observes complementary tools in source, not executed or enforced comparative outcomes. In the appraised zizmor SARIF contract, exit zero can coexist with findings. An uploader is not automatically an admission mechanism.
+The pinned Case N reusable lint workflow configures actionlint, separate composite-shell checks and zizmor with SARIF upload. The research observes complementary tools in source, not executed or enforced comparative outcomes. In the appraised [zizmor SARIF contract](https://docs.zizmor.sh/usage/), exit zero can coexist with findings. An uploader is not automatically an admission mechanism.
 
 These examples explain why a specialized tool may be valuable without replacing the whole investigation. Select tools according to the proposition they establish. Do not treat unsupported semantics as a defect in a correctly bounded parser, and do not treat a static success as a passed dynamic test.
 
@@ -384,4 +384,4 @@ Independent adjudication, full installed and native behavior, representative dia
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 10](../practice/harbor-dispatch-case.md[case record]-capstone-choose-the-control-you-actually-need) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-capstone). [Laboratory 1](../practice/labs/assurance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 10](../practice/harbor-dispatch-case.md#10-capstone-choose-the-control-you-actually-need) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#10-capstone). [Laboratory 1](../practice/labs/assurance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

@@ -236,7 +236,7 @@ $$
 
 Here `p_k` is the scenario probability in a defined exposure unit, $p_\mathrm{escape,k}$ the conditional escape probability, and `L_k` the expected consequence of escape, assumed invariant for this simplified model. If timing, exposure or consequences change between portfolios, the joint loss must be modeled instead. Do not count the same consequence in multiple cost categories. The research does not supply calibrated production probabilities or losses for these repositories. No actual ROI follows.
 
-Industrial oracle and maintenance studies in B21–B23 identify relevant acquisition, training, false-positive and maintenance dimensions, but their transfer requires contextual appraisal. That is why a useful recommendation includes a plan to measure actual cost and behavior over time, rather than a promise of a particular savings percentage.
+Industrial oracle and maintenance studies appraised for this work (not individually cited in this edition) identify relevant acquisition, training, false-positive and maintenance dimensions, but their transfer requires contextual appraisal. That is why a useful recommendation includes a plan to measure actual cost and behavior over time, rather than a promise of a particular savings percentage.
 
 ## When to retain, add or retire a detector
 
@@ -279,4 +279,4 @@ Its six exercises are proposed formative assessments with bounded worked answers
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 1](../practice/harbor-dispatch-case.md[case record]-assurance-establish-what-each-detector-contributes) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-assurance). [Laboratory 1](../practice/labs/assurance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 1](../practice/harbor-dispatch-case.md#1-assurance-establish-what-each-detector-contributes) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#1-assurance). [Laboratory 1](../practice/labs/assurance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

@@ -90,4 +90,4 @@ Case identities and original source locators are withheld. Historical measuremen
 
 ## Reproduction boundary
 
-The five included executable laboratories reproduce their own constructed teaching outputs, not chapter experiment campaigns. No reported historical or constructed chapter experiment campaign is reproducible in full from this edition. Treat such results as reported, not independently verified from the edition; the worked arithmetic and laboratory fixtures can be checked separately.
+The five included executable laboratories reproduce their own constructed teaching outputs, not chapter experiment campaigns. No reported historical chapter experiment campaign is reproducible in full from this edition, and neither is a constructed campaign unless its experiment is retained under `proofs/` at the repository root, where it reproduces its own retained output. Treat the other results as reported, not independently verified from the edition; the worked arithmetic and laboratory fixtures can be checked separately.
