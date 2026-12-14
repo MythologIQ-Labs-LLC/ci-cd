@@ -1,0 +1,404 @@
+{
+ "defect": null,
+ "deviations": [],
+ "evaluation": {
+  "break_even_k": "17/16",
+  "cost": {
+   "CG": "32",
+   "CN": "24",
+   "F": "27",
+   "IG": "17",
+   "IN": "9",
+   "P": "24"
+  },
+  "eligible": [
+   "CG",
+   "F",
+   "IG",
+   "P"
+  ],
+  "escapes_all": [
+   "C9"
+  ],
+  "misses": {
+   "CG": [],
+   "CN": [
+    "C5",
+    "C8"
+   ],
+   "F": [],
+   "IG": [],
+   "IN": [
+    "C4",
+    "C5"
+   ],
+   "P": []
+  },
+  "not_assessed": {
+   "build-graph dependency inference": "requires a build system declaring the graph; none in this fixture",
+   "hosted test-impact service": "requires an external service and account; not executable offline",
+   "provider-native path filters": "runs in a hosted event pipeline; not executable offline in this fixture"
+  },
+  "runs": {
+   "CG": 13,
+   "CN": 9,
+   "F": 27,
+   "IG": 17,
+   "IN": 9,
+   "P": 24
+  },
+  "stipulated_k": "2",
+  "winner": [
+   "IG"
+  ]
+ },
+ "experiment": "R13 test-selection mechanisms on matched changes (local, constructed package)",
+ "independence": "fixture, oracle and mechanisms share one author; adjudication is not independent",
+ "observations": {
+  "changes": {
+   "C1": {
+    "edited": [
+     "docs/readme.md"
+    ],
+    "fails": [],
+    "fault": null,
+    "missing_record": null,
+    "selected": {
+     "CG": [],
+     "CN": [],
+     "F": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IG": [],
+     "IN": [],
+     "P": []
+    }
+   },
+   "C2": {
+    "edited": [
+     "pkg/core.py"
+    ],
+    "fails": [
+     "test_core.py",
+     "test_fmt.py"
+    ],
+    "fault": "core.add subtracts",
+    "missing_record": null,
+    "selected": {
+     "CG": [
+      "test_core.py",
+      "test_fmt.py"
+     ],
+     "CN": [
+      "test_core.py",
+      "test_fmt.py"
+     ],
+     "F": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IG": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IN": [
+      "test_core.py",
+      "test_fmt.py"
+     ],
+     "P": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ]
+    }
+   },
+   "C3": {
+    "edited": [
+     "pkg/fmt.py"
+    ],
+    "fails": [
+     "test_fmt.py"
+    ],
+    "fault": "fmt.total appends a character",
+    "missing_record": null,
+    "selected": {
+     "CG": [
+      "test_fmt.py"
+     ],
+     "CN": [
+      "test_fmt.py"
+     ],
+     "F": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IG": [
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IN": [
+      "test_fmt.py"
+     ],
+     "P": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ]
+    }
+   },
+   "C4": {
+    "edited": [
+     "pkg/extra.py"
+    ],
+    "fails": [
+     "test_plugins.py"
+    ],
+    "fault": "extra.greet changed",
+    "missing_record": null,
+    "selected": {
+     "CG": [
+      "test_plugins.py"
+     ],
+     "CN": [
+      "test_plugins.py"
+     ],
+     "F": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IG": [
+      "test_plugins.py"
+     ],
+     "IN": [],
+     "P": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ]
+    }
+   },
+   "C5": {
+    "edited": [
+     "pkg/config.json"
+    ],
+    "fails": [
+     "test_fmt.py"
+    ],
+    "fault": "config prefix changed",
+    "missing_record": null,
+    "selected": {
+     "CG": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "CN": [],
+     "F": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IG": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IN": [],
+     "P": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ]
+    }
+   },
+   "C6": {
+    "edited": [
+     "pkg/core.py"
+    ],
+    "fails": [],
+    "fault": null,
+    "missing_record": null,
+    "selected": {
+     "CG": [
+      "test_core.py",
+      "test_fmt.py"
+     ],
+     "CN": [
+      "test_core.py",
+      "test_fmt.py"
+     ],
+     "F": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IG": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IN": [
+      "test_core.py",
+      "test_fmt.py"
+     ],
+     "P": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ]
+    }
+   },
+   "C7": {
+    "edited": [
+     "test_core.py"
+    ],
+    "fails": [],
+    "fault": null,
+    "missing_record": null,
+    "selected": {
+     "CG": [
+      "test_core.py"
+     ],
+     "CN": [
+      "test_core.py"
+     ],
+     "F": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IG": [
+      "test_core.py"
+     ],
+     "IN": [
+      "test_core.py"
+     ],
+     "P": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ]
+    }
+   },
+   "C8": {
+    "edited": [
+     "pkg/plugins.py"
+    ],
+    "fails": [
+     "test_plugins.py"
+    ],
+    "fault": "plugins.load resolves the wrong module",
+    "missing_record": "test_plugins.py",
+    "selected": {
+     "CG": [
+      "test_plugins.py"
+     ],
+     "CN": [],
+     "F": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IG": [
+      "test_plugins.py"
+     ],
+     "IN": [
+      "test_plugins.py"
+     ],
+     "P": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ]
+    }
+   },
+   "C9": {
+    "edited": [
+     "pkg/core.py"
+    ],
+    "fails": [],
+    "fault": "untested core.unused_path",
+    "missing_record": null,
+    "selected": {
+     "CG": [
+      "test_core.py",
+      "test_fmt.py"
+     ],
+     "CN": [
+      "test_core.py",
+      "test_fmt.py"
+     ],
+     "F": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IG": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ],
+     "IN": [
+      "test_core.py",
+      "test_fmt.py"
+     ],
+     "P": [
+      "test_core.py",
+      "test_fmt.py",
+      "test_plugins.py"
+     ]
+    }
+   }
+  },
+  "coverage": {
+   "test_core.py": [
+    "pkg/__init__.py",
+    "pkg/core.py",
+    "test_core.py"
+   ],
+   "test_fmt.py": [
+    "pkg/__init__.py",
+    "pkg/core.py",
+    "pkg/fmt.py",
+    "test_fmt.py"
+   ],
+   "test_plugins.py": [
+    "pkg/__init__.py",
+    "pkg/extra.py",
+    "pkg/plugins.py",
+    "test_plugins.py"
+   ]
+  },
+  "dynamic": [
+   "pkg/plugins.py"
+  ],
+  "imports": {
+   "pkg/__init__.py": [],
+   "pkg/core.py": [],
+   "pkg/extra.py": [],
+   "pkg/fmt.py": [
+    "pkg/__init__.py",
+    "pkg/core.py"
+   ],
+   "pkg/plugins.py": [],
+   "test_core.py": [
+    "pkg/__init__.py",
+    "pkg/core.py"
+   ],
+   "test_fmt.py": [
+    "pkg/__init__.py",
+    "pkg/fmt.py"
+   ],
+   "test_plugins.py": [
+    "pkg/__init__.py",
+    "pkg/plugins.py"
+   ]
+  }
+ }
+}

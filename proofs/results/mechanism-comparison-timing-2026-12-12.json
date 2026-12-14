@@ -1,0 +1,10 @@
+{
+ "break_even_k": "17/16",
+ "measured_k": 1.168,
+ "note": "machine-dependent raw observation; not compared across machines; registered decision uses k=2",
+ "observation": "wall seconds per test-file subprocess on this machine; includes interpreter start-up",
+ "plain_median": 0.0563,
+ "python": "3.13.18",
+ "repeats": 7,
+ "traced_median": 0.0658
+}
