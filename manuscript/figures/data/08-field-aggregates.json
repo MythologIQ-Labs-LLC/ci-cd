@@ -1,0 +1,42 @@
+{
+  "about": "Cleared aggregate values for the Chapter 8 field observations B5, B7 and B8. Only aggregates are recorded here: no project, run, job or timestamp identifiers and no per-job timings. Original per-attempt records and the original case-labelled charts stay outside this repository.",
+  "sources": {
+    "companion": "manuscript/book/reference/08-evidence-companion.md (Stages B5, B7 and B8)",
+    "readback": "https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/16#issuecomment-7645599816 (same-author source readback; B5 integer seconds and B7 measurable subtotals)",
+    "figure_rules": "https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/21#issuecomment-7645664707 (aggregate views to draw and limits to keep)"
+  },
+  "b5": {
+    "jobs": 18,
+    "aggregate_seconds": 1956,
+    "union_seconds": 182,
+    "envelope_seconds": 184,
+    "overlap_excess_seconds": 1774,
+    "uncovered_seconds": 2,
+    "peak_overlap": 17,
+    "published_minutes": {"aggregate": "32.60", "envelope": "3.07", "overlap_excess": "29.57"}
+  },
+  "b7": {
+    "attempts": 15,
+    "job_records": 214,
+    "by_conclusion": [
+      {"conclusion": "Failure", "attempts": 6, "empty": 2, "invalid_timing": 1, "measurable": 3, "measurable_jobs": 47, "measurable_seconds": 4850},
+      {"conclusion": "Cancelled", "attempts": 5, "empty": 0, "invalid_timing": 2, "measurable": 3, "measurable_jobs": 54, "measurable_seconds": 13667},
+      {"conclusion": "Action required", "attempts": 2, "empty": 2, "invalid_timing": 0, "measurable": 0, "measurable_jobs": 0, "measurable_seconds": 0},
+      {"conclusion": "Success", "attempts": 2, "empty": 0, "invalid_timing": 0, "measurable": 2, "measurable_jobs": 35, "measurable_seconds": 5186}
+    ],
+    "partial_sums": {"Failure": [2408, 2442], "Cancelled": [3460, 10207]},
+    "measurable_total_seconds": 23703
+  },
+  "b8": {
+    "histories": 6,
+    "advertised_attempts": 12,
+    "job_records": 46,
+    "earlier_empty": 6,
+    "later_nonempty": 6,
+    "later_invalid_timing": 1,
+    "later_measurable": 5,
+    "later_measurable_seconds": 5311,
+    "qualifying_repeated_work_histories": 0,
+    "histories_overlapping_b7": 2
+  }
+}
