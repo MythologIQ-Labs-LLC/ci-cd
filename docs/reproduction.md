@@ -67,7 +67,7 @@ Not checked locally: whether the pinned commits still match their upstream tags,
 
 ## Template qualification register
 
-Status at `47837db` plus this change. "Local" means the static checks passed and every fixture command was executed locally. "Hosted" records one run on 2026-12-12 of the committed template, with only an added `pull_request` trigger, on GitHub-hosted runners (receipt on issue #8, harness PR #29, closed unmerged). PASS means every job reached the conclusion registered in advance; it is one observation on that day's runner images.
+Status at `47837db` plus this change. "Local" means the static checks passed and every fixture command was executed locally. "Hosted" records one run on 2026-12-12 of the committed template, with only an added `pull_request` trigger, on GitHub-hosted runners (receipt on issue #8, harness PR #29, closed unmerged). PASS means every job reached the conclusion registered in advance; it is one observation on that day's runner images. Templates 27 to 38 were added after that run; their hosted status comes from the later catalog run of candidate `5a41102` on 2026-12-14, recorded with its file hashes in [catalog qualification](catalog-qualification.md), which shows any template edited since as STALE.
 
 | Template | Starts automatically when installed | Local | Hosted | What a copier must replace or configure |
 |---|---|---|---|---|
@@ -97,18 +97,18 @@ Status at `47837db` plus this change. "Local" means the static checks passed and
 | 24 method evaluation | No | PASS | PASS | Real evaluation data. |
 | 25 interval accounting | No | PASS | PASS | Real job interval records. |
 | 26 input consumption binding | No | PASS | PASS | Real input capture and binding. |
-| 27 snapshot coherence | No | PASS | NOT_RUN (added after the hosted run) | Real multi-file capture with a generation manifest written by the producer. |
-| 28 detector overlap | No | PASS | NOT_RUN (added after the hosted run) | Real detectors, a fault roster for the product and an oracle independent of the producer. |
-| 29 cadence treatments | No | PASS | NOT_RUN (added after the hosted run) | Measured setup and run costs; the provider's own merge queue behaviour (grouping, `merge_group`, required checks, cancellation, ejection). |
-| 30 admission queues | No | PASS | NOT_RUN (added after the hosted run) | Storage durability and concurrent writers for a real admission service; measured service times and deadlines. |
-| 31 pipeline retries | No | PASS | NOT_RUN (added after the hosted run) | The real pipeline's failure classification and its destination's idempotency; a provider's own retry and re-run semantics. |
-| 32 provenance equivalence | No | PASS | NOT_RUN (added after the hosted run) | Other operating systems and architectures; a real signed attestation and a builder outside the job that produces the artifact. |
-| 33 deployment recovery | No | PASS | NOT_RUN (added after the hosted run) | A real deployment target, its routing and its database; readback through the platform's own interfaces; measured recovery time. |
-| 34 lifecycle economics | No | PASS | NOT_RUN (added after the hosted run) | Measured costs and hit rates; the account's own billing contract and invoices; complete interval records for the workload being priced. |
-| 35 receiver authority | No | PASS | NOT_RUN (added after the hosted run) | An authenticated issuer registry and revocation source at the real receiver; readback of the actual effect through the receiver's own interface. |
-| 36 mechanism comparison | No | PASS | NOT_RUN (added after the hosted run) | The project's own change history, fault roster and measured run costs; native path filters and any hosted test-impact service, which were NOT_ASSESSED. |
-| 37 end-to-end | No | PASS | NOT_RUN (added after the hosted run) | A real deployment target with its own readback; an artifact registry and promotion between environments. |
-| 38 artifact trust | No | PASS | NOT_RUN (added after the hosted run) | Public-key signing with real key management and a transparency log; a builder outside the job that produces the artifact; the provider's own attestation and verification tooling. |
+| 27 snapshot coherence | No | PASS | PASS on 2026-12-14 (catalog run) | Real multi-file capture with a generation manifest written by the producer. |
+| 28 detector overlap | No | PASS | PASS on 2026-12-14 (catalog run) | Real detectors, a fault roster for the product and an oracle independent of the producer. |
+| 29 cadence treatments | No | PASS | PASS on 2026-12-14 (catalog run) | Measured setup and run costs; the provider's own merge queue behaviour (grouping, `merge_group`, required checks, cancellation, ejection). |
+| 30 admission queues | No | PASS | PASS on 2026-12-14 (catalog run) | Storage durability and concurrent writers for a real admission service; measured service times and deadlines. |
+| 31 pipeline retries | No | PASS | PASS on 2026-12-14 (catalog run) | The real pipeline's failure classification and its destination's idempotency; a provider's own retry and re-run semantics. |
+| 32 provenance equivalence | No | PASS | PASS on 2026-12-14 (catalog run) | Other operating systems and architectures; a real signed attestation and a builder outside the job that produces the artifact. |
+| 33 deployment recovery | No | PASS | PASS on 2026-12-14 (catalog run) | A real deployment target, its routing and its database; readback through the platform's own interfaces; measured recovery time. |
+| 34 lifecycle economics | No | PASS | PASS on 2026-12-14 (catalog run) | Measured costs and hit rates; the account's own billing contract and invoices; complete interval records for the workload being priced. |
+| 35 receiver authority | No | PASS | PASS on 2026-12-14 (catalog run) | An authenticated issuer registry and revocation source at the real receiver; readback of the actual effect through the receiver's own interface. |
+| 36 mechanism comparison | No | PASS | PASS on 2026-12-14 (catalog run) | The project's own change history, fault roster and measured run costs; native path filters and any hosted test-impact service, which were NOT_ASSESSED. |
+| 37 end-to-end | No | PASS | PASS on 2026-12-14 (catalog run) | A real deployment target with its own readback; an artifact registry and promotion between environments. |
+| 38 artifact trust | No | PASS | PASS on 2026-12-14 (catalog run) | Public-key signing with real key management and a transparency log; a builder outside the job that produces the artifact; the provider's own attestation and verification tooling. |
 
 All 38 use `contents: read` and no secrets. None deploys anything outside GitHub or writes outside its own run, with one exception: template 20's `environment:` key makes GitHub create `reference-staging` if it does not exist and record a deployment with its status objects in this repository's deployment history. Every template calls a demonstration fixture; a copier must replace those commands with real checks before the workflow means anything.
 
