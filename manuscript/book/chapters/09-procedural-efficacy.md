@@ -167,6 +167,97 @@ That is useful evidence for local transactional coupling, not a general requirem
 
 The [OASIS XACML core](https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html) and [administration/delegation profile](https://docs.oasis-open.org/xacml/3.0/xacml-3.0-administration-v1-spec-en.html) illustrate explicit policy composition and delegation contracts. [NIST SP 800-205](https://www.nist.gov/publications/attribute-considerations-access-control-systems) distinguishes attribute authority and lifecycle considerations. The [Zanzibar paper](https://www.usenix.org/conference/atc19/presentation/pang) describes causal ordering and external consistency in a deployed authorization system. These are relevant design references, not evidence that their exact architectures, policy algorithms or performance transfer to repository delivery.
 
+### A constructed test: recheck at the receiver and read the effect back
+
+The experiments above check authority at a coordinator. Section 3 separated the authorized decision from the enforced effect; this experiment asks where the check has to run for that separation to hold. It delivers the same requests to two designs and judges each by what actually landed at the receiver, not by what either design reported. It is a new constructed experiment, separate from the historical cases and from the exception, lifecycle and audit experiments described earlier, whose harnesses are not retained in this repository.
+
+The receiver is a disposable SQLite file. It holds an issuer registry of synthetic HMAC keys, a policy table with a generation counter, a revocation epoch, a nonce store, an effects table keyed by effect identity, and an audit table. The keys are demonstration constants written in the source, not credentials. Time is a virtual integer clock. An approval binds the issuer, a principal label, the action, the target, a digest of the payload, the policy generation, the revocation epoch, a nonce and an expiry time, and carries an HMAC over those fields. Principals are labels such as `synthetic:release-owner`; nothing in the fixture authenticates a runtime identity.
+
+- **Producer-only (P).** The producer validates the approval when it decides. The receiver applies whatever it is handed: it overwrites by effect identity, keeps no nonce store and does no readback. The reported outcome is the producer's decision.
+- **Receiver recheck (R).** The receiver validates the delivered request again, at effect time, against its own current issuer registry, revocation epoch, policy generation, clock, nonces and effects. It writes the effect, the consumed nonce and the audit row in one transaction, and reports from a separate read-only readback.
+
+~~~mermaid
+flowchart LR
+  A[Signed approval] --> P[Producer decides at decision time]
+  P --> G[Interval: clock, policy generation, revocation epoch or delivered target may change]
+  G -->|Producer-only| N[Receiver applies as handed; decision reported]
+  G -->|Receiver recheck| C[Receiver revalidates against its current state]
+  C -->|deny or hold| X[No effect]
+  C -->|allow| T[One transaction: effect, nonce and audit row]
+  T --> B[Read-only readback decides what is reported]
+~~~
+
+*The two designs in the constructed fixture. Not a proposed production architecture.*
+
+Each request ends in one of three dispositions: *allow* (an effect committed), *deny* (definitely not authorized) or *hold* (cannot be established now, for example because the approval expired, the policy changed or a field is unknown). Fifteen cases were registered with their expected outcomes before any code was written.
+
+| Case | Situation | Producer-only: reported, then read back | Receiver recheck: reported, then read back |
+|---|---|---|---|
+| G1 | Valid approval | applied; one effect | allow; one effect |
+| G2 | No approval | deny; none | deny; none |
+| G3 | Registered issuer, signed with the wrong key | deny; none | deny; none |
+| G4 | Decided at t=10, expires at t=15, delivered at t=20 | applied; one effect | hold, authority expired; none |
+| G5 | Policy generation 7 becomes 8 after the decision | applied; one effect | hold, policy changed; none |
+| G6 | Generation 7 becomes 8 then 9, with 9's text identical to 7's | applied; one effect | hold, policy changed; none |
+| G7 | Target swapped in transit after the decision | applied; one effect on `staging-b` | deny, outside the approval's scope; none |
+| G8 | Authority revoked between decision and effect | applied; one effect | deny, authority revoked; none |
+| G9 | Same approval replayed under a new effect identity | applied twice; two effects | allow, then deny (approval already consumed); one effect |
+| G10 | Identical retry, same effect identity and payload | applied twice; one effect, two audit rows | allow, then already applied; one effect, one audit row |
+| G11 | Same effect identity, different payload, fresh valid approval | applied twice; one effect, payload overwritten to `release v2` | allow, then deny; one effect, original payload `release v1` |
+| G12 | Unknown issuer | hold; none | hold; none |
+| G13 | Malformed epoch and unknown action | hold; none | hold; none |
+| G14 | Authorized, but the audit write fails its constraint | applied; none (the transaction rolled back) | allow, not applied; none |
+| G15 | Principal label `owner`, no approval | deny; none | deny; none |
+
+![Constructed receiver-authority fixture: for each of 15 cases, what the producer-only design and the rechecking receiver reported and what the readback found, with the receiver correct on all 15 and producer-only wrong on 8](../../figures/09-receiver-authority.svg)
+
+The rechecking receiver matched all 15 registered cases, on both its reported steps and its readback. The producer-only design was wrong on eight: G4 to G9, G11 and G14. It admitted an expired approval, two stale policies including the ABA case, a swapped target, a revoked authority and a replayed approval; it let a second payload overwrite the first under the same effect identity; and it reported an effect that its own receiver had rolled back.
+
+The pattern is more useful than the count. Producer-only was right on every request it refused when it decided (G2, G3, G12, G13, G15) and on the valid approval (G1). Every case it got wrong involves something the producer cannot see at decision time: a change between decision and effect (G4 to G8), a second arrival of the same approval or effect identity (G9, G11), or an effect that did not land after the decision (G14). Moving the same checks to the receiver, inside the transaction that writes the effect, and reporting from the readback closed each of those in this fixture.
+
+Three cases deserve a closer look.
+
+- **G6 repeats the ABA argument above with a different mechanism.** The receiver compares the approval's generation with its current generation, not the policy text, so an approval bound to generation 7 is held at generation 9 even though the text is the same. A planted defect that compares text instead admits G6.
+- **G14 is reported honestly, not as a failure.** The decision was allow, but the audit row violated its constraint and the whole transaction rolled back. The receiver reports "allow, not applied" because the readback holds nothing. The producer-only design reports "applied" for the same request. This is the local transactional coupling of the audit atomicity experiment, with the same limit: it says nothing about an effect outside the receiver's database.
+- **G10 contains a registration error.** The pre-registration expected producer-only to leave two effects on an identical retry, but it also described that receiver as an overwrite keyed by effect identity, which leaves one row. The second application shows only as a second audit row. The two registered statements were inconsistent; the fixture was kept as registered, producer-only's G10 outcome is judged correct on its readback, and the error is recorded in the output and on the issue rather than fitted. That is why producer-only is wrong on eight cases, not the nine registered.
+
+G15 is a reminder that a label is not an identity. A request that calls its principal `owner` carries no approval, and both designs deny it. The fixture never treats a principal label as authority.
+
+Six planted defects show that the tests can tell the designs apart. Each makes the tests fail where it was registered to: a receiver that trusts the producer's decision (G4 to G11 and G14, plus G1, whose readback stays right but whose report becomes the producer's "applied" rather than a read-back allow), a policy compared by text (G6), no nonce store (G9), an unknown issuer that fails open (G12), a conflicting payload that overwrites (G11) and a decision reported as the effect (G14). Separate unit tests check that revocation is reported before staleness, that a fresh approval under the new generation is allowed, that changing a signed field (generation, expiry, target or nonce) fails the signature, and that a scripted interleaving of two database connections delivering one approval commits exactly one effect.
+
+**What this does and does not establish.** One author wrote the fixture, the requests, the expected outcomes and the predictions. Agreement with the registered table shows the implementation does what was registered; the independent elements are the read-only readback and the planted defects that the tests require to fail. Within this fixture, the checks run at the receiver, coupled to one local transaction and a readback, distinguish these fifteen situations and producer-only validation does not. The experiment does not establish:
+
+- authenticated identity: the keys are constants in the source, so anyone with the source can sign;
+- issuer key management, rotation, or how a revocation reaches the receiver;
+- a defence against a legitimate key used for an illegitimate purpose. That case, an adverse admission in the earlier remediation experiment, is not among the fifteen, and nothing in this receiver could distinguish it;
+- effects outside the receiver's database, more than one receiver, real concurrency beyond one scripted interleaving, adversarial storage or clock skew;
+- any rate. These are fifteen selected cases, not a production frequency.
+
+**The receiver is a fixture, not native enforcement.** It is a SQLite file and some Python in the same process as the producer. It is not a branch protection rule, an environment protection rule, a deployment gate or a registry permission, and the experiment makes no claim about how any platform enforces authority. Nothing in it changes a permission. The [inactive workflow template](../../../workflows/35-receiver-authority.yml) runs the fixture and its tests, starts only on manual dispatch, requests only `contents: read`, checks out without persisting credentials and uses no secrets. One hosted run of the template's exact bytes, with the module and tests it executes, reached its registered conclusion on standard GitHub-hosted runners on 14 December 2026 (see the [workflow catalog qualification](../../../docs/catalog-qualification.md)). That run shows the fixture executes on a hosted runner; it exercises no provider enforcement.
+
+Before copying the template, an adopter must replace the fixture with the real receiver's own checks, and must still establish:
+
+- an authenticated issuer registry, with keys held in a proper key store, not in source;
+- a revocation source the receiver trusts, and a policy generation that every relevant change advances;
+- a durable nonce and effect store at the real receiver;
+- a readback of the actual effect through the receiver's own interface;
+- the provider permissions the real effect needs, granted to the receiver and not widened in the template to make it run;
+- that the pinned checkout commit still matches its tag, and that the result is consumed by a required check if it is to gate anything.
+
+**How this relates to the earlier evidence.** The exception and remediation experiments in section 5 and the lifecycle and audit atomicity experiments in this section are reported same-author observations; their harnesses are not in this repository, and this experiment does not re-run or validate their numbers. It re-creates several of their themes in a separate implementation that a reader can run: an unknown issuer as a typed hold, refusal of a replayed nonce, ABA detection by a counter rather than by value, and rollback of an effect whose audit write fails. Its fifteen cases are not a superset of theirs. Read it as a complement that places the same checks at the receiver and judges them by readback.
+
+Reproduce from the repository root with Python 3.10 or later and the standard library:
+
+```sh
+python proofs/receiver_authority.py > /tmp/receiver-authority.json
+cmp /tmp/receiver-authority.json proofs/results/receiver-authority.json
+python -m unittest discover -s proofs -p test_receiver_authority.py
+python -O -m unittest discover -s proofs -p test_receiver_authority.py
+python proofs/receiver_authority.py no_nonce_store   # a planted defect: exits 1 and lists G9
+```
+
+The [experiment](../../../proofs/receiver_authority.py), its [tests](../../../proofs/test_receiver_authority.py), the [raw per-case output](../../../proofs/results/receiver-authority.json) and the [inactive workflow template](../../../workflows/35-receiver-authority.yml) are retained with the reference collection, and the figure is generated from the raw output by [its figure module](../../figures/fig_09_receiver_authority.py). The pre-registration, the registration-error note and the result receipt are on [issue #17](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/17). The raw output was reproduced byte for byte on 14 December 2026 with CPython 3.13, and the 21 unit tests passed in normal and optimized modes.
+
 ### Examine actual invocation coverage
 
 The historical source audit identifies complementary boundaries across the portfolio:
@@ -301,6 +392,8 @@ The procedure should be no more elaborate than necessary to establish the decisi
 
 **Exercise 10. Evaluate a governance simplification.** Construct a read-only investigation of a required procedure that appears unnecessary. Include legitimate authority, actual mechanism coverage, evidence and cost comparison, independent review where required and the authorized disposition. State a result that would justify retaining the incumbent.
 
+**Exercise 11. Judge the effect, not the report.** In the constructed receiver experiment, the producer-only design reports "applied" for G7, G10, G11 and G14. Using the retained per-case output, say for each whether producer-only is correct and what in the readback shows it. Why would a check that counted only effect rows misjudge one of these cases, and a check that counted audit rows misjudge another? Why is the rechecking receiver's "allow, not applied" on G14 a correct result rather than a failure, and what would it not tell you about an effect outside the receiver's database?
+
 [Worked solutions and feedback](../practice/09-governance-solutions.md)
 
 ## Engineering takeaway
@@ -314,6 +407,8 @@ Chapter 10 applies the same reasoning to advisory control itself. The methodolog
 ## Evidence and further study
 
 Full research Chapter 09 v0.6 · Formal model · Obligation casebook · Historical ledger · Mechanism matrix · Claim register · Bibliography · Closure crosswalk · Author closure · Independent handoff.
+
+- The constructed receiver-authority experiment, its pre-registration, registration-error note and result receipt ([issue #17](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/17)): the same fifteen requests delivered to a producer-only design and to a receiver that rechecks at effect time, judged by read-only readback, with synthetic keys and labels rather than authenticated identity or native enforcement.
 
 The original research has bounded author-side methodological sufficiency, not independent empirical acceptance. Complete actual authority and check-source history, native effect coverage and recovery, user outcomes, independently controlled oracles, representative reviewer/repair workload and matched lifecycle costs remain open. Actual reader comprehension remains unestablished.
 
