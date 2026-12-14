@@ -271,6 +271,66 @@ The public [Cloudflare November 18, 2025 outage report](https://blog.cloudflare.
 
 Prepare recovery evidence before exposing changes whose state may become incompatible. A legitimate plan may include compatible rollback, fix-forward, isolation, reconciliation or compensation. Irreversible consequences cannot be erased simply by restoring the preceding version.
 
+### A constructed rollout: deployed, observed and recovered, read back from the target
+
+The historical records above show a rollback step that succeeded without establishing full restoration, and a local backup that restored a valid database without a legitimate row. A new constructed experiment, separate from those cases and from the SQLite recovery experiment, puts the same distinctions into a progressive rollout. It asks one question: if every outcome is judged by reading the target back, rather than by the exit status of the step that acted on it, which rollouts and recoveries does a green job misreport?
+
+The target is one disposable SQLite file in a temporary directory. It holds a route (prior version, candidate version and candidate weight), an artifact store, a schema version and an orders table seeded with 20 rows whose amounts sum to 210. The versions, faults and arrival order are constructed; the requests are real local transactions against the file. A stage sends 100 requests, and request `k` goes to the candidate when `(k-1) mod 10` is below the weight divided by ten, so the candidate receives 10, 50 and 100 requests at 10%, 50% and 100%. Each successful request writes one row whose amount should equal its id modulo 1000; a failed request writes nothing.
+
+The rollout advances to the next stage only when three conditions hold: every request in the stage was observed, no request failed on either version, and an integrity readback finds no row that breaks the invariant. Missing observations hold the rollout; errors or integrity failures halt it and request a rollback. The readback opens the target through its own read-only connection and reports the route, schema, row count, amount sum, corrupt rows and artifact store. Each case is then placed on a ladder that follows the event table in Section 2: *delivered* (the artifact is in the target's store), *deployed* (readback shows the intended route at full weight), *observed* (every stage complete, healthy and intact) and, where a rollback was requested, *recovered* (readback shows the prior route, a clean verification stage of 100 requests and no corrupt rows). Recovery is counted in actions, not timed.
+
+Nine cases, with dispositions, row counts and sums derived by hand, were registered on the issue before any code ran. All nine matched.
+
+| Case | Situation | Job exit status | Disposition read back from the target | Rows / sum |
+|---|---|---|---|---:|
+| D1 | Good candidate after an expand migration (added column) | deploy 0 | Deployed and observed | 320 / 15360 |
+| D2 | Candidate fails every request numbered `k mod 20 = 1` | deploy 1, rollback 0 | Halted at 10%: 10 candidate requests, 5 errors; recovered | 215 / 10105 |
+| D3 | Contract migration (renamed column) applied before rollout | deploy 1, rollback 0 | Halted at 10% with 90 errors, all on the prior version; route rolled back, verification 100 errors; not recovered | 30 / 670 |
+| D4 | As D2, but the prior artifact is missing from the store | deploy 1, rollback 0 | Route stays at 10%, verification 5 errors; rollback failed, not recovered | 210 / 9900 |
+| D5 | D2, then a fixed candidate rolled forward | deploy 0, rollback 0 | Recovered, then deployed and observed | 515 / 25255 |
+| D6 | Deploy step writes the route to a different file | deploy 0 | Delivered, not deployed: target route still has no candidate | 20 / 210 |
+| D7 | One observation lost at the 100% stage | deploy 1 | Deployed, not verified: 99 of 100 observed | 320 / 15360 |
+| D8a | Candidate writes a wrong amount with success status | deploy 1, rollback 0 | Halted at 10% on 10 corrupt rows with 0 errors; route-only rollback; not recovered, 10 corrupt rows remain | 220 / 10320 |
+| D8b | As D8a, but recovery restores a pre-rollout snapshot | deploy 1, rollback 0 | Recovered; 90 legitimate writes lost and recorded | 120 / 5260 |
+
+![Constructed rollout fixture: for each of nine cases, the job exit codes beside the delivered, deployed, observed and recovered outcomes read back from the target; four cases have a job that exited 0 while the readback contradicts it](../../figures/07-deployment-recovery.svg)
+
+D5's job record keeps only the last deploy status, from the roll-forward; the halted first rollout appears in its recorded actions. Four cases have a job that exited 0 while the target says otherwise. In D6 the deploy step succeeded against the wrong file; the target was delivered to but never deployed. In D4 the rollback is fire-and-forget: it records the request and exits 0, but with the prior artifact missing the route cannot change, and the 10% candidate keeps failing in the verification stage. In D3 and D8a the rollback did change the route, and its success was real, but the route was not the whole of the state. These are the cases a status-only report gets wrong, and they are the ones Section 1's Case G rollback step and the earlier backup restoration warned about.
+
+D3 is the migration-compatibility result. The contract migration renamed a column that the prior version still writes, so at the 10% stage the candidate's 10 requests succeeded and the prior version's 90 failed. The harm fell on incumbent traffic, which is the shared-dependency failure that Section 6 says invalidates the candidate-only exposure model. Rolling the route back to the prior version cannot help, because the prior version is the one that no longer fits the schema; the verification stage failed all 100 requests. D1, with an expand migration that the prior version tolerates, went through all three stages. Expand before contract is the ordering the fixture supports; this experiment does not test a later contract step.
+
+D2 is containment working as Section 6 describes: at 10% exposure the candidate received requests 1, 11, 21 and so on, half of which hit its fault, giving 5 errors, the rollout halted, and readback after rollback showed the prior route and a clean verification stage. D5 then rolled a fixed candidate forward through all three stages. Rollback and roll-forward are both legitimate here; neither is shown to be generally better.
+
+D7 and D8 concern what the gate can see. In D7 one observation was lost at the full stage. The rollout held rather than counting the missing request as healthy, but the hold came after the route reached 100%, so the readback shows a deployment that was placed and not verified. A hold at the last stage refuses to certify; it does not contain exposure. In D8a the candidate returned success while writing a wrong amount, so health stayed green with 0 errors and only the integrity readback found the 10 corrupt rows. Route rollback stopped new corruption and left the old rows in place. D8b recovered by restoring a snapshot taken before the rollout, which removed the corrupt rows and also removed the 90 legitimate writes that the prior version made during the canary. As in the earlier backup experiment, restoration is a trade, and the lost writes are recorded rather than hidden.
+
+The tests plant five defects in the judging logic, and each changes the registered dispositions. Certifying from exit status instead of readback reports D4 and D6 as successes, as registered, and also reports D3 and D8a as recovered, because their route-only rollbacks exited 0. A health gate that counts only candidate errors lets D3 run to full exposure. Judging recovery by the route alone reports D3 and D8a as recovered. Counting missing observations as zero errors reports D7 as observed. Removing the integrity readback lets both D8 cases deploy. Each defect run exits non-zero and lists the cases that changed.
+
+One author wrote the fixture, versions, faults, readback, predictions and tests, and the predictions were registered before the run. Agreement therefore shows that the implementation does what was registered. The independent elements are the hand-derived row counts and sums, the read-only readback and the planted defects that the tests require to fail. Nothing in the experiment touches a network, service, secret, router, database server, deployment environment or user. The experiment establishes no production failure rate, no recovery time and no general ranking of rollback against roll-forward or restore.
+
+**Before transferring the pattern to a real platform.** The fixture's readback is trustworthy because it reads the same file the steps act on, through a connection that cannot write. On a real platform each part has to be re-established:
+
+- read the route, schema and data back through the platform itself, with an identity and path independent of the deploy step;
+- read back the effect of a rollback, rather than accepting the request's status;
+- retain the prior artifact for as long as a rollback may need it;
+- order migrations expand before contract, so that the prior version still fits the schema during and after rollout;
+- account for a snapshot or journal restore's cost in lost legitimate writes, and for effects outside the database that a restore cannot reach;
+- treat a missing observation as a hold, and decide in advance what a hold at full exposure means.
+
+The [inactive workflow template](../../../workflows/33-deployment-recovery.yml) only runs the local fixture and its tests: it triggers on `workflow_dispatch`, requests `contents: read`, pins its checkout and does not persist credentials, and it names no environment, secret or deployment target. A copy that differed only by an added `pull_request` trigger ran once on a standard GitHub-hosted runner at this repository's candidate `5a41102` on 14 December 2026, and its one job concluded success ([catalog qualification](../../../docs/catalog-qualification.md)). That shows the template runs on hosted runners on that date; it qualifies no deployment. An adopter who replaces the fixture with a real target must add the platform's own permissions, a protected environment with the owner's approval rules, real health and integrity signals, and a readback job that does not share credentials or code with the deploy step, and must decide what the job does when the readback contradicts the deploy.
+
+Reproduce from the repository root with Python 3.10 or later and the standard library:
+
+```sh
+python proofs/deployment_recovery.py > /tmp/deployment-recovery.json
+cmp /tmp/deployment-recovery.json proofs/results/deployment-recovery.json
+python -m unittest discover -s proofs -p test_deployment_recovery.py
+python -O -m unittest discover -s proofs -p test_deployment_recovery.py
+python proofs/deployment_recovery.py route_only_recovery   # planted defect: exits 1, lists D3 and D8a
+python manuscript/figures/build_experiment_figures.py --check
+```
+
+The output contains no timestamps or paths and was reproduced byte for byte on 14 December 2026 with CPython 3.13.18 and SQLite 3.45.1 on Linux x86-64, in normal and optimized mode; the 20 tests passed in both modes. Raw output SHA-256: 9bbae24bb39fc1e5ead25f9fa489f244217214acbebad98c988a9068dbcc448e. The checksum verifies the captured output, not independent provenance. The [experiment](../../../proofs/deployment_recovery.py), its [tests](../../../proofs/test_deployment_recovery.py), the [raw results](../../../proofs/results/deployment-recovery.json) with every stage, action and readback, and the [inactive workflow template](../../../workflows/33-deployment-recovery.yml) are retained with the reference collection. The figure is generated from the raw results by [its figure module](../../figures/fig_07_deployment_recovery.py). The pre-registration, its amendment and the result receipt are on [issue #15](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/15).
+
 ## 9. Compare quality and economics at the same outcome boundary
 
 The historical ledger contains other useful distinctions. Case B v0.4.6 publication has successful release and consumer-style verification steps, while Case B record retains independent consumer attestation work. Download counts do not measure installs, proof correctness or useful tasks. Case J [case record] records a real browser-journey hold; the green predecessor gate skipped six jobs under its applicable draft policy. That is not evidence that all user acceptance criteria executed. Case A [case record] remained draft at the chapter's historical checkpoint despite predecessor source-test success. These cases are historical observations, not current status reports or equivalent-assurance process alternatives.
@@ -321,6 +381,8 @@ A small real installation exercise and a discriminating oracle may be enough to 
 
 **Exercise 9. Evaluate a proposed release improvement.** A team claims a cheaper delivery route based on fewer CI minutes and a successful rollout. Design a matched comparison including mandatory evidence, actual user journey, exposure, recovery, demand, maintenance and missingness. State one justified no-change outcome.
 
+**Exercise 10. Read the rollback back.** In the constructed rollout fixture, D3 and D8a both end with the route at weight 0 and a rollback job that exited 0. Using the retained readback, explain why neither case is recovered and why the D3 canary's errors fell on the prior version. What would a recovery check that looks only at the route report, and what did D8b's snapshot restore cost?
+
 [Worked solutions and feedback](../practice/07-quality-solutions.md)
 
 ## Engineering takeaway
@@ -334,6 +396,8 @@ Chapter 8 expands the economic comparison across the entire lifecycle and portfo
 ## Evidence and further study
 
 Full research Chapter 07 v0.5 · Quality matrix · Claim register · Historical ledger · Bibliography · Formal model · Experiment protocols · Adversarial review · Closure crosswalk · Independent validation handoff.
+
+- The constructed rollout and recovery experiment, its pre-registration, amendment and result receipt ([issue #15](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/15)), and the [local reproduction procedure](../../../docs/reproduction.md). It adds nine target-readback cases that separate delivered, deployed, observed and recovered, including a contract migration that rollback cannot repair, a fire-and-forget rollback, silent corruption and a snapshot restore that loses legitimate writes. It is a single-author local fixture, not historical evidence.
 
 The original research preserves actual local mechanisms, constructed exposure models, reported and directly observed historical records, and exact probability calculations. They are not a pooled empirical population. Actual matched process economics, independent oracles, full native and service verification, verified user outcomes and applicable product-specific authority remain unestablished. Live rollout evidence and actual reader comprehension remain unestablished.
 
