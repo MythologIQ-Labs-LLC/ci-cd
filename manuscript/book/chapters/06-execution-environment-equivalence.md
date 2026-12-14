@@ -416,6 +416,8 @@ The original execution campaigns contain 96 evaluations, with 95 matching stated
 
 - The constructed identity, provenance and target-semantics experiment in Section 7, with its pre-registration and result receipt ([issue #14](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/14)) and the [local reproduction procedure](../../../docs/reproduction.md). It adds 15 locally executed rows and three NOT_RUN platforms from one machine, showing that identity, provenance and target behavior are separate checks: correct output did not establish provenance, and verified identity and provenance did not establish correct output. It does not change the original campaign counts above.
 
+- A separate [constructed artifact-trust experiment](../reference/supply-chain-trust.md) ([issue #20](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/20)) compares a pinned digest, an artifact MAC, provenance without policy and provenance with an exact policy on twelve evidence cases (4/1, 7/0, 5/0 and 0/0 misses/false positives over eleven scored cases), and shows that verified provenance is not evidence of correctness. It uses demonstration HMAC keys, not production signing.
+
 ## Continue the practical thread
 
 Apply [Harbor Dispatch decision 6](../practice/harbor-dispatch-case.md#6-equivalence-test-the-actual-distribution) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#6-equivalence). [Laboratory 3](../practice/labs/environment.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
