@@ -200,6 +200,98 @@ A predictive strategy may beat an inefficient speculative baseline and still los
 
 The paired outcomes, research claim register and original manuscript retain the full controls, assumptions and negative results. The two event campaigns are distinct constructed models. Their 4,576 outcomes are treatment evaluations, not independent production incidents.
 
+### A constructed comparison at matched obligations
+
+The historical campaigns above are retained exactly as they were reported. A newer constructed experiment, separate from both campaigns and from [Laboratory 2](../practice/labs/cadence.md), asks a narrower question. If every treatment must meet the same admission obligations, how do serial, batched and speculative qualification, and two ways of handling a superseded revision, compare on work, makespan and decision latency? Its model, its eight hand-derived oracle cells and its predictions were registered on [issue #10](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/10) before any code was written. The result receipt is on the same issue.
+
+Eight changes enter an ordered admission queue. Time is virtual and counted in whole minutes. Testing a subject that adds k candidate changes takes s + 2k, which is the S(b) of section 3 with no interaction term. A run fails if any change in its subject, the prefix or the tested set, is faulty. A result can support admission only if its prefix equals the admitted base when the decision is made and every change in it is still the current revision. Unlike the arithmetic of section 3, a faulty change is ejected and held: nothing is repaired and nothing is retried.
+
+| Treatment | Rule |
+|---|---|
+| Serial | One run at a time: the head of the queue on the current base. |
+| Batch of 2, 4 or 8 | One run at a time on the first b waiting changes, started when b are waiting or no further arrival or revision is scheduled. A failed batch is isolated by testing each member alone on the current base, in order. |
+| Speculative | Up to c concurrent single-change runs, each on the predicted prefix of every undecided change ahead of it. A run that assumed an ejected change is cancelled or discarded; its work is still charged. |
+| Cancel (W5 only) | A superseded revision is removed when its replacement arrives, and runs that include it are cancelled. |
+| Keep (W5 only) | The scheduler notices supersession only at decision time and discards the stale result. |
+
+Serial and batch treatments use one slot whatever the capacity; only speculation uses extra slots. The roster has five workloads. W1 has eight clean changes thirty minutes apart. W2 has eight clean changes at minute zero. W3 is W2 with change 2 faulty, and W4 is W2 with changes 2, 4, 6 and 8 faulty. In W5 changes arrive ten minutes apart and change 2 is replaced at minute 15 by a clean revision. Each workload runs with setup 0, 10 and 60 and with capacity 1 and 3, giving 30 cells and 180 treatment rows; each W5 cell has ten rows, five treatments under each policy.
+
+Each row records offered, delivered, held and superseded revisions, aggregate work including discarded and cancelled work, makespan from first arrival to last decision, and mean decision latency and queue wait over delivered and held revisions. The obligations are recomputed from the final state, independently of the scheduler's bookkeeping. No faulty or superseded revision may be admitted, every clean current revision must be admitted, none may be left undecided, and every admission must rest on a used run whose prefix matched the base. Within a cell, a treatment that meets every obligation is *favored* when no other treatment is at least as good on work, makespan and mean latency and better on one of them. Otherwise it is *disfavored*. Identical vectors are reported as ties. No treatment is required to win.
+
+All eight hand-derived cells match exactly. There are no obligation violations in any of the 180 rows, and offered equals delivered plus held plus superseded in every row. With setup ten, the clean burst reproduces section 3's 96, 56, 36 and 26 units for serial qualification and batches of two, four and eight. With one slot, speculation equals serial in every cell, as predicted.
+
+![Constructed cadence treatments: for each of 30 cells, every treatment's work, makespan and mean decision latency, shaded favored or disfavored](../../figures/02-cadence-treatments.svg)
+
+*Constructed fixture in virtual minutes and execution units, generated from the retained raw output. It is not a measured merge queue, runner time or billing.*
+
+| Workload | Setup | Favored, capacity 1 | Favored, capacity 3 |
+|---|---:|---|---|
+| W1 sparse clean | 0 | serial, speculative | serial, speculative |
+| W1 sparse clean | 10 | all five | all five |
+| W1 sparse clean | 60 | batch2, batch4, batch8 | batch2, batch4, batch8, speculative |
+| W2 bursty clean | 0 | serial, speculative | speculative |
+| W2 bursty clean | 10 | batch8 | batch8, speculative |
+| W2 bursty clean | 60 | batch8 | batch8 |
+| W3 one fault in a burst | 0 | serial, speculative | serial, speculative |
+| W3 one fault in a burst | 10 | serial, batch2, speculative | serial, batch2, speculative |
+| W3 one fault in a burst | 60 | batch2 | batch2, speculative |
+| W4 dispersed faults | 0 | serial, speculative | serial, speculative |
+| W4 dispersed faults | 10 | serial, speculative | serial, speculative |
+| W4 dispersed faults | 60 | serial, speculative | serial, speculative |
+| W5 supersession | 0 | serial and speculative under both policies; batch4/cancel | the same |
+| W5 supersession | 10 | batch2, batch4, batch8, all with cancel | batch2, batch4, batch8 and speculative, all with cancel |
+| W5 supersession | 60 | batch4, batch8, both with cancel | batch4, batch8 and speculative, all with cancel |
+
+The bursty workloads at setup ten and capacity three show the shape of the tradeoffs. Each entry is work / makespan / mean decision latency.
+
+| Treatment | W2 clean | W3 one fault | W4 dispersed faults |
+|---|---:|---:|---:|
+| Serial | 96 / 96 / 54 | 96 / 96 / 54 | 96 / 96 / 54 |
+| Batch of 2 | 56 / 56 / 35 | 80 / 80 / 57.5 | 152 / 152 / 89 |
+| Batch of 4 | 36 / 36 / 27 | 84 / 84 / 66 | 132 / 132 / 81 |
+| Batch of 8 | 26 / 26 / 26 | 122 / 122 / 80 | 122 / 122 / 80 |
+| Speculative | 96 / 36 / 22.5 | 108 / 36 / 25.5 | 132 / 48 / 30 |
+
+Four results matter for the chapter.
+
+**Dispersed faults defeat batching.** In W4, serial and speculative qualification are the only favored treatments in all six cells, and every batch size is disfavored. Each failed batch pays for its own run and then for isolating every member. This agrees with section 3 at setup ten. At setup sixty it does not: section 3 moves the dispersed-fault minimum to a batch of eight, while here individual qualification stays cheapest, 496 units against 572 for a batch of eight. The difference is the retry rule. Section 3 charges a retry after repair, which means four individual retries but only one retry of a batch of eight, and every retry carries the setup cost. At setup ten every W3 and W4 work total here is exactly the matching section 3 value (one failing change, or four dispersed failures) less those retry runs: for example 108 − 12 = 96 for individual qualification with one fault, and 148 − 26 = 122 for a batch of eight. Neither model tells you which retry rule describes your queue.
+
+**Clean bursts reward large batches only when setup is expensive.** In W2 with setup ten or sixty, a batch of eight is favored in every cell. With zero setup every treatment costs 16 units, so batching saves no work and only adds latency. One fault in the same burst changes the answer. In W3, batches of four and eight are disfavored in every cell, and a batch of two is favored at setup ten and sixty. With sparse clean arrivals (W1), batches gain nothing at zero setup, every treatment is favored at setup ten because work and latency pull in opposite directions, and serial qualification is disfavored at setup sixty.
+
+**Speculation buys time with work.** With three slots, speculation never used less work than serial qualification under the same policy. At that capacity it used more in every W3 and W4 cell, because runs built on a prefix that contained an ejected change were thrown away: 12 of its 108 units in W3 at setup ten, and 186 of its 682 units in W4 at setup sixty. It is still often favored, because nothing else matches its makespan and latency. Whether that trade is worth making depends on what a slot costs, and the model does not price slots.
+
+**Cancelling superseded work dominates keeping it once setup is non-zero.** At setup ten and sixty, for every treatment and both capacities, the cancel policy is at least as good as keep on all three measures and better on at least one, and keep is never favored. At setup ten with one slot, serial qualification costs 108 units under keep, 12 of them discarded, against 99 under cancel, 3 of them cancelled. At setup zero the policies tie for serial, batch-of-two and speculative qualification, because those treatments decide change 2 before its revision arrives at minute 15.
+
+That last case is also the experiment's main semantic caveat. The registration did not say what a revision of an already-decided change means. The scheduler treats it as an ordinary follow-up change, so in the two W5 cells at setup zero those three treatments deliver nine revisions while batches of four and eight deliver eight and supersede one. The comparison vector does not include the delivered count, so these rows are compared on unequal delivered work; the figure marks the rows that deliver fewer revisions with an asterisk. The receipt on issue #10 records this deviation and a second one, a planted defect that had to be redefined before the tests could detect it.
+
+#### What it establishes and what it does not
+
+The experiment shows that, in this constructed model, the favored treatment depends on fault placement, setup cost, arrival pattern, capacity and supersession policy, and that no treatment is favored in every cell. It reproduces section 3's clean batching arithmetic and shows how the ejection assumption changes the faulty-workload answers. Its obligation checks show that every treatment compared did so without admitting a faulty or stale revision and without dropping a held change from the denominator.
+
+It does not measure a real merge queue, runner time, queue wait or billing. Virtual minutes and execution units are stipulated, and so is the cost of two units per change. Faulty changes are ejected rather than repaired. Interaction faults, flaky failures and detector misses are not modelled; the final check always detects a faulty change. Five workloads of eight changes do not represent any real arrival or failure distribution, and the comparison uses only three measures. One author built the model, the oracle cells and the predictions. The independent elements are the hand-derived cells, the final-state obligation check, and four planted scheduler defects that the tests require to fail: admitting a failed batch, keeping a result after its prefix changed, admitting a superseded revision, and dropping a held change. It is a third constructed model in this chapter. It shares section 3's cost function but not its retry rule, and it shares no population with the two event campaigns or with Laboratory 2. Do not pool its 180 rows with their outcomes.
+
+#### Reproduce and adapt
+
+From the repository root, with CPython 3.10 or later and the standard library:
+
+```sh
+python proofs/cadence_treatments.py > cadence-treatments.json
+python -m unittest discover -s proofs -p test_cadence_treatments.py
+python -O -m unittest discover -s proofs -p test_cadence_treatments.py
+python manuscript/figures/build_experiment_figures.py --check
+```
+
+The tests compare the command's output with the retained file in normal and optimized mode, check the eight registered cells and the chapter's clean arithmetic, and run the planted defects. For this edition the output was byte-identical to the retained file in both modes with CPython 3.13 on Linux x86-64, and all ten tests passed in both modes. The [experiment](../../../proofs/cadence_treatments.py), its [tests](../../../proofs/test_cadence_treatments.py), the [raw results](../../../proofs/results/cadence-treatments.json), the [figure module](../../figures/fig_02_cadence_treatments.py) and an [inactive workflow template](../../../workflows/29-cadence-treatments.yml) are included. The [local reproduction procedure](../../../docs/reproduction.md) runs the same checks with the rest of the collection.
+
+Template 29 starts only on manual dispatch, has `contents: read` permission, pins its checkout action and runs nothing but the constructed fixture and its tests. The [catalog qualification receipt](../../../docs/catalog-qualification.md) records one hosted run of a copy of the template, with a `pull_request` trigger added, on a standard GitHub-hosted runner. It succeeded. That run shows that the fixture and tests run on a hosted runner; it says nothing about how any provider's merge queue behaves. Before you put a real merge queue behind the ideas in this section, check the following for your own provider and repository:
+
+- how the provider forms groups, how large they can be and how long it waits to fill one;
+- that `merge_group` events actually trigger the qualification you require (the shape template [06-merge-queue.yml](../../../workflows/06-merge-queue.yml) shows the trigger), and that the required check names reported for a merge group match the ones branch protection requires;
+- what happens to a failed group: whether the provider bisects, retries or ejects, and whether an ejected change can be re-queued without losing its history;
+- how superseded and stale runs are cancelled, and whether a result built on a stale prefix can still satisfy a required check;
+- measured setup and per-change run costs, your actual failure clustering, and what an extra slot costs, in place of the stipulated values here;
+- permissions: keep the workflow read-only unless an effect genuinely needs more, and replace the fixture step with your real checks rather than deleting the obligations they enforce.
+
 ## 7. Accounting for the work that did not succeed
 
 Returning to the Case B case, the investigation recovered timestamped log spans from two successful scoped gates and selected cancelled jobs. This allows us to distinguish several time quantities that a dashboard may otherwise conflate.
@@ -299,6 +391,8 @@ The preferred strategy is not necessarily the one with lowest occupancy or short
 
 **Exercise 8. Find the experimental flaw and repair the comparison (analysis).** Four of eight changes are defective. An early detector recognizes only even-numbered IDs. Explain why placing all defects on even IDs does not fairly represent its performance. Under the corrected fixed-group model, compare detecting three of four faults when all faults are in one group versus when they span both groups. If you have Node.js and the research tree, run the successor harness and inspect one matched contrast at each realized sensitivity. Predict the occupancy direction before reading the corresponding row, and identify an assumption that would prevent transferring the result to your own pipeline.
 
+**Exercise 9. Read a matched-obligation comparison.** In the constructed cadence-treatment experiment, take workload W3 (eight changes at minute zero, change 2 faulty) with setup ten and three slots. Derive by hand the work and makespan of 84 for batches of four. Speculative qualification records 108 units of work, 12 of them discarded: which run produced the discarded work, and why is speculation still favored? Serial qualification is not best on any single measure in this cell; why is it still favored? What would you measure before carrying either conclusion over to a real merge queue?
+
 [Worked solutions and feedback](../practice/02-cadence-solutions.md)
 
 ## Engineering takeaway
@@ -312,6 +406,8 @@ The next chapter asks how to establish that evidence remains relevant after the 
 ## Evidence and further study
 
 Full research Chapter 02 v0.8 · Claim qualification · Bibliography · Historical event receipts · Pinned obligation audit · Within-campaign comparison · Output audit
+
+- The constructed cadence-treatment experiment, its pre-registration and result receipt ([issue #10](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/10)), and the [local reproduction procedure](../../../docs/reproduction.md). It adds a comparison of serial, batched, speculative and supersession treatments held to the same admission obligations; it does not extend the historical campaigns or their populations.
 
 The underlying research retains an incomplete matched native equivalent-assurance comparison, attempt-complete allocations/billing, full source-method appraisal, independent review and operational outcomes. The reader-facing examples and exercises do not close those gaps. Actual reader comprehension remains unestablished.
 
