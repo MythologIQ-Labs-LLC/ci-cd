@@ -184,6 +184,73 @@ The admission race and generation race experiments execute two-connection SQLite
 
 These are twenty constructed observations repeated locally. They require trusted state, complete generation increments and atomic consumption in the same database. They do not establish real distributed fencing, external revocation freshness or cryptographic authority. Revalidation and coordination are real mechanism costs, not optional bookkeeping when they are necessary for the proposition.
 
+### A constructed comparison on one denominator
+
+The evidence above comes from different fixtures, timing boundaries and populations, so it cannot be pooled into one cost ranking. A new constructed experiment, separate from the historical cases and from Stages A and B1–B9, asks a narrower question. If full repetition, selective execution and evidence reuse must discharge the same mandatory obligations, and every attempt, failure and hold stays in the denominator, which conclusions survive a change in the stipulated costs? The same experiment also rechecks this chapter's own arithmetic and applies the Section 2 interval algebra to a small hosted run of this repository. All arithmetic uses exact fractions, and each closed-form cost is checked against an independent count over the enumerated changes.
+
+The fixture is a synthetic workload of 20 changes. Each change carries ten mandatory obligations, and running one in full costs c units. Under reuse, a share h of obligations is served by valid earlier evidence and costs v to validate; each miss costs c plus storage s; reuse maintenance costs m per change. Under selective execution, a change runs the affected fraction a of its obligations, falls back to the full set with probability u when its dependency closure is unknown, and pays m_s per change to maintain the map. A strategy that leaves a mandatory obligation unrun is ineligible and is not ranked. Every value is stipulated, registered on the issue before any code was written, and expressed in abstract units that are not prices.
+
+| Scenario | Stipulated inputs | Result, units per change unless stated |
+|---|---|---:|
+| M1 reuse, expensive obligations | c=6, v=1, s=1, m=2, h=0.8 | reuse 24, full 60 |
+| M2 reuse, cheap obligations | c=1, others as M1 | reuse 14, full 10 |
+| M3 break-even | as M1, h solved | h = 1/5, where reuse and full both cost 60 |
+| M4 selective | c=6, a=0.3, u=0.25, m_s=5 | selective 33.5, full 60 |
+| M5 selective with a stale map | as M4, two changes run one required obligation fewer | ineligible, not ranked |
+| M6 denominators | 20 changes at full cost 60; four first attempts fail and are rerun; two are held after spending 30 each; 18 qualify | total 1,380; 230/3 ≈ 76.67 per qualified outcome |
+| M7 unobserved maintenance | as M1, maintenance not observed | indeterminate |
+
+M1 and M2 use the same mechanism and the same hit rate, and the ranking reverses with the cost of the obligation. That is the constructed counterpart of this section's cheap-predicate finding, where guarded reuse made 22 fewer detector calls and was still slower. It does not measure that finding again. M5 would cost 32.9 per change if it were ranked, less than the eligible selective route in M4. It is cheaper because it skips required work, so it is excluded rather than reported as a saving.
+
+M6 shows the denominator rule in numbers. Dividing the 1,380 units by the 18 qualified outcomes gives 230/3. Dividing the spend on attempts that finished by the number of those attempts gives 60, which looks like the full-route price: it counts each failed attempt as if it were an outcome and drops the holds. Leaving out only the held changes' spend gives 220/3. The registered tests plant seven defects: maintenance counted twice, the per-attempt denominator, dropped holds, ranking an ineligible strategy, unobserved maintenance counted as zero, the envelope reported as aggregate time and rounding before summing. Each changes only the registered rows it should and makes the run fail.
+
+![Constructed reuse model: reuse minus full cost per change against hit rate h, one line per detector cost. At detector cost 6 reuse breaks even at h = 0.20, at detector cost 2 at h = 0.60, and at detector cost 1 reuse costs more at every hit rate. Stipulated units, not prices or savings.](../../figures/08-lifecycle-economics.svg)
+
+The sensitivity sweep varies the hit rate from 0 to 1 in steps of 0.05 at detector costs 1, 2 and 6, with validation, storage and maintenance held at their M1 values. Reuse breaks even at h = 0.20 when c = 6 and at h = 0.60 when c = 2. When c = 1 it never breaks even: at h = 1 reuse still costs 12 against 10 for the full route, because validation and maintenance alone exceed the avoided work. The break-even rate follows from the model as h* = (10s + m) / (10(c + s − v)), so a higher validation or maintenance cost raises it, and when h* exceeds one there is no break-even at all. The sweep does not vary v, s or m. A reader whose costs differ must rerun the model with their own values rather than read a threshold off the chart.
+
+An unknown cost stays unknown. In M7 the maintenance cost has not been observed, so the model reports the reuse cost as indeterminate. The planted defect that treats it as zero reports 22, which makes reuse look cheaper than M1 by exactly the unmeasured amount. The same rule applies to any overhead a real comparison has not measured, such as discovery, key computation, receipt transport or the producer's own run.
+
+#### Rechecking the chapter and a hosted run
+
+The experiment recomputes 24 self-contained figures from this chapter, its worked solutions and the evidence companion. Twenty-two reproduce. Two cannot be confirmed from the public text, and both are kept as published. The B5 sum of 32.60 minutes and envelope of 3.07 minutes give A − E between 29.52 and 29.54 minutes, not the stated overlap excess of 29.57 minutes. The 29.57 is consistent within rounding only once the companion's two-second uncovered interval is included; any gap between 1.5 and 3.3 seconds would fit. The B7 partial sums account for 18,517 of the 23,703 measurable seconds, and the remaining 5,186 seconds could not be checked here. A later same-author readback of the underlying records, reported on the issue, addresses both figures. That readback is not part of this experiment's output.
+
+The hosted part uses a field-limited extract of this repository's own demonstration run of 12 December 2026: 27 workflow runs and 55 job records, keeping only the run, workflow, job, runner label, conclusion and start and end times, with SHA-256 digests of the raw provider listings. Of the 53 jobs that ran, 48 succeeded and five failed; all five failures are planted negative controls, and they stay in the totals. The two skipped jobs are kept and excluded from the interval sums: one has an inverted interval of −1 second and the other lasts 0 seconds.
+
+| Runner label | Jobs | Aggregate A (s) | Union U (s) | Envelope E (s) | Illustrative per-job metered minutes |
+|---|---:|---:|---:|---:|---:|
+| ubuntu-latest | 51 | 223 | 18 | 19 | 51 |
+| windows-latest | 1 | 14 | 14 | 14 | 1 |
+| macos-latest | 1 | 8 | 8 | 8 | 1 |
+| All labels | 53 | 245 | 19 | 19 | |
+
+These per-label aggregates reproduce the spend line of the run's original receipt. The ubuntu row makes the Section 2 distinction concrete: 223 recorded job-seconds were packed into a 19-second envelope. Reporting the envelope as the aggregate is one of the planted defects.
+
+Be precise about what this receipt shows. It shows the job start and end times the provider returned, at whole-second resolution, for one run of demonstration fixtures. It does not show a charge. The jobs ran on standard runners for a public repository, which the program owner reports are not billed, and no invoice or usage report was inspected. The 51 metered minutes apply this chapter's illustrative per-job rounding; they are not a bill, a price or a saving. The extract has no queued time, so waiting before a job started is not represented. It also gives no CPU or core time. Whole-second timestamps mean each recorded duration can differ from the true interval by up to a second either way, which matters for jobs this short. The raw provider listings are not committed; the digests let someone who holds them confirm the extract. Nothing in the cost model is calibrated from this run.
+
+Separately, the inactive workflow template ran once on a standard GitHub-hosted ubuntu-latest runner in the [catalog qualification](../../../docs/catalog-qualification.md) of 14 December 2026, at the same template and input file versions now in the repository. Its one job succeeded in six seconds. That shows the template's steps pass on that runner at that revision. It is not a cost observation either.
+
+#### What this establishes and what it does not
+
+One author wrote the model, the stipulated values and the predictions, and the values were registered before the code. Agreement with the registration shows that the implementation does what was registered. The independent elements are the enumerated count, the hand-worked oracle in the tests and the seven planted defects. One deviation is recorded: M7 was added after registration as the target for the unobserved-as-zero defect.
+
+The experiment establishes that, in this model, the reuse ranking depends on obligation cost and hit rate, that a coverage-reducing route can look cheaper, and that the denominator changes the reported cost per outcome. It establishes no hit rate, price, invoice, saving or production break-even, and no ranking of strategies outside these values. It does not replace the historical timings above, which measured real mechanisms at defined boundaries; it supplies an arithmetic frame in which their costs could be compared once they are measured on one population.
+
+Before copying the [inactive workflow template](../../../workflows/34-lifecycle-economics.yml), note that it is started manually, requests `contents: read` only, uses no secrets and runs only the fixture: the stipulated model and the committed run extract. A real comparison must replace them with measured costs, observed hit rates and fallback rates, the account's own billing contract and invoices, and complete interval records that keep failed, cancelled and held attempts. The template does not fetch job listings; doing that needs read access to the provider's Actions API, which the template does not request. It also does not decide eligibility. The adopter must supply the check that every compared route discharges the same mandatory obligations.
+
+The [experiment](../../../proofs/lifecycle_economics.py), its [tests](../../../proofs/test_lifecycle_economics.py), the [raw output](../../../proofs/results/lifecycle-economics.json), the [sensitivity sweep](../../../proofs/results/lifecycle-economics-sweep.csv), the [hosted run extract](../../../proofs/results/hosted-run-2026-12-12.json) and the [figure module](../../figures/fig_08_lifecycle_economics.py) are retained with the reference collection. The pre-registration and result receipt are on [issue #16](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/16). From the repository root, with Python 3.10 or later and the standard library:
+
+```sh
+python proofs/lifecycle_economics.py > lifecycle-economics.out.json
+cmp lifecycle-economics.out.json proofs/results/lifecycle-economics.json
+python proofs/lifecycle_economics.py --sweep | diff - proofs/results/lifecycle-economics-sweep.csv
+python -m unittest discover -s proofs -p test_lifecycle_economics.py
+python -O -m unittest discover -s proofs -p test_lifecycle_economics.py
+python proofs/lifecycle_economics.py drop_holds   # a planted defect: exits 1 and lists the M6 deviation
+python manuscript/figures/build_experiment_figures.py --check
+```
+
+The default run exits 0 with no deviations. On 14 December 2026 its output matched the retained JSON byte for byte under CPython 3.13 on Linux, the sweep matched the committed CSV, and the 28 tests passed in normal and optimized modes. To draw the chart yourself, plot `reuse_minus_full` against `h` from the sweep CSV, one line per value of `c`, with a reference line at zero. `python manuscript/figures/build_experiment_figures.py` regenerates the SVG above from the same file.
+
 ## 6. Allocate finite access without hiding infeasibility
 
 Agent access and native runner capacity can renew in windows rather than behave like an unlimited marginal expense. Once a nonrefundable action consumes quota, cancellation may release the active worker without restoring that quota.
@@ -333,6 +400,8 @@ This is a non-normative research method, not an authorization to change required
 
 **Exercise 10. Decide whether to investigate further.** An optional scheduling mechanism has a favorable model result but no measured maintenance, actual equivalent-assurance comparator or portfolio capacity evidence. Design a minimal evidence acquisition that could change the decision. Explain what remains a hold.
 
+**Exercise 11. Price reuse per qualified outcome.** In the constructed comparison, each change has ten mandatory obligations costing 6 units each to run in full. Under reuse, a hit costs 1 to validate, a miss costs 6 plus 1 for storage, and maintenance costs 2 per change. Calculate the reuse cost per change at a hit rate of 0.8 and the break-even hit rate. Repeat at an obligation cost of 1: is reuse ever cheaper? Then take 20 changes at full cost 60, where four first attempts fail and are rerun, two changes are held after spending 30 each and 18 qualify. Calculate the total, the cost per qualified outcome and what a per-attempt denominator would report. Finally, what should you report if maintenance has not been measured, and what do the 51 metered minutes of the hosted ubuntu jobs tell you about the bill?
+
 [Worked solutions and feedback](../practice/08-economics-solutions.md)
 
 ## Engineering takeaway
@@ -346,6 +415,8 @@ Chapter 9 investigates the procedural and authority constraints that determine w
 ## Evidence and further study
 
 Full research Chapter 08 v0.4.1 · Formal model · Historical ledger · Mechanism matrix · Claim register · Bibliography · Experiment protocol · Adversarial review · Author closure · Independent handoff.
+
+- The constructed lifecycle-economics experiment, its pre-registration and result receipt ([issue #16](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/16)) and the [local reproduction procedure](../../../docs/reproduction.md). It compares full, selective and reuse strategies on equal mandatory obligations and a per-qualified-outcome denominator in stipulated units, sweeps the hit rate against obligation cost, recomputes this chapter's arithmetic and applies the interval algebra to this repository's own hosted demonstration run. It adds no invoice, price, measured hit rate or saving.
 
 The bounded research supports six conditional propositions and meaningful adverse controls. Actual matched native/production process economics, invoices, active labor, actual agent usage, independent acceptance and delivered outcomes remain open. Actual reader comprehension remains unestablished.
 
