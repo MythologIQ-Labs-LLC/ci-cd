@@ -127,7 +127,7 @@ class CatalogDefects(unittest.TestCase):
         self.assert_problem("related template '99-gone.yml' does not exist")
 
     def test_hosted_exclusion_needs_reason(self):
-        del self.registry["templates"]["20-delivery-vs-deployment.yml"]["hosted"]["reason"]
+        self.registry["templates"]["20-delivery-vs-deployment.yml"]["hosted"] = {"run": False}
         self.save()
         self.assert_problem("hosted run excluded without a recorded reason")
 
