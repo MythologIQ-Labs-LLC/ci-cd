@@ -1,6 +1,6 @@
 # Files covered by the MIT License in LICENSES/MIT.txt
 # One repository path per line. A file is MIT licensed only if its path is listed here.
-# New files are not covered until the owner adds them. Later changes to a listed file stay under the license.
+# New files are not covered until the owner adds them. Changes to a listed file still need the third-party check in RIGHTS.md.
 manuscript/book/practice/labs/cadence_lab.py
 manuscript/book/practice/labs/environment_lab.py
 manuscript/book/practice/labs/governance_lab.py
