@@ -6,13 +6,15 @@ Every template in [the catalog](../workflows/README.md) with what it claims, wha
 
 Hosted receipt: candidate `5a41102e3cac`, run 2026-12-14 on standard GitHub-hosted runners through harness PR #48 (`970a6ed62bd8`). Each copy differs from its template only by an added `pull_request: {}` trigger line where none existed; 09 runs as the callee of 10; 20 is excluded.
 
+Supplementary harness PR #68 (`673707bba996`) ran `20-delivery-vs-deployment.yml` at candidate `2aca9ae0707b`, pre-registered in issue 22 comment 7715485773; 1 run, 0 reruns.
+
 Negative controls in the same hosted run, each planting one defect in a copy of a template. The pre-registered job conclusions are checked against every recorded run:
 
 - `neg-03-required-fanin.yml` (from 03-required-fanin.yml): planted defect: the dependencies job runs `exit 1`; expected dependencies failure, gate failure; observed assurance success, dependencies failure, gate failure.
 - `neg-10-reusable-caller.yml` (from 10-reusable-caller.yml): planted defect: the caller passes the misspelled pattern `assurence`; expected gate failure, verify / qualify failure; observed gate failure, verify / qualify failure.
 - `neg-13-build-once-promote.yml` (from 13-build-once-promote.yml): planted defect: `printf tampered > dist/artifact.txt` runs before the checksum is checked; expected promote skipped, qualify failure; observed build success, promote skipped, qualify failure.
 
-Hosted status: NOT_RUN 1, PASS 37.
+Hosted status: PASS 38.
 
 | Template | Kind | Claim | Starts on | Runners | Gate requires | Local fixtures | Hosted | Not covered |
 |---|---|---|---|---|---|---|---|---|
@@ -35,7 +37,7 @@ Hosted status: NOT_RUN 1, PASS 37.
 | [17-authorization-recheck.yml](../workflows/17-authorization-recheck.yml) | shape | Authorization and effect run as separate jobs to show the window in which authority can go stale. | workflow_dispatch | ubuntu-latest | none | `patterns` | PASS: 5a41102, 2026-12-14 | effect-shaped: not serialized |
 | [18-shadow-migration.yml](../workflows/18-shadow-migration.yml) | shape | An incumbent and a candidate emit observations; a comparison consumes both through declared outputs and never authorizes transfer. | workflow_dispatch | ubuntu-latest | incumbent, candidate | `shadow_compare` | PASS: 5a41102, 2026-12-14 | none |
 | [19-scheduled-drift.yml](../workflows/19-scheduled-drift.yml) | shape | A periodic audit rechecks reused evidence and dependencies for drift. | workflow_dispatch, **schedule** | ubuntu-latest | none | `patterns` | PASS: 5a41102, 2026-12-14 | schedule trigger (default branch only) |
-| [20-delivery-vs-deployment.yml](../workflows/20-delivery-vs-deployment.yml) | shape | Delivery qualifies an artifact; a separate deployment job is bound to a named environment for owner-configured approval. | workflow_dispatch | ubuntu-latest | delivery | `patterns` | NOT_RUN: A hosted run creates the reference-staging environment and deployment records in this repository; that is an owner settings decision and has not been granted. | environments and protection rules; deployment records; effect-shaped: not serialized |
+| [20-delivery-vs-deployment.yml](../workflows/20-delivery-vs-deployment.yml) | shape | Delivery qualifies an artifact; a separate deployment job is bound to a named environment for owner-configured approval. | workflow_dispatch | ubuntu-latest | delivery | `patterns` | PASS: 2aca9ae, 2026-12-14 | environments and protection rules; deployment records; effect-shaped: not serialized |
 | [21-dependency-closure.yml](../workflows/21-dependency-closure.yml) | shape | A change invalidates everything reachable in its dependency graph; an incomplete graph holds instead of passing. | workflow_dispatch | ubuntu-latest | none | `patterns` | PASS: 5a41102, 2026-12-14 | none |
 | [22-economics-batching.yml](../workflows/22-economics-batching.yml) | shape | Cadence and batching choices are compared with constructed arithmetic. | workflow_dispatch | ubuntu-latest | none | `patterns` | PASS: 5a41102, 2026-12-14 | none |
 | [23-effect-idempotency.yml](../workflows/23-effect-idempotency.yml) | shape | A duplicate effect request is absorbed and a conflicting one rejected by an idempotency key. | workflow_dispatch | ubuntu-latest | none | `patterns` | PASS: 5a41102, 2026-12-14 | effect-shaped: not serialized |

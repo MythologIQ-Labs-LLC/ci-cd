@@ -192,6 +192,14 @@ class CatalogDefects(unittest.TestCase):
         self.receipt("01-serial-baseline.yml", {"qualify": "success"})
         self.assertEqual(self.status("01-serial-baseline.yml"), "PASS")
 
+    def test_record_with_its_own_candidate_reports_it(self):
+        self.receipt("01-serial-baseline.yml", {"qualify": "success"})
+        path = self.root / "proofs" / "results" / "hosted-catalog.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["templates"]["01-serial-baseline.yml"].update(candidate="ab" * 20, date="2026-12-14")
+        path.write_text(json.dumps(record), encoding="utf-8")
+        self.assertEqual(self.hosted("01-serial-baseline.yml"), ("PASS", "abababa, 2026-12-14"))
+
     def test_expected_skip_passes(self):
         self.receipt("05-scoped-routing.yml", {"route": "success", "docs": "skipped", "full": "success", "gate": "success"})
         self.assertEqual(self.status("05-scoped-routing.yml"), "PASS")

@@ -90,7 +90,7 @@ Status at `47837db` plus this change. "Local" means the static checks passed and
 | 17 authorization recheck | No | PASS | PASS | Receiver-side authority check bound to the effect. |
 | 18 shadow migration | No | PASS (arm outputs passed to compare) | PASS | Authenticated observations from both arms. |
 | 19 scheduled drift | `schedule` (default branch only) | PASS | PASS on `pull_request`; `schedule` NOT_RUN | Real evidence sources; audits never authorize effects. |
-| 20 delivery vs deployment | No | PASS | NOT_RUN (would create a repository environment and deployment records; owner decision) | Create `reference-staging` with required reviewers before use; an unconfigured environment has no protection. A run also records a deployment and its status objects in the repository's deployment history; the mapping form with `deployment: false` suppresses them but cannot be used with custom deployment protection rules. |
+| 20 delivery vs deployment | No | PASS | PASS on 2026-12-14 (separate run of candidate `2aca9ae` after the owner allowed the `reference-staging` environment; `deployment` bound to it) | Create `reference-staging` with required reviewers before use; an unconfigured environment has no protection. A run also records a deployment and its status objects in the repository's deployment history; the mapping form with `deployment: false` suppresses them but cannot be used with custom deployment protection rules. |
 | 21 dependency closure | No | PASS | PASS | Real, complete dependency graph. |
 | 22 economics batching | No | PASS | PASS | Measured costs. |
 | 23 effect idempotency | No | PASS | PASS | Durable atomic storage. |
@@ -110,7 +110,7 @@ Status at `47837db` plus this change. "Local" means the static checks passed and
 | 37 end-to-end | No | PASS | PASS on 2026-12-14 (catalog run) | A real deployment target with its own readback; an artifact registry and promotion between environments. |
 | 38 artifact trust | No | PASS | PASS on 2026-12-14 (catalog run) | Public-key signing with real key management and a transparency log; a builder outside the job that produces the artifact; the provider's own attestation and verification tooling. |
 
-All 38 use `contents: read` and no secrets. None deploys anything outside GitHub or writes outside its own run, with one exception: template 20's `environment:` key makes GitHub create `reference-staging` if it does not exist and record a deployment with its status objects in this repository's deployment history. Every template calls a demonstration fixture; a copier must replace those commands with real checks before the workflow means anything.
+All 38 use `contents: read` and no secrets. None deploys anything outside GitHub or writes outside its own run, with one exception: template 20's `environment:` key makes GitHub create `reference-staging` if it does not exist and record a deployment with its status objects in this repository's deployment history. The hosted run of template 20 did exactly that here: `reference-staging` now exists in this repository with no secrets, variables or protection rules, and its deployment history holds one record for the temporary harness branch. Every template calls a demonstration fixture; a copier must replace those commands with real checks before the workflow means anything.
 
 ### Walk-throughs outside the checker
 

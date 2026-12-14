@@ -208,7 +208,9 @@ def hosted_status(name, entry, data, doc, receipt, problems, root=ROOT):
     record = (receipt or {}).get("templates", {}).get(name)
     if not record:
         return "NOT_RUN", "no hosted receipt"
-    candidate = receipt.get("candidate", "")[:7]
+    # a template run through a supplementary harness carries its own candidate and date
+    candidate = (record.get("candidate") or receipt.get("candidate", ""))[:7]
+    date = record.get("date") or receipt.get("date", "")
     if record.get("blob") != blob(data):
         return "STALE", f"template changed since the hosted run at {candidate}"
     for callee in local_callees(root, doc):
@@ -253,7 +255,7 @@ def hosted_status(name, entry, data, doc, receipt, problems, root=ROOT):
         return "FAIL", "observed jobs or conclusions differ from expectation"
     shown = ", ".join(sorted({f"{job} {got}" for run in runs for job, got in run["jobs"].items() if got != "success"}))
     count = f"{len(runs)} runs, " if len(runs) > 1 else ""
-    return "PASS", f"{count}{candidate}, {receipt.get('date', '')}" + (f"; {shown} as expected" if shown else "")
+    return "PASS", f"{count}{candidate}, {date}" + (f"; {shown} as expected" if shown else "")
 
 
 def check_links(problems, root=ROOT):
@@ -390,6 +392,15 @@ def render(rows, receipt, registry=None):
             f"(`{str(harness.get('commit', ''))[:12]}`). {harness.get('transformation', '')}",
             "",
         ]
+        for extra in receipt.get("supplementary_harnesses", []):
+            names = ", ".join(f"`{name}`" for name in extra.get("templates", []))
+            out += [
+                f"Supplementary harness PR #{extra.get('pr', '?')} (`{str(extra.get('commit', ''))[:12]}`) ran {names} "
+                f"at candidate `{str(extra.get('candidate', ''))[:12]}`, pre-registered in "
+                f"{extra.get('preregistration', 'an unrecorded place')}; {extra.get('runs_total', '?')} run, "
+                f"{extra.get('reruns', '?')} reruns.",
+                "",
+            ]
     else:
         out += ["No hosted receipt is recorded yet; every hosted claim is NOT_RUN.", ""]
     controls = (receipt or {}).get("negative_controls") or {}

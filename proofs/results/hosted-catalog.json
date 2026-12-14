@@ -1434,6 +1434,68 @@
       "inputs": {
         "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
       }
+    },
+    "20-delivery-vs-deployment.yml": {
+      "blob": "04db53ee87af17a3ae453db2e68babf4940d01cb",
+      "harness_blob": "302342f8498cacd21743fb3d345619c8c74e29a0",
+      "added_trigger": true,
+      "candidate": "2aca9ae0707b512aac98707cdbe14c2347b8ac05",
+      "date": "2026-12-14",
+      "harness": {
+        "pr": 68,
+        "commit": "673707bba99634e2fde554f8858c339d69b02045",
+        "branch": "r19/hosted-harness-20",
+        "transformation": "A single copy of template 20 with an added `pull_request: {}` trigger line; nothing else in the harness."
+      },
+      "preregistration": "issue 22 comment 7715485773",
+      "environment": {
+        "name": "reference-staging",
+        "created_by": "created on first use by this run's workflow reference, with no secrets, variables or protection rules added; the settings API is not reachable from the agent workspace, so this is the state as created, not a later read-back",
+        "deployment_records": [
+          {
+            "id": 8550266094,
+            "ref": "r19/hosted-harness-20",
+            "sha": "673707bba99634e2fde554f8858c339d69b02045"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "run_id": 49404909484,
+          "run_attempt": 1,
+          "event": "pull_request",
+          "workflow": "Separate delivery and deployment",
+          "conclusion": "success",
+          "url": "https://github.com/MythologIQ-Labs-LLC/ci-cd/actions/runs/49404909484",
+          "jobs": {
+            "delivery": "success",
+            "deployment": "success"
+          },
+          "job_detail": [
+            {
+              "name": "delivery",
+              "conclusion": "success",
+              "seconds": 6,
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "runner_name": "GitHub Actions 1000230957"
+            },
+            {
+              "name": "deployment",
+              "conclusion": "success",
+              "seconds": 6,
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "runner_name": "GitHub Actions 1000230958"
+            }
+          ]
+        }
+      ],
+      "inputs": {
+        "proofs/patterns.py": "9ac13e2072c504415a3772514b40101652f55ab0"
+      }
     }
   },
   "negative_controls": {
@@ -1571,5 +1633,18 @@
         }
       ]
     }
-  }
+  },
+  "supplementary_harnesses": [
+    {
+      "pr": 68,
+      "commit": "673707bba99634e2fde554f8858c339d69b02045",
+      "candidate": "2aca9ae0707b512aac98707cdbe14c2347b8ac05",
+      "templates": [
+        "20-delivery-vs-deployment.yml"
+      ],
+      "runs_total": 1,
+      "reruns": 0,
+      "preregistration": "issue 22 comment 7715485773"
+    }
+  ]
 }
