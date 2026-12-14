@@ -175,7 +175,7 @@ The pipeline has five jobs. `build` (4 virtual minutes) precedes three tests, `t
 | S6 lost acknowledgement | `publish`: lost acknowledgement, then success | clean |
 | S7 misreported defect | `test-c`: transient, then success | defective |
 
-S7 is the adverse control. Everything the pipeline can observe about it matches S2: a test reported a transient failure and then passed. Only the stipulated truth differs.
+S7 is the adverse control. Its sequence of failure types matches S2's: a test reported a transient failure and then passed. The job differs (`test-b` in S2, `test-c` in S7), so a policy that also used job identity could tell these two scripts apart. None of the policies below does; they act on the failure type alone, and to them S2 and S7 look the same. Only the stipulated truth differs.
 
 The five policies are:
 
@@ -185,7 +185,7 @@ The five policies are:
 - **classified-idempotent**: as classified, and `publish` carries an idempotency key, so a retried publish finds the earlier effect instead of writing another.
 - **review**: as classified-idempotent, and the gate holds the change for review, instead of passing it, when any test passed only after a failed attempt.
 
-Every run ends in exactly one outcome: delivered, rejected, held, an effect without acknowledgement, or not delivered. Seven scenarios, five policies and two routes give 70 rows, and each row keeps its full trace of starts, ends, retries and the gate decision. Eighteen cells were worked out by hand and registered on the issue before any code was written; all eighteen match. A checker reads each trace separately from the scheduler's bookkeeping and confirms that attempts stay within the budget, the pool is never over capacity, `publish` starts only after every test has passed, and the effects in the store equal the publish attempts that wrote one. It found 0 violations in 70 rows.
+Every run ends in exactly one outcome: delivered, rejected, held, an effect without acknowledgement, or not delivered. Seven scenarios, five policies and two routes give 70 rows, and each row keeps its full trace of starts, ends, retries and the gate decision. Eighteen cells were worked out by hand and registered on the issue before any code was written; all eighteen match. A checker confirms, from the scheduler's recorded attempts and final job statuses, that attempts stay within the budget, the pool is never over capacity and `publish` starts only after every test has passed; it reads the trace itself only to confirm that the effects in the store equal the publish attempts that wrote one. It found 0 violations in 70 rows. That is a consistency check on the scheduler's own records, not an independent reconstruction from the traces: bookkeeping and trace events that disagree would not necessarily be caught.
 
 ![Outcome grid for the constructed pipeline: seven scenarios by five retry policies. Blind retry delivers the flaky-detected and misreported defects; classified retry delivers the misreported defect; any retry without an idempotency key writes two effects after a lost acknowledgement; review holds the clean transient and misreported cases; the outage is rejected under every policy; each cell gives elapsed virtual minutes on the parallel and serial routes and the runner-minutes, which are equal on both routes](../../figures/05-pipeline-retries.svg)
 
@@ -338,7 +338,7 @@ The goal is a defensible, understandable decision, not a large optimization proj
 
 **Exercise 8. Evaluate operator evidence.** Two incidents present identical visible status and receipt fields but one has an invalid oracle. What does the identifiability result imply? How would you evaluate whether a proposed interface actually helps an operator?
 
-**Exercise 9. Read a retry policy grid.** In the constructed pipeline, blind retry uses 208 runner-minutes over the seven parallel scenarios and classified retry 188. Which two scenarios account for the difference, and did either extra retry improve a decision? Classified retry delivers the misreported defect S7; review holds it. What does review cost in the clean transient case S2, and why can no failure classifier remove that cost? A colleague proposes the serial route to save runner-minutes. What does the roster show?
+**Exercise 9. Read a retry policy grid.** In the constructed pipeline, blind retry uses 208 runner-minutes over the seven parallel scenarios and classified retry 188. Which two scenarios account for the difference, and did either extra retry improve a decision? Classified retry delivers the misreported defect S7; review holds it. What does review cost in the clean transient case S2, and why can a classifier that sees only failure types not remove that cost? A colleague proposes the serial route to save runner-minutes. What does the roster show?
 
 [Worked solutions and feedback](../practice/05-complexity-solutions.md)
 
