@@ -45,7 +45,7 @@ Rights are reserved pending verification of ownership and necessary permissions 
 
 ## About this edition
 
-This attributed working manuscript removes identifying case material and keeps original source evidence in restricted custody. Reported chapter experiments cannot be independently reproduced from this edition alone; the five offline laboratories are separate instructional fixtures. Constructed examples are distinguished from empirical results. Scholarly literature and general platform documentation retain appropriate attribution. Rights clearance, third-party disclosure basis, independent assessment of residual identification risk, human technical and editorial review, and publication authorization remain pending.
+This attributed working manuscript removes identifying case material and keeps original source evidence in restricted custody. The reported historical chapter experiment campaigns cannot be independently reproduced from this edition alone; the five offline laboratories are separate instructional fixtures, and the constructed experiments retained under `proofs/` at the repository root reproduce their own retained outputs. Constructed examples are distinguished from empirical results. Scholarly literature and general platform documentation retain appropriate attribution. Rights clearance, third-party disclosure basis, independent assessment of residual identification risk, human technical and editorial review, and publication authorization remain pending.
 
 As the research develops, new findings may change particular explanations or recommendations. Such changes should be documented and reconciled with the original evidence, rather than silently overwrite it.
 

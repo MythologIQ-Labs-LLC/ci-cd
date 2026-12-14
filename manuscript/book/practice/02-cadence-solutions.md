@@ -36,13 +36,7 @@ For fixed groups, scope costs 24 units and each completely prevented failure cyc
 
 A common wrong answer multiplies the number of detected faults by 42. The cost is incurred per affected group, not per defect. Elapsed time additionally depends on arrival order, runner availability, repair and serialized review. The model's complete final detector, certain repairs, fixed group size, absent false positives and stipulated costs limit transfer.
 
-For the optional lab, from the research root run the following command (Node.js, no dependencies, no hosted CI):
-
-~~~sh
-node experiments/02-cadence-f01.mjs > cadence-f01-local.json
-~~~
-
-Compare the original reproduction record with the selected row in the chapter. Inspect the summary for three runners, repair delay twelve, group review, fixed mode. The extrema in the chapter are the expected results. Do not treat counts in the summary as estimated probabilities. The author's successor execution used a V8 tool runtime; standalone Node CLI verification remains a separate qualification step.
+For the optional lab, run section B of [Laboratory 2](labs/cadence.md) (Python standard library, no hosted CI). It enumerates the same fixed-group arithmetic offline and should report 68, 474 and 578 of 1,120 cells for the −60, −18 and +24 deltas. Do not treat these counts as estimated probabilities. The original scheduling harness behind the chapter's elapsed-time extrema is kept with the withheld research materials and is not part of this edition, so those extrema are reported rather than reproducible here.
 
 ## Self-assessment
 

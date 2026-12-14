@@ -284,4 +284,4 @@ The original models and source replays establish bounded mechanisms under differ
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 5](../practice/harbor-dispatch-case.md[case record]-complexity-price-a-real-mechanism-not-a-promise) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-complexity). [Laboratory 5](../practice/labs/governance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 5](../practice/harbor-dispatch-case.md#5-complexity-price-a-real-mechanism-not-a-promise) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#5-complexity). [Laboratory 5](../practice/labs/governance.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

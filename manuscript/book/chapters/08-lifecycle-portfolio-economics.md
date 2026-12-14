@@ -351,4 +351,4 @@ The bounded research supports six conditional propositions and meaningful advers
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 8](../practice/harbor-dispatch-case.md[case record]-portfolio-economics-compare-eligible-outcomes) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-portfolio-economics). [Laboratory 1](../practice/labs/assurance.md) explores the conditional reuse crossover; [Laboratory 2](../practice/labs/cadence.md) examines batching and queue capacity. Both use separate constructed fixtures, not additional empirical observations.
+Apply [Harbor Dispatch decision 8](../practice/harbor-dispatch-case.md#8-portfolio-economics-compare-eligible-outcomes) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#8-portfolio-economics). [Laboratory 1](../practice/labs/assurance.md) explores the conditional reuse crossover; [Laboratory 2](../practice/labs/cadence.md) examines batching and queue capacity. Both use separate constructed fixtures, not additional empirical observations.

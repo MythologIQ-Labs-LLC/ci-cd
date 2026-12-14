@@ -317,4 +317,4 @@ The underlying research retains an incomplete matched native equivalent-assuranc
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 2](../practice/harbor-dispatch-case.md[case record]-cadence-change-the-timing-before-removing-evidence) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-cadence). [Laboratory 2](../practice/labs/cadence.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 2](../practice/harbor-dispatch-case.md#2-cadence-change-the-timing-before-removing-evidence) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#2-cadence). [Laboratory 2](../practice/labs/cadence.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.

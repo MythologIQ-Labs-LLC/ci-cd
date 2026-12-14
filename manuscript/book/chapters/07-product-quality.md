@@ -111,7 +111,7 @@ There is nevertheless a practical economic lesson: the detector portfolios opera
 
 The [Inozemtseva and Holmes study](https://doi.org/10.1145/2568225.2568271) examined 31,000 constructed test suites from five Java projects. When suite size was controlled, the relationship between coverage and mutation-based effectiveness was low to moderate. Coverage remains useful for locating unexercised structure; it is not a calibrated correctness probability.
 
-[Just and colleagues](https://doi.org/10.1145/2635868.2635929) examined 357 historical Java faults in five well-tested projects. Their results support a relationship between mutation and real-fault detection beyond structural coverage, while 95 faults remained uncoupled to the generated mutants, including 63 without a suitable operator in the selected set. The study's historical linkage and operator selection limit transfer.
+[Just and colleagues](https://doi.org/10.1145/2635868.2635929) examined 357 historical Java faults in five well-tested projects. Their results support a relationship between mutation and real-fault detection beyond structural coverage, while 95 faults remained uncoupled to the generated mutants, including 63 for which no appropriate mutation operator could be identified (a further seven needed an operator missing from the selected set). The study's historical linkage and operator selection limit transfer.
 
 The [Google spec-driven test-generation publication summary](https://research.google/pubs/grounding-ai-agents-in-contracts-an-empirical-evaluation-of-spec-driven-test-generation/) reports a 9.8-percentage-point increase in bug detection and a 2.5-point branch-coverage increase for a selected comparison. The underlying methods, denominator and multiplicity were not fully established by the summary. These are not general agent uplift estimates.
 
@@ -339,4 +339,4 @@ The original research preserves actual local mechanisms, constructed exposure mo
 
 ## Continue the practical thread
 
-Apply [Harbor Dispatch decision 7](../practice/harbor-dispatch-case.md[case record]-product-outcome-the-release-that-did-not-work) before reading its [worked decision](../practice/harbor-dispatch-solutions.md[case record]-product-outcome). [Laboratory 4](../practice/labs/recovery.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
+Apply [Harbor Dispatch decision 7](../practice/harbor-dispatch-case.md#7-product-outcome-the-release-that-did-not-work) before reading its [worked decision](../practice/harbor-dispatch-solutions.md#7-product-outcome). [Laboratory 4](../practice/labs/recovery.md) investigates a related mechanism in a separate constructed fixture; it is not a continuation of the original empirical population.
