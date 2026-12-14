@@ -296,6 +296,85 @@ The model is a sensitivity exercise, not measured advisory control cost or empir
 
 The real comparison must measure complete offered scope, actual resource use, billing, labor and agent effort, diagnostic benefit, repair, maintenance, transitions, delay and product outcomes. A narrow fix may deliver better value than the broader method; the broader method may discover a dependency or control gap that a narrow script cannot. Do not assume either.
 
+### A constructed comparison of test-selection mechanisms
+
+The model above stipulates that its three mechanisms cover the same obligations. A new constructed experiment, separate from the historical cases and from that model, removes the stipulation for one question: which tests must run for a change? It does not evaluate advisory control, and it names and assesses no product, vendor or service. Every mechanism is judged on the same changes, the same tests and the same oracle, and the decision rule was registered before the code was written.
+
+The fixture is a small Python package written into a temporary directory and executed for real. `core.py` holds an addition function and a second function that no test calls. `fmt.py` imports `core` and reads a data file, `config.json`. `plugins.py` loads modules by name at run time, and `extra.py` is reached only through that dynamic load. There is a documentation file and three test files, one each for core, fmt and plugins. Nine changes are applied one at a time, and after each one every test file is run:
+
+| Change | Edit | Full-suite failures |
+|---|---|---|
+| C1 | documentation only | none |
+| C2 | fault in the addition function | core, fmt |
+| C3 | fault in fmt | fmt |
+| C4 | fault in the dynamically loaded module | plugins |
+| C5 | fault in the data file, not in code | fmt |
+| C6 | benign core refactor | none |
+| C7 | test-only change | none |
+| C8 | fault in plugins, with the plugins test's coverage record missing | plugins |
+| C9 | fault in the core function no test calls | none |
+
+A mechanism *misses* a change when the full suite detects the fault and none of the tests the mechanism selected fails. Any miss makes a mechanism ineligible. Among eligible mechanisms the lowest cost wins. An ordinary test-file run costs one stipulated unit. A traced run, which records what a test touched, costs k = 2 units; that factor is stipulated, not measured. The coverage mechanisms pay for a traced baseline run of each of the three test files before they can select anything.
+
+The six mechanisms:
+
+- **Full suite**, the incumbent: run every test file.
+- **Path routing**, the minimal baseline: skip documentation-only changes, run everything otherwise.
+- **Import graph, naive**: run the tests whose static imports reach a changed Python file.
+- **Import graph, guarded**: the same, but a non-code change inside the package runs everything, and any package code change also runs the tests that reach a dynamic loader.
+- **Coverage map, naive**: run the tests whose traced baseline run touched a changed file.
+- **Coverage map, guarded**: the same, but a non-code change inside the package runs everything, and a test with no coverage record always runs.
+
+| Mechanism | Test-file runs | Misses | Cost (stipulated units) |
+|---|---:|---|---|
+| Full suite | 27 | none | 27 |
+| Path routing | 24 | none | 24 |
+| Import graph, naive | 9 | C4, C5 | ineligible |
+| Import graph, guarded | 17 | none | **17, lowest** |
+| Coverage map, naive | 9 | C5, C8 | ineligible |
+| Coverage map, guarded | 13 + 3 traced baseline runs | none | 32 at k = 2 |
+
+![Constructed test-selection comparison: for each of six mechanisms and nine changes, the number of test files selected and whether a fault the full suite detects was caught or missed, with the stipulated cost of each eligible mechanism](../../figures/10-mechanism-comparison.svg)
+
+The cheapest-looking selections lose. Both naive mechanisms run only nine test files, a third of the incumbent's work, and each misses two faults the full suite catches. The static import graph cannot see `extra.py`, which is loaded by name, and neither naive mechanism connects the data file to the test that reads it. C5 is a constructed counterpart of the consumed documentation file in section 3: a non-code input whose influence a code-only map omits. The naive coverage map also skips the plugins test on C8, because that test's record is missing and the mechanism reads a missing record as "touches nothing".
+
+The guards remove every miss, at a price. The guarded import graph runs the plugins test on any package code change, so on C3 it runs a test that cannot fail. The guarded coverage map runs the full suite for the data-file change. Neither guard is clever; each turns an unknown into a run.
+
+A simpler alternative wins here. The guarded import graph is a static reading of the source with no instrumented run and no per-test records, and it beats the guarded coverage map, 17 units to 32. The coverage map would tie at k = 17/16, since (13 + 3) × 17/16 = 17, and would win only below that factor. The minimal path-routing baseline also beats the incumbent, 24 to 27, without a miss. The registration named the guarded import graph as the expected winner before the run, so this result confirms a prediction rather than discovering one. The tests also check that the rule does not favour any mechanism by construction: if the guarded import graph is made to miss one change, path routing becomes the winner (`test_any_miss_makes_ineligible_even_when_cheapest`).
+
+C9 is a real fault that no test detects. It escapes every mechanism, the full suite included. "No miss" in this experiment means no miss relative to the full suite, and a selection mechanism cannot be better than the suite it selects from. The escape is visible only because the fault roster was written by hand, separately from the suite.
+
+Three comparators were not run and are not scored: a CI provider's native path filters, a hosted test-impact service and build-graph dependency inference. None of them can run offline in this fixture. They appear in the results as NOT_ASSESSED, outside the eligible set, rather than with a cost of zero or a placeholder score. Their absence from the ranking says nothing about how they would perform.
+
+Four planted evaluator defects check that the decision rule, not the author's preference, produces the verdict. Each is registered and each changes the outcome; `test_planted_defects_each_change_the_verdict` requires all four:
+
+| Planted defect | Effect on the result |
+|---|---|
+| Oracle taken from the incumbent's failures | the C9 escape disappears |
+| NOT_ASSESSED comparators scored as zero cost | the three unassessed comparators win |
+| Ranking by test-file runs alone, ignoring misses and tracing | the two naive mechanisms tie for the win |
+| Trace overhead ignored | guarded coverage wins at 16 |
+
+The third row is the author's reading of the registration, which said only that the defect makes the two naive mechanisms tie. With trace pricing they do not tie (naive coverage costs 24, naive import graph 9), so the implemented defect ranks by test-file runs alone, and the code says so.
+
+A separate timing file records a raw, machine-dependent observation: over seven repeats on one machine with CPython 3.13.18, the median whole-subprocess time was 0.0563 seconds for an ordinary test-file run and 0.0658 seconds for a traced one, a ratio of 1.168. Interpreter start-up dominates both, so the ratio says little about tracing overhead in a real suite. It is not compared across machines and does not change the registered decision, which uses the stipulated k = 2.
+
+What this establishes is narrow. In one constructed package of three test files, the guards that make selection safe are the same guards that make it more expensive, and once tracing is priced the static mechanism is the cheaper safe one. The experiment establishes no fault frequency, no production run cost, no saving in any real suite and no ranking of mechanisms in general; with a different k, a larger suite or a different change mix, the order can change. One author wrote the fixture, the oracle, the mechanisms and the predictions, so agreement with the registration shows that the implementation does what was registered; the adjudication is not independent. The independent elements are the hand-written fault roster, a test oracle written out by hand from the registration rather than imported from the module, and the planted defects. An automated AI code review of the experiment's pull request reported no major issues; that is not independent adjudication of the fixture, the oracle or the decision rule. The historical observations in this chapter are unchanged; this experiment neither replaces nor re-measures any of them.
+
+The [experiment](../../../proofs/mechanism_comparison.py), its [tests](../../../proofs/test_mechanism_comparison.py), the [raw results](../../../proofs/results/mechanism-comparison.json), the [raw timing observation](../../../proofs/results/mechanism-comparison-timing-2026-12-12.json) and an [inactive workflow template](../../../workflows/36-mechanism-comparison.yml) are retained with the reference collection. The pre-registration and result receipt are on [issue #18](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/18). From the repository root, with Python 3.10 or later and the standard library:
+
+```sh
+python proofs/mechanism_comparison.py
+python -m unittest discover -s proofs -p test_mechanism_comparison.py
+python -O -m unittest discover -s proofs -p test_mechanism_comparison.py
+python proofs/mechanism_comparison.py --measure
+python manuscript/figures/build_experiment_figures.py --check
+```
+
+The first command exits non-zero if any value departs from the registration; its output was reproduced byte for byte against the retained results on 14 December 2026 with CPython 3.13, and the tests passed in normal and `-O` modes. The `--measure` output is machine-dependent and is not expected to match the retained timing file. The [workflow catalog qualification](../../../docs/catalog-qualification.md) records one run of the template's exact bytes on a standard GitHub-hosted runner, with a `pull_request` trigger added for the run, which succeeded; that shows the experiment reproduced its registered values there, not that any selection mechanism works in a hosted pipeline.
+
+Before copying the template, note what it does not do. It runs only on manual dispatch, with `contents: read`, and it executes the demonstration fixture, not a selection over your own change set. An adopter must replace it with the real selection mechanism over the real changed files and dependency evidence; keep a full-suite fallback for non-code changes, dynamic loading and missing records; judge the mechanism against an oracle that does not come from the incumbent, such as faults recovered from the project's own history; measure the actual run, tracing and maintenance costs; and confirm that the provider's required checks treat a skipped or unselected job as not run rather than as passed. The provider's own path filters were NOT_ASSESSED here and must be qualified separately.
+
 ## 9. Can an operator interpret the result?
 
 A structurally accurate report can still mislead its consumer. The report may disclaim host authentication while an agent interprets PASS as permission. An unsupported parser result may be mistaken for a product defect. An honest HOLD may be misread as evidence of poor software quality.
@@ -364,6 +443,8 @@ The author closure preserves the incomplete fresh receipt shard, earlier reconst
 
 **Exercise 11. Design a fair assessment of a control you own.** Choose a real or constructed engineering control, define a required proposition and the actual incumbent, then identify a narrower candidate and a no-change comparator. Specify positive and adverse tests before running them, including at least one false-hold control. State the producer/authority and consumer-effect evidence required, a defensible cost denominator, and what finding would make you retain the incumbent. Distinguish your author-side result from independent qualification.
 
+**Exercise 12. Rank test-selection mechanisms on matched changes.** Using the retained results of the constructed test-selection comparison, compute the stipulated cost of each eligible mechanism at k = 2 and name the winner. Find the trace factor at which guarded coverage ties it. A colleague proposes adopting naive coverage because it runs only nine test files, and another proposes listing the three NOT_ASSESSED comparators at zero cost "until they are measured". Answer both, and explain what C9 shows about the claim that a mechanism has no misses.
+
 [Worked solutions and feedback](../practice/10-control-evaluation-solutions.md)
 
 ## Engineering takeaway
@@ -379,6 +460,8 @@ The [integrated synthesis and decision framework](../practice/integrated-decisio
 ## Evidence and further study
 
 Full research Chapter 10 v1.0 · Launch brief · Hypotheses · Claim qualification · Bibliography · Adversarial review · Closure crosswalk · Independent handoff · Manuscript-wide synthesis.
+
+- The constructed test-selection comparison, its pre-registration and result receipt ([issue #18](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/18)), and the [local reproduction procedure](../../../docs/reproduction.md): six mechanisms judged on nine matched changes against one oracle, with unassessed comparators kept out of the ranking. It adds an executed counterpart to the stipulated cost model in section 8, not a measurement of real costs.
 
 Independent adjudication, full installed and native behavior, representative diagnostic effectiveness, actual lifecycle economics, recurrence, reader comprehension and delivered outcomes remain open. A research result does not authorize changes to policy, implementation, release or deployment.
 
