@@ -1,0 +1,45 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: Build once and promote
+on:
+  pull_request: {}  # hosted qualification harness only
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Construct demonstration artifact
+        run: |
+          mkdir -p dist
+          printf 'reference artifact\n' > dist/artifact.txt
+          (cd dist && sha256sum artifact.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reference-artifact
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+  qualify:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: reference-artifact
+          path: dist
+      - run: cd dist && sha256sum --check SHA256SUMS
+  promote:
+    needs: [build, qualify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: reference-artifact
+          path: dist
+      - run: |
+          cd dist && sha256sum --check SHA256SUMS
+          echo 'Simulated promotion only; no deployment.'

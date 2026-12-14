@@ -1,0 +1,23 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: Bounded matrix
+on:
+  pull_request: {}  # hosted qualification harness only
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        pattern: [assurance, equivalence, invalidation]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - env:
+          PATTERN: ${{ matrix.pattern }}
+        run: python proofs/patterns.py "$PATTERN"
