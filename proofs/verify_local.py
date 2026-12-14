@@ -64,6 +64,9 @@ def main():
         code, out, _ = run(flags, ["proofs/input_binding.py"])
         record("input_binding.py vs results/input-binding.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "input-binding.json"), f"exit={code}")
+        code, out, _ = run(flags, ["proofs/snapshot_coherence.py", "--exploratory"])
+        record("snapshot_coherence.py vs results/snapshot-coherence.json", mode,
+               code == 0 and json_equal(out, ROOT / "proofs" / "results" / "snapshot-coherence.json"), f"exit={code}")
         code, out, err = run(flags, ["-m", "unittest", "discover", "-s", "proofs", "-p", "test_*.py"])
         tail = (err.strip().splitlines() or ["no output"])[-1]
         skipped = "skipped" in err
