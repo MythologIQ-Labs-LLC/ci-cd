@@ -5,12 +5,15 @@
 
 This book assumes basic familiarity with source control, automated tests and the purpose of CI/CD. Git and GitHub Actions are used in several examples, but the reasoning is intended to transfer where the relevant obligations and platform contracts permit.
 
-The book can be read sequentially or consulted by engineering problem. Read the introduction first so that development, qualified delivery, deployment and realized value are not confused when interpreting later examples.
+The book can be read sequentially or consulted by engineering problem. Read the introduction first so that development, qualified delivery, verified deployment and realized value are not confused when interpreting later examples.
+
+If you are new to CI/CD, read the [end-to-end example](../reference/end-to-end-example.md) next. It carries one small change through build, qualification, delivery and deployment, runs offline, and shows bad changes being stopped at three different points: by a failed test, by a deployment precondition and by readback of the target. The [foundations coverage map](../reference/foundations-coverage.md) then shows where each foundational topic is treated in the book, and which topics it leaves to an introductory text.
 
 ## Choose a reading path
 
 | If your immediate problem is... | Read first | What you should be able to do |
 |---|---|---|
+| New to CI/CD, or unsure how build, qualification, delivery and deployment differ | The introduction, then the [end-to-end example](../reference/end-to-end-example.md) | Follow one change through each step and name the evidence that each step produces. |
 | Too many checks, unclear test value or false success | Chapters 1 and 3 | Map obligations to evidence; identify overlapping checks and hidden dependencies. |
 | Slow verification or expensive repeated work | Chapters 2, 5 and 8 | Compare cadence, orchestration and cost without weakening required evidence. |
 | AI-assisted development producing more work than the system can handle | Chapters 4 and 7 | Separate unique delivered scope from attempts and identify the relevant constraint or outcome. |
