@@ -2,7 +2,7 @@
 
 ![CI/CD Engineering: practical workflow patterns for change, qualification, delivery, recovery and evidence](assets/ci-cd-engineering-readme-banner.jpg)
 
-[![Manuscript: working draft](assets/manuscript.svg)](manuscript/book/README.md) [![Workflows: inactive examples](assets/templates.svg)](workflows/README.md) [![Rights: reserved](assets/rights.svg)](docs/evidence-policy.md)
+[![Manuscript: working draft](assets/manuscript.svg)](manuscript/book/README.md) [![Workflows: inactive examples](assets/templates.svg)](workflows/README.md) [![Rights: MIT code, text reserved](assets/rights.svg)](RIGHTS.md)
 
 Software delivery should make changes safer and faster, not just turn checks green. As AI-assisted coding increases the rate of proposed changes, verification, review and deployment capacity can become the real bottlenecks.
 
@@ -69,6 +69,7 @@ The local proof harness uses new synthetic data. Its assertions support the name
 | [`proofs/`](proofs/README.md) | Executable local constructed demonstrations |
 | [`docs/`](docs/coverage.md) | Coverage map and evidence policy |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contribution and disclosure boundaries |
+| [`RIGHTS.md`](RIGHTS.md) | What is MIT licensed, what is reserved, and attribution |
 
 ## Governance
 
@@ -76,4 +77,4 @@ Read the [repository governance](GOVERNANCE.md), [security policy](SECURITY.md) 
 
 ## Status, contribution and rights
 
-This is a working reference collection. The manuscript's final publication gates remain open, including neutral identification assessment, qualified human technical and editorial review, rights and disclosure clearance, and owner authorization. Workflow templates stay inactive here. Their hosted runs used standard GitHub-hosted runners in a temporary harness; the [catalog qualification](docs/catalog-qualification.md) gives each template's hosted status, including any template not run and the limits of what was qualified. Public visibility is not a license grant: rights are reserved pending clearance. Please review [contribution guidance](CONTRIBUTING.md) and the [evidence policy](docs/evidence-policy.md) before proposing changes. Repository artwork and the [social preview](assets/social-preview.jpg) are described in the [asset inventory](assets/README.md).
+This is a working reference collection. The manuscript's final publication gates remain open, including neutral identification assessment, qualified human technical and editorial review, rights and disclosure clearance, and owner authorization. Workflow templates stay inactive here. Their hosted runs used standard GitHub-hosted runners in a temporary harness; the [catalog qualification](docs/catalog-qualification.md) gives each template's hosted status, including any template not run and the limits of what was qualified. Code and workflows under `proofs/` and `workflows/` are [MIT licensed](workflows/LICENSE); the manuscript and all other material remain all rights reserved until a publication decision. [Rights and licensing](RIGHTS.md) gives the scope, attribution and third-party rules. Please review [contribution guidance](CONTRIBUTING.md) and the [evidence policy](docs/evidence-policy.md) before proposing changes. Repository artwork and the [social preview](assets/social-preview.jpg) are described in the [asset inventory](assets/README.md).
