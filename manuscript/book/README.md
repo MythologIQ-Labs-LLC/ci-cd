@@ -37,3 +37,4 @@ Original evidence and the transformation ledger are held separately in restricte
 ### Subsequent research supplements
 
 - [Chapter 3: Identity checks and mutable inputs](reference/03-input-consumption-binding.md)
+- [Chapter 6: Artifact trust and secure delivery patterns](reference/supply-chain-trust.md)
