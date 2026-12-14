@@ -161,10 +161,13 @@ class CatalogDefects(unittest.TestCase):
 
     def test_negative_control_whose_gate_passed(self):
         # The planted failure alone fails the workflow; the receipt must also show the gate rejecting it.
+        seen = {}
         def edit(controls):
-            controls["neg-03-required-fanin.yml"]["runs"][0]["jobs"]["gate"] = "success"
+            run = controls["neg-03-required-fanin.yml"]["runs"][0]
+            run["jobs"]["gate"] = "success"
+            seen["run_id"] = run["run_id"]
         self.with_real_controls(edit)
-        self.assert_problem("neg-03-required-fanin.yml: run 48954032805 job 'gate' concluded 'success', expected 'failure'")
+        self.assert_problem(f"neg-03-required-fanin.yml: run {seen['run_id']} job 'gate' concluded 'success', expected 'failure'")
 
     def test_negative_control_whose_consumer_ran(self):
         def edit(controls):
