@@ -385,6 +385,8 @@ The study has not been run. It requires independently designed stimuli, blinded 
 
 The next-action explanation should identify the actual proposition, evidence strength, unresolved condition and legitimate decision boundary. It need not expose every internal mechanism. Test whether an operator can act correctly from the explanation before declaring it simpler.
 
+For comparison across platforms, [OpenTelemetry's CI/CD metric conventions](https://opentelemetry.io/docs/specs/semconv/cicd/cicd-metrics/) offer a shared vocabulary for run-state durations, active runs, worker state and errors. At the consulted version, the CI/CD instruments discussed here are Release Candidate. Errors can be suppressed or occur more than once within a single run, so an error count is not a failed-run count. Separate pending, execution and finalization time; preserve missing results rather than mapping them to success. Run-specific metric correlation is opt-in because of cardinality. These conventions describe telemetry, not verified qualification, target acceptance or a provider invoice.
+
 ## 10. Apply the method to advisory control itself
 
 The decision criteria supply a conditional framework, not an adopted policy.

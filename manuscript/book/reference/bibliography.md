@@ -15,6 +15,8 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
 - Bacchelli, A., & Bird, C. (2013). Expectations, outcomes, and challenges of modern code review. ICSE 2013, 712–721. <https://doi.org/10.1109/ICSE.2013.6606617>  
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
+- Barr, E. T., Harman, M., McMinn, P., Shahbaz, M., & Yoo, S. (2015). The Oracle Problem in Software Testing: A Survey. IEEE Transactions on Software Engineering, 41(5), 507–525. <https://doi.org/10.1109/TSE.2014.2372785>  
+  Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
 - Bazel. (n.d.). Bazel 8.3 command-line reference. Versioned Bazel documentation; page metadata could not be retrieved for verification on 12 December 2026. <https://bazel.build/versions/8.3.0/reference/command-line-reference>  
   Reading: [03-input-consumption-binding (reference)](03-input-consumption-binding.md).
 - Becker, J., Rush, N., Barnes, E., & Rein, D. (2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv:2507.09089v1. Preprint. <https://arxiv.org/html/2507.09089v1>  
@@ -33,6 +35,8 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md); [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
 - Burrows, M. (2006). The Chubby lock service for loosely-coupled distributed systems. OSDI 2006, 335–350. <https://www.usenix.org/legacy/event/osdi06/tech/full_papers/burrows/burrows_html/index.html>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
+- Chandramouli, R., Kautz, F., & Torres-Arias, S. (2024, February 12). Strategies for the Integration of Software Supply Chain Security in DevSecOps CI/CD Pipelines. NIST SP 800-204D. DOI 10.6028/NIST.SP.800-204D. <https://www.nist.gov/publications/strategies-integration-software-supply-chain-security-devsecops-cicd-pipelines>  
+  Reading: [supply-chain trust](supply-chain-trust.md).
 - Chen, Y. T., Gopinath, R., Tadakamalla, A., Ernst, M. D., Holmes, R., Fraser, G., Ammann, P., & Just, R. (2020). Revisiting the relationship between fault detection, test adequacy criteria, and test set size. ASE 2020, 237–249. <https://doi.org/10.1145/3324884.3416667>  
   Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
 - Cho, I., Saeed, A., Fried, J., Park, S. J., Alizadeh, M., & Belay, A. (2020). Overload Control for µs-scale RPCs with Breakwater. USENIX OSDI 2020. <https://www.usenix.org/conference/osdi20/presentation/cho>  
@@ -51,8 +55,12 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [02-qualification-cadence](../chapters/02-qualification-cadence.md).
 - Fallahzadeh, E., Rigby, P. C., & Adams, B. (2025). Contrasting test selection, prioritization, and batch testing at scale. Empirical Software Engineering, 30, 33. DOI 10.1007/s10664-024-10589-8. Author manuscript. <https://mcislab.github.io/publications/2025/emse_scale.pdf>  
   Reading: [02-qualification-cadence](../chapters/02-qualification-cadence.md).
+- Fan, G., Wang, C., Wu, R., Xiao, X., Shi, Q., & Zhang, C. (2020). Escaping dependency hell: Finding build dependency errors with the unified dependency graph. ISSTA 2020, 463–474. <https://doi.org/10.1145/3395363.3397388>  
+  Reading: [03-change-propagation](../chapters/03-change-propagation.md).
 - Farrag, S. E. (2026). What Do Explanations and Fixes Add to LLM Code Review? A Replication on Audited Benchmarks. arXiv:2611.39209v1. Preprint. <https://arxiv.org/abs/2611.39209>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
+- Featonby, M. (n.d.). Making retries safe with idempotent APIs. Amazon Builders' Library. <https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/>  
+  Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
 - Fluri, J., Fornari, F., & Pustulka, E. (2024). On the importance of CI/CD practices for database applications. Journal of Software: Evolution and Process, 36(12), e2720. <https://doi.org/10.1002/smr.2720>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
 - Fu, H., Ermedahl, A., Eldh, S., Wiklund, K., Haller, P., & Artho, C. (2026). Where did we fail? -- Reproducing build failures in embedded open source software. arXiv:2604.27075v1. Preprint. <https://arxiv.org/html/2604.27075v1>  
@@ -129,10 +137,14 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
 - NASA. (n.d.). IV&V Surveillance. Software Engineering Handbook, Version D, section 8.6. <https://swehb.nasa.gov/spaces/SWEHBVD/pages/140640402/8.6%2B-%2BIV%2BV%2BSurveillance>  
   Reading: [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
+- Nguyen, C. D., Marchetto, A., & Tonella, P. (2013). Automated oracles: An empirical study on cost and effectiveness. ESEC/FSE 2013, 136–146. <https://doi.org/10.1145/2491411.2491434>  
+  Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
 - OASIS XACML Technical Committee. (2013, January 22). eXtensible Access Control Markup Language (XACML) Version 3.0. OASIS Standard. <https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html>  
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
 - OASIS XACML Technical Committee. (2014, November 13). XACML v3.0 Administration and Delegation Profile Version 1.0. Committee Specification Draft 04 / Public Review Draft 02 (not an approved OASIS Standard). <https://docs.oasis-open.org/xacml/3.0/xacml-3.0-administration-v1-spec-en.html>  
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
+- OpenTelemetry project. (n.d.). Semantic conventions for CI/CD metrics. Semantic Conventions 1.45.0, consulted 14 December 2026; mixed stability. <https://opentelemetry.io/docs/specs/semconv/cicd/cicd-metrics/>  
+  Reading: [10-engineering-control-evaluation](../chapters/10-engineering-control-evaluation.md).
 - Pan, R., Zhang, J., Wu, L., Zhang, Y., Zhang, H., & Zhang, L. (2026). Do Modifications Made by Coding Agents Make Subsequent Software Maintenance Harder? arXiv:2610.14768v1. Preprint. <https://arxiv.org/abs/2610.14768>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Pang, R., Caceres, R., Burrows, M., Chen, Z., Dave, P., Germer, N., Golynski, A., Graney, K., Kang, N., Kissner, L., Korn, J. L., Parmar, A., Richards, C. D., & Wang, M. (2019). Zanzibar: Google’s Consistent, Global Authorization System. USENIX ATC 2019, 33–46. <https://www.usenix.org/conference/atc19/presentation/pang>  
@@ -163,7 +175,9 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Shen, Z., Zhang, H., & Wang, Z. (2026). How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches. arXiv:2611.33639v1. Preprint. <https://arxiv.org/html/2611.33639v1>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
-- SLSA project. (n.d.). Supply-chain Levels for Software Artifacts (SLSA) specification, version 1.2; Build: Requirements for producing artifacts; Build: Verifying artifacts. <https://slsa.dev/spec/v1.2/>; <https://slsa.dev/spec/v1.2/build-requirements>; <https://slsa.dev/spec/v1.2/verifying-artifacts>  
+- Shi, A., Gyori, A., Mahmood, S., Zhao, P., & Marinov, D. (2018). Evaluating test-suite reduction in real software evolution. ISSTA 2018, 84–94. <https://doi.org/10.1145/3213846.3213875>  
+  Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
+- SLSA project. (n.d.). Supply-chain Levels for Software Artifacts (SLSA) specification, version 1.2; Build: Requirements for producing artifacts; Build: Verifying artifacts. <https://slsa.dev/spec/v1.2/>; <https://slsa.dev/spec/v1.2/build-requirements>; <https://slsa.dev/spec/v1.2/verifying-artifacts>; <https://slsa.dev/spec/v1.2/build-provenance>  
   Reading: [03-change-propagation](../chapters/03-change-propagation.md); [06-execution-environment-equivalence](../chapters/06-execution-environment-equivalence.md).
 - Smythe, W., & Gripper, L. (2024, March 6). How GitHub uses merge queue to ship hundreds of changes every day. The GitHub Blog. <https://github.blog/engineering/engineering-principles/how-github-uses-merge-queue-to-ship-hundreds-of-changes-every-day/>  
   Reading: [02-qualification-cadence](../chapters/02-qualification-cadence.md).
