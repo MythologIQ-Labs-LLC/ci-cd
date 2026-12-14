@@ -36,10 +36,17 @@ def digest(data):
 
 
 def label(data):
-    head, sep, _ = data.decode().partition(";")
-    if not sep or not head.startswith("g="):
+    """The generation number of a file: ``g=<ASCII digits>;`` then the payload.
+
+    Malformed or incomplete generation fails closed: anything else is a hold."""
+    try:
+        head, sep, _ = data.decode("utf-8").partition(";")
+    except UnicodeDecodeError:
+        raise Hold("unparseable") from None
+    digits = head[2:]
+    if not sep or not head.startswith("g=") or not (digits.isascii() and digits.isdigit()):
         raise Hold("unparseable")
-    return int(head[2:])
+    return int(digits)
 
 
 def payload(data):
@@ -249,9 +256,10 @@ def trial(mechanism, schedule, runner=None, oracle=None):
 
         try:
             left, right, subject = runner(store, hook)
+            # What was consumed must itself be labelled; a malformed label is a hold.
+            consumed = (label(left), label(right))
         except Hold as hold:
             return dict(decision="hold", reason=str(hold), coherent_input_held=stable_coherent(schedule))
-        consumed = (label(left), label(right))
         output = transform(left, right)
         live = live_generations(store)
         return dict(

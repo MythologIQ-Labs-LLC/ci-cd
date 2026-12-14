@@ -12,7 +12,7 @@ Negative controls in the same hosted run, each planting one defect in a copy of 
 - `neg-10-reusable-caller.yml` (from 10-reusable-caller.yml): planted defect: the caller passes the misspelled pattern `assurence`; expected gate failure, verify / qualify failure; observed gate failure, verify / qualify failure.
 - `neg-13-build-once-promote.yml` (from 13-build-once-promote.yml): planted defect: `printf tampered > dist/artifact.txt` runs before the checksum is checked; expected promote skipped, qualify failure; observed build success, promote skipped, qualify failure.
 
-Hosted status: NOT_RUN 1, PASS 34, STALE 3.
+Hosted status: NOT_RUN 1, PASS 33, STALE 4.
 
 | Template | Kind | Claim | Starts on | Runners | Gate requires | Local fixtures | Hosted | Not covered |
 |---|---|---|---|---|---|---|---|---|
@@ -42,7 +42,7 @@ Hosted status: NOT_RUN 1, PASS 34, STALE 3.
 | [24-method-evaluation.yml](../workflows/24-method-evaluation.yml) | shape | An advisory decision method is compared with a baseline before any reliance on it. | workflow_dispatch | ubuntu-latest | none | `patterns` | PASS: 0082e40, 2026-12-12 | none |
 | [25-interval-accounting.yml](../workflows/25-interval-accounting.yml) | experiment | Summed job time, the covered union, overlap and the elapsed envelope are different quantities. | workflow_dispatch | ubuntu-latest | none | `intervals` | PASS: 0082e40, 2026-12-12 | none |
 | [26-input-consumption-binding.yml](../workflows/26-input-consumption-binding.yml) | experiment | Validating a mutable input before and after use does not bind what was consumed; captured bytes bind only themselves. | workflow_dispatch | ubuntu-latest | none | `input_binding` | PASS: 0082e40, 2026-12-12 | none |
-| [27-snapshot-coherence.yml](../workflows/27-snapshot-coherence.yml) | experiment | Hashing files one after another is not an atomic snapshot when a writer is active. | workflow_dispatch | ubuntu-latest | none | `snapshot_coherence` | PASS: 0082e40, 2026-12-12 | none |
+| [27-snapshot-coherence.yml](../workflows/27-snapshot-coherence.yml) | experiment | Hashing files one after another is not an atomic snapshot when a writer is active. | workflow_dispatch | ubuntu-latest | none | `snapshot_coherence` | STALE: executed file proofs/snapshot_coherence.py changed since the hosted run at 0082e40 | none |
 | [28-detector-overlap.yml](../workflows/28-detector-overlap.yml) | experiment | Detectors that share an oracle can fail together; missing results must not count as passes. | workflow_dispatch | ubuntu-latest | none | `detector_overlap` | PASS: 0082e40, 2026-12-12 | none |
 | [29-cadence-treatments.yml](../workflows/29-cadence-treatments.yml) | experiment | Serial, batch, speculative and supersession treatments are compared at matched obligations. | workflow_dispatch | ubuntu-latest | none | `cadence_treatments` | PASS: 0082e40, 2026-12-12 | none |
 | [30-admission-queues.yml](../workflows/30-admission-queues.yml) | experiment | Bounded, unbounded and fair admission differ under load; a durable journal survives restart, crash and cancellation. | workflow_dispatch | ubuntu-latest | none | `admission_queues` | STALE: executed file proofs/admission_queues.py changed since the hosted run at 0082e40 | none |
