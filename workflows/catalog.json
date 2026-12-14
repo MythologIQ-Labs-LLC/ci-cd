@@ -286,8 +286,7 @@
       ],
       "related": {},
       "hosted": {
-        "run": false,
-        "reason": "A hosted run creates the reference-staging environment and deployment records in this repository; that is an owner settings decision and has not been granted."
+        "run": true
       }
     },
     "21-dependency-closure.yml": {

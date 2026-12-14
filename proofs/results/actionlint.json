@@ -1,0 +1,26 @@
+{
+  "_about": "Static lint of every workflow template with actionlint, run in the agent workspace (not on a hosted runner). Zero findings means actionlint, with its shellcheck and pyflakes integrations, reported nothing; it is not a behavioral test.",
+  "date": "2026-12-14",
+  "candidate": "2aca9ae0707b512aac98707cdbe14c2347b8ac05",
+  "tools": {
+    "actionlint": {
+      "version": "1.7.7",
+      "source": "https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz",
+      "checked_against": "the release's actionlint_1.7.7_checksums.txt"
+    },
+    "shellcheck": {
+      "version": "0.10.0",
+      "source": "https://github.com/koalaman/shellcheck/releases/download/v0.10.0/shellcheck-v0.10.0.linux.x86_64.tar.xz",
+      "sha256": "6c881ab0698e4e6ea235245f22832860544f17ba386442fe7e9d629f8cbedf87"
+    },
+    "pyflakes": {
+      "version": "3.2.0",
+      "source": "PyPI"
+    }
+  },
+  "command": "actionlint -no-color -oneline workflows/*.yml",
+  "files": 38,
+  "also_linted": "the 37 harness copies with an added pull_request trigger and the three negative-control copies used in harness PR 48",
+  "exit_status": 0,
+  "findings": []
+}
