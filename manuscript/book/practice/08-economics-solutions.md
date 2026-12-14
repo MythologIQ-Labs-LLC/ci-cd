@@ -40,6 +40,14 @@ At two years, net is −80−20+2×30=−40; at four years, −80−20+4×30=20.
 
 Identify the actual bottleneck and incumbent, pin equivalent offered scope and applicable obligations, and compare a simple fixed alternative with the proposed scheduler on relevant positive and adverse cases. Measure useful completions, ready/blocked wait, costs of coordination and maintenance, unfinished demand and the displaced workload. Determine which plausible cost or outcome would change the decision. Native equivalence, actual resource and labor measurements and authority remain unresolved until established. No live change is authorized by a model.
 
+## Exercise 11. Price reuse per qualified outcome
+
+Per obligation, reuse costs 0.8×1 + 0.2×(6+1) = 2.2; across ten obligations that is 22, plus 2 maintenance, so 24 per change against 60 for the full route. Reuse equals full when 10(h + 7(1−h)) + 2 = 60, that is 72 − 60h = 60, so h = 1/5. At an obligation cost of 1, reuse costs 10(h + 2(1−h)) + 2 = 22 − 10h: 14 at h = 0.8 against 10, and still 12 at h = 1. Validation and maintenance alone exceed the work avoided, so reuse is never cheaper in this model. These are scenarios M1, M2 and M3 in the [raw output](../../../proofs/results/lifecycle-economics.json), and the rows `0.20,6,60,60.00,0.00` and `1.00,1,10,12.00,2.00` of the [sweep](../../../proofs/results/lifecycle-economics-sweep.csv).
+
+The workload costs 18×60 + 4×60 + 2×30 = 1,380 units, or 1,380/18 = 230/3 ≈ 76.67 per qualified outcome (M6). Dividing the 1,320 units spent on the 22 attempts that finished by those 22 attempts gives 60, the full-route price, which treats each failure as an outcome and drops the holds; dividing 1,320 by the 18 qualified outcomes gives 220/3, which drops only the holds. The tests check both wrong values as planted defects (`test_defect_values_worked_by_hand`).
+
+If maintenance has not been measured, report the reuse cost as indeterminate, as M7 does. Treating it as zero gives 22 per change and makes reuse look cheaper by exactly the missing amount; any maintenance also raises the break-even hit rate. The 51 metered minutes apply the chapter's illustrative per-job rounding to 223 recorded job-seconds. The jobs ran on standard runners for a public repository, which the program owner reports are not billed, and no invoice was inspected, so the figure says nothing about an actual charge. All values here are stipulated units in a constructed model, not prices or savings.
+
 ## Self-assessment
 
 A sound answer preserves feasibility before ranking, uses compatible units and accurate denominators, and distinguishes accounting identity from authority and provenance. It retains missing outcomes, ties and legitimate no-change decisions.
