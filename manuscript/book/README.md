@@ -30,6 +30,8 @@
 
 [Glossary](reference/glossary.md) · [Notation](reference/notation.md) · [Subject index](reference/subject-index.md) · [Bibliography](reference/bibliography.md) · [Chapter 8 technical companion](reference/08-evidence-companion.md)
 
+New to CI/CD? Start with the [end-to-end example](reference/end-to-end-example.md), then use the [foundations coverage map](reference/foundations-coverage.md) to find where each topic is treated.
+
 Original evidence and the transformation ledger are held separately in restricted custody. Case-specific source links and identities are withheld. The restored chapter narratives and companion retain original experimental results and limitations. Constructed exercises are not empirical observations. This edition is not independent qualification, operational policy or publication authorization.
 
 ### Subsequent research supplements
