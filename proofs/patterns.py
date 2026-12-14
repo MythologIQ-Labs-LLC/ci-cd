@@ -71,6 +71,12 @@ def batch_cost(n, group, setup, per_item):
     return ((n + group - 1) // group) * setup + n * per_item
 
 
+def transfer(incumbent, successor, outcomes):
+    """Compare two admission policies outcome by outcome; any difference holds transfer."""
+    differences = [o for o in outcomes if incumbent([o]) != successor([o])]
+    return ("investigate_before_transfer" if differences else "eligible_for_review"), differences
+
+
 def require(condition):
     """Keep fixture checks active even under Python optimized execution."""
     if not condition:
@@ -94,19 +100,30 @@ def run(name):
         require(closure(["source"], graph, True) == set(["source", "build", "test", "package", "release"]))
         require(closure(["source"], graph, False) is None)
         require(closure(["a"], {"a": ["b"], "b": ["a"]}, True) == {"a", "b"})
-        return {"known_closure": 5, "incomplete_graph": "hold"}
+        return {"known_closure": len(closure(["source"], graph, True)), "incomplete_graph": "hold"}
     if name == "batching":
         individual = batch_cost(8, 1, 10, 2)
         batched = batch_cost(8, 4, 10, 2)
         require((individual, batched) == (96, 36))
         require(batch_cost(9, 4, 10, 2) == 48)
+        for invalid in ((0, 4), (8, 0)):
+            try:
+                batch_cost(*invalid, 10, 2)
+            except ValueError:
+                pass
+            else:
+                require(False)
         # This arithmetic excludes isolation, delay, and merge conflicts.
         return {"individual_work": individual, "batched_work": batched, "excluded_costs": ["delay", "isolation", "conflicts"]}
     if name == "retry":
         require(retry(["transient", "success"], 3) == ("success", 2))
         require(retry(["assertion", "success"], 3) == ("assertion", 1))
         require(retry(["transient"] * 5, 3) == ("exhausted", 3))
-        return {"transient_recovery": True, "assertion_retried": False, "limit": 3}
+        # The budget bounds attempts even when a later attempt would succeed.
+        require(retry(["transient", "transient", "transient", "success"], 3) == ("exhausted", 3))
+        require(retry(["transient"], 3) == ("exhausted", 1))
+        budget = 3
+        return {"transient_recovery": True, "assertion_retried": False, "limit": budget}
     if name == "reuse":
         identity = {"source": "A", "dependencies": "D", "environment": "E", "oracle": "O", "policy": "P"}
         receipt = {"identity": digest(identity), "result": "success"}
@@ -142,6 +159,7 @@ def run(name):
         return {"same_request": "duplicate", "different_request": "conflict"}
     if name == "capacity":
         require(admit(1, 2, 5, 10, 5))
+        require(admit(0, 2, 0, 10, 1))
         require(not admit(2, 2, 5, 10, 1))
         require(not admit(0, 2, 9, 10, 2))
         require(not admit(0, 2, 0, 10, 0))
@@ -157,6 +175,10 @@ def run(name):
         cases = [(a, b) for a, b in product(candidates, repeat=2) if a != b]
         require(len(cases) == 12)
         require(all(a != b for a, b in cases))
+        permissive = lambda states: bool(states) and all(s != "failure" for s in states)
+        policy, differences = transfer(gate, permissive, candidates)
+        require((policy, differences) == ("investigate_before_transfer", ["cancelled", "missing"]))
+        require(transfer(gate, gate, candidates) == ("eligible_for_review", []))
         return {"different_outcomes": len(cases), "policy": "investigate_before_transfer"}
     raise ValueError(name)
 

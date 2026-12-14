@@ -2,6 +2,7 @@
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -19,7 +20,17 @@ FAULTS = {
     "idempotency": ("commit_effect", "lambda *a: 'applied'"),
     "capacity": ("admit", "lambda *a: True"),
     "authority": ("authority", "lambda *a: True"),
-    "migration": ("product", "lambda *a, **k: []"),
+    "migration": ("transfer", "lambda *a: ('eligible_for_review', [])"),
+}
+EXPECTED = HERE / "results" / "patterns.json"
+# Source-level defects applied to disposable copies; each must fail in both modes.
+SOURCE_DEFECTS = {
+    "retry_budget_overrun": ("outcomes[:budget]", "outcomes[:budget + 1]"),
+    "retry_count_ignores_history": ("min(len(outcomes), budget)", "budget"),
+    "batch_guard_disabled": ("if min(n, group) <= 0:", "if min(n, group) < 0:"),
+    "admit_rejects_single_unit": ("requested > 0", "requested > 1"),
+    "closure_reports_wrong_count": ("\"known_closure\": len(closure([\"source\"], graph, True))", "\"known_closure\": 6"),
+    "permissive_transfer": ("return (\"investigate_before_transfer\" if differences", "return (\"investigate_before_transfer\" if False"),
 }
 
 
@@ -39,6 +50,22 @@ class PatternChecks(unittest.TestCase):
                 self.assertEqual(set(result), set(FAULTS))
                 results.append(result)
         self.assertEqual(results[0], results[1])
+        retained = json.loads(EXPECTED.read_text(encoding="utf-8"))
+        self.assertEqual(results[0], retained)
+
+    def test_source_defects_fail_in_both_modes(self):
+        source = (HERE / "patterns.py").read_text(encoding="utf-8")
+        retained = json.loads(EXPECTED.read_text(encoding="utf-8"))
+        for name, (old, new) in SOURCE_DEFECTS.items():
+            self.assertEqual(source.count(old), 1, name)
+            with tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / "patterns.py").write_text(source.replace(old, new), encoding="utf-8")
+                for flags in ([], ["-O"]):
+                    with self.subTest(defect=name, flags=flags):
+                        run = subprocess.run([sys.executable, *flags, "patterns.py", "all"], cwd=tmp,
+                                             capture_output=True, text=True, timeout=15)
+                        detected = run.returncode != 0 or json.loads(run.stdout) != retained
+                        self.assertTrue(detected, name)
 
     def test_injected_faults_fail_in_both_modes(self):
         for name, (symbol, replacement) in FAULTS.items():

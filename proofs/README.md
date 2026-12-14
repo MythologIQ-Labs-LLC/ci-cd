@@ -10,6 +10,10 @@ The five [manuscript laboratories](../manuscript/book/README.md#practice-and-syn
 
 The shadow-comparison example uses `python proofs/shadow_compare.py incumbent` and `python proofs/shadow_compare.py candidate` to emit separate constructed observation rosters. The comparison consumes both through `INCUMBENT` and `CANDIDATE` environment variables. Run `python -m unittest discover -s proofs -p test_shadow_compare.py` to verify matching, divergent and malformed observation handling in normal and optimized modes. A successful comparison means the report was produced, not that policy transfer is authorized.
 
+## Complete local verification (R03)
+
+Run `python proofs/verify_local.py` from the repository root to execute every proof, regression suite and laboratory in normal and optimized mode, compare outputs with the retained JSON, and check the 26 workflow templates. It prints a JSON receipt with exact source identities. `python proofs/check_workflows.py` runs the template checks alone and needs PyYAML; without it the check reports NOT_RUN. See the [reproduction procedure](../docs/reproduction.md) for what each check detects and the template qualification register.
+
 ## Interval accounting (Chapters 2 and 8)
 
 Run `python proofs/intervals.py` and `python -m unittest discover -s proofs -p test_intervals.py`. A sweep-line implementation is compared with unit-slot enumeration over 1,110 ordered rosters of one to three intervals, plus five invalid rosters. The finite constructed fixture establishes the arithmetic within this tested domain; it does not reconstruct historical job records or measure real billing. The workflow template remains inactive.
