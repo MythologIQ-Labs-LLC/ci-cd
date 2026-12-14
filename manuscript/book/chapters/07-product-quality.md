@@ -259,6 +259,23 @@ The local effect file is an analogue of an external action, not an actual extern
 
 Recovery must be defined by the obligation: compatible artifact and configuration, durable data and external contract, intended user journey, and known residual effects. A successful integrity check confirms a different property from completeness of user data. A backup can be internally valid and still violate the required recovery point.
 
+~~~mermaid
+flowchart LR
+  M[Integrated tree] --> R[Released artifact]
+  R --> I[Installed subject]
+  R --> D[Deployed subject]
+  I --> X[Exposed behavior]
+  D --> X
+  X --> O[Operational verification]
+  O --> V[Realized user outcome]
+  X --> F[Detected harm]
+  F --> C[Containment]
+  C --> S[Verified state and service restoration]
+  C --> H[Residual or irreversible harm]
+~~~
+
+*Lifecycle evidence boundaries, from the original lifecycle model. This is a partial order, not a universal process: every edge requires appropriate evidence and authority, and not every product uses every stage. After harm is detected, containment is a separate outcome from restoration. Containment can stop further exposure while verified restoration of state and service is still outstanding, and some harm can remain irreversible.*
+
 ### Historical positive and adverse recovery evidence
 
 The Case E distinct-version rollback run establishes a scoped hosted development-package exercise: upgrade, rollback, roll-forward, corrupt-target refusal and preservation of three sentinel files. The original receipt explicitly marks release qualification false. It does not establish full model-state migration or an independently executed customer installation.

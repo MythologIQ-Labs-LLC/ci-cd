@@ -305,6 +305,20 @@ Rather than choose a global local-first or hosted-first policy, enumerate the ma
 
 Portable means a candidate for transfer after subject, projection, detector, trust and authority are established. It is not approval. Stale, revoked or wrong-subject evidence cannot be made applicable by changing its execution location.
 
+~~~mermaid
+flowchart TD
+  R[Receipt: subject, attempt, roster, result] --> V{Authentic, current, authorized?}
+  V -->|No or unknown| H[Hold or qualified fresh evidence]
+  V -->|Yes| P{Observed proposition implies target obligation?}
+  P -->|No or unknown| N[Complement at actual target]
+  P -->|Yes| C{All mandatory legs covered?}
+  N -->|only with authentic, current, authorized target evidence| C
+  C -->|No or unknown| H
+  C -->|Yes| A[Authorized admission]
+~~~
+
+*Conceptual decision diagram from the original evidence-transfer model. A receipt is first checked for authenticity, currency and authority. If its observed proposition does not imply the target obligation, the gap is filled by complementary evidence at the actual target. That complementary evidence must itself be authentic, current and authorized before admission; the arrow from the complement is not permission to skip the check. Admission follows only when every mandatory leg is covered.*
+
 ### Historical cases that expose missing complementary evidence
 
 The historical ledger records several distinct examples. They are deliberately selected mechanism cases rather than a sampled comparison population.
