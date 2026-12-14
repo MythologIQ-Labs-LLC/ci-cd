@@ -1,0 +1,294 @@
+{
+ "evidence": {
+  "digests": {
+   "C1-gcc@linux-x86_64": "f31c4fa3cde9d8da3022fb56ecbaa3acbf0460f5a6616321e195f7511ded6095",
+   "C10-defective-source@linux-x86_64": "823d5b8804a216b4b727acd8db3447eba34c1417bc22de5d352d132d5d9ca6ec",
+   "C11-interface-mismatch@python3.13": "6985572a8f32c083355969d816d8e8b21ced31cc7dd43cfe0c3d396f20d81184",
+   "C2-clang@linux-x86_64": "c93b8a6754518e53e0be568c2a8efac4f6bf2e01f9648363dcaea0f973fc74e9",
+   "C4-zipapp@python3.11": "6985572a8f32c083355969d816d8e8b21ced31cc7dd43cfe0c3d396f20d81184",
+   "C4-zipapp@python3.12": "6985572a8f32c083355969d816d8e8b21ced31cc7dd43cfe0c3d396f20d81184",
+   "C4-zipapp@python3.13": "6985572a8f32c083355969d816d8e8b21ced31cc7dd43cfe0c3d396f20d81184",
+   "C5-batched@python3.11": "1d37dffd5c776d775abc71036166043ad237ee5c1cd5b886cd7a0ba9a2ac77a6",
+   "C5-batched@python3.12": "1d37dffd5c776d775abc71036166043ad237ee5c1cd5b886cd7a0ba9a2ac77a6",
+   "C5-batched@python3.13": "1d37dffd5c776d775abc71036166043ad237ee5c1cd5b886cd7a0ba9a2ac77a6",
+   "C6-absent-resource@linux-x86_64": "f31c4fa3cde9d8da3022fb56ecbaa3acbf0460f5a6616321e195f7511ded6095",
+   "C7-truncated@python3.13": "5ec0d3cd10fb0de81ae0223b266a2cfba69fe311865de1e169371358d53e2273",
+   "C8-mislabelled@linux-x86_64": "c93b8a6754518e53e0be568c2a8efac4f6bf2e01f9648363dcaea0f973fc74e9",
+   "C9-untrusted-builder@linux-x86_64": "f31c4fa3cde9d8da3022fb56ecbaa3acbf0460f5a6616321e195f7511ded6095"
+  },
+  "outputs": [
+   {
+    "exit": 0,
+    "stderr": [],
+    "stdout": "count=8 sum=31 max=9",
+    "target": "linux-x86_64"
+   },
+   {
+    "exit": 0,
+    "stderr": [],
+    "stdout": "count=8 sum=31 max=9",
+    "target": "linux-x86_64"
+   },
+   {
+    "exit": 2,
+    "stderr": [
+     "missing table.txt"
+    ],
+    "stdout": "",
+    "target": "linux-x86_64"
+   },
+   {
+    "exit": 0,
+    "stderr": [],
+    "stdout": "count=8 sum=31 max=9",
+    "target": "linux-x86_64"
+   },
+   {
+    "exit": 0,
+    "stderr": [],
+    "stdout": "count=8 sum=31 max=9",
+    "target": "linux-x86_64"
+   },
+   {
+    "exit": 0,
+    "stderr": [],
+    "stdout": "count=8 sum=31 max=3",
+    "target": "linux-x86_64"
+   },
+   {
+    "exit": 0,
+    "stderr": [],
+    "stdout": "count=8 sum=31 max=9",
+    "target": "python3.11"
+   },
+   {
+    "exit": 1,
+    "stderr": [
+     "AttributeError: module 'itertools' has no attribute 'batched'"
+    ],
+    "stdout": "",
+    "target": "python3.11"
+   },
+   {
+    "exit": 0,
+    "stderr": [],
+    "stdout": "count=8 sum=31 max=9",
+    "target": "python3.12"
+   },
+   {
+    "exit": 0,
+    "stderr": [],
+    "stdout": "count=8 sum=31 max=9 batches=3",
+    "target": "python3.12"
+   },
+   {
+    "exit": 0,
+    "stderr": [],
+    "stdout": "count=8 sum=31 max=9",
+    "target": "python3.13"
+   },
+   {
+    "exit": 0,
+    "stderr": [],
+    "stdout": "count=8 sum=31 max=9 batches=3",
+    "target": "python3.13"
+   }
+  ],
+  "platform": "Linux x86_64",
+  "source_sha256": {
+   "defective.c": "a574dc1783d0c6bced571e24c817f458956cc9e6ab1c0b0f5d0d58f73a046340",
+   "subject.c": "34de4ab542e5409f3a0fc69f29d0fb5678ed941600baa649959f8ae54385a61e"
+  },
+  "tools": {
+   "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+   "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+   "python3.11": "Python 3.11.18",
+   "python3.12": "Python 3.12.3",
+   "python3.13": "Python 3.13.18"
+  }
+ },
+ "rows": [
+  {
+   "case": "C1-gcc",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "rebuild reproduces the digest",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C2-clang",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "rebuild reproduces the digest",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C3-gcc-rebuild",
+   "differs_from_clang": true,
+   "disposition": "reproduced",
+   "rejected_at": null,
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C6-absent-resource",
+   "disposition": "reject",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "rebuild reproduces the digest",
+   "rejected_at": "semantics",
+   "semantics": false,
+   "semantics_note": "exit 2",
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C8-mislabelled",
+   "disposition": "reject",
+   "identity": true,
+   "provenance": false,
+   "provenance_note": "rebuild under the claimed toolchain does not reproduce the digest",
+   "rejected_at": "provenance",
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C9-untrusted-builder",
+   "disposition": "reject",
+   "identity": true,
+   "provenance": false,
+   "provenance_note": "untrusted builder",
+   "rejected_at": "provenance",
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C10-defective-source",
+   "disposition": "reject",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "rebuild reproduces the digest",
+   "rejected_at": "semantics",
+   "semantics": false,
+   "semantics_note": "output 'count=8 sum=31 max=3'",
+   "target": "linux-x86_64"
+  },
+  {
+   "case": "C4-zipapp",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "python3.11"
+  },
+  {
+   "case": "C5-batched",
+   "disposition": "reject",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": "semantics",
+   "semantics": false,
+   "semantics_note": "exit 1",
+   "target": "python3.11"
+  },
+  {
+   "case": "C4-zipapp",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "python3.12"
+  },
+  {
+   "case": "C5-batched",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "python3.12"
+  },
+  {
+   "case": "C4-zipapp",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "python3.13"
+  },
+  {
+   "case": "C5-batched",
+   "disposition": "promote",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": null,
+   "semantics": true,
+   "semantics_note": "matches oracle",
+   "target": "python3.13"
+  },
+  {
+   "case": "C7-truncated",
+   "disposition": "reject",
+   "identity": false,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": "identity",
+   "semantics": false,
+   "semantics_note": "invalid archive: BadZipFile",
+   "target": "python3.13"
+  },
+  {
+   "case": "C11-interface-mismatch",
+   "disposition": "reject",
+   "identity": true,
+   "provenance": true,
+   "provenance_note": "trusted builder",
+   "rejected_at": "semantics",
+   "semantics": false,
+   "semantics_note": "interface 1, consumer requires 2",
+   "target": "python3.13"
+  },
+  {
+   "case": "all",
+   "disposition": "NOT_RUN",
+   "reason": "platform not available in this environment",
+   "rejected_at": null,
+   "target": "windows-x86_64"
+  },
+  {
+   "case": "all",
+   "disposition": "NOT_RUN",
+   "reason": "platform not available in this environment",
+   "rejected_at": null,
+   "target": "macos-arm64"
+  },
+  {
+   "case": "all",
+   "disposition": "NOT_RUN",
+   "reason": "platform not available in this environment",
+   "rejected_at": null,
+   "target": "linux-arm64"
+  }
+ ]
+}
