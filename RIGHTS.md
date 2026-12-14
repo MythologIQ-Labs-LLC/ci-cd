@@ -6,15 +6,21 @@ The owner recorded these decisions on 14 December 2026 in [issue 23](https://git
 
 | Material | Terms |
 |---|---|
-| Code and workflows: everything under [`proofs/`](proofs/) and [`workflows/`](workflows/) | [MIT License](workflows/LICENSE), in each directory's `LICENSE` file (B1) |
-| The manuscript: everything under [`manuscript/`](manuscript/) | All rights reserved until the owner makes a publication decision (B2) |
-| Everything else, including `docs/`, `assets/` and the repository's own Markdown pages | All rights reserved; no license is granted |
+| Executable source files: the Python files (`*.py`) in [`proofs/`](proofs/), [`manuscript/book/practice/labs/`](manuscript/book/practice/labs/) and [`manuscript/figures/`](manuscript/figures/), and the workflow templates (`*.yml`) in [`workflows/`](workflows/) | [MIT License](LICENSES/MIT.txt) (B1) |
+| The manuscript: the Markdown, figures and other material under [`manuscript/`](manuscript/) other than the Python files above | All rights reserved until the owner makes a publication decision (B2) |
+| Everything else, including recorded results and data (`proofs/results/`, lab expected outputs, figure data), JSON catalogs, rendered figures, `docs/`, `assets/` and the repository's Markdown pages | All rights reserved; no license is granted |
 
-Public visibility is not a license grant. Only the files that a `LICENSE` file covers are licensed. Workflow templates can be copied whole under the MIT License; they use constructed demonstration data and are not hardened for any particular production system.
+Public visibility is not a license grant. A file is MIT licensed only if it falls in the first row. The figure-building code is MIT licensed; its input data and the figures it renders are not. When you copy a licensed file, include the [MIT License](LICENSES/MIT.txt) text with its copyright line, as the license requires. Workflow templates use constructed demonstration data and are not hardened for any particular production system.
+
+External actions and packages that the code references, such as `actions/checkout` or PyYAML, keep their own licenses; this repository does not relicense them.
 
 ## Attribution
 
-Credit the work as "Kevin Knapp, MythologIQ Labs LLC" (B3). AI assistants (Claude, Codex and ChatGPT) helped draft and verify this material under the owner's direction.
+Credit the work as "Kevin Knapp, MythologIQ Labs LLC" (B3), with this acknowledgement of AI assistance:
+
+> This work was developed under the author's direction with AI-assisted research, experimentation, software implementation, manuscript development, and technical review using ChatGPT, Claude, and Codex.
+>
+> The author directed the research objectives, methodological decisions, engineering principles, and editorial direction. AI-assisted contributions and experimental limitations are disclosed throughout the work.
 
 ## Third-party material
 
