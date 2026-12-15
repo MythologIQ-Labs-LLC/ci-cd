@@ -1,13 +1,15 @@
 # Assembled editions and build receipt
 
-> **Closeout draft, pending rebuild:** This branch contains the three owner-authorized policy-consistency source corrections and their corresponding assembled Markdown text changes. The PDF and the historical build receipt below still describe the prior working candidate. Run the canonical builder with `--pdf`, then `--check`, refresh the receipt and verify both outputs before merge or release. Neither this branch nor the previous PDF constitutes independent acceptance.
+> **Working source candidate; PDF deferred to publication packaging:** Under the [owner-approved gate separation](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/7#issuecomment-7749265594), manuscript integration requires source and assembled Markdown consistency and independent acceptance, not PDF regeneration. The existing PDF is a prior working candidate and does not reflect the three latest policy-consistency corrections. It is not the current manuscript or an approved release. Regenerate it from the accepted, frozen source under [R21](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26), then verify both outputs and refresh the full build receipt before publication.
+
+Current assembled Markdown (source corrections at `ea54bb6`): 932,052 UTF-8 bytes, SHA-256 `7842d65be5e6a709d1380128b0d5997c2bc675486be7d63cd0c5f49f71d3d8e3`. Exact three-line source-to-assembly comparison and independently computed digest are recorded in the [verification receipt](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/74#issuecomment-7747988280). Canonical builder execution and independent acceptance are not claimed by this receipt.
 
 *Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
 
 This folder holds the whole book assembled in reading order, in the two formats the owner chose on 14 December 2026:
 
 - [Markdown edition](engineering-trustworthy-software-delivery.md): one file for reading on GitHub. Diagrams and formulas render there.
-- [PDF print candidate](engineering-trustworthy-software-delivery.pdf): letter size, with a linked contents list and PDF bookmarks.
+- [Prior PDF print candidate (not synchronized)](engineering-trustworthy-software-delivery.pdf): historical working edition, letter size, with a linked contents list and PDF bookmarks.
 
 Both are generated. The source of truth stays in [`manuscript/book/`](../book/README.md) and [`manuscript/figures/`](../figures/README.md); edit those files and rebuild rather than editing the outputs. Neither output is a final publication, a license grant or an independent review.
 
@@ -44,7 +46,7 @@ Neither tool on the build machine renders Mermaid diagrams or TeX, and no extra 
 
 The 21 figures are SVG files and print as vector graphics. LibreOffice does not produce byte-identical PDFs between runs, so the PDF is identified by the hash below rather than checked byte for byte.
 
-## Receipt for this build
+## Historical receipt for the prior PDF and Markdown build
 
 Rebuilt on 15 December 2026 from `main` at 113166a plus the reviewer-wording change in its pull request.
 
@@ -55,7 +57,7 @@ Rebuilt on 15 December 2026 from `main` at 113166a plus the reviewer-wording cha
 
 Tools: Python 3.13.18, pandoc 3.1.3, LibreOffice 24.2.7.2 (headless).
 
-Checks run on the same tree:
+Historical checks run on that prior tree (not evidence of successor execution):
 
 - `build_book.py --check`: book current.
 - Relative-link check over `manuscript/` and `docs/`, including the assembled file's heading anchors: 0 broken.
