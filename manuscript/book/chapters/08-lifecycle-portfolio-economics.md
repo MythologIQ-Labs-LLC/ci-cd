@@ -227,7 +227,7 @@ These per-label aggregates reproduce the spend line of the run's original receip
 
 Be precise about what this receipt shows. It shows the job start and end times the provider returned, at whole-second resolution, for one run of demonstration fixtures. It does not show a charge. The jobs ran on standard runners for a public repository, which the program owner reports are not billed, and no invoice or usage report was inspected. The 51 metered minutes apply this chapter's illustrative per-job rounding; they are not a bill, a price or a saving. The extract has no queued time, so waiting before a job started is not represented. It also gives no CPU or core time. Whole-second timestamps mean each recorded duration can differ from the true interval by up to a second either way, which matters for jobs this short. The raw provider listings are not committed; the digests let someone who holds them confirm the extract. Nothing in the cost model is calibrated from this run.
 
-Separately, the inactive workflow template ran once on a standard GitHub-hosted ubuntu-latest runner in the [catalog qualification](../../../docs/catalog-qualification.md) of 14 December 2026, at the same template and input file versions now in the repository. Its one job succeeded in six seconds. That shows the template's steps pass on that runner at that revision. It is not a cost observation either.
+Separately, a copy of the inactive workflow template, differing only by an added `pull_request` trigger, ran once on a standard GitHub-hosted ubuntu-latest runner in the [catalog qualification](../../../docs/catalog-qualification.md) of 14 December 2026, at the same input file versions now in the repository. Its one job succeeded in six seconds. That shows the template's steps pass on that runner at that revision. It is not a cost observation either.
 
 #### What this establishes and what it does not
 
@@ -258,7 +258,7 @@ Agent access and native runner capacity can renew in windows rather than behave 
 In this stipulated quota model, let Q_k be the available quota in window k and q_i the charge attributed to action i at its start, including any applicable charge for cancelled attempts. Actual charge timing and cancellation treatment require the provider's meter contract:
 
 $$
-\sum_{i:\,\mathrm{start}(i)\in k}q_i\le Q_k.
+\sum_{i:\ \mathrm{start}(i)\in k}q_i\le Q_k.
 $$
 
 A scheduler cannot fit an indivisible required operation of three units into any remaining window with fewer than three units unless an eligible fallback exists. That is a feasibility constraint, not a question of finding a more attractive priority score.

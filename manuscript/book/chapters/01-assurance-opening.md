@@ -3,7 +3,7 @@
 
 **What you will learn:** distinguish an obligation, detector, oracle and decision; evaluate the marginal contribution of a verification mechanism on a stated benchmark; identify when evidence is insufficient to retire a check; and explain the difference between resource consumption and elapsed time.
 
-This reader-facing chapter develops the retained Chapter 01 research, including its mathematical model, literature, historical evidence, common-mode experiments and cost boundaries. It also draws on Chapter 10's later exact-source writer replay. Full derivations, protocols and raw records remain linked rather than duplicated. Technical and reader review are still open.
+This reader-facing chapter develops the retained Chapter 01 research, including its mathematical model, literature, historical evidence, common-mode experiments and cost boundaries. It also draws on Chapter 10's later exact-source writer replay. Full derivations, protocols and raw historical records are held in restricted custody and are not linked from this edition; only the constructed detector-overlap experiment is retained and linked here. Technical and reader review are still open.
 
 ## Start with what must be true
 
@@ -71,14 +71,14 @@ The useful lesson is not to return a specific numeric exit code in every tool. I
 The small matrix introduces a more general calculation. Let `F` be the fixed set of relevant fault cases, `S` the portfolio of detectors, `w_f` a nonnegative weight assigned to case `f`, and `D(f,j)` the recorded outcome for detector `j`. For a fully observed, applicable population with positive total weight, the measured detection fraction is:
 
 $$
-A_F(S)=\frac{\sum_{f\in F}w_f\,\mathbf{1}\{\exists j\in S:D(f,j)=1\}}{\sum_{f\in F}w_f}.
+A_F(S)=\frac{\sum_{f\in F}w_f\ \mathbf{1}\lbrace\exists j\in S:D(f,j)=1\rbrace}{\sum_{f\in F}w_f}.
 $$
 
 The indicator equals one if at least one detector exposes the case. The weights describe the chosen population or an explicitly justified weighting model; they do not manufacture knowledge of future fault prevalence. Define the incremental contribution and removal contribution respectively:
 
 $$
-\Delta A_j(S)=A_F(S\cup\{j\})-A_F(S),\qquad
-R_j(S)=A_F(S)-A_F(S\setminus\{j\}).
+\Delta A_j(S)=A_F(S\cup\lbrace j\rbrace)-A_F(S),\qquad
+R_j(S)=A_F(S)-A_F(S\setminus\lbrace j\rbrace).
 $$
 
 The corresponding baselines matter. A detector that adds little to a large portfolio may be valuable in a smaller portfolio. The fixed-set model also gives a useful mathematical result: adding a detector cannot reduce measured union coverage, and its marginal coverage cannot grow as the baseline grows. This follows because the new detector contributes only cases not already covered. It is not a theorem about an arbitrary live workflow. Shared resources, cancellation, dependencies, changes to a gate's behavior and the order in which checks execute can alter the observations themselves.
@@ -256,7 +256,7 @@ $$
 Define the incremental cost of adding a detector as
 
 $$
-\Delta C_j(S)=C_H(S\cup\{j\})-C_H(S).
+\Delta C_j(S)=C_H(S\cup\lbrace j\rbrace)-C_H(S).
 $$
 
 Only when incremental cost is positive, units are compatible and assurance is legitimately comparable does the descriptive ratio $\Delta A_j(S)/\Delta C_j(S)$ have the intended interpretation. It is not a universal optimizer. If the change improves every measured relevant outcome and reduces cost, it can dominate the comparator under the stated scope; if costs or relevant obligations are unresolved, there is no unqualified dominance claim.
@@ -268,7 +268,7 @@ The historical Case B [case record] illustrates a tempting but invalid shortcut.
 An avoided-loss model must be tied to a credible counterfactual. For mutually exclusive scenarios `k`, a conditional starting expression is:
 
 $$
-B_j(S)=\sum_k p_k\,[p_\mathrm{escape,k}(S)-p_\mathrm{escape,k}(S\cup\{j\})]L_k.
+B_j(S)=\sum_k p_k\ [p_\mathrm{escape,k}(S)-p_\mathrm{escape,k}(S\cup\lbrace j\rbrace)]L_k.
 $$
 
 Here `p_k` is the scenario probability in a defined exposure unit, $p_\mathrm{escape,k}$ the conditional escape probability, and `L_k` the expected consequence of escape, assumed invariant for this simplified model. If timing, exposure or consequences change between portfolios, the joint loss must be modeled instead. Do not count the same consequence in multiple cost categories. The research does not supply calibrated production probabilities or losses for these repositories. No actual ROI follows.

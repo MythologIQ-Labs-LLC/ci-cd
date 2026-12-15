@@ -46,7 +46,7 @@ The five economic results are deterministic constructed arithmetic: 2000 baselin
 ## Exercises and completion criteria
 
 1. Remove the schema input from only the Windows projection and construct an actual Windows-specific hidden influence in a disposable copy. Predict which other detector might still catch a shared fault. Explain why whole-portfolio agreement does not prove each obligation is preserved.
-2. For the hidden_dependency case, set inventory_known to False. Update the expected disposition and execution count, run the lab and explain why the four fresh fixture executions now hold. Explain separately why a real full route needs an adequate oracle and target.
+2. For the hidden_dependency case, set inventory_known to False. Update the expected disposition and execution count, and the control in `main()` that expects exactly one exposed false admission, then run the lab and explain why the four fresh fixture executions now hold. Explain separately why a real full route needs an adequate oracle and target.
 3. Change the fixture authority to False for an otherwise eligible case and verify that technical qualification and admission differ. Describe a real authority/effect boundary that this boolean cannot simulate.
 4. Vary the cost function in a disposable copy, update its expected arithmetic and find a condition where no eligible volume in twenty candidates breaks even. Explain why removing mandatory evidence is not an economic option.
 

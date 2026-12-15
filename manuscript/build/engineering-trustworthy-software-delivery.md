@@ -352,7 +352,7 @@ The five included executable laboratories reproduce their own constructed teachi
 
 **What you will learn:** distinguish an obligation, detector, oracle and decision; evaluate the marginal contribution of a verification mechanism on a stated benchmark; identify when evidence is insufficient to retire a check; and explain the difference between resource consumption and elapsed time.
 
-This reader-facing chapter develops the retained Chapter 01 research, including its mathematical model, literature, historical evidence, common-mode experiments and cost boundaries. It also draws on Chapter 10's later exact-source writer replay. Full derivations, protocols and raw records remain linked rather than duplicated. Technical and reader review are still open.
+This reader-facing chapter develops the retained Chapter 01 research, including its mathematical model, literature, historical evidence, common-mode experiments and cost boundaries. It also draws on Chapter 10's later exact-source writer replay. Full derivations, protocols and raw historical records are held in restricted custody and are not linked from this edition; only the constructed detector-overlap experiment is retained and linked here. Technical and reader review are still open.
 
 <a id="book-chapters-01-assurance-opening--start-with-what-must-be-true"></a>
 
@@ -428,14 +428,14 @@ The useful lesson is not to return a specific numeric exit code in every tool. I
 The small matrix introduces a more general calculation. Let `F` be the fixed set of relevant fault cases, `S` the portfolio of detectors, `w_f` a nonnegative weight assigned to case `f`, and `D(f,j)` the recorded outcome for detector `j`. For a fully observed, applicable population with positive total weight, the measured detection fraction is:
 
 $$
-A_F(S)=\frac{\sum_{f\in F}w_f\,\mathbf{1}\{\exists j\in S:D(f,j)=1\}}{\sum_{f\in F}w_f}.
+A_F(S)=\frac{\sum_{f\in F}w_f\ \mathbf{1}\lbrace\exists j\in S:D(f,j)=1\rbrace}{\sum_{f\in F}w_f}.
 $$
 
 The indicator equals one if at least one detector exposes the case. The weights describe the chosen population or an explicitly justified weighting model; they do not manufacture knowledge of future fault prevalence. Define the incremental contribution and removal contribution respectively:
 
 $$
-\Delta A_j(S)=A_F(S\cup\{j\})-A_F(S),\qquad
-R_j(S)=A_F(S)-A_F(S\setminus\{j\}).
+\Delta A_j(S)=A_F(S\cup\lbrace j\rbrace)-A_F(S),\qquad
+R_j(S)=A_F(S)-A_F(S\setminus\lbrace j\rbrace).
 $$
 
 The corresponding baselines matter. A detector that adds little to a large portfolio may be valuable in a smaller portfolio. The fixed-set model also gives a useful mathematical result: adding a detector cannot reduce measured union coverage, and its marginal coverage cannot grow as the baseline grows. This follows because the new detector contributes only cases not already covered. It is not a theorem about an arbitrary live workflow. Shared resources, cancellation, dependencies, changes to a gate's behavior and the order in which checks execute can alter the observations themselves.
@@ -629,7 +629,7 @@ $$
 Define the incremental cost of adding a detector as
 
 $$
-\Delta C_j(S)=C_H(S\cup\{j\})-C_H(S).
+\Delta C_j(S)=C_H(S\cup\lbrace j\rbrace)-C_H(S).
 $$
 
 Only when incremental cost is positive, units are compatible and assurance is legitimately comparable does the descriptive ratio $\Delta A_j(S)/\Delta C_j(S)$ have the intended interpretation. It is not a universal optimizer. If the change improves every measured relevant outcome and reduces cost, it can dominate the comparator under the stated scope; if costs or relevant obligations are unresolved, there is no unqualified dominance claim.
@@ -641,7 +641,7 @@ The historical Case B [case record] illustrates a tempting but invalid shortcut.
 An avoided-loss model must be tied to a credible counterfactual. For mutually exclusive scenarios `k`, a conditional starting expression is:
 
 $$
-B_j(S)=\sum_k p_k\,[p_\mathrm{escape,k}(S)-p_\mathrm{escape,k}(S\cup\{j\})]L_k.
+B_j(S)=\sum_k p_k\ [p_\mathrm{escape,k}(S)-p_\mathrm{escape,k}(S\cup\lbrace j\rbrace)]L_k.
 $$
 
 Here `p_k` is the scenario probability in a defined exposure unit, $p_\mathrm{escape,k}$ the conditional escape probability, and `L_k` the expected consequence of escape, assumed invariant for this simplified model. If timing, exposure or consequences change between portfolios, the joint loss must be modeled instead. Do not count the same consequence in multiple cost categories. The research does not supply calibrated production probabilities or losses for these repositories. No actual ROI follows.
@@ -1382,7 +1382,7 @@ The attempt ledger contains one hundred distinct returned job records for each a
 
 A run identifier alone cannot distinguish the two outcomes. An attempt-aware accounting and evidence consumer must establish which execution or composition is actually referenced.
 
-The source-bound Case P comparison supplies the converse identity problem: adjacent revisions have identical workflow blobs and all 23 job names match, while two Rust source/test leaves changed. The documentation job statically invokes workspace Rust documentation generation, including private items and warning enforcement. Identical configuration is not identical verification input. Neither the sampled job records nor the static trace establishes complete dependency closure or safe reuse. Use them to identify questions for the applicability decision, not to authorize it.
+The source-bound Case P comparison supplies the converse identity problem: adjacent revisions have identical workflow blobs and all 23 job names match, while two source/test leaves changed. The documentation job statically invokes workspace documentation generation, including private items and warning enforcement. Identical configuration is not identical verification input. Neither the sampled job records nor the static trace establishes complete dependency closure or safe reuse. Use them to identify questions for the applicability decision, not to authorize it.
 
 <a id="book-chapters-03-change-propagation--decide-whether-to-reuse-rerun-or-hold"></a>
 
@@ -1610,7 +1610,7 @@ For a finite campaign, use the actual occupancy integral, including the residenc
 For stage j, let m_j be effective service capacity in slots, and d_j mean slot-time demand per unique admitted item, including expected retries and coordination. In a simplified stable homogeneous system:
 
 $$
-\frac{Q}{T}\le \min\left(\lambda_\mathrm{demand},\,\min_j\frac{m_j}{d_j}\right).
+\frac{Q}{T}\le \min\left(\lambda_\mathrm{demand},\ \min_j\frac{m_j}{d_j}\right).
 $$
 
 The ratio has units of items per time. Actual throughput can be lower because of precedence, blocking, shared resource contention and changing subjects. A shared resource with capacity C_r and per-item demand w_r supplies another bound C_r/w_r. The longest required dependency chain and total resource work divided by capacity also bound completion time.
@@ -2643,7 +2643,7 @@ The tests plant five defective gates and require each to be caught. A gate that 
 - Nothing is claimed for Windows, macOS, arm64, or any compiler or interpreter version other than those listed.
 - These 15 rows are separate local observations. They do not change the original campaign counts in this chapter or establish native equivalence.
 
-A hosted run of the template's exact bytes concluded successfully on a standard GitHub-hosted Ubuntu runner on 14 December 2026; see the [catalog qualification receipt](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/docs/catalog-qualification.md). That receipt records the job's conclusion, not which cases executed. It is not evidence that any particular case ran on the hosted runner.
+A hosted run of a copy of the template, differing only by an added `pull_request` trigger, concluded successfully on a standard GitHub-hosted Ubuntu runner on 14 December 2026; see the [catalog qualification receipt](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/docs/catalog-qualification.md). That receipt records the job's conclusion, not which cases executed. It is not evidence that any particular case ran on the hosted runner.
 
 **Before copying the workflow.** The [inactive template](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/workflows/32-provenance-equivalence.yml) starts only on `workflow_dispatch`, reads repository contents only, pins its checkout action by commit and does not persist credentials. It promotes and uploads nothing. Check these points before adapting it:
 
@@ -2718,7 +2718,7 @@ The historical ledger records several distinct examples. They are deliberately s
 - Case E Linux installed stage recorded source, binary and manifest identities but failed the required typed batch-limit refusal. A different adaptive-success run addressed different source and obligations. Do not infer a causal platform effect.
 - Case E reconstructed Windows comparison passed scoped throughput/output checks on rebuilt historical sources; original VM binaries were unavailable. A distinct-version rollback run passed the documented development-package transition, not production acceptance.
 - Case B [case record] records successful v0.4.6 publication and outstanding independent consumer attestation and tamper acceptance. Publication is not consumer validation.
-- Calculator [case record] specifies clean-root and graph/byte comparisons; the criteria are not passing receipts.
+- A further case [case record] specifies clean-root and graph/byte comparisons; the criteria are not passing receipts.
 - Case C [case record] reports a Codespace storage-startup failure despite passing runner CI. Exact paired resource and subject identities remain incomplete.
 - Case A [case record] contains a verified lockfile-only source revision and reported unchanged 2,218/2,218 proof projection, but also failed full-gate areas. The narrower evidence is not full acceptance.
 - Case I [case record] reports a release-backed add-on availability gap despite stubbed tests and green CI families. The historical audit is not freshly verified customer availability.
@@ -2745,7 +2745,7 @@ for positive net benefit over N comparable items. If b≤a and M≥0, increased 
 
 #### The actual historical baseline
 
-The research recovered Case G PR [case record]'s CI run and Docker run. Their provider head differs from the actual merged checkout. The observed thirteen CI job intervals sum to 9,071 seconds; Docker adds 28 seconds. For CI attempt 1, the job envelope is 2,634 seconds (00:46:49–01:30:43 UTC on November 19, 2026); the provider run-record span from creation to last recorded update is 2,653 seconds (00:46:31–01:30:44 UTC). The 19-second difference is not a measurement of scheduler queue time or billed overhead. These are distinct timestamp boundaries.
+The research recovered Case G PR [case record]'s CI run and Docker run. Their provider head differs from the actual merged checkout. The observed thirteen CI job intervals sum to 9,071 seconds; Docker adds 28 seconds. For CI attempt 1, on one day in November 2026, the job envelope is 2,634 seconds; the provider run-record span from creation to last recorded update is 2,653 seconds. The 19-second difference is not a measurement of scheduler queue time or billed overhead. These are distinct timestamp boundaries.
 
 Two named jobs, checks and plugin, occupy 87 seconds in this historical roster. If their full obligations could be established elsewhere and that transfer were authorized, at most those 87 seconds of the recorded roster would be removed by relocating those jobs alone, approximately 0.956% of total occupied time. This is a conditional gross occupancy bound, not a global portability bound, billing estimate or net saving.
 
@@ -2979,11 +2979,11 @@ The sensible conclusion is not to abandon coverage or mutation testing. Use them
 
 ### 5. Distinguish successful refusal, deferral and false success
 
-The Case A [case record] investigation provides an exact historical source example. The research recovered the land-register.sh source snapshot at revision [source identity withheld] and executed it in disposable actual Git repositories with stubbed push, ledger and SDK.
+The Case A [case record] investigation provides an exact historical source example. The research recovered the historical writer shell script's source snapshot at revision [source identity withheld] and executed it in disposable actual Git repositories with stubbed push, ledger and SDK.
 
-Five of six desired status classifications matched. In the adverse case, the refreshed census SDK returned exit nine, but the historical shell script returned zero and recorded no evidence. A deadline deferral and a changed-MIR-key deferral also returned zero, with distinct messages and no SDK invocation. The two campaigns produced identical JSON.
+Five of six desired status classifications matched. In the adverse case, the refreshed verification SDK returned exit nine, but the historical shell script returned zero and recorded no evidence. A deadline deferral and a changed-key deferral also returned zero, with distinct messages and no SDK invocation. The two campaigns produced identical JSON.
 
-An exit-status-only caller cannot distinguish those three zero-exit outcomes. Legitimate deferral is not the same as a failed census or completed qualification. The exact source replay demonstrates the local control-flow mechanism. It does not establish that a historical native proof escaped, that an actual downstream gate admitted it, or that a current implementation still behaves that way.
+An exit-status-only caller cannot distinguish those three zero-exit outcomes. Legitimate deferral is not the same as a failed verification or completed qualification. The exact source replay demonstrates the local control-flow mechanism. It does not establish that a historical native proof escaped, that an actual downstream gate admitted it, or that a current implementation still behaves that way.
 
 See the harness and raw results. No production operation or repository source repair was performed.
 
@@ -3001,7 +3001,7 @@ For cohort g, let lambda_g(t) be request intensity, x_g(t) the reachable candida
 
 $$
 E[H]=\int_0^{\min(T,\tau)}
-\sum_g\lambda_g(t)x_g(t)p_g(t)\,dt.
+\sum_g\lambda_g(t)x_g(t)p_g(t)\ dt.
 $$
 
 The stop time includes detection, decision, actuation and convergence, not merely the first alarm. The model assumes the relevant harmful exposure is represented by the candidate fraction. A shared dependency affecting incumbent traffic invalidates that partition. Distinct affected users also require deduplicating requests.
@@ -3569,7 +3569,7 @@ These per-label aggregates reproduce the spend line of the run's original receip
 
 Be precise about what this receipt shows. It shows the job start and end times the provider returned, at whole-second resolution, for one run of demonstration fixtures. It does not show a charge. The jobs ran on standard runners for a public repository, which the program owner reports are not billed, and no invoice or usage report was inspected. The 51 metered minutes apply this chapter's illustrative per-job rounding; they are not a bill, a price or a saving. The extract has no queued time, so waiting before a job started is not represented. It also gives no CPU or core time. Whole-second timestamps mean each recorded duration can differ from the true interval by up to a second either way, which matters for jobs this short. The raw provider listings are not committed; the digests let someone who holds them confirm the extract. Nothing in the cost model is calibrated from this run.
 
-Separately, the inactive workflow template ran once on a standard GitHub-hosted ubuntu-latest runner in the [catalog qualification](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/docs/catalog-qualification.md) of 14 December 2026, at the same template and input file versions now in the repository. Its one job succeeded in six seconds. That shows the template's steps pass on that runner at that revision. It is not a cost observation either.
+Separately, a copy of the inactive workflow template, differing only by an added `pull_request` trigger, ran once on a standard GitHub-hosted ubuntu-latest runner in the [catalog qualification](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/docs/catalog-qualification.md) of 14 December 2026, at the same input file versions now in the repository. Its one job succeeded in six seconds. That shows the template's steps pass on that runner at that revision. It is not a cost observation either.
 
 <a id="book-chapters-08-lifecycle-portfolio-economics--what-this-establishes-and-what-it-does-not"></a>
 
@@ -3604,7 +3604,7 @@ Agent access and native runner capacity can renew in windows rather than behave 
 In this stipulated quota model, let Q_k be the available quota in window k and q_i the charge attributed to action i at its start, including any applicable charge for cancelled attempts. Actual charge timing and cancellation treatment require the provider's meter contract:
 
 $$
-\sum_{i:\,\mathrm{start}(i)\in k}q_i\le Q_k.
+\sum_{i:\ \mathrm{start}(i)\in k}q_i\le Q_k.
 $$
 
 A scheduler cannot fit an indivisible required operation of three units into any remaining window with fewer than three units unless an eligible fallback exists. That is a feasibility constraint, not a question of finding a more attractive priority score.
@@ -4047,7 +4047,7 @@ Six planted defects show that the tests can tell the designs apart. Each makes t
 - effects outside the receiver's database, more than one receiver, real concurrency beyond one scripted interleaving, adversarial storage or clock skew;
 - any rate. These are fifteen selected cases, not a production frequency.
 
-**The receiver is a fixture, not native enforcement.** It is a SQLite file and some Python in the same process as the producer. It is not a branch protection rule, an environment protection rule, a deployment gate or a registry permission, and the experiment makes no claim about how any platform enforces authority. Nothing in it changes a permission. The [inactive workflow template](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/workflows/35-receiver-authority.yml) runs the fixture and its tests, starts only on manual dispatch, requests only `contents: read`, checks out without persisting credentials and uses no secrets. One hosted run of the template's exact bytes, with the module and tests it executes, reached its registered conclusion on standard GitHub-hosted runners on 14 December 2026 (see the [workflow catalog qualification](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/docs/catalog-qualification.md)). That run shows the fixture executes on a hosted runner; it exercises no provider enforcement.
+**The receiver is a fixture, not native enforcement.** It is a SQLite file and some Python in the same process as the producer. It is not a branch protection rule, an environment protection rule, a deployment gate or a registry permission, and the experiment makes no claim about how any platform enforces authority. Nothing in it changes a permission. The [inactive workflow template](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/workflows/35-receiver-authority.yml) runs the fixture and its tests, starts only on manual dispatch, requests only `contents: read`, checks out without persisting credentials and uses no secrets. One hosted run of a copy of the template, differing only by an added `pull_request` trigger, with the module and tests it executes, reached its registered conclusion on standard GitHub-hosted runners on 14 December 2026 (see the [workflow catalog qualification](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/docs/catalog-qualification.md)). That run shows the fixture executes on a hosted runner; it exercises no provider enforcement.
 
 Before copying the template, an adopter must replace the fixture with the real receiver's own checks, and must still establish:
 
@@ -4312,10 +4312,10 @@ flowchart TD
 A user can begin with a request to diagnose a CI problem using the skill's instructions in a compatible host. The required inputs are the authorized repository, exact candidate/base, target outcome, existing rules and relevant evidence. This is not an instruction to execute untrusted code. For selected offline analysis, the pinned package also exposes Python command-line entry points. From the downloaded, pinned package root, the following illustrates a declared-strategy evaluation using its bundled example:
 
 ~~~sh
-python scripts/ci_strategy_fit.py --input examples/ci-strategy-fit-fixture.json
+python scripts/<strategy-evaluator>.py --input examples/<bundled-fixture>.json
 ~~~
 
-The result ranks declared options for investigation and explicitly labels qualification NOT_QUALIFIED and savings NOT_MEASURED_BY_THIS_TOOL. That is a useful distinction: an advisory calculation is not a passed test. The category classifier supports `--repo`, `--base`, `--head` and a trusted `--policy`; the separate planner provides `plan`, `execute`, `receipt` and `qualify` subcommands. The source reconciler consumes a root, scenario input and source map and can require a supported static pass. The exact classifier, planner and reference workflow are kept with the withheld research materials and are not part of this edition. The command is illustrative, source-verified, and not rerun for this editorial correction; compatible Python/Git and trusted fixture inputs are required for the relevant tools.
+The result ranks declared options for investigation and explicitly labels qualification NOT_QUALIFIED and savings as not measured by the tool. That is a useful distinction: an advisory calculation is not a passed test. The category classifier supports `--repo`, `--base`, `--head` and a trusted `--policy`; the separate planner provides `plan`, `execute`, `receipt` and `qualify` subcommands. The source reconciler consumes a root, scenario input and source map and can require a supported static pass. The exact classifier, planner and reference workflow are kept with the withheld research materials and are not part of this edition. The command is illustrative, source-verified, and not rerun for this editorial correction; compatible Python/Git and trusted fixture inputs are required for the relevant tools.
 
 Case G is a separate product integration. The transfer record records two pure evaluator subsets from advisory control v1.6.2 (strategy and overlap), a file-loading/CLI adapter and product-specific wrappers. Its `product interface` interface uses those evaluators; the whole authored skill, classifier, planner and source reconciler were not imported by that transfer. A host's actual invocation, provider permissions and effects remain separate evidence. The component table in section 2 identifies precisely which surfaces the research tested.
 
@@ -5284,15 +5284,15 @@ Every first attempt reports action_required and no returned jobs; every second a
 
 #### Same workflow, different verification subject: Stage B9
 
-Two previously selected successful Case P CI runs on adjacent revisions provide a source-bound external case. Both have 23 matching job names; both use byte-identical declared workflow source. Complete nontruncated provider tree maps, fetched by explicit root IDs, and commit comparison identify exactly two changed leaf blobs: printer implementation and a feature regression test. Nine of eleven captured source pairs are unchanged; two are changed.
+Two previously selected successful Case P CI runs on adjacent revisions provide a source-bound external case. Both have 23 matching job names; both use byte-identical declared workflow source. Complete nontruncated provider tree maps, fetched by explicit root IDs, and commit comparison identify exactly two changed leaf blobs: one implementation file and one regression test. Nine of eleven captured source pairs are unchanged; two are changed.
 
 | Selected job | Earlier / later recorded seconds | Declared verification scope |
 |---|---:|---|
-| rustfmt | 7 / 9 | Workspace-wide formatting |
-| docs | 20 / 23 | Workspace Rust documentation generation with warnings denied |
-| stable native test | 45 / 45 | Workspace builds, PCRE2 tests and additional checks |
+| Formatting | 7 / 9 | Workspace-wide formatting |
+| Documentation | 20 / 23 | Workspace documentation generation with warnings denied |
+| Native test | 45 / 45 | Workspace builds, optional regular-expression-engine tests and additional checks |
 
-All three selected job labels and step-name/conclusion sequences agree, and all are successful on both subjects. However, the changed Rust implementation belongs to a declared workspace member; the changed test is relevant to integration verification, although exact module registration and test execution were not independently traced. A job named docs can consume implementation code. The unchanged workflow, lockfile and scripts do not establish equivalence of the verification subject. Mutable runner/toolchain/action references and package installation add unresolved context identity. No complete transitive input closure, executed command logs, or independent provenance was established. Neither job-name repetition nor equal timing demonstrates waste or safe reuse.
+All three selected job labels and step-name/conclusion sequences agree, and all are successful on both subjects. However, the changed implementation belongs to a declared workspace member; the changed test is relevant to integration verification, although exact module registration and test execution were not independently traced. A documentation job can consume implementation code. The unchanged workflow, lockfile and scripts do not establish equivalence of the verification subject. Mutable runner/toolchain/action references and package installation add unresolved context identity. No complete transitive input closure, executed command logs, or independent provenance was established. Neither job-name repetition nor equal timing demonstrates waste or safe reuse.
 
 See bounded source trace and limitations, tree reconciliation, job summary and custody. This supports a conservative decision boundary, not an optimization of the external project.
 
@@ -5699,7 +5699,7 @@ The five economic results are deterministic constructed arithmetic: 2000 baselin
 ### Exercises and completion criteria
 
 1. Remove the schema input from only the Windows projection and construct an actual Windows-specific hidden influence in a disposable copy. Predict which other detector might still catch a shared fault. Explain why whole-portfolio agreement does not prove each obligation is preserved.
-2. For the hidden_dependency case, set inventory_known to False. Update the expected disposition and execution count, run the lab and explain why the four fresh fixture executions now hold. Explain separately why a real full route needs an adequate oracle and target.
+2. For the hidden_dependency case, set inventory_known to False. Update the expected disposition and execution count, and the control in `main()` that expects exactly one exposed false admission, then run the lab and explain why the four fresh fixture executions now hold. Explain separately why a real full route needs an adequate oracle and target.
 3. Change the fixture authority to False for an otherwise eligible case and verify that technical qualification and admission differ. Describe a real authority/effect boundary that this boolean cannot simulate.
 4. Vary the cost function in a disposable copy, update its expected arithmetic and find a condition where no eligible volume in twenty candidates breaks even. Explain why removing mandatory evidence is not an economic option.
 
@@ -6962,7 +6962,7 @@ python manuscript/figures/build_experiment_figures.py --check
 
 On 14 December 2026, with CPython 3.13 on Linux x86-64, the fresh output was byte-identical to the retained results, the 18 tests passed in normal and optimized mode, each of the four defects exited with status 1, and the figure check reported the figure current. The repository's own check, `python proofs/verify_local.py`, compares a fresh run with the retained file as parsed JSON.
 
-The [experiment](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/proofs/end_to_end.py), its [tests](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/proofs/test_end_to_end.py), the [raw results](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/proofs/results/end-to-end.json) and the inactive [workflow template](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/workflows/37-end-to-end.yml) are retained in the repository. The template runs the example and its tests on a standard hosted runner when started by hand. The [catalog qualification record](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/docs/catalog-qualification.md) holds one hosted run of the template's exact bytes, which concluded successfully on 14 December 2026. That run shows the template executes on those runners on that date. It qualifies no provider deployment feature.
+The [experiment](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/proofs/end_to_end.py), its [tests](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/proofs/test_end_to_end.py), the [raw results](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/proofs/results/end-to-end.json) and the inactive [workflow template](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/workflows/37-end-to-end.yml) are retained in the repository. The template runs the example and its tests on a standard hosted runner when started by hand. The [catalog qualification record](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/docs/catalog-qualification.md) holds one hosted run of a copy of the template, differing only by an added `pull_request` trigger, which concluded successfully on 14 December 2026. That run shows the template executes on those runners on that date. It qualifies no provider deployment feature.
 
 <a id="book-reference-end-to-end-example--before-copying-the-workflow-template"></a>
 
@@ -7036,7 +7036,7 @@ Coverage here means that a section discusses the topic. It is not a claim that t
 | Topic | Where the book treats it | Status and notes |
 |---|---|---|
 | Continuous integration, continuous delivery and continuous deployment | [Introduction: From implementation to realized value](#book-front-matter-introduction--from-implementation-to-realized-value); [Ch 4: Count the work that matters](#book-chapters-04-agentic-development-saturation--2-count-the-work-that-matters) | Covered. The introduction gives the conventional meanings, notes that teams use the terms differently, and defines the book's own measurement boundaries instead of relying on the initials. |
-| Build, qualification, delivery and deployment as separate steps | [End-to-end example: Four words the book keeps apart](#book-reference-end-to-end-example--four-words-the-book-keeps-apart); [Integrated decision framework: Conclusion](#book-practice-integrated-decision-framework--conclusion-engineering-the-delivery-system); [Glossary](#book-reference-glossary--delivery-execution-and-recovery) | Covered. The example shows each step with its own evidence and its own failure. The glossary has no separate entries for build, release or readback; see the end-to-end example for how the book uses them. |
+| Build, qualification, delivery and deployment as separate steps | [End-to-end example: Four words the book keeps apart](#book-reference-end-to-end-example--four-words-the-book-keeps-apart); [Integrated decision framework: Conclusion](#book-practice-integrated-decision-framework--conclusion-engineering-the-delivery-system); [Glossary](#book-reference-glossary--delivery-execution-and-recovery) | Covered. The example shows each step with its own evidence and its own failure. The glossary defines build, release and readback under "Delivery, execution and recovery"; see the end-to-end example for how the book uses them. |
 | Merge, release, installation, deployment, exposure and verification as distinct events | [Ch 7: Define the intended outcome before selecting the metric](#book-chapters-07-product-quality--2-define-the-intended-outcome-before-selecting-the-metric) | Covered. A partial order of events with the evidence each needs and what it does not establish. |
 | Realized value and outcome measures | [Introduction: From implementation to realized value](#book-front-matter-introduction--from-implementation-to-realized-value); [Ch 7: Compare quality and economics at the same outcome boundary](#book-chapters-07-product-quality--9-compare-quality-and-economics-at-the-same-outcome-boundary) | Covered. |
 | Obligation, detector, oracle and admission | [Ch 1: Start with what must be true](#book-chapters-01-assurance-opening--start-with-what-must-be-true) | Covered. These four terms are the book's basic vocabulary for what a check is for. |
@@ -7131,7 +7131,6 @@ These topics are not covered and a reader new to CI/CD would reasonably expect t
 5. Security scanning in the pipeline.
 6. Artifact registries, retention and expiry.
 7. Blue-green switching and expand-and-contract migrations, which are named here but not developed.
-8. Glossary entries for build, release, artifact, readback, rollback and promotion. The book uses these words consistently with the [end-to-end example](#book-reference-end-to-end-example--four-words-the-book-keeps-apart), but the [glossary](#book-reference-glossary--glossary-of-engineering-terms) does not yet define them.
 
 This map was built by reading the current chapters against the topic list above. It has not been checked against a published CI/CD curriculum or by an independent reviewer, so a topic may be missing from the list itself.
 

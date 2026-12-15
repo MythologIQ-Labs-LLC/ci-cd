@@ -83,7 +83,7 @@ For a finite campaign, use the actual occupancy integral, including the residenc
 For stage j, let m_j be effective service capacity in slots, and d_j mean slot-time demand per unique admitted item, including expected retries and coordination. In a simplified stable homogeneous system:
 
 $$
-\frac{Q}{T}\le \min\left(\lambda_\mathrm{demand},\,\min_j\frac{m_j}{d_j}\right).
+\frac{Q}{T}\le \min\left(\lambda_\mathrm{demand},\ \min_j\frac{m_j}{d_j}\right).
 $$
 
 The ratio has units of items per time. Actual throughput can be lower because of precedence, blocking, shared resource contention and changing subjects. A shared resource with capacity C_r and per-item demand w_r supplies another bound C_r/w_r. The longest required dependency chain and total resource work divided by capacity also bound completion time.

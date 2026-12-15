@@ -119,11 +119,11 @@ The sensible conclusion is not to abandon coverage or mutation testing. Use them
 
 ## 5. Distinguish successful refusal, deferral and false success
 
-The Case A [case record] investigation provides an exact historical source example. The research recovered the land-register.sh source snapshot at revision [source identity withheld] and executed it in disposable actual Git repositories with stubbed push, ledger and SDK.
+The Case A [case record] investigation provides an exact historical source example. The research recovered the historical writer shell script's source snapshot at revision [source identity withheld] and executed it in disposable actual Git repositories with stubbed push, ledger and SDK.
 
-Five of six desired status classifications matched. In the adverse case, the refreshed census SDK returned exit nine, but the historical shell script returned zero and recorded no evidence. A deadline deferral and a changed-MIR-key deferral also returned zero, with distinct messages and no SDK invocation. The two campaigns produced identical JSON.
+Five of six desired status classifications matched. In the adverse case, the refreshed verification SDK returned exit nine, but the historical shell script returned zero and recorded no evidence. A deadline deferral and a changed-key deferral also returned zero, with distinct messages and no SDK invocation. The two campaigns produced identical JSON.
 
-An exit-status-only caller cannot distinguish those three zero-exit outcomes. Legitimate deferral is not the same as a failed census or completed qualification. The exact source replay demonstrates the local control-flow mechanism. It does not establish that a historical native proof escaped, that an actual downstream gate admitted it, or that a current implementation still behaves that way.
+An exit-status-only caller cannot distinguish those three zero-exit outcomes. Legitimate deferral is not the same as a failed verification or completed qualification. The exact source replay demonstrates the local control-flow mechanism. It does not establish that a historical native proof escaped, that an actual downstream gate admitted it, or that a current implementation still behaves that way.
 
 See the harness and raw results. No production operation or repository source repair was performed.
 
@@ -139,7 +139,7 @@ For cohort g, let lambda_g(t) be request intensity, x_g(t) the reachable candida
 
 $$
 E[H]=\int_0^{\min(T,\tau)}
-\sum_g\lambda_g(t)x_g(t)p_g(t)\,dt.
+\sum_g\lambda_g(t)x_g(t)p_g(t)\ dt.
 $$
 
 The stop time includes detection, decision, actuation and convergence, not merely the first alarm. The model assumes the relevant harmful exposure is represented by the candidate fraction. A shared dependency affecting incumbent traffic invalidates that partition. Distinct affected users also require deduplicating requests.
