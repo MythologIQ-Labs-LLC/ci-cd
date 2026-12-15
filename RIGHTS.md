@@ -28,7 +28,7 @@ Credit the work as "Kevin Knapp, MythologIQ Labs LLC" (B3), with this acknowledg
 
 Third-party material is kept only once permission to redistribute it is verified; otherwise it is held out and removed or replaced (B5). A citation credits a source but does not give permission to redistribute it. Record the license of any third-party file before it is added.
 
-The two banner images in [`assets/`](assets/README.md) stay only if the terms of the tool that generated them allow this use; otherwise they are replaced with SVG artwork (B4). The asset inventory records the tool and its terms.
+The owner decided on 15 December 2026 to keep the two banner images in [`assets/`](assets/README.md) as they are, without recording the tool that generated them (B4, revised). Like the rest of `assets/`, they are all rights reserved.
 
 ## Release formats
 
