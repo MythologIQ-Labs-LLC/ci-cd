@@ -1,5 +1,7 @@
 # Assembled editions and build receipt
 
+> **Closeout draft, pending rebuild:** This branch contains the three owner-authorized policy-consistency source corrections and their corresponding assembled Markdown text changes. The PDF and the historical build receipt below still describe the prior working candidate. Run the canonical builder with `--pdf`, then `--check`, refresh the receipt and verify both outputs before merge or release. Neither this branch nor the previous PDF constitutes independent acceptance.
+
 *Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
 
 This folder holds the whole book assembled in reading order, in the two formats the owner chose on 14 December 2026:
