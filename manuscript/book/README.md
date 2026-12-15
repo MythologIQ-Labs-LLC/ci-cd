@@ -1,7 +1,7 @@
 # Engineering Trustworthy Software Delivery
 **Kevin Knapp**
 
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
 
 [Preface](front-matter/preface.md) · [Introduction](front-matter/introduction.md) · [Reader guide](front-matter/reader-guide.md)
 

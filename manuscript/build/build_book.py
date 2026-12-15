@@ -46,8 +46,9 @@ TITLE = "Engineering Trustworthy Software Delivery"
 AUTHOR = "Kevin Knapp"
 STATUS = (
     "Public working manuscript, evidence-restored edition, assembled for reading. "
-    "Rights reserved pending clearance. Qualified human technical and editorial "
-    "review required before final publication; final publication not authorized."
+    "Rights reserved pending clearance. Independent technical and editorial "
+    "review (by a qualified human or a separate agent) required before final "
+    "publication; final publication not authorized."
 )
 # Each source file repeats its status line for readers who open it alone; the
 # assembled edition states it once, in the title block.
