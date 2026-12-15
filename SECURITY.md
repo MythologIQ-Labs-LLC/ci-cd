@@ -3,7 +3,7 @@
 The owner recorded these decisions on 14 December 2026 in [issue 7](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/7) (A4 to A6).
 
 ## Reporting vulnerabilities
-The owner decided to use GitHub's private vulnerability reporting (A4): open this repository's **Security** tab and choose **Report a vulnerability**. Turning the setting on is an owner action that has not yet been confirmed by a read-back of the repository settings. If the **Report a vulnerability** button is not shown, open an issue that asks the owner for a private contact channel, and put no vulnerability details in it.
+The owner decided to use GitHub's private vulnerability reporting (A4): open this repository's **Security** tab and choose **Report a vulnerability**. The setting is on: a read-back of the repository settings on 15 December 2026 returned private vulnerability reporting as enabled. If the **Report a vulnerability** button is not shown, open an issue that asks the owner for a private contact channel, and put no vulnerability details in it.
 Do not publish sensitive vulnerability details in an issue, pull request or discussion.
 
 ## Response

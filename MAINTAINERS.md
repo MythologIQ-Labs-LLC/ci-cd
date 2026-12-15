@@ -11,7 +11,7 @@ This roster accompanies [repository governance](GOVERNANCE.md). It records decla
 | Architecture decision acceptance | Kevin Knapp | See the [architecture owner register](docs/README.md) (A7) |
 | AI assistants (Claude, Codex, ChatGPT) | Act through the owner's GitHub account | No authority of their own (A8) |
 | Independent review of ordinary changes | Codex automated review at the exact head | Counts as the independent review for ordinary changes only (A2, A8) |
-| Independent technical and editorial acceptance for publication | Not yet performed | A qualified human or a separate agent review, as [governance](GOVERNANCE.md) describes ([issue 25](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25)) |
+| Independent technical and editorial acceptance for publication | Manuscript source reviewed by separate agents on 15 December 2026 ([record](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25#issuecomment-7751279362)) | A qualified human or a separate agent review, as [governance](GOVERNANCE.md) describes ([issue 25](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25)) |
 
 Authorship and contribution credit are distinct from authority to merge, grant access, amend policy, or authorize publication. No reviewer approval or legal clearance is implied beyond what the table states.
 
