@@ -1,6 +1,6 @@
 # Assembled editions and build receipt
 
-> **Publication candidate, not a release:** the Markdown and PDF below were built from the independently accepted manuscript source ([R20 acceptance record](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25#issuecomment-7751279362)) under the [owner-approved gate separation](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/7#issuecomment-7749265594). They are presented for the owner's publication decision under [R21](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26). Nothing here is tagged, released or authorized for publication.
+> **Publication candidate, on hold; not a release:** the Markdown and PDF below were built from the independently accepted manuscript source ([R20 acceptance record](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25#issuecomment-7751279362)) under the [owner-approved gate separation](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/7#issuecomment-7749265594). On 15 December 2026 the owner held publication until the two remaining gates in the [release gate](../../docs/evidence-policy.md#release-gate), comprehensive citation appraisal and full rights and disclosure clearance, are satisfied ([R21](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26)). Nothing here is tagged, released or authorized for publication.
 
 *Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
 
@@ -46,7 +46,7 @@ The 21 figures are SVG files and print as vector graphics. Each is drawn wider t
 
 ## Receipt for this build
 
-Built on 15 December 2026 from the accepted manuscript source: the tree of `b5623a2` ([pull request 74](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/74)), with the figure-fitting change to the PDF route made in this pull request. That change does not alter the Markdown edition.
+Built on 15 December 2026 from the accepted manuscript source: the tree of `b5623a2`, merged to `main` unchanged as `9a15505` ([pull request 74](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/74)), with the figure-fitting change to the PDF route made in this pull request. That change does not alter the Markdown edition.
 
 | Output | Size | SHA-256 |
 |---|---|---|
