@@ -99,7 +99,7 @@ S12 is the boundary. M2, M3 and M4 accept a release whose code fails its own fun
 - The synthetic artifact has no dependencies. The fixture does not model dependency resolution or the provenance field `resolvedDependencies`. It also produces no dependency inventory, SBOM, vulnerability scan or license scan. Those obligations are open. A dependency or security-scanning template was deliberately deferred, because it would execute third-party scanner code that has not been qualified (see [issue #20](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/20)).
 - The workflow template uses one external action, `actions/checkout`, pinned to a full commit SHA. Its own license and security terms apply to anyone who adopts it, and they were not reviewed for this page. The [workflow catalog notes](../../../workflows/README.md) say a pin is not a security audit.
 - The workflow checker, [check_workflows.py](../../../proofs/check_workflows.py), needs the third-party package PyYAML. Without it, the check reports NOT_RUN and exits 2.
-- This page, the fixture and the template are covered by the repository's rights-reserved notice, and no open license is granted. See the [evidence policy](../../../docs/evidence-policy.md).
+- This page and recorded results remain rights reserved. The listed fixture source, tests and workflow template are MIT licensed under the [repository's explicit license inventory](../../../LICENSES/MIT-files.txt). External dependencies retain their own terms. See [rights and licensing](../../../RIGHTS.md).
 
 ## Secure reference patterns in the templates
 

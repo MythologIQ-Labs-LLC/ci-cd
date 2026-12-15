@@ -1,4 +1,4 @@
-# Public working manuscript, based on v0.20. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.
+# Teaching fixture for Engineering Trustworthy Software Delivery, not a production tool. MIT licensed: see LICENSES/MIT.txt and RIGHTS.md at the repository root.
 """Offline teaching fixture, not a production verifier or native Windows test."""
 import hashlib
 import hmac

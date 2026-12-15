@@ -160,15 +160,15 @@ Every first attempt reports action_required and no returned jobs; every second a
 
 ### Same workflow, different verification subject: Stage B9
 
-Two previously selected successful Case P CI runs on adjacent revisions provide a source-bound external case. Both have 23 matching job names; both use byte-identical declared workflow source. Complete nontruncated provider tree maps, fetched by explicit root IDs, and commit comparison identify exactly two changed leaf blobs: printer implementation and a feature regression test. Nine of eleven captured source pairs are unchanged; two are changed.
+Two previously selected successful Case P CI runs on adjacent revisions provide a source-bound external case. Both have 23 matching job names; both use byte-identical declared workflow source. Complete nontruncated provider tree maps, fetched by explicit root IDs, and commit comparison identify exactly two changed leaf blobs: one implementation file and one regression test. Nine of eleven captured source pairs are unchanged; two are changed.
 
 | Selected job | Earlier / later recorded seconds | Declared verification scope |
 |---|---:|---|
-| rustfmt | 7 / 9 | Workspace-wide formatting |
-| docs | 20 / 23 | Workspace Rust documentation generation with warnings denied |
-| stable native test | 45 / 45 | Workspace builds, PCRE2 tests and additional checks |
+| Formatting | 7 / 9 | Workspace-wide formatting |
+| Documentation | 20 / 23 | Workspace documentation generation with warnings denied |
+| Native test | 45 / 45 | Workspace builds, optional-engine tests and additional checks |
 
-All three selected job labels and step-name/conclusion sequences agree, and all are successful on both subjects. However, the changed Rust implementation belongs to a declared workspace member; the changed test is relevant to integration verification, although exact module registration and test execution were not independently traced. A job named docs can consume implementation code. The unchanged workflow, lockfile and scripts do not establish equivalence of the verification subject. Mutable runner/toolchain/action references and package installation add unresolved context identity. No complete transitive input closure, executed command logs, or independent provenance was established. Neither job-name repetition nor equal timing demonstrates waste or safe reuse.
+All three selected job labels and step-name/conclusion sequences agree, and all are successful on both subjects. However, the changed implementation belongs to a declared workspace member; the changed test is relevant to integration verification, although exact module registration and test execution were not independently traced. A documentation job can consume implementation code. The unchanged workflow, lockfile and scripts do not establish equivalence of the verification subject. Mutable runner/toolchain/action references and package installation add unresolved context identity. No complete transitive input closure, executed command logs, or independent provenance was established. Neither job-name repetition nor equal timing demonstrates waste or safe reuse.
 
 See bounded source trace and limitations, tree reconciliation, job summary and custody. This supports a conservative decision boundary, not an optimization of the external project.
 

@@ -257,7 +257,7 @@ The tests plant five defective gates and require each to be caught. A gate that 
 - Nothing is claimed for Windows, macOS, arm64, or any compiler or interpreter version other than those listed.
 - These 15 rows are separate local observations. They do not change the original campaign counts in this chapter or establish native equivalence.
 
-A hosted run of the template's exact bytes concluded successfully on a standard GitHub-hosted Ubuntu runner on 14 December 2026; see the [catalog qualification receipt](../../../docs/catalog-qualification.md). That receipt records the job's conclusion, not which cases executed. It is not evidence that any particular case ran on the hosted runner.
+A hosted run of a copy of the template, differing only by an added `pull_request` trigger, concluded successfully on a standard GitHub-hosted Ubuntu runner on 14 December 2026; see the [catalog qualification receipt](../../../docs/catalog-qualification.md). That receipt records the job's conclusion, not which cases executed. It is not evidence that any particular case ran on the hosted runner.
 
 **Before copying the workflow.** The [inactive template](../../../workflows/32-provenance-equivalence.yml) starts only on `workflow_dispatch`, reads repository contents only, pins its checkout action by commit and does not persist credentials. It promotes and uploads nothing. Check these points before adapting it:
 
@@ -326,7 +326,7 @@ The historical ledger records several distinct examples. They are deliberately s
 - Case E Linux installed stage recorded source, binary and manifest identities but failed the required typed batch-limit refusal. A different adaptive-success run addressed different source and obligations. Do not infer a causal platform effect.
 - Case E reconstructed Windows comparison passed scoped throughput/output checks on rebuilt historical sources; original VM binaries were unavailable. A distinct-version rollback run passed the documented development-package transition, not production acceptance.
 - Case B [case record] records successful v0.4.6 publication and outstanding independent consumer attestation and tamper acceptance. Publication is not consumer validation.
-- Calculator [case record] specifies clean-root and graph/byte comparisons; the criteria are not passing receipts.
+- A further case [case record] specifies clean-root and graph/byte comparisons; the criteria are not passing receipts.
 - Case C [case record] reports a Codespace storage-startup failure despite passing runner CI. Exact paired resource and subject identities remain incomplete.
 - Case A [case record] contains a verified lockfile-only source revision and reported unchanged 2,218/2,218 proof projection, but also failed full-gate areas. The narrower evidence is not full acceptance.
 - Case I [case record] reports a release-backed add-on availability gap despite stubbed tests and green CI families. The historical audit is not freshly verified customer availability.
@@ -349,7 +349,7 @@ for positive net benefit over N comparable items. If b≤a and M≥0, increased 
 
 ### The actual historical baseline
 
-The research recovered Case G PR [case record]'s CI run and Docker run. Their provider head differs from the actual merged checkout. The observed thirteen CI job intervals sum to 9,071 seconds; Docker adds 28 seconds. For CI attempt 1, the job envelope is 2,634 seconds (00:46:49–01:30:43 UTC on November 19, 2026); the provider run-record span from creation to last recorded update is 2,653 seconds (00:46:31–01:30:44 UTC). The 19-second difference is not a measurement of scheduler queue time or billed overhead. These are distinct timestamp boundaries.
+The research recovered Case G PR [case record]'s CI run and Docker run. Their provider head differs from the actual merged checkout. The observed thirteen CI job intervals sum to 9,071 seconds; Docker adds 28 seconds. For CI attempt 1, on one day in November 2026, the job envelope is 2,634 seconds; the provider run-record span from creation to last recorded update is 2,653 seconds. The 19-second difference is not a measurement of scheduler queue time or billed overhead. These are distinct timestamp boundaries.
 
 Two named jobs, checks and plugin, occupy 87 seconds in this historical roster. If their full obligations could be established elsewhere and that transfer were authorized, at most those 87 seconds of the recorded roster would be removed by relocating those jobs alone, approximately 0.956% of total occupied time. This is a conditional gross occupancy bound, not a global portability bound, billing estimate or net saving.
 

@@ -199,7 +199,7 @@ The attempt ledger contains one hundred distinct returned job records for each a
 
 A run identifier alone cannot distinguish the two outcomes. An attempt-aware accounting and evidence consumer must establish which execution or composition is actually referenced.
 
-The source-bound Case P comparison supplies the converse identity problem: adjacent revisions have identical workflow blobs and all 23 job names match, while two Rust source/test leaves changed. The documentation job statically invokes workspace Rust documentation generation, including private items and warning enforcement. Identical configuration is not identical verification input. Neither the sampled job records nor the static trace establishes complete dependency closure or safe reuse. Use them to identify questions for the applicability decision, not to authorize it.
+The source-bound Case P comparison supplies the converse identity problem: adjacent revisions have identical workflow blobs and all 23 job names match, while two source/test leaves changed. The documentation job statically invokes workspace documentation generation, including private items and warning enforcement. Identical configuration is not identical verification input. Neither the sampled job records nor the static trace establishes complete dependency closure or safe reuse. Use them to identify questions for the applicability decision, not to authorize it.
 
 ### Decide whether to reuse, rerun or hold
 
