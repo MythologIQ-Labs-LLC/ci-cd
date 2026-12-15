@@ -5,7 +5,7 @@
 
 [Preface](front-matter/preface.md) · [Introduction](front-matter/introduction.md) · [Reader guide](front-matter/reader-guide.md)
 
-The whole book is also assembled in reading order as [one Markdown file](../build/engineering-trustworthy-software-delivery.md) and a [prior PDF print candidate](../build/engineering-trustworthy-software-delivery.pdf) that is not synchronized with the current Markdown. The files in this folder remain the source; the [build receipt](../build/README.md) records how the assembled editions were made and what the PDF does not show.
+The whole book is also assembled in reading order as [one Markdown file](../build/engineering-trustworthy-software-delivery.md) and a [PDF print candidate](../build/engineering-trustworthy-software-delivery.pdf). The files in this folder remain the source; the [build receipt](../build/README.md) records how the assembled editions were made and what the PDF does not show.
 
 ## Chapters
 
