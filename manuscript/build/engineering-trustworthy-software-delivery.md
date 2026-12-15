@@ -5290,7 +5290,7 @@ Two previously selected successful Case P CI runs on adjacent revisions provide 
 |---|---:|---|
 | Formatting | 7 / 9 | Workspace-wide formatting |
 | Documentation | 20 / 23 | Workspace documentation generation with warnings denied |
-| Native test | 45 / 45 | Workspace builds, optional regular-expression-engine tests and additional checks |
+| Native test | 45 / 45 | Workspace builds, optional-engine tests and additional checks |
 
 All three selected job labels and step-name/conclusion sequences agree, and all are successful on both subjects. However, the changed implementation belongs to a declared workspace member; the changed test is relevant to integration verification, although exact module registration and test execution were not independently traced. A documentation job can consume implementation code. The unchanged workflow, lockfile and scripts do not establish equivalence of the verification subject. Mutable runner/toolchain/action references and package installation add unresolved context identity. No complete transitive input closure, executed command logs, or independent provenance was established. Neither job-name repetition nor equal timing demonstrates waste or safe reuse.
 
