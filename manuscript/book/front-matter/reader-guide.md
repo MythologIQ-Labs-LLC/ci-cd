@@ -1,6 +1,6 @@
 # How to read and use this book
 
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
 
 
 This book assumes basic familiarity with source control, automated tests and the purpose of CI/CD. Git and GitHub Actions are used in several examples, but the reasoning is intended to transfer where the relevant obligations and platform contracts permit.

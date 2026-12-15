@@ -1,6 +1,6 @@
 # Harbor Dispatch: worked decisions and feedback
 
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
 
 *Constructed instructional scenario*
 

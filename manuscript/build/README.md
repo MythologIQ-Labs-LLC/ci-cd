@@ -1,6 +1,6 @@
 # Assembled editions and build receipt
 
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
 
 This folder holds the whole book assembled in reading order, in the two formats the owner chose on 14 December 2026:
 
@@ -44,12 +44,12 @@ The 21 figures are SVG files and print as vector graphics. LibreOffice does not 
 
 ## Receipt for this build
 
-Built on 14 December 2026 from `main` at 3355020 plus the changes in this pull request.
+Rebuilt on 15 December 2026 from `main` at 113166a plus the reviewer-wording change in its pull request.
 
 | Output | Size | SHA-256 |
 |---|---|---|
-| `engineering-trustworthy-software-delivery.md` | 931,464 bytes, 41 source files | `73cd08fc57334d89aafa8c62a1f19aa33e9cbad2240a3f1d397af5ed1a65f01c` |
-| `engineering-trustworthy-software-delivery.pdf` | 4,502,866 bytes, 321 letter pages | `ae8d6ca4b955ee001b017e1bd8542d14eed462cd845e45e279f13469c369ad1c` |
+| `engineering-trustworthy-software-delivery.md` | 931,640 bytes, 41 source files | `5d57c98b39468f1d5da6ef39b059691cfdea92c030f88cb0837f8b2b7d04e2ff` |
+| `engineering-trustworthy-software-delivery.pdf` | 4,503,013 bytes, 321 letter pages | `2f02c544f2002fc3115f2c567db4b8190ad0ee6ac6a94fabb001ca2a3e6479a4` |
 
 Tools: Python 3.13.18, pandoc 3.1.3, LibreOffice 24.2.7.2 (headless).
 

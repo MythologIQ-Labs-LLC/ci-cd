@@ -1,6 +1,6 @@
 # Preface
 
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
 
 
 *Author: Kevin Knapp. Public working manuscript; final publication not authorized.*
@@ -41,11 +41,11 @@ All studied case subjects are protected, including author-owned and third-party 
 
 ## Rights and publication status
 
-Rights are reserved pending verification of ownership and necessary permissions for the prose, figures and executable teaching code. No open license or other license grant is made by this edition. Public availability of this working manuscript does not grant a license or redistribution permission. Rights in third-party material remain with their respective holders; scholarly citation does not establish permission or ownership. Final publication requires documented rights clearance, independent requalification, qualified human technical and editorial review, and separate author authorization.
+Rights are reserved pending verification of ownership and necessary permissions for the prose, figures and executable teaching code. No open license or other license grant is made by this edition. Public availability of this working manuscript does not grant a license or redistribution permission. Rights in third-party material remain with their respective holders; scholarly citation does not establish permission or ownership. Final publication requires documented rights clearance, independent requalification, independent technical and editorial acceptance review by a qualified human or a separate agent review of the exact candidate, and separate author authorization. An agent review is not human peer review.
 
 ## About this edition
 
-This attributed working manuscript removes identifying case material and keeps original source evidence in restricted custody. The reported historical chapter experiment campaigns cannot be independently reproduced from this edition alone; the five offline laboratories are separate instructional fixtures, and the constructed experiments retained under `proofs/` at the repository root reproduce their own retained outputs. Constructed examples are distinguished from empirical results. Scholarly literature and general platform documentation retain appropriate attribution. Rights clearance, third-party disclosure basis, independent assessment of residual identification risk, human technical and editorial review, and publication authorization remain pending.
+This attributed working manuscript removes identifying case material and keeps original source evidence in restricted custody. The reported historical chapter experiment campaigns cannot be independently reproduced from this edition alone; the five offline laboratories are separate instructional fixtures, and the constructed experiments retained under `proofs/` at the repository root reproduce their own retained outputs. Constructed examples are distinguished from empirical results. Scholarly literature and general platform documentation retain appropriate attribution. Rights clearance, third-party disclosure basis, independent assessment of residual identification risk, independent technical and editorial acceptance review, and publication authorization remain pending.
 
 As the research develops, new findings may change particular explanations or recommendations. Such changes should be documented and reconciled with the original evidence, rather than silently overwrite it.
 

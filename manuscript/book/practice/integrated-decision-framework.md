@@ -1,6 +1,6 @@
 # Integrated assurance and economic decision framework
 
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Qualified human technical and editorial review required before final publication; final publication not authorized.*
+*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
 
 
 This synthesis is a reader-facing decision method, not a mandated policy or a claim of universal empirical superiority. It connects the ten chapters and the subsequent Chapter 8 experiments.
