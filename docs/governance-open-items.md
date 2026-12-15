@@ -19,7 +19,7 @@ Still open:
 |---|---|
 | Turn on GitHub private vulnerability reporting and confirm the setting by read-back (A4) | Outstanding |
 | Authenticated agent-principal and host bindings | NOT_ESTABLISHED. A8 sets what agents may do through the owner's account; it does not verify an agent's identity. Principal-dependent operations under [AGENTS.md](../AGENTS.md) still report AGENT_PRINCIPAL_NOT_ESTABLISHED. |
-| Qualified human technical and editorial reviewer for publication | NOT_ESTABLISHED ([issue 25](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25)) |
+| Independent technical and editorial acceptance review for publication, by a qualified human or a separate agent review (owner decision of 15 December 2026) | Not yet performed ([issue 25](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25)) |
 | Owner acceptance of the proposed reference collection architecture | Proposed |
 
 The canonical native repository checks have not been executed. Hosted document generation and structural validation do not establish runtime enforcement. Do not manually fabricate journal entries. The journals are initialized empty and require authorized runtime-backed evidence; public journal content must be screened for disclosure before any write.
