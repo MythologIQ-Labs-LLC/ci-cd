@@ -365,6 +365,33 @@ def print_math(pandoc: str, doc: dict) -> int:
     return len(nodes)
 
 
+# Width of the text block on the letter page that pandoc's default ODT uses.
+PRINT_WIDTH = "6.5in"
+
+
+def fit_images(node, count: list[int] | None = None) -> int:
+    """Give every figure the width of the text block.
+
+    The figures are drawn wider than a letter page's text block, and the ODT
+    writer places an image at its natural size, so without a width the right
+    side of each wide figure falls off the page. Height follows the aspect
+    ratio. Returns the number of images changed.
+    """
+    count = [0] if count is None else count
+    if isinstance(node, dict):
+        if node.get("t") == "Image":
+            attrs = node["c"][0][2]
+            attrs[:] = [kv for kv in attrs if kv[0] not in ("width", "height")]
+            attrs.append(["width", PRINT_WIDTH])
+            count[0] += 1
+        for value in node.values():
+            fit_images(value, count)
+    elif isinstance(node, list):
+        for value in node:
+            fit_images(value, count)
+    return count[0]
+
+
 def render_pdf(text: str) -> dict:
     pandoc = shutil.which("pandoc")
     soffice = shutil.which("soffice")
@@ -377,6 +404,7 @@ def render_pdf(text: str) -> dict:
             [pandoc, "--from", "markdown+tex_math_dollars", "--to", "json"],
             input=pdf_markdown(text), capture_output=True, text=True, check=True, cwd=ROOT).stdout)
         formulas = print_math(pandoc, doc)
+        figures = fit_images(doc)
         subprocess.run([
             pandoc, "--from", "json", "--to", "odt",
             "--resource-path", str(OUT_MD.parent), "-o", str(odt),
@@ -391,7 +419,8 @@ def render_pdf(text: str) -> dict:
     }
     return {"pdf": OUT_PDF.relative_to(ROOT).as_posix(),
             "sha256": hashlib.sha256(OUT_PDF.read_bytes()).hexdigest(),
-            "bytes": OUT_PDF.stat().st_size, "formulas_as_text": formulas, **versions}
+            "bytes": OUT_PDF.stat().st_size, "formulas_as_text": formulas,
+            "figures_fitted": figures, **versions}
 
 
 def main() -> int:
