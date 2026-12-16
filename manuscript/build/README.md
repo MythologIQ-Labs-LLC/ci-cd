@@ -1,6 +1,6 @@
 # Assembled editions and build receipt
 
-> **Corrected Markdown working candidate; publication on hold:** all 41 source sections have been reconciled against the assembled Markdown using a connector-based comparison. Native canonical-builder qualification and independent acceptance of the corrections remain pending. PDF regeneration is deferred from immediate remediation at the owner's direction; the existing PDF is the earlier working candidate, not a rendering of this corrected edition. Do not distribute it as current. Final publication remains on hold under [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
+> **Corrected Markdown working candidate; publication on hold:** the assembled Markdown is built by the canonical builder from the 41 source files, which carry the citation corrections of 16 December 2026. The native qualification and independent acceptance records for this candidate are in [pull request 77](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/77) and [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26). PDF regeneration is deferred at the owner's direction; the existing PDF is the earlier working candidate, not a rendering of this corrected edition. Do not distribute it as current. Final publication remains on hold under issue #26.
 
 > **Historical build receipt, not a current package acceptance:** the previous Markdown and the retained PDF were built from the independently accepted manuscript source ([R20 acceptance record](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25#issuecomment-7751279362)) under the [owner-approved gate separation](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/7#issuecomment-7749265594). On 15 December 2026 the owner held publication until the two remaining gates in the [release gate](../../docs/evidence-policy.md#release-gate), comprehensive citation appraisal and full rights and disclosure clearance, are satisfied ([R21](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26)). Nothing here is tagged, released or authorized for publication.
 
@@ -45,6 +45,16 @@ Neither tool on the build machine renders Mermaid diagrams or TeX, and no extra 
 - **Formulas:** each of the 54 formulas prints as formatted text, with italics, subscripts and superscripts, fractions written with a slash and binomial coefficients as C(n, k). The Markdown edition shows them typeset.
 
 The 21 figures are SVG files and print as vector graphics. Each is drawn wider than the text block of a letter page, so the PDF route scales every figure to the 6.5-inch text width; text inside the wide grid figures is small in print and can be enlarged on screen. LibreOffice does not produce byte-identical PDFs between runs, so the PDF is identified by the hash below rather than checked byte for byte.
+
+## Receipt for the corrected Markdown
+
+Built on 16 December 2026 with `python3 manuscript/build/build_book.py` (Python 3.13.18, Linux x86_64) from the 41 source files carrying the citation corrections; `build_book.py --check` then reports the book current. No PDF was built from this source.
+
+| Output | Size | SHA-256 |
+|---|---|---|
+| `engineering-trustworthy-software-delivery.md` | 934,535 bytes, 41 source files | `3a37a46b6d1a3bff597004ccf7cb93d626f6b1bc45ab8765cf2ce50ecb9efc52` |
+
+The commands, exit codes and counts of the native qualification, and the independent acceptance record, are in [pull request 77](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/77).
 
 ## Receipt for the prior native build (historical; not the corrected Markdown)
 
