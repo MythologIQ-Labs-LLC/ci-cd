@@ -3,7 +3,7 @@
 *Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
 
 
-References are arranged alphabetically by author or institutional author. All public locators were retained and reconciled; duplicate locators and sections of the same specification are grouped by work. Metadata checked on 10 December 2026; this is not a full-text claim audit. Eight works cited in the chapters but missing from that list were added on 12 December 2026; one of them, the Bazel 8.3 command-line reference, could not be retrieved for metadata verification. Three more cited works (Kingman, actionlint and zizmor) were added on 14 December 2026 during claim validation. For versionless preprint URLs, the stated version is the one observed during metadata checking, not necessarily the version consulted in the original research. Preprints and drafts are not treated as peer-reviewed or approved standards. Undated documentation is marked n.d. Where a venue is not established, that uncertainty is stated. Original case-source records are not part of this edition.
+References are arranged alphabetically by author or institutional author. All public locators were retained and reconciled; duplicate locators and sections of the same specification are grouped by work. Initial metadata checked on 10 December 2026. Subsequent scoped citation appraisal and targeted remediation are recorded in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26); evidence depth varies from authoritative abstracts to original papers, with access limitations retained. This is not independent replication or a comprehensive full-text claim audit. Eight works cited in the chapters but missing from that list were added on 12 December 2026; one of them, the Bazel 8.3 command-line reference, could not be retrieved for metadata verification. Three more cited works (Kingman, actionlint and zizmor) were added on 14 December 2026 during claim validation. For versionless preprint URLs, the stated version is the one observed during metadata checking, not necessarily the version consulted in the original research. Preprints and drafts are not treated as peer-reviewed or approved standards. Undated documentation is marked n.d. Where a venue is not established, that uncertainty is stated. Original case-source records are not part of this edition.
 
 ## References
 
@@ -17,7 +17,7 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
 - Barr, E. T., Harman, M., McMinn, P., Shahbaz, M., & Yoo, S. (2015). The Oracle Problem in Software Testing: A Survey. IEEE Transactions on Software Engineering, 41(5), 507–525. <https://doi.org/10.1109/TSE.2014.2372785>  
   Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
-- Bazel. (n.d.). Bazel 8.3 command-line reference. Versioned Bazel documentation; page metadata could not be retrieved for verification on 12 December 2026. <https://bazel.build/versions/8.3.0/reference/command-line-reference>  
+- Bazel. (n.d.). Bazel 8.3 command-line reference. Versioned Bazel documentation; direct versioned page not retrieved during publication appraisal; indexed version-specific documentation supports the cache-safety rationale. <https://bazel.build/versions/8.3.0/reference/command-line-reference>  
   Reading: [03-input-consumption-binding (reference)](03-input-consumption-binding.md).
 - Becker, J., Rush, N., Barnes, E., & Rein, D. (2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv:2507.09089v1. Preprint. <https://arxiv.org/html/2507.09089v1>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
@@ -25,7 +25,7 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Beheshtian, M. J., Bavand, A., & Rigby, P. C. (2022). Software Batch Testing to Save Build Test Resources and to Reduce Feedback Time. ICSE 2022 journal-first presentation of IEEE Transactions on Software Engineering article, DOI 10.1109/TSE.2021.3070269. <https://conf.researchr.org/details/icse-2022/icse-2022-journal-first-papers/61/Software-Batch-Testing-to-Save-Build-Test-Resources-and-to-Reduce-Feedback-Time>  
   Reading: [02-qualification-cadence](../chapters/02-qualification-cadence.md).
-- Besker, T., Martini, A., & Bosch, J. (2019). Software Developer Productivity Loss Due to Technical Debt - A replication and extension study examining developers’ development work. Journal of Systems and Software, 156, 41–61. Author manuscript. <https://research.chalmers.se/publication/511450/file/511450_Fulltext.pdf>  
+- Besker, T., Martini, A., & Bosch, J. (2019). Software Developer Productivity Loss Due to Technical Debt - A replication and extension study examining developers’ development work. Journal of Systems and Software, 156, 41–61. DOI 10.1016/j.jss.2019.06.004. Author manuscript. <https://research.chalmers.se/publication/511450/file/511450_Fulltext.pdf>  
   Reading: [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
 - Bezemer, C.-P., McIntosh, S., Adams, B., German, D. M., & Hassan, A. E. (2017). An Empirical Study of Unspecified Dependencies in Make-Based Build Systems. Empirical Software Engineering, 22(6), 3117–3148. <https://rebels.cs.uwaterloo.ca/journalpaper/2017/03/07/an-empirical-study-of-unspecified-dependencies-in-make-based-build-systems.html>  
   Reading: [03-change-propagation](../chapters/03-change-propagation.md).
@@ -63,7 +63,7 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
 - Fluri, J., Fornari, F., & Pustulka, E. (2024). On the importance of CI/CD practices for database applications. Journal of Software: Evolution and Process, 36(12), e2720. <https://doi.org/10.1002/smr.2720>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
-- Fu, H., Ermedahl, A., Eldh, S., Wiklund, K., Haller, P., & Artho, C. (2026). Where did we fail? -- Reproducing build failures in embedded open source software. arXiv:2604.27075v1. Preprint. <https://arxiv.org/html/2604.27075v1>  
+- Fu, H., Ermedahl, A., Eldh, S., Wiklund, K., Haller, P., & Artho, C. (2026). Where did we fail? -- Reproducing build failures in embedded open source software. EASE 2026 AI Models/Data track, conference acceptance confirmed; proceedings version not appraised. Consulted preprint: arXiv:2604.27075v1. <https://arxiv.org/html/2604.27075v1>; <https://conf.researchr.org/details/ease-2026/ease-2026-ai-models---data/6/Where-did-we-fail-Reproducing-build-failures-in-embedded-open-source-software>  
   Reading: [06-execution-environment-equivalence](../chapters/06-execution-environment-equivalence.md).
 - Gallaba, K., Lamothe, M., & McIntosh, S. (2022). Lessons from Eight Years of Operational Data from a Continuous Integration Service: An Exploratory Case Study of CircleCI. ICSE 2022, 1330–1342. <https://rebels.cs.uwaterloo.ca/confpaper/2022/05/21/lessons-from-eight-years-of-operational-data-from-a-continuous-integration-service.html>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
@@ -103,7 +103,7 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
 - Khatua, A., Zhu, H., Tran, P., Prabhudesai, A., Sadrieh, F., Lieberwirth, J. K., Yu, X., Fu, Y., Ryan, M. J., Pei, J., & Yang, D. (2026). CooperBench: Why Coding Agents Cannot be Your Teammates Yet. arXiv:2601.13295v1. Preprint. <https://arxiv.org/html/2601.13295v1>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
-- Kingman, J. F. C. (1961). The single server queue in heavy traffic. Mathematical Proceedings of the Cambridge Philosophical Society, 57(4), 902–904. <https://doi.org/10.1017/S0305004100036094>  
+- Kingman, J. F. C. (1961). The single server queue in heavy traffic. Mathematical Proceedings of the Cambridge Philosophical Society, 57(4), 902–904. <https://doi.org/10.1017/S0305004100036094> Original article body not retrieved in the publication appraisal; approximation corroborated by later scholarship.  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Knight, J. C., & Leveson, N. G. (1986). An Experimental Evaluation of the Assumption of Independence in Multiversion Programming. IEEE Transactions on Software Engineering, 12(1), 96–109. <https://doi.org/10.1109/TSE.1986.6312924>  
   Reading: [01-assurance-opening](../chapters/01-assurance-opening.md); [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
@@ -113,7 +113,7 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
 - Lenarduzzi, V., Lomio, F., Saarimäki, N., & Taibi, D. (2020). Does migrating a monolithic system to microservices decrease the technical debt? Journal of Systems and Software, 169, 110710. <https://doi.org/10.1016/j.jss.2020.110710>  
   Reading: [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
-- Lindon, M., Sanden, C., & Shirikian, V. (2022). Rapid Regression Detection in Software Deployments through Sequential Testing. arXiv:2205.14762v2. Preprint. <https://arxiv.org/abs/2205.14762>  
+- Lindon, M., Sanden, C., & Shirikian, V. (2022). Rapid Regression Detection in Software Deployments through Sequential Testing. KDD 2022, 3336–3346. DOI 10.1145/3534678.3539099. Consulted preprint: arXiv:2205.14762v2. <https://arxiv.org/abs/2205.14762>  
   Reading: [07-product-quality](../chapters/07-product-quality.md).
 - Little, J. D. C. (1961). A Proof for the Queuing Formula: L = λW. Operations Research, 9(3), 383–387. <https://doi.org/10.1287/opre.9.3.383>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
@@ -121,17 +121,19 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Lyell, D., & Coiera, E. (2017). Automation bias and verification complexity: a systematic review. Journal of the American Medical Informatics Association, 24(2), 423–431. DOI 10.1093/jamia/ocw105. <https://pmc.ncbi.nlm.nih.gov/articles/PMC7651899/>  
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
-- Malka, J., Zacchiroli, S., & Zimmermann, T. (2025). Does Functional Package Management Enable Reproducible Builds at Scale? Yes. arXiv:2501.15919v1. Preprint. <https://arxiv.org/html/2501.15919v1>  
+- Malka, J., Zacchiroli, S., & Zimmermann, T. (2025). Does Functional Package Management Enable Reproducible Builds at Scale? Yes. MSR 2025, 775–787. DOI 10.1109/MSR66628.2025.00115. Consulted preprint: arXiv:2501.15919v1. <https://arxiv.org/html/2501.15919v1>  
   Reading: [06-execution-environment-equivalence](../chapters/06-execution-environment-equivalence.md).
 - McIntosh, S., Kamei, Y., Adams, B., & Hassan, A. E. (2016). An Empirical Study of the Impact of Modern Code Review Practices on Software Quality. Empirical Software Engineering, 21(5), 2146–2189. <https://rebels.cs.uwaterloo.ca/journalpaper/2015/03/03/an-empirical-study-of-the-impact-of-modern-code-review-practices-on-software-quality.html>  
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
 - Microsoft. (n.d.). Architecture strategies for safe deployment practices. Azure Well-Architected Framework, Microsoft Learn. <https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments>  
   Reading: [07-product-quality](../chapters/07-product-quality.md).
+- Mehnaz, L., Wang, J., Stewart, B., Lee, D. J., Song, Z., Parker, R., & Kavalerov, I. (2026). Regression Test Selection at Scale. Google Research publication listing; author order and initials follow the downloadable paper; venue and publication status not established. <https://research.google/pubs/regression-test-selection-at-scale-4/>; paper: <https://storage.googleapis.com/gweb-research2023-media/pubtools/1048985.pdf>  
+  Reading: [03-change-propagation](../chapters/03-change-propagation.md).
 - Mokhov, A., Mitchell, N., & Peyton Jones, S. (2018). Build Systems à la Carte. Proceedings of the ACM on Programming Languages (ICFP). <https://doi.org/10.1145/3236774>  
   Reading: [03-change-propagation](../chapters/03-change-propagation.md).
 - Mokhov, A., Mitchell, N., & Peyton Jones, S. (2020). Build systems à la carte: Theory and practice. Journal of Functional Programming, 30, e11. <https://doi.org/10.1017/S0956796820000088>  
   Reading: [03-input-consumption-binding (reference)](03-input-consumption-binding.md).
-- Moriconi, F., Durieux, T., Falleri, J.-R., Troncy, R., & Francillon, A. (2025). GHALogs: Large-scale dataset of GitHub Actions runs. MSR 2025, Data and Tool Showcase. <https://2025.msrconf.org/details/msr-2025-data-and-tool-showcase-track/1/GHALogs-Large-scale-dataset-of-GitHub-Actions-runs>  
+- Moriconi, F., Durieux, T., Falleri, J.-R., Troncy, R., & Francillon, A. (2025). GHALogs: Large-scale dataset of GitHub Actions runs. MSR 2025, Data and Tool Showcase. <https://2025.msrconf.org/details/msr-2025-data-and-tool-showcase-track/1/GHALogs-Large-scale-dataset-of-GitHub-Actions-runs>; paper: <https://www.s3.eurecom.fr/docs/msr25_moriconi.pdf>; dataset: <https://zenodo.org/records/14796970>  
   Reading: [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
 - NASA. (2022, September 8). Software Assurance and Software Safety Standard. NASA-STD-8739.8B, Change 0. <https://standards.nasa.gov/standard/nasa/nasa-std-87398>  
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
@@ -149,8 +151,6 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Pang, R., Caceres, R., Burrows, M., Chen, Z., Dave, P., Germer, N., Golynski, A., Graney, K., Kang, N., Kissner, L., Korn, J. L., Parmar, A., Richards, C. D., & Wang, M. (2019). Zanzibar: Google’s Consistent, Global Authorization System. USENIX ATC 2019, 33–46. <https://www.usenix.org/conference/atc19/presentation/pang>  
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
-- Parker, R., Mehnaz, L., Song, C., Wang, M., Lee, D., Stewart, B., & Kavalerov, I. (2026). Regression Test Selection at Scale. Google Research publication listing; venue and publication status not established by listing. <https://research.google/pubs/regression-test-selection-at-scale-4/>  
-  Reading: [03-change-propagation](../chapters/03-change-propagation.md).
 - Peralta, S. R. O., Hoshi, F., Washizaki, H., Ubayashi, N., Kondo, I., Higo, Y., Mukai, H., Yoshida, N., Kusama, K., Tanaka, H., & Fan, Y. (2026). Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study. arXiv:2605.22534v1. Preprint. <https://arxiv.org/html/2605.22534v1>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Petrović, G., Ivanković, M., Fraser, G., & Just, R. (2021). Does Mutation Testing Improve Testing Practices? ICSE 2021, 910–921. <https://homes.cs.washington.edu/~rjust/publ/PetrovicIFJ2021b-abstract.html>; also listed by Google Research under the title "Long Term Effects of Mutation Testing" with the same venue and pages <https://research.google/pubs/long-term-effects-of-mutation-testing/>  
@@ -165,15 +165,15 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [06-execution-environment-equivalence](../chapters/06-execution-environment-equivalence.md).
 - rhysd. (n.d.). actionlint: Static checker for GitHub Actions workflow files. GitHub repository, usage documentation. <https://github.com/rhysd/actionlint/blob/main/docs/usage.md>  
   Reading: [10-engineering-control-evaluation](../chapters/10-engineering-control-evaluation.md).
-- Rostami Mazrae, P., Decan, A., Mens, T., & Wessel, M. (2026). An Empirical Study of the Evolution of GitHub Actions Workflows. arXiv:2602.14572v3. Preprint. <https://arxiv.org/abs/2602.14572>  
+- Rostami Mazrae, P., Decan, A., Mens, T., & Wessel, M. (2026). An Empirical Study of the Evolution of GitHub Actions Workflows. Journal of Systems and Software, 236, 112824. DOI 10.1016/j.jss.2026.112824. Consulted preprint: arXiv:2602.14572v3. <https://arxiv.org/abs/2602.14572>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
 - Rust Project. (n.d.). Testing with CI. Rust Compiler Development Guide. <https://rustc-dev-guide.rust-lang.org/tests/ci.html>  
   Reading: [02-qualification-cadence](../chapters/02-qualification-cadence.md).
 - Sadowski, C., Söderberg, E., Church, L., Sipko, M., & Bacchelli, A. (2018). Modern Code Review: A Case Study at Google. ICSE 2018, Software Engineering in Practice. <https://research.google/pubs/modern-code-review-a-case-study-at-google/>  
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
-- Shakhabov, A. (2026). Autonomous Code Review: Hidden-Test Results on GitHub Issues. arXiv:2611.10098v1. Preprint. <https://arxiv.org/abs/2611.10098>  
+- Shakhabov, A. (2026). Autonomous Code Review: Hidden-Test Results on GitHub Issues. arXiv:2611.10098v1. Preprint. <https://arxiv.org/abs/2611.10098>; consulted via a PDF mirror <https://borowiecki.dev/pdf/2611.10098>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
-- Shen, Z., Zhang, H., & Wang, Z. (2026). How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches. arXiv:2611.33639v1. Preprint. <https://arxiv.org/html/2611.33639v1>  
+- Shen, Z., Zhang, H., Zhang, W., & Wang, Z. (2026, December 6). More Effort or a Different Model? How AI Code Reviewers Handle Plausible-but-Wrong Patches. arXiv:2611.33639v2. Revised preprint; consulted via a PDF mirror <https://zga-arxiv.unionpdf.com/pdf/2611.33639>. Versioned record: <https://arxiv.org/abs/2611.33639v2>. Earlier v1: Shen, Z., Zhang, H., & Wang, Z. (2026). How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches. <https://arxiv.org/html/2611.33639v1>. The revision changes authorship, title and evaluation labels; the two versions' results are not pooled.  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Shi, A., Gyori, A., Mahmood, S., Zhao, P., & Marinov, D. (2018). Evaluating test-suite reduction in real software evolution. ISSTA 2018, 84–94. <https://doi.org/10.1145/3213846.3213875>  
   Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
@@ -193,7 +193,7 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [06-execution-environment-equivalence](../chapters/06-execution-environment-equivalence.md).
 - Talebzadeh Bardsiri, A., Mens, T., Decan, A., Degueule, T., & Falleri, J.-R. (2026). Stuck on Red? Understanding GitHub Actions Failing Streaks. arXiv:2610.41863v1. Preprint. <https://arxiv.org/abs/2610.41863>  
   Reading: [05-pipeline-complexity](../chapters/05-pipeline-complexity.md).
-- Tufano, M., McClure, J., Cambronero, J., Cheng, S., Shi, S. Y., Wei, R., Chen, D., Ivancic, F., Dalloro, L., & Rondon, P. (2026). Grounding AI Agents in Contracts: An Empirical Evaluation of Spec-Driven Test Generation. SpecOps 2026, ACM. <https://research.google/pubs/grounding-ai-agents-in-contracts-an-empirical-evaluation-of-spec-driven-test-generation/>  
+- Tufano, M., McClure, J., Cambronero, J., Cheng, S., Shi, S. Y., Wei, R., Chen, D., Ivancic, F., Dalloro, L., & Rondon, P. (2026). Grounding AI Agents in Contracts: An Empirical Evaluation of Spec-Driven Test Generation. SpecOps 2026, ACM. <https://research.google/pubs/grounding-ai-agents-in-contracts-an-empirical-evaluation-of-spec-driven-test-generation/>; preprint record: <https://arxiv.org/abs/2608.17177>  
   Reading: [07-product-quality](../chapters/07-product-quality.md).
 - U.S. Food and Drug Administration. (2026, February). Computer Software Assurance for Production and Quality Management System Software. Final guidance, docket FDA-2022-D-0795. <https://www.fda.gov/regulatory-information/search-fda-guidance-documents/computer-software-assurance-production-and-quality-management-system-software>  
   Reading: [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md); [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).

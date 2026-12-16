@@ -1,5 +1,7 @@
 # Assembled editions and build receipt
 
+> **Citation-remediation staging branch, not a release:** the source corrections are pending independent acceptance. The assembled Markdown and PDF are the prior accepted working package, not synchronized with these staged source changes. Regenerate using the canonical builder, verify both outputs and obtain exact-candidate acceptance before merging. Final publication remains on hold under [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
+
 > **Publication candidate, on hold; not a release:** the Markdown and PDF below were built from the independently accepted manuscript source ([R20 acceptance record](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25#issuecomment-7751279362)) under the [owner-approved gate separation](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/7#issuecomment-7749265594). On 15 December 2026 the owner held publication until the two remaining gates in the [release gate](../../docs/evidence-policy.md#release-gate), comprehensive citation appraisal and full rights and disclosure clearance, are satisfied ([R21](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26)). Nothing here is tagged, released or authorized for publication.
 
 *Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*

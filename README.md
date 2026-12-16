@@ -1,5 +1,7 @@
 # CI/CD Engineering
 
+> **Citation-remediation staging branch, not a release:** the source corrections are pending independent acceptance. The assembled Markdown and PDF are the prior accepted working package, not synchronized with these staged source changes. Regenerate using the canonical builder, verify both outputs and obtain exact-candidate acceptance before merging. Final publication remains on hold under [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
+
 ![CI/CD Engineering: practical workflow patterns for change, qualification, delivery, recovery and evidence](assets/ci-cd-engineering-readme-banner.jpg)
 
 [![Manuscript: working draft](assets/manuscript.svg)](manuscript/book/README.md) [![Workflows: inactive examples](assets/templates.svg)](workflows/README.md) [![Rights: MIT code, text reserved](assets/rights.svg)](RIGHTS.md)
