@@ -177,10 +177,10 @@ Published empirical findings illustrate why both favorable and unfavorable resul
 |---|---|---|
 | [Malka, Zacchiroli and Zimmermann, 2025](https://arxiv.org/html/2501.15919v1) | 709,816 package instances; 99.68–99.95% rebuildability and approximately 69–91% byte reproducibility across historical Nix revisions | Historical cached dependencies/assets; not a cold transitive build or independent native acceptance |
 | [Solarin, 2026](https://arxiv.org/html/2602.17678v1) | About 56% of 2,000 sampled repositories' Dockerfiles buildable; 2.7% of buildable images bitwise reproducible by default | Selected repository and image population, different inputs and treatment |
-| [PhantomRun, 2026](https://arxiv.org/html/2604.27075v1) | 4,248 of 4,628 failing embedded builds reconstructed; 49/50 sampled reconstructed outcomes and 47/50 normalized diagnostics match | Failure-only population; reconstruction is not necessarily matching outcome; not native runtime evidence |
+| [Fu et al. (PhantomRun), 2026](https://arxiv.org/html/2604.27075v1) | 4,248 of 4,628 failing embedded builds reconstructed; 49/50 sampled reconstructed outcomes and 47/50 normalized diagnostics match | Failure-only population; reconstruction is not necessarily matching outcome; not native runtime evidence |
 | [Java buildability study, 2026](https://doi.org/10.1007/s10664-026-10806-6) | 43.2% on JDK17 versus 67.4% on at least one tested JDK | Test execution intentionally excluded where tooling permitted, with exceptions noted by the authors; not a local-versus-hosted qualification trial |
 
-The PhantomRun nonreconstructed cases included missing hardware, removed or outdated repositories, proprietary toolchains and implicit dependencies. These limitations are part of the result. The reported positive reconstruction rate does not establish full coverage of a project's possible failures.
+The PhantomRun nonreconstructed cases included missing hardware, removed or outdated package repositories, unavailable proprietary toolchains and implicit environment dependencies. These limitations are part of the result. The reported positive reconstruction rate does not establish full coverage of a project's possible failures.
 
 Do not compare the Nix and Docker rates as competing estimates of one universal reproducibility probability. The units, populations, caches and interventions differ. None establishes that a particular consumer can dispense with native verification.
 

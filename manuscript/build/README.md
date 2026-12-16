@@ -1,6 +1,6 @@
 # Assembled editions and build receipt
 
-> **Corrected Markdown working candidate; publication on hold:** the assembled Markdown is built by the canonical builder from the 41 source files, which carry the citation corrections of 16 December 2026. The native qualification and independent acceptance records for this candidate are in [pull request 77](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/77) and [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26). PDF regeneration is deferred at the owner's direction; the existing PDF is the earlier working candidate, not a rendering of this corrected edition. Do not distribute it as current. Final publication remains on hold under issue #26.
+> **Corrected Markdown working candidate; publication on hold:** the assembled Markdown is built by the canonical builder from the 41 source files, which carry the citation corrections and primary-source verification of 16 December 2026. The native qualification and independent acceptance records for the current candidate are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26). PDF regeneration is deferred at the owner's direction; the existing PDF is the earlier working candidate, not a rendering of this corrected edition. Do not distribute it as current. Final publication remains on hold under issue #26.
 
 > **Historical build receipt, not a current package acceptance:** the previous Markdown and the retained PDF were built from the independently accepted manuscript source ([R20 acceptance record](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25#issuecomment-7751279362)) under the [owner-approved gate separation](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/7#issuecomment-7749265594). On 15 December 2026 the owner held publication until the two remaining gates in the [release gate](../../docs/evidence-policy.md#release-gate), comprehensive citation appraisal and full rights and disclosure clearance, are satisfied ([R21](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26)). Nothing here is tagged, released or authorized for publication.
 
@@ -48,13 +48,13 @@ The 21 figures are SVG files and print as vector graphics. Each is drawn wider t
 
 ## Receipt for the corrected Markdown
 
-Built on 16 December 2026 with `python3 manuscript/build/build_book.py` (Python 3.13.18, Linux x86_64) from the 41 source files carrying the citation corrections; `build_book.py --check` then reports the book current. No PDF was built from this source.
+Built on 16 December 2026 with `python3 manuscript/build/build_book.py` (Python 3.13.18, Linux x86_64) from the 41 source files carrying the citation corrections and the primary-source verification changes; `build_book.py --check` then reports the book current. No PDF was built from this source.
 
 | Output | Size | SHA-256 |
 |---|---|---|
-| `engineering-trustworthy-software-delivery.md` | 934,535 bytes, 41 source files | `3a37a46b6d1a3bff597004ccf7cb93d626f6b1bc45ab8765cf2ce50ecb9efc52` |
+| `engineering-trustworthy-software-delivery.md` | 934,430 bytes, 41 source files | `6cd6d9491eab3c060f118545afae8d32e498f19e1e7058b5b11a27ac54304be4` |
 
-The commands, exit codes and counts of the native qualification, and the independent acceptance record, are in [pull request 77](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/77).
+The commands, exit codes and counts of the native qualification, and the independent acceptance records, are in [pull request 77](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/77) for the citation corrections and in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26) for the verification changes that followed.
 
 ## Receipt for the prior native build (historical; not the corrected Markdown)
 
