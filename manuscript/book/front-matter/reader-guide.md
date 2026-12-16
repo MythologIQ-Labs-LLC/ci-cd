@@ -87,7 +87,7 @@ Chapter 8 separates its decision-oriented narrative from the [technical evidence
 
 ## Disclosure and evidence access
 
-Case identities and original source locators are withheld. Historical measurements, experimental results and methodological limitations are retained in the restored research narrative. The author accepted the remaining disclosure risk at publication. The original records and a transformation ledger remain in restricted custody. Constructed exercises and reported experimental results must not be pooled with historical observations. No substitute measurement is presented as an observation. Independent acceptance before publication was by agent review, not human peer review.
+Case identities and original source locators are withheld. Historical measurements, experimental results and methodological limitations are retained in the restored research narrative. The author decided that the anonymized case studies are published on the basis of their anonymization; this edition does not guarantee anonymity. The original records and a transformation ledger remain in restricted custody. Constructed exercises and reported experimental results must not be pooled with historical observations. No substitute measurement is presented as an observation. Independent acceptance before publication was by agent review, not human peer review.
 
 [Preface](preface.md) · [Introduction](introduction.md) · [Chapter 1](../chapters/01-assurance-opening.md) · [Contents](../README.md)
 

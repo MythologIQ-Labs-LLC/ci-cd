@@ -72,7 +72,7 @@ The manuscript prose, figures and other unlicensed material are all rights reser
 
 ### About this edition
 
-This attributed edition removes identifying case material and keeps original source evidence in restricted custody. The reported historical chapter experiment campaigns cannot be independently reproduced from this edition alone; the five offline laboratories are separate instructional fixtures, and the constructed experiments retained under `proofs/` at the repository root reproduce their own retained outputs. Constructed examples are distinguished from empirical results. Scholarly literature and general platform documentation retain appropriate attribution. Citations were checked against primary sources where those could be reached; the bibliography states the limits. This is not a comprehensive full-text claim audit, independent replication or human peer review.
+This attributed edition removes identifying case material and keeps original source evidence in restricted custody. The reported historical chapter experiment campaigns cannot be independently reproduced from this edition alone; the five offline laboratories are separate instructional fixtures, and the constructed experiments retained under `proofs/` at the repository root reproduce their own retained outputs. Constructed examples are distinguished from empirical results. Scholarly literature and general platform documentation retain appropriate attribution. After scoped citation appraisal, the items it had left unverified were checked against primary sources where those could be reached; the bibliography states the limits. This is not a comprehensive full-text claim audit, independent replication or human peer review.
 
 As the research develops, new findings may change particular explanations or recommendations. Such changes should be documented and reconciled with the original evidence, rather than silently overwrite it.
 
@@ -331,7 +331,7 @@ Chapter 8 separates its decision-oriented narrative from the [technical evidence
 
 ### Disclosure and evidence access
 
-Case identities and original source locators are withheld. Historical measurements, experimental results and methodological limitations are retained in the restored research narrative. The author accepted the remaining disclosure risk at publication. The original records and a transformation ledger remain in restricted custody. Constructed exercises and reported experimental results must not be pooled with historical observations. No substitute measurement is presented as an observation. Independent acceptance before publication was by agent review, not human peer review.
+Case identities and original source locators are withheld. Historical measurements, experimental results and methodological limitations are retained in the restored research narrative. The author decided that the anonymized case studies are published on the basis of their anonymization; this edition does not guarantee anonymity. The original records and a transformation ledger remain in restricted custody. Constructed exercises and reported experimental results must not be pooled with historical observations. No substitute measurement is presented as an observation. Independent acceptance before publication was by agent review, not human peer review.
 
 [Preface](#book-front-matter-preface--preface) · [Introduction](#book-front-matter-introduction--introduction-delivering-faster-is-not-the-same-as-delivering-better) · [Chapter 1](#book-chapters-01-assurance-opening--chapter-1-the-economics-of-assurance) · [Contents](https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/manuscript/book/README.md)
 
@@ -7646,7 +7646,7 @@ The three original per-attempt charts carry case labels and per-job detail, so t
 
 ### Rights and disclosure
 
-Every figure was authored for this work: by the owner's original research or by code in this repository from its own results. None reproduces third-party artwork or a third-party figure. `01-assurance.svg` restates two summary values reported by a cited preprint, with the citation on the figure. No figure names a source organization or repository, and the field aggregates carry no project, run, job or timestamp identifiers. As for the rest of the repository, public visibility is not a license grant: rights are reserved pending the owner's final rights and disclosure clearance, which remains a publication gate.
+Every figure was authored for this work: by the owner's original research or by code in this repository from its own results. None reproduces third-party artwork or a third-party figure. `01-assurance.svg` restates two summary values reported by a cited preprint, with the citation on the figure. No figure names a source organization or repository, and the field aggregates carry no project, run, job or timestamp identifiers. As for the rest of the repository, public visibility is not a license grant: all rights are reserved; see RIGHTS.md.
 
 <a id="figures-readme--accessibility"></a>
 

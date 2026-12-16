@@ -6,7 +6,7 @@ The reference collection candidate layout is described here; owner acceptance is
 
 ## Components
 
-- [Manuscript](../../manuscript/book/README.md): attributed working book, teaching materials and references. Private historical evidence is excluded.
+- [Manuscript](../../manuscript/book/README.md): attributed book, teaching materials and references. Private historical evidence is excluded.
 - [Workflow catalog](../../workflows/README.md): individual inactive GitHub Actions templates. Copying a template into an active workflow path is a separate change requiring qualification and authority.
 - [Constructed demonstrations](../../proofs/README.md): locally executable examples of bounded engineering properties, independent of private case records.
 - [Coverage](../coverage.md): maps the book's principles to examples and outstanding implementation work.

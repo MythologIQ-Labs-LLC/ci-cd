@@ -48,8 +48,8 @@ Built on 16 December 2026 with `python3 manuscript/build/build_book.py --pdf` fr
 
 | Output | Size | SHA-256 |
 |---|---|---|
-| `engineering-trustworthy-software-delivery.md` | 934,556 bytes, 41 source files | `e6a35740c0116c8f72e769286bb6a3782608a6114d0f97edc00c49c169d72aa1` |
-| `engineering-trustworthy-software-delivery.pdf` | 4,507,192 bytes, 314 letter pages | `8ffd76684c9c4fe9f6a4caaeccc0353acc37f637bda3a03eca3f3a801d0331eb` |
+| `engineering-trustworthy-software-delivery.md` | 934,619 bytes, 41 source files | `8667f149684bf26ca6cbe612384a3a5e2340b20fcd6ab832a50534477966b1ad` |
+| `engineering-trustworthy-software-delivery.pdf` | 4,507,367 bytes, 314 letter pages | `6c7c70d55186464027540e17dd358a4fd190447e8b34d4312e7604d427fb85cb` |
 
 Tools: Python 3.13.18, pandoc 3.1.3, LibreOffice 24.2.7.2 (headless), on Linux x86_64. PDF checks used pypdf 6.17.0 and poppler 24.02.0.
 
@@ -61,7 +61,7 @@ Checks run on these two files:
 - Figures: the tagged bounding box of each of the 21 figures lies inside the text block. The title page and one wide grid figure page were rendered to images and inspected; the other figure pages were not re-inspected by eye for this build.
 - Status and corrections: the extracted PDF text carries the published status line and the corrected citation passages, and none of the superseded working-status wording or removed third-party copy addresses.
 
-The native qualification results for the exact published commit (`proofs/verify_local.py`, the figure check and the builder check), the independent review of the package and the owner's authorization are recorded in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
+The native qualification results for the head of the publication pull request, whose tree the published commit carries unchanged (`proofs/verify_local.py`, the figure check and the builder check), the independent review of the package and the owner's authorization are recorded in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
 
 ## Receipt for the prior build of 15 December 2026 (historical; superseded)
 

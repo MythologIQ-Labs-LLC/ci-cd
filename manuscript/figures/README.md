@@ -61,7 +61,7 @@ The three original per-attempt charts carry case labels and per-job detail, so t
 
 ## Rights and disclosure
 
-Every figure was authored for this work: by the owner's original research or by code in this repository from its own results. None reproduces third-party artwork or a third-party figure. `01-assurance.svg` restates two summary values reported by a cited preprint, with the citation on the figure. No figure names a source organization or repository, and the field aggregates carry no project, run, job or timestamp identifiers. As for the rest of the repository, public visibility is not a license grant: rights are reserved pending the owner's final rights and disclosure clearance, which remains a publication gate.
+Every figure was authored for this work: by the owner's original research or by code in this repository from its own results. None reproduces third-party artwork or a third-party figure. `01-assurance.svg` restates two summary values reported by a cited preprint, with the citation on the figure. No figure names a source organization or repository, and the field aggregates carry no project, run, job or timestamp identifiers. As for the rest of the repository, public visibility is not a license grant: all rights are reserved; see RIGHTS.md.
 
 ## Accessibility
 
