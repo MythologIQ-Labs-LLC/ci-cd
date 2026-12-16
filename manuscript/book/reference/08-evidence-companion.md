@@ -1,5 +1,5 @@
 # Chapter 8 technical companion: evidence-reuse economics
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
+*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
 
 This companion preserves the detailed evidence narrative relocated from [Chapter 8, Section 5](../chapters/08-lifecycle-portfolio-economics.md#5-evidence-reuse-must-earn-its-overhead). Experimental results, tables and limitations are retained; identifying source locators are held in restricted custody.
 

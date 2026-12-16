@@ -1,6 +1,6 @@
 # Laboratory 5: Governance, revocation and duplicate effects
 
-*Public working manuscript, based on v0.20. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
+*Published edition, 16 December 2026, based on v0.20. All rights reserved; see RIGHTS.md.*
 
 *Executable instructional fixture*
 

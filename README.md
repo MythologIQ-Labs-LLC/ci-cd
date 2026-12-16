@@ -1,16 +1,16 @@
 # CI/CD Engineering
 
-> **Corrected Markdown working candidate; publication on hold:** the assembled Markdown is built by the canonical builder from the 41 source files, which carry the citation corrections and primary-source verification of 16 December 2026. The native qualification and independent acceptance records for the current candidate are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26). PDF regeneration is deferred at the owner's direction; the existing PDF is the earlier working candidate, not a rendering of this corrected edition. Do not distribute it as current. Final publication remains on hold under issue #26.
+> **Published edition, 16 December 2026 (v1.0.0).** All rights reserved; see [RIGHTS.md](RIGHTS.md). The assembled [Markdown](manuscript/build/engineering-trustworthy-software-delivery.md) and [PDF](manuscript/build/engineering-trustworthy-software-delivery.pdf) are built from the same 41 source files; their hashes and checks are in the [build receipt](manuscript/build/README.md). Acceptance before publication was by separate agent review, not human peer review. The publication records are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
 
 ![CI/CD Engineering: practical workflow patterns for change, qualification, delivery, recovery and evidence](assets/ci-cd-engineering-readme-banner.jpg)
 
-[![Manuscript: working draft](assets/manuscript.svg)](manuscript/book/README.md) [![Workflows: inactive examples](assets/templates.svg)](workflows/README.md) [![Rights: MIT code, text reserved](assets/rights.svg)](RIGHTS.md)
+[![Manuscript: published edition](assets/manuscript.svg)](manuscript/book/README.md) [![Workflows: inactive examples](assets/templates.svg)](workflows/README.md) [![Rights: MIT code, text reserved](assets/rights.svg)](RIGHTS.md)
 
 Software delivery should make changes safer and faster, not just turn checks green. As AI-assisted coding increases the rate of proposed changes, verification, review and deployment capacity can become the real bottlenecks.
 
-This repository brings together **Engineering Trustworthy Software Delivery**, an attributed working manuscript by Kevin Knapp, and a growing collection of individual CI/CD workflow examples and executable constructed demonstrations. Learn a decision principle, inspect its workflow shape, and test a bounded example before adapting it to your own system.
+This repository brings together **Engineering Trustworthy Software Delivery**, a textbook by Kevin Knapp, and a growing collection of individual CI/CD workflow examples and executable constructed demonstrations. Learn a decision principle, inspect its workflow shape, and test a bounded example before adapting it to your own system.
 
-The goal is a practical reference for both conventional and agentic development. The collection is not a turnkey production pipeline, a claim of universal best practice, or an accepted final publication.
+The goal is a practical reference for both conventional and agentic development. The collection is not a turnkey production pipeline or a claim of universal best practice, and the book has not been peer reviewed.
 
 ## Contents
 
@@ -24,7 +24,7 @@ The goal is a practical reference for both conventional and agentic development.
 
 ## Start here
 
-**Read:** open the [book contents](manuscript/book/README.md) and start with Chapter 1, read the whole book in [one file](manuscript/build/engineering-trustworthy-software-delivery.md) or as a [PDF print candidate](manuscript/build/engineering-trustworthy-software-delivery.pdf) (see the [build receipt](manuscript/build/README.md)), or use the [workflow catalog](workflows/README.md) to select a pattern by decision problem.
+**Read:** open the [book contents](manuscript/book/README.md) and start with Chapter 1, read the whole book in [one file](manuscript/build/engineering-trustworthy-software-delivery.md) or as a [PDF](manuscript/build/engineering-trustworthy-software-delivery.pdf) (see the [build receipt](manuscript/build/README.md)), or use the [workflow catalog](workflows/README.md) to select a pattern by decision problem.
 
 **Try:** with Python 3.10+ installed, run this from a checkout of the repository:
 
@@ -47,9 +47,9 @@ The example rejects failed, skipped, cancelled and missing obligations even when
 
 ## Read the book
 
-The [working manuscript](manuscript/book/README.md) includes ten chapters, worked solutions, a continuous fictional case, five offline laboratories, glossary, notation, subject index and bibliography. The learning sequence moves from assurance economics through qualification, invalidation, agentic capacity, pipeline resilience, environment equivalence, product quality, portfolio economics and governance, ending with an author-side evaluation of an engineering control.
+The [book](manuscript/book/README.md) includes ten chapters, worked solutions, a continuous fictional case, five offline laboratories, glossary, notation, subject index and bibliography. The learning sequence moves from assurance economics through qualification, invalidation, agentic capacity, pipeline resilience, environment equivalence, product quality, portfolio economics and governance, ending with an author-side evaluation of an engineering control.
 
-The manuscript is a **public working draft**, transferred without its private historical corpus. It distinguishes theoretical arguments, reported observations, scholarly sources and constructed teaching fixtures. It is not independently certified anonymous or peer reviewed; its reported historical observations are not reproducible from this repository alone.
+The book is a **published edition**, issued without its private historical corpus. It distinguishes theoretical arguments, reported observations, scholarly sources and constructed teaching fixtures. It is not independently certified anonymous or peer reviewed; its reported historical observations are not reproducible from this repository alone.
 
 ## Workflow patterns
 
@@ -75,8 +75,8 @@ The local proof harness uses new synthetic data. Its assertions support the name
 
 ## Governance
 
-Read the [repository governance](GOVERNANCE.md), [security policy](SECURITY.md) and [architecture index](ARCHITECTURE_INDEX.md) before making governed changes. The owner's governance decisions of 14 December 2026 are recorded in these files and listed in the [governance decisions](docs/governance-open-items.md) table. Their presence does not establish runtime enforcement; the native Qortara checks have not been run. The [maintainer roster](MAINTAINERS.md) records roles, including the publication acceptance review still to be performed. Only anonymized, disclosure-cleared manuscript material may enter any public branch, commit or draft pull request; publication approval and rights clearance remain separate requirements.
+Read the [repository governance](GOVERNANCE.md), [security policy](SECURITY.md) and [architecture index](ARCHITECTURE_INDEX.md) before making governed changes. The owner's governance decisions of 14 December 2026 are recorded in these files and listed in the [governance decisions](docs/governance-open-items.md) table. Their presence does not establish runtime enforcement; the native Qortara checks have not been run. The [maintainer roster](MAINTAINERS.md) records roles, including the publication acceptance review. Only anonymized, disclosure-cleared manuscript material may enter any public branch, commit or draft pull request; publication approval and rights clearance remain separate requirements.
 
 ## Status, contribution and rights
 
-This is a working reference collection. The manuscript's final publication gates remain open, including neutral identification assessment, independent technical and editorial acceptance review, rights and disclosure clearance, and owner authorization. Workflow templates stay inactive here. Their hosted runs used standard GitHub-hosted runners in a temporary harness; the [catalog qualification](docs/catalog-qualification.md) gives each template's hosted status, including any template not run and the limits of what was qualified. The executable code and workflow templates are [MIT licensed](LICENSES/MIT.txt); the manuscript, results, figures, SVG artwork and all other material remain all rights reserved until a publication decision. No proprietary rights are claimed in the two decorative banner images. [Rights and licensing](RIGHTS.md) gives the scope, attribution and third-party rules. Please review [contribution guidance](CONTRIBUTING.md) and the [evidence policy](docs/evidence-policy.md) before proposing changes. Repository artwork and the [social preview](assets/social-preview.jpg) are described in the [asset inventory](assets/README.md).
+The book is a published edition (v1.0.0, 16 December 2026); the workflow collection remains a working reference. The owner's publication decisions and the acceptance records are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26). To report an error, open an issue; corrections land on `main` and are issued as a later tagged edition. Workflow templates stay inactive here. Their hosted runs used standard GitHub-hosted runners in a temporary harness; the [catalog qualification](docs/catalog-qualification.md) gives each template's hosted status, including any template not run and the limits of what was qualified. The executable code and workflow templates are [MIT licensed](LICENSES/MIT.txt); the manuscript, results, figures, SVG artwork and all other material are all rights reserved. No proprietary rights are claimed in the two decorative banner images. [Rights and licensing](RIGHTS.md) gives the scope, attribution and third-party rules. Please review [contribution guidance](CONTRIBUTING.md) and the [evidence policy](docs/evidence-policy.md) before proposing changes. Repository artwork and the [social preview](assets/social-preview.jpg) are described in the [asset inventory](assets/README.md).

@@ -1,5 +1,5 @@
 # Chapter 7: Product Quality and Operational Consequences
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
+*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
 
 **What you will learn:** distinguish successful delivery from correct and useful product behavior; construct obligation-specific user-journey evidence; evaluate containment and progressive exposure without confusing reduced exposure with better quality; interpret monitoring under missing data; and verify recovery beyond a successful rollback command.
 

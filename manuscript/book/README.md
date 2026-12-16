@@ -1,14 +1,14 @@
 # Engineering Trustworthy Software Delivery
 
-> **Corrected Markdown working candidate; publication on hold:** the assembled Markdown is built by the canonical builder from the 41 source files, which carry the citation corrections and primary-source verification of 16 December 2026. The native qualification and independent acceptance records for the current candidate are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26). PDF regeneration is deferred at the owner's direction; the existing PDF is the earlier working candidate, not a rendering of this corrected edition. Do not distribute it as current. Final publication remains on hold under issue #26.
+> **Published edition, 16 December 2026 (v1.0.0).** All rights reserved; see [RIGHTS.md](../../RIGHTS.md). The assembled [Markdown](../build/engineering-trustworthy-software-delivery.md) and [PDF](../build/engineering-trustworthy-software-delivery.pdf) are built from the same 41 source files; their hashes and checks are in the [build receipt](../build/README.md). Acceptance before publication was by separate agent review, not human peer review. The publication records are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
 
 **Kevin Knapp**
 
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
+*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
 
 [Preface](front-matter/preface.md) · [Introduction](front-matter/introduction.md) · [Reader guide](front-matter/reader-guide.md)
 
-The whole book is also assembled in reading order as [one Markdown file](../build/engineering-trustworthy-software-delivery.md) and a [PDF print candidate](../build/engineering-trustworthy-software-delivery.pdf). The files in this folder remain the source; the [build receipt](../build/README.md) records how the assembled editions were made and what the PDF does not show.
+The whole book is also assembled in reading order as [one Markdown file](../build/engineering-trustworthy-software-delivery.md) and a [PDF](../build/engineering-trustworthy-software-delivery.pdf). The files in this folder remain the source; the [build receipt](../build/README.md) records how the assembled editions were made and what the PDF does not show.
 
 ## Chapters
 
@@ -37,7 +37,7 @@ The whole book is also assembled in reading order as [one Markdown file](../buil
 
 New to CI/CD? Start with the [end-to-end example](reference/end-to-end-example.md), then use the [foundations coverage map](reference/foundations-coverage.md) to find where each topic is treated.
 
-Original evidence and the transformation ledger are held separately in restricted custody. Case-specific source links and identities are withheld. The restored chapter narratives and companion retain original experimental results and limitations. Constructed exercises are not empirical observations. This edition is not independent qualification, operational policy or publication authorization.
+Original evidence and the transformation ledger are held separately in restricted custody. Case-specific source links and identities are withheld. The restored chapter narratives and companion retain original experimental results and limitations. Constructed exercises are not empirical observations. This edition is not independent qualification or operational policy.
 
 ### Subsequent research supplements
 

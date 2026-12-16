@@ -1,5 +1,5 @@
 # Chapter 9: Procedural Efficacy and Governance
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
+*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
 
 **What you will learn:** classify technical and procedural obligations without inventing authority; distinguish an observation, a qualification verdict, a decision and an enforced effect; evaluate exceptions and policy changes; assess the marginal contribution of review; and simplify governance without discarding necessary safeguards.
 

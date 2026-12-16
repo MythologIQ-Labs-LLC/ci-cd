@@ -1,4 +1,4 @@
-"""Assemble the working textbook into one Markdown file and render a PDF.
+"""Assemble the textbook into one Markdown file and render a PDF.
 
 The chapters, practice material and reference files stay the source of truth.
 This script reads them in reading order, gives every heading an identifier
@@ -45,14 +45,12 @@ REPO_URL = "https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/"
 TITLE = "Engineering Trustworthy Software Delivery"
 AUTHOR = "Kevin Knapp"
 STATUS = (
-    "Public working manuscript, evidence-restored edition, assembled for reading. "
-    "Rights reserved pending clearance. Independent technical and editorial "
-    "review (by a qualified human or a separate agent) required before final "
-    "publication; final publication not authorized."
+    "Published edition, 16 December 2026, assembled for reading. "
+    "All rights reserved; see RIGHTS.md."
 )
 # Each source file repeats its status line for readers who open it alone; the
 # assembled edition states it once, in the title block.
-FILE_STATUS = re.compile(r"^\*Public working manuscript[^*]*\*$")
+FILE_STATUS = re.compile(r"^\*Published edition[^*]*\*$")
 
 # Reading order: (part title or None, repository-relative path).
 PARTS: list[tuple[str, list[str]]] = [
@@ -252,7 +250,7 @@ def pdf_markdown(text: str) -> str:
         m = re.fullmatch(r"\s*(```|~~~)\s*mermaid\s*", line)
         if mermaid_fence is None and m:
             out.append("*Diagram source (Mermaid). The Markdown edition on GitHub "
-                       "renders this diagram; the print candidate shows its source.*")
+                       "renders this diagram; the PDF shows its source.*")
             out.append("")
             out.append(f"{m.group(1)}text")
             mermaid_fence = m.group(1)
