@@ -1,4 +1,7 @@
 # Engineering Trustworthy Software Delivery
+
+> **Corrected Markdown working candidate; publication on hold:** the assembled Markdown is built by the canonical builder from the 41 source files, which carry the citation corrections of 16 December 2026. The native qualification and independent acceptance records for this candidate are in [pull request 77](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/77) and [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26). PDF regeneration is deferred at the owner's direction; the existing PDF is the earlier working candidate, not a rendering of this corrected edition. Do not distribute it as current. Final publication remains on hold under issue #26.
+
 **Kevin Knapp**
 
 *Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*

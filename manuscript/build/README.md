@@ -1,6 +1,8 @@
 # Assembled editions and build receipt
 
-> **Publication candidate, on hold; not a release:** the Markdown and PDF below were built from the independently accepted manuscript source ([R20 acceptance record](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25#issuecomment-7751279362)) under the [owner-approved gate separation](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/7#issuecomment-7749265594). On 15 December 2026 the owner held publication until the two remaining gates in the [release gate](../../docs/evidence-policy.md#release-gate), comprehensive citation appraisal and full rights and disclosure clearance, are satisfied ([R21](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26)). Nothing here is tagged, released or authorized for publication.
+> **Corrected Markdown working candidate; publication on hold:** the assembled Markdown is built by the canonical builder from the 41 source files, which carry the citation corrections of 16 December 2026. The native qualification and independent acceptance records for this candidate are in [pull request 77](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/77) and [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26). PDF regeneration is deferred at the owner's direction; the existing PDF is the earlier working candidate, not a rendering of this corrected edition. Do not distribute it as current. Final publication remains on hold under issue #26.
+
+> **Historical build receipt, not a current package acceptance:** the previous Markdown and the retained PDF were built from the independently accepted manuscript source ([R20 acceptance record](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25#issuecomment-7751279362)) under the [owner-approved gate separation](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/7#issuecomment-7749265594). On 15 December 2026 the owner held publication until the two remaining gates in the [release gate](../../docs/evidence-policy.md#release-gate), comprehensive citation appraisal and full rights and disclosure clearance, are satisfied ([R21](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26)). Nothing here is tagged, released or authorized for publication.
 
 *Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
 
@@ -44,7 +46,17 @@ Neither tool on the build machine renders Mermaid diagrams or TeX, and no extra 
 
 The 21 figures are SVG files and print as vector graphics. Each is drawn wider than the text block of a letter page, so the PDF route scales every figure to the 6.5-inch text width; text inside the wide grid figures is small in print and can be enlarged on screen. LibreOffice does not produce byte-identical PDFs between runs, so the PDF is identified by the hash below rather than checked byte for byte.
 
-## Receipt for this build
+## Receipt for the corrected Markdown
+
+Built on 16 December 2026 with `python3 manuscript/build/build_book.py` (Python 3.13.18, Linux x86_64) from the 41 source files carrying the citation corrections; `build_book.py --check` then reports the book current. No PDF was built from this source.
+
+| Output | Size | SHA-256 |
+|---|---|---|
+| `engineering-trustworthy-software-delivery.md` | 934,535 bytes, 41 source files | `3a37a46b6d1a3bff597004ccf7cb93d626f6b1bc45ab8765cf2ce50ecb9efc52` |
+
+The commands, exit codes and counts of the native qualification, and the independent acceptance record, are in [pull request 77](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/77).
+
+## Receipt for the prior native build (historical; not the corrected Markdown)
 
 Built on 15 December 2026 from the accepted manuscript source: the tree of `b5623a2`, merged to `main` unchanged as `9a15505` ([pull request 74](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/74)), with the figure-fitting change to the PDF route made in this pull request. That change does not alter the Markdown edition.
 
