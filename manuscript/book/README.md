@@ -1,6 +1,6 @@
 # Engineering Trustworthy Software Delivery
 
-> **Citation-remediation staging branch, not a release:** the source corrections are pending independent acceptance. The assembled Markdown has been provisionally synchronized by an exact source-delta transformation against the prior accepted edition; the canonical builder check has not run. The PDF remains the prior accepted working candidate and is stale relative to the staged source. Regenerate using the canonical builder, verify both outputs and obtain exact-candidate acceptance before merging. Final publication remains on hold under [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
+> **Corrected Markdown working candidate; publication on hold:** all 41 source sections have been reconciled against the assembled Markdown using a connector-based comparison. Native canonical-builder qualification and independent acceptance of the corrections remain pending. PDF regeneration is deferred from immediate remediation at the owner's direction; the existing PDF is the earlier working candidate, not a rendering of this corrected edition. Do not distribute it as current. Final publication remains on hold under [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
 **Kevin Knapp**
 
 *Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
