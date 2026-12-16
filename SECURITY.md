@@ -10,6 +10,6 @@ Do not publish sensitive vulnerability details in an issue, pull request or disc
 The owner, Kevin Knapp, is the security response owner (A5). The targets are acknowledgement within 7 days and coordinated disclosure within 90 days, both adjusted for severity.
 
 ## Supported versions
-Only the `main` branch is supported until formal releases exist and a supported-release policy is set; there are no releases (A6). Security fixes land on `main`.
+Only the `main` branch is supported (A6). The first tagged edition of the book, v1.0.0, was published on 16 December 2026. A tag marks an edition of the text and gets no separate security support. Security fixes land on `main`.
 
 The workflow templates in `workflows/` are teaching examples. They are inactive in this repository, use constructed demonstration data, and are not hardened for any particular production system. Review a template's permissions and pinned actions before copying it.

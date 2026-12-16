@@ -1,5 +1,5 @@
 # Chapter 5: Pipeline Complexity Economics and Resilience
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
+*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
 
 **What you will learn:** compare a pipeline optimization against the actual incumbent; distinguish necessary coordination from avoidable complexity; evaluate retry, speculative integration and artifact handoff; recognize false acceptance at state and authority boundaries; and plan a reversible migration with a measurable lifecycle benefit.
 

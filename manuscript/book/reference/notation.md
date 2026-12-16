@@ -1,6 +1,6 @@
 # Mathematical notation and reading guide
 
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
+*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
 
 
 Mathematical symbols are local to a model unless expressly shared. This index maps all 50 displayed equation blocks in the ten reader-facing chapters in this edition. It does not replace their derivations, assumptions, units or source evidence. Symbols belong to the model in which they are defined. In particular, G in Chapter 2 counts groups, while G in Chapter 8 denotes economic gain or an interval gap; check units before transferring a formula.

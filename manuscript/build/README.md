@@ -1,17 +1,13 @@
 # Assembled editions and build receipt
 
-> **Corrected Markdown working candidate; publication on hold:** the assembled Markdown is built by the canonical builder from the 41 source files, which carry the citation corrections and primary-source verification of 16 December 2026. The native qualification and independent acceptance records for the current candidate are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26). PDF regeneration is deferred at the owner's direction; the existing PDF is the earlier working candidate, not a rendering of this corrected edition. Do not distribute it as current. Final publication remains on hold under issue #26.
-
-> **Historical build receipt, not a current package acceptance:** the previous Markdown and the retained PDF were built from the independently accepted manuscript source ([R20 acceptance record](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/25#issuecomment-7751279362)) under the [owner-approved gate separation](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/7#issuecomment-7749265594). On 15 December 2026 the owner held publication until the two remaining gates in the [release gate](../../docs/evidence-policy.md#release-gate), comprehensive citation appraisal and full rights and disclosure clearance, are satisfied ([R21](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26)). Nothing here is tagged, released or authorized for publication.
-
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance. Independent technical and editorial review (by a qualified human or a separate agent) required before final publication; final publication not authorized.*
+> **Published edition, 16 December 2026 (v1.0.0).** All rights reserved; see [RIGHTS.md](../../RIGHTS.md). The assembled [Markdown](engineering-trustworthy-software-delivery.md) and [PDF](engineering-trustworthy-software-delivery.pdf) are built from the same 41 source files; their hashes and checks are in the receipt below. Acceptance before publication was by separate agent review, not human peer review. The publication records are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
 
 This folder holds the whole book assembled in reading order, in the two formats the owner chose on 14 December 2026:
 
 - [Markdown edition](engineering-trustworthy-software-delivery.md): one file for reading on GitHub. Diagrams and formulas render there.
-- [PDF print candidate](engineering-trustworthy-software-delivery.pdf): letter size, with a linked contents list and PDF bookmarks.
+- [PDF](engineering-trustworthy-software-delivery.pdf): letter size, with a linked contents list and PDF bookmarks.
 
-Both are generated. The source of truth stays in [`manuscript/book/`](../book/README.md) and [`manuscript/figures/`](../figures/README.md); edit those files and rebuild rather than editing the outputs. Neither output is a final publication, a license grant or an independent review.
+Both are generated. The source of truth stays in [`manuscript/book/`](../book/README.md) and [`manuscript/figures/`](../figures/README.md); edit those files and rebuild rather than editing the outputs. Neither output is a license grant or a human peer review.
 
 ## How to rebuild
 
@@ -46,17 +42,28 @@ Neither tool on the build machine renders Mermaid diagrams or TeX, and no extra 
 
 The 21 figures are SVG files and print as vector graphics. Each is drawn wider than the text block of a letter page, so the PDF route scales every figure to the 6.5-inch text width; text inside the wide grid figures is small in print and can be enlarged on screen. LibreOffice does not produce byte-identical PDFs between runs, so the PDF is identified by the hash below rather than checked byte for byte.
 
-## Receipt for the corrected Markdown
+## Receipt for the published edition
 
-Built on 16 December 2026 with `python3 manuscript/build/build_book.py` (Python 3.13.18, Linux x86_64) from the 41 source files carrying the citation corrections and the primary-source verification changes; `build_book.py --check` then reports the book current. No PDF was built from this source.
+Built on 16 December 2026 with `python3 manuscript/build/build_book.py --pdf` from the 41 source files of the published edition, then checked with `build_book.py --check`, which reports the book current.
 
 | Output | Size | SHA-256 |
 |---|---|---|
-| `engineering-trustworthy-software-delivery.md` | 934,798 bytes, 41 source files | `1ffcf3c2f7a225bd4c3e856cae1d3f4407289eabdc93f1a162ba16e194247f4a` |
+| `engineering-trustworthy-software-delivery.md` | 934,619 bytes, 41 source files | `8667f149684bf26ca6cbe612384a3a5e2340b20fcd6ab832a50534477966b1ad` |
+| `engineering-trustworthy-software-delivery.pdf` | 4,507,367 bytes, 314 letter pages | `6c7c70d55186464027540e17dd358a4fd190447e8b34d4312e7604d427fb85cb` |
 
-The commands, exit codes and counts of the native qualification, and the independent acceptance records, are in [pull request 77](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/77) for the citation corrections and in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26) for the verification changes that followed.
+Tools: Python 3.13.18, pandoc 3.1.3, LibreOffice 24.2.7.2 (headless), on Linux x86_64. PDF checks used pypdf 6.17.0 and poppler 24.02.0.
 
-## Receipt for the prior native build (historical; not the corrected Markdown)
+Checks run on these two files:
+
+- Build: 54 formulas converted to text and 21 figures fitted.
+- PDF structure: tagged, language `en-US`, title and author set, all fonts embedded. 506 bookmarks (the contents list plus one for each of the 505 headings), every one with a valid destination. 1,062 internal links, all resolving, and 521 external links.
+- PDF content against the Markdown edition: all 505 headings found in the extracted text; 143 tables and 21 figures tagged, matching the Markdown counts; 15 diagram-source notes; no unconverted TeX.
+- Figures: the tagged bounding box of each of the 21 figures lies inside the text block. The title page and one wide grid figure page were rendered to images and inspected; the other figure pages were not re-inspected by eye for this build.
+- Status and corrections: the extracted PDF text carries the published status line and the corrected citation passages, and none of the superseded working-status wording or removed third-party copy addresses.
+
+The native qualification results for the head of the publication pull request, whose tree the published commit carries unchanged (`proofs/verify_local.py`, the figure check and the builder check), the independent review of the package and the owner's authorization are recorded in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
+
+## Receipt for the prior build of 15 December 2026 (historical; superseded)
 
 Built on 15 December 2026 from the accepted manuscript source: the tree of `b5623a2`, merged to `main` unchanged as `9a15505` ([pull request 74](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/74)), with the figure-fitting change to the PDF route made in this pull request. That change does not alter the Markdown edition.
 
@@ -78,7 +85,7 @@ Checks run on the same tree:
 - PDF readback: the title block, contents list, a formula page, a diagram page and all 21 figure pages were rendered to images and inspected. Every figure lies inside the text block; none is cut off.
 - Disclosure: the extracted PDF text contains none of the strings removed by the independent-acceptance corrections, and each corrected passage is present.
 
-Earlier builds are superseded and should not be released as current. The previous PDF (4,503,013 bytes, 321 pages, SHA-256 `2f02c544f2002fc3115f2c567db4b8190ad0ee6ac6a94fabb001ca2a3e6479a4`) predates the acceptance corrections and cut off the right side of figures wider than the page.
+Earlier builds are superseded and should not be distributed as current: this one, and the working Markdown of 16 December 2026 that preceded publication (934,798 bytes, SHA-256 `1ffcf3c2f7a225bd4c3e856cae1d3f4407289eabdc93f1a162ba16e194247f4a`). An older PDF (4,503,013 bytes, 321 pages, SHA-256 `2f02c544f2002fc3115f2c567db4b8190ad0ee6ac6a94fabb001ca2a3e6479a4`) predates the acceptance corrections and cut off the right side of figures wider than the page.
 
 ## Known limitations
 

@@ -1,5 +1,5 @@
 # Chapter 3: Change Propagation and Evidence Invalidation
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
+*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
 
 **What you will learn:** distinguish identity from applicability; trace the effects of a change through semantic dependencies; evaluate the completeness of a dependency model; decide when a receipt may be reused, replaced or held; and account for the discovery and maintenance costs of incremental qualification.
 

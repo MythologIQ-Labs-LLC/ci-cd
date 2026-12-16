@@ -1,5 +1,5 @@
 # Chapter 4: Agentic Development Saturation
-*Public working manuscript, evidence-restored edition. Rights reserved pending clearance; final publication and independent acceptance remain pending.*
+*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
 
 **What you will learn:** measure unique qualified scope rather than candidate activity; identify capacity constraints and accumulated unfinished demand; evaluate concurrency, coordination and speculative work; allocate verification effort without weakening mandatory assurance; and recognize when short-term acceleration creates longer-term maintenance burdens.
 
