@@ -52,7 +52,7 @@ Built on 16 December 2026 with `python3 manuscript/build/build_book.py` (Python 
 
 | Output | Size | SHA-256 |
 |---|---|---|
-| `engineering-trustworthy-software-delivery.md` | 934,430 bytes, 41 source files | `6cd6d9491eab3c060f118545afae8d32e498f19e1e7058b5b11a27ac54304be4` |
+| `engineering-trustworthy-software-delivery.md` | 934,798 bytes, 41 source files | `1ffcf3c2f7a225bd4c3e856cae1d3f4407289eabdc93f1a162ba16e194247f4a` |
 
 The commands, exit codes and counts of the native qualification, and the independent acceptance records, are in [pull request 77](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/77) for the citation corrections and in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26) for the verification changes that followed.
 

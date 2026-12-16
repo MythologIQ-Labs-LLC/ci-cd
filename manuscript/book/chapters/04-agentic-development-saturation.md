@@ -116,7 +116,7 @@ The appraised research bibliography contains different endpoints, populations an
 
 | Study | Reported result | Interpretation boundary |
 |---|---|---|
-| [METR 2025 randomized task study](https://arxiv.org/html/2507.09089v1) | 16 experienced OSS developers, 246 tasks; 19% longer with AI permitted, interval +2% to +39% | Familiar mature repositories and early-2025 tools; task effort, not delivery throughput |
+| [METR 2025 randomized task study](https://arxiv.org/html/2507.09089v1) | 16 experienced OSS developers, 246 tasks; 19% longer with AI permitted; interval +2% to +39% as restated in the authors' 2026 update | Familiar mature repositories and early-2025 tools; task effort, not delivery throughput |
 | [Cui et al. field experiments](https://doi.org/10.1287/mnsc.2025.00535) | 4,867 developers; pooled +26.08% completed-task proxy, SE 10.3 percentage points | IV/complier estimate using weekly completed PRs, 2022–23 code completion; not native delivery |
 | [METR 2026 follow-up](https://metr.org/blog/2026-02-24-uplift-update/) | Authors suggest likely acceleration in newer conditions | Task and participant selection weaken the newer estimate |
 | [Agent PR rejection study](https://arxiv.org/html/2605.22534v1) | Among 353 sampled rejections, 126 agent failures, 110 non-agentic, 117 unknown | Stratified sample; not population failure rates; process and technical causes differ |
