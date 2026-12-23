@@ -80,6 +80,11 @@ class Replay(unittest.TestCase):
         for fault, parser in bf.PLANTED.items():
             self.assertIn(f"found-{fault}", " ".join(bf.replay(parser=parser)), fault)
 
+    def test_kept_inputs_are_the_ones_the_search_found(self):
+        faults = bf.qualify(bf.TARGETS["good"])["planted_faults"]
+        kept = {name: data.hex() for name, data, _ in bf.SAMPLES if name.startswith("found-")}
+        self.assertEqual(kept, {f"found-{fault}": hit["input_hex"] for fault, hit in faults.items()})
+
     def test_a_refused_valid_sample_fails_the_replay(self):
         self.assertTrue(any("valid" in p for p in bf.replay(target=bf.TARGETS["misframed"])))
 
@@ -113,6 +118,12 @@ class Search(unittest.TestCase):
         result = bf.search(bf.TARGETS["misframed"], bf.parse, runs=bf.RUNS)
         self.assertIsNone(result["finding"])
         self.assertEqual(bf.search_exit(result), 1)
+
+    def test_a_parser_that_exits_is_a_finding(self):
+        def leaves(data):
+            raise SystemExit(0)
+        self.assertEqual(bf.search(bf.TARGETS["good"], leaves, runs=5)["finding"]["kind"], "SystemExit")
+        self.assertEqual(len(bf.replay(parser=leaves)), len(bf.SAMPLES))
 
     def test_search_that_finds_something_fails(self):
         self.assertEqual(bf.search_exit(bf.search(bf.TARGETS["good"], bf.PLANTED["short-header"], runs=bf.RUNS)), 1)

@@ -25,7 +25,7 @@ The Markdown edition needs only Python 3. The PDF route also needs pandoc and Li
 
 [`build_book.py`](build_book.py) reads 41 files in the order of the [book contents](../book/README.md): front matter, the ten chapters, the three chapter supplements, the practice case and five laboratories, the ten worked solutions, and the reference material including the [figure inventory](../figures/README.md). The contents page itself is replaced by a generated contents list.
 
-- Every heading gets an identifier that is unique across the book (499 headings and 6 part headings in this build), so links between files become links within the one document.
+- Every heading gets an identifier that is unique across the book (500 headings and 6 part headings in this build), so links between files become links within the one document.
 - Links to code, experiment results and workflow templates point at the repository on GitHub.
 - Figure paths are rewritten relative to this folder, so the same 21 figures resolve on GitHub and in the PDF.
 - Each source file repeats its status line for readers who open it alone. The assembled editions state it once, in the title block.
@@ -42,7 +42,24 @@ Neither tool on the build machine renders Mermaid diagrams or TeX, and no extra 
 
 The 21 figures are SVG files and print as vector graphics. Each is drawn wider than the text block of a letter page, so the PDF route scales every figure to the 6.5-inch text width; text inside the wide grid figures is small in print and can be enlarged on screen. LibreOffice does not produce byte-identical PDFs between runs, so the PDF is identified by the hash below rather than checked byte for byte.
 
+## Receipt for the current build on `main` (after v1.0.0; not a tagged edition)
+
+Built on 23 December 2026 with `python3 manuscript/build/build_book.py --pdf` after a section on fuzzing was added to Chapter 1, with matching rows in the foundations coverage map, the subject index and the bibliography. This build has not had the acceptance review or the owner's authorization that a tagged edition needs. The published edition is the `v1.0.0` tag, and its receipt follows this one.
+
+| Output | Size | SHA-256 |
+|---|---|---|
+| `engineering-trustworthy-software-delivery.md` | 942,058 bytes, 41 source files | `3e05b396d201d8f3d178e226ad2bcce27ba8b9f16297b54a1d856a6363000e27` |
+| `engineering-trustworthy-software-delivery.pdf` | 4,550,425 bytes, 316 letter pages | `2e5831c11b41ee78ccaf2aa6270f16693a48cbe470ca152dc9cba8358ea560cc` |
+
+Tools: Python 3.13.18, pandoc 3.1.3, LibreOffice 24.2.7.2 (headless), on Linux x86_64. PDF checks used pypdf 6.17.0 and poppler 24.02.0.
+
+- Build: 54 formulas converted to text and 21 figures fitted; `build_book.py --check` reports the book current.
+- PDF structure: tagged, language `en-US`, all fonts embedded. 507 bookmarks (the contents list plus one for each of the 506 headings), every one with a valid destination. 1,071 internal links, all resolving, and 539 external links. The same script run on the v1.0.0 PDF gives the counts in that edition's receipt.
+- PDF content: all 506 headings found in the extracted text; 144 tables and 21 figures tagged; no unconverted display TeX. The two pages that hold the new section were rendered and inspected; no other page was re-inspected by eye.
+
 ## Receipt for the published edition
+
+This receipt describes the files at the `v1.0.0` tag, not the current files in this folder.
 
 Built on 16 December 2026 with `python3 manuscript/build/build_book.py --pdf` from the 41 source files of the published edition, then checked with `build_book.py --check`, which reports the book current.
 

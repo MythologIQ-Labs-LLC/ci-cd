@@ -3,7 +3,7 @@
 *Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
 
 
-References are arranged alphabetically by author or institutional author. All public locators were retained and reconciled; duplicate locators and sections of the same specification are grouped by work. Initial metadata checked on 10 December 2026. Subsequent scoped citation appraisal, targeted remediation and, on 16 December 2026, verification against primary sources of those items that appraisal had left unverified and whose sources could be reached are recorded in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26); evidence depth varies from bibliographic metadata and abstracts to original papers, with access limitations retained. This is not independent replication or a comprehensive full-text claim audit. Eight works cited in the chapters but missing from that list were added on 12 December 2026; one of them, the Bazel 8.3 command-line reference, could not be retrieved then and was retrieved on 16 December 2026. Three more cited works (Kingman, actionlint and zizmor) were added on 14 December 2026 during claim validation. For versionless preprint URLs, the stated version is the one observed during metadata checking, not necessarily the version consulted in the original research. Preprints and drafts are not treated as peer-reviewed or approved standards. Undated documentation is marked n.d. Where a venue is not established, that uncertainty is stated. Original case-source records are not part of this edition.
+References are arranged alphabetically by author or institutional author. All public locators were retained and reconciled; duplicate locators and sections of the same specification are grouped by work. Initial metadata checked on 10 December 2026. Subsequent scoped citation appraisal, targeted remediation and, on 16 December 2026, verification against primary sources of those items that appraisal had left unverified and whose sources could be reached are recorded in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26); evidence depth varies from bibliographic metadata and abstracts to original papers, with access limitations retained. This is not independent replication or a comprehensive full-text claim audit. Eight works cited in the chapters but missing from that list were added on 12 December 2026; one of them, the Bazel 8.3 command-line reference, could not be retrieved then and was retrieved on 16 December 2026. Three more cited works (Kingman, actionlint and zizmor) were added on 14 December 2026 during claim validation. Five sources for the fuzzing section of Chapter 1 (Black et al., Klees et al., the libFuzzer and CIFuzz documentation and the GitHub artifact page) were added on 23 December 2026, after edition v1.0.0; each was read as extracts of the cited passages, not in full. For versionless preprint URLs, the stated version is the one observed during metadata checking, not necessarily the version consulted in the original research. Preprints and drafts are not treated as peer-reviewed or approved standards. Undated documentation is marked n.d. Where a venue is not established, that uncertainty is stated. Original case-source records are not part of this edition.
 
 ## References
 
@@ -29,6 +29,8 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
 - Bezemer, C.-P., McIntosh, S., Adams, B., German, D. M., & Hassan, A. E. (2017). An Empirical Study of Unspecified Dependencies in Make-Based Build Systems. Empirical Software Engineering, 22(6), 3117–3148. <https://rebels.cs.uwaterloo.ca/journalpaper/2017/03/07/an-empirical-study-of-unspecified-dependencies-in-make-based-build-systems.html>  
   Reading: [03-change-propagation](../chapters/03-change-propagation.md).
+- Black, P. E., Guttman, B., & Okun, V. (2021, October). Guidelines on Minimum Standards for Developer Verification of Software. NIST IR 8397. <https://doi.org/10.6028/NIST.IR.8397>  
+  Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
 - Borg, M., Hewett, D., Hagatulah, N., Couderc, N., Söderberg, E., Graham, D., Kini, U., & Farley, D. (2026). Echoes of AI: Investigating the downstream effects of AI assistants on software maintainability. Empirical Software Engineering, 31, 161. <https://doi.org/10.1007/s10664-026-10889-1>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md); [08-lifecycle-portfolio-economics](../chapters/08-lifecycle-portfolio-economics.md).
 - Bouzenia, I., & Pradel, M. (2024). Resource Usage and Optimization Opportunities in Workflows of GitHub Actions. ICSE 2024. <https://doi.org/10.1145/3597503.3623303>; <https://software-lab.org/publications/icse2024_workflows.pdf> The paper reports 1.3 million total runs but also 9.9 million paid-tier runs (75.4%); this internal inconsistency is retained here, not resolved.  
@@ -73,10 +75,14 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
 - GitHub. (n.d.). Artifact attestations. GitHub Actions documentation. <https://docs.github.com/en/actions/concepts/security/artifact-attestations>  
   Reading: [03-change-propagation](../chapters/03-change-propagation.md); [06-execution-environment-equivalence](../chapters/06-execution-environment-equivalence.md).
+- GitHub. (n.d.). Downloading workflow artifacts. GitHub Docs. <https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts>  
+  Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
 - GitHub. (n.d.). Troubleshooting required status checks. GitHub Docs. <https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks>  
   Reading: [09-procedural-efficacy](../chapters/09-procedural-efficacy.md).
 - Gligoric, M., Eloussi, L., & Marinov, D. (2015). Practical Regression Test Selection with Dynamic File Dependencies. ISSTA 2015. Author manuscript. <https://users.ece.utexas.edu/~gligoric/papers/GligoricETAL15Ekstazi.pdf>  
   Reading: [03-change-propagation](../chapters/03-change-propagation.md).
+- Google. (n.d.). Continuous Integration (CIFuzz). OSS-Fuzz documentation. <https://google.github.io/oss-fuzz/getting-started/continuous-integration/>  
+  Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
 - Hamza, M., Siemon, D., & Awan, W. N. (2026). Does Working with AI Agents Change How Developers Code, Test, and Review? ESEM 2026, LIPIcs 394, 67:1–67:13. DOI 10.4230/LIPIcs.ESEM.2026.67. <https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Harvey, N. (n.d.). DORA’s software delivery performance metrics. DORA Guides. <https://dora.dev/guides/dora-metrics/>  
@@ -105,6 +111,8 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Kingman, J. F. C. (1961). The single server queue in heavy traffic. Mathematical Proceedings of the Cambridge Philosophical Society, 57(4), 902–904. <https://doi.org/10.1017/S0305004100036094> Original article body not retrieved in the publication appraisal; approximation corroborated by later scholarship.  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
+- Klees, G., Ruef, A., Cooper, B., Wei, S., & Hicks, M. (2018). Evaluating Fuzz Testing. CCS 2018. <https://doi.org/10.1145/3243734.3243804>; arXiv:1808.09700v2 <https://arxiv.org/abs/1808.09700v2>  
+  Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
 - Knight, J. C., & Leveson, N. G. (1986). An Experimental Evaluation of the Assumption of Independence in Multiversion Programming. IEEE Transactions on Software Engineering, 12(1), 96–109. <https://doi.org/10.1109/TSE.1986.6312924>  
   Reading: [01-assurance-opening](../chapters/01-assurance-opening.md); [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Kohavi, R., Tang, D., Xu, Y., Hemkens, L. G., & Ioannidis, J. P. A. (2020). Online randomized controlled experiments at scale: lessons and extensions to medicine. Trials, 21, 150. <https://doi.org/10.1186/s13063-020-4084-y>  
@@ -117,6 +125,8 @@ References are arranged alphabetically by author or institutional author. All pu
   Reading: [07-product-quality](../chapters/07-product-quality.md).
 - Little, J. D. C. (1961). A Proof for the Queuing Formula: L = λW. Operations Research, 9(3), 383–387. <https://doi.org/10.1287/opre.9.3.383>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
+- LLVM Project. (n.d.). libFuzzer: a library for coverage-guided fuzz testing. LLVM documentation. <https://llvm.org/docs/LibFuzzer.html>  
+  Reading: [01-assurance-opening](../chapters/01-assurance-opening.md).
 - Long, T., Shi, W., Mozannar, H., Murad, M., & Hosn, R. (2026, September 27). ParallelPilot: Supporting Coordination and Monitoring in Parallel AI Coding. arXiv:2609.33113v1, preprint; Microsoft Research publication listing. <https://www.microsoft.com/en-us/research/publication/parallelpilot-supporting-coordination-and-monitoring-in-parallel-ai-coding/>  
   Reading: [04-agentic-development-saturation](../chapters/04-agentic-development-saturation.md).
 - Lyell, D., & Coiera, E. (2017). Automation bias and verification complexity: a systematic review. Journal of the American Medical Informatics Association, 24(2), 423–431. DOI 10.1093/jamia/ocw105. <https://pmc.ncbi.nlm.nih.gov/articles/PMC7651899/>  

@@ -1,0 +1,34 @@
+# Reference template; inactive until copied into .github/workflows/.
+name: Saved-sample replay and time-limited fuzzing
+on:
+  pull_request: {}
+  workflow_dispatch: {}
+  schedule:
+    - cron: "41 4 * * 2"
+permissions:
+  contents: read
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Show that a sound target qualifies and three defective ones are refused
+        run: python proofs/bounded_fuzzing.py
+      - name: Replay every saved sample
+        run: python proofs/bounded_fuzzing.py replay
+      # New inputs only on a schedule or by hand, so a pull request result stays repeatable.
+      # An input that exposes a fault is written to fuzz-findings and lost with the runner.
+      # Move it to private storage in a real copy; do not upload it as an artifact of a public repository.
+      - name: Search for new inputs within a time limit
+        run: |
+          case "$GITHUB_EVENT_NAME" in
+            schedule | workflow_dispatch)
+              python proofs/bounded_fuzzing.py search --seconds 300 --save fuzz-findings
+              ;;
+            *) echo "search not run for this event" ;;
+          esac
+      - run: python -m unittest discover -s proofs -p test_bounded_fuzzing.py
+      - run: python -O -m unittest discover -s proofs -p test_bounded_fuzzing.py

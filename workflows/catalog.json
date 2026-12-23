@@ -383,7 +383,9 @@
       "obligations": [],
       "effect": false,
       "platform_features": [],
-      "related": {},
+      "related": {
+        "39-bounded-fuzzing.yml": "asks the same question of a fuzz target: which planted faults can it miss"
+      },
       "hosted": {
         "run": true
       }
@@ -496,6 +498,22 @@
       "related": {},
       "hosted": {
         "run": true
+      }
+    },
+    "39-bounded-fuzzing.yml": {
+      "kind": "experiment",
+      "claim": "A fuzz target is trusted only after it finds every planted fault and the parser accepts some input; pull requests replay saved samples and a schedule searches for new ones within a time limit.",
+      "obligations": [],
+      "effect": false,
+      "platform_features": [
+        "pull_request trigger",
+        "schedule trigger (default branch only)",
+        "the time-limited search, which the local check does not start"
+      ],
+      "related": {},
+      "hosted": {
+        "run": false,
+        "reason": "added on 23 December 2026, after the hosted catalog run; local evidence only"
       }
     }
   },

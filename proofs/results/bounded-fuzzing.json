@@ -1,0 +1,106 @@
+{
+  "experiment": "Bounded fuzzing: which targets can be trusted (constructed; one parser, two planted faults)",
+  "inputs_per_search": 2000,
+  "targets": {
+    "good": {
+      "qualified": true,
+      "reasons": [],
+      "executed": 2000,
+      "accepted": 52,
+      "planted_faults": {
+        "short-header": {
+          "found": true,
+          "executed": 4,
+          "kind": "IndexError",
+          "input_hex": "52454c07"
+        },
+        "short-value": {
+          "found": true,
+          "executed": 17,
+          "kind": "WrongAnswer",
+          "input_hex": "52454c3101046e616d6552454c3100"
+        }
+      }
+    },
+    "crash-only": {
+      "qualified": false,
+      "reasons": [
+        "planted fault not found: short-value"
+      ],
+      "executed": 2000,
+      "accepted": 52,
+      "planted_faults": {
+        "short-header": {
+          "found": true,
+          "executed": 4,
+          "kind": "IndexError",
+          "input_hex": "52454c07"
+        },
+        "short-value": {
+          "found": false,
+          "executed": 2000,
+          "kind": null,
+          "input_hex": null
+        }
+      }
+    },
+    "swallows-errors": {
+      "qualified": false,
+      "reasons": [
+        "planted fault not found: short-header",
+        "planted fault not found: short-value"
+      ],
+      "executed": 2000,
+      "accepted": 52,
+      "planted_faults": {
+        "short-header": {
+          "found": false,
+          "executed": 2000,
+          "kind": null,
+          "input_hex": null
+        },
+        "short-value": {
+          "found": false,
+          "executed": 2000,
+          "kind": null,
+          "input_hex": null
+        }
+      }
+    },
+    "misframed": {
+      "qualified": false,
+      "reasons": [
+        "no input was accepted",
+        "planted fault not found: short-value"
+      ],
+      "executed": 2000,
+      "accepted": 0,
+      "planted_faults": {
+        "short-header": {
+          "found": true,
+          "executed": 14,
+          "kind": "IndexError",
+          "input_hex": "9f"
+        },
+        "short-value": {
+          "found": false,
+          "executed": 2000,
+          "kind": null,
+          "input_hex": null
+        }
+      }
+    }
+  },
+  "replay": {
+    "samples": 5,
+    "current_parser": [],
+    "planted": {
+      "short-header": [
+        "found-short-header: IndexError"
+      ],
+      "short-value": [
+        "found-short-value: WrongAnswer"
+      ]
+    }
+  }
+}
