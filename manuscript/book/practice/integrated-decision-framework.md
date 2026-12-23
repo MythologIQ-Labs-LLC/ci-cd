@@ -1,6 +1,6 @@
 # Integrated assurance and economic decision framework
 
-*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026. All rights reserved; see RIGHTS.md.*
 
 
 This synthesis is a reader-facing decision method, not a mandated policy or a claim of universal empirical superiority. It connects the ten chapters and the subsequent Chapter 8 experiments.

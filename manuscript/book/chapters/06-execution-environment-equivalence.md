@@ -1,5 +1,5 @@
 # Chapter 6: Execution Environment Equivalence
-*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026. All rights reserved; see RIGHTS.md.*
 
 **What you will learn:** distinguish reproducibility, correctness, provenance and acceptance; identify which verification obligations can transfer between environments; challenge a proposed equivalence with relevant counterexamples; recognize execution and trust boundaries; and compare local, hosted and mixed qualification routes without assuming equivalent assurance.
 

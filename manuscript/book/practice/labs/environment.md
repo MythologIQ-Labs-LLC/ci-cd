@@ -1,6 +1,6 @@
 # Laboratory 3: Execution environment equivalence
 
-*Published edition, 16 December 2026, based on v0.20. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026, based on v0.20. All rights reserved; see RIGHTS.md.*
 
 *Executable instructional fixture*
 

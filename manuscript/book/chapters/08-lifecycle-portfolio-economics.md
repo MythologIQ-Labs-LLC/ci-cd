@@ -1,5 +1,5 @@
 # Chapter 8: Lifecycle and Portfolio Economics
-*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026. All rights reserved; see RIGHTS.md.*
 
 **What you will learn:** distinguish expenditure, resource use and consequence; reconcile costs without double counting; recognize cross-repository capacity constraints; evaluate the economic value of reuse and additional assurance; account for finite quotas, transition and retirement; and compare eligible alternatives under uncertainty.
 

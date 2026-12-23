@@ -1,6 +1,6 @@
 # Subject index
 
-*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026. All rights reserved; see RIGHTS.md.*
 
 
 A selected topical index for the current reader-facing manuscript, not an exhaustive word concordance. Links resolve to the actual chapter section headings in this edition. The [glossary](glossary.md) defines terms; the [notation index](notation.md) distinguishes mathematical symbols. Use the [continuous case](../practice/harbor-dispatch-case.md) and its laboratories to apply the concepts.

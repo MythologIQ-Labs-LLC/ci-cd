@@ -1,5 +1,5 @@
 # Chapter 2: Qualification Cadence
-*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026. All rights reserved; see RIGHTS.md.*
 
 **What you will learn:** distinguish qualification from diagnostic feedback; calculate the competing effects of setup amortization and batch delay; recognize when early verification, speculation or reuse can become stale; account for failed and cancelled attempts; and justify a qualification schedule without weakening applicable obligations.
 

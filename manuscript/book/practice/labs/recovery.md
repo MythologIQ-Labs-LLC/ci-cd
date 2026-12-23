@@ -1,6 +1,6 @@
 # Laboratory 4: Deployment containment and verified recovery
 
-*Published edition, 16 December 2026, based on v0.20. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026, based on v0.20. All rights reserved; see RIGHTS.md.*
 
 *Executable instructional fixture*
 

@@ -1,10 +1,10 @@
 # Engineering Trustworthy Software Delivery
 
-> **Published edition, 16 December 2026 (v1.0.0).** All rights reserved; see [RIGHTS.md](../../RIGHTS.md). The assembled [Markdown](../build/engineering-trustworthy-software-delivery.md) and [PDF](../build/engineering-trustworthy-software-delivery.pdf) are built from the same 41 source files; their hashes and checks are in the [build receipt](../build/README.md). Acceptance before publication was by separate agent review, not human peer review. The publication records are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
+> **Published edition, 23 December 2026.** All rights reserved; see [RIGHTS.md](../../RIGHTS.md). The assembled [Markdown](../build/engineering-trustworthy-software-delivery.md) and [PDF](../build/engineering-trustworthy-software-delivery.pdf) are built from the same 41 source files; their hashes and checks are in the [build receipt](../build/README.md). The first edition, v1.0.0 of 16 December 2026, was accepted by separate agent review, not human peer review; its publication records are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26). That review did not cover the fuzzing section added to Chapter 1 since.
 
 **Kevin Knapp**
 
-*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026. All rights reserved; see RIGHTS.md.*
 
 [Preface](front-matter/preface.md) · [Introduction](front-matter/introduction.md) · [Reader guide](front-matter/reader-guide.md)
 
