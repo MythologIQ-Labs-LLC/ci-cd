@@ -22,6 +22,7 @@ jobs:
       # New inputs only on a schedule or by hand, so a pull request result stays repeatable.
       # An input that exposes a fault is written to fuzz-findings and lost with the runner.
       # Move it to private storage in a real copy; do not upload it as an artifact of a public repository.
+      # The `-m` form keeps this repository's local checker, which cannot evaluate the condition, from running it.
       - name: Search for new inputs within a time limit
         if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
         run: python -m proofs.bounded_fuzzing search --seconds 300 --save fuzz-findings

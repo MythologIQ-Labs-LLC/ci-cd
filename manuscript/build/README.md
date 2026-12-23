@@ -50,8 +50,8 @@ Built on 23 December 2026 with `python3 manuscript/build/build_book.py --pdf` af
 
 | Output | Size | SHA-256 |
 |---|---|---|
-| `engineering-trustworthy-software-delivery.md` | 942,368 bytes, 41 source files | `6469a242e5791de9073c4328e8a8d79b5d8ead862e4be835bed301435acbd01d` |
-| `engineering-trustworthy-software-delivery.pdf` | 4,550,647 bytes, 316 letter pages | `3d0445f7f3353b6066ff7466b3c70b18c3f8c429d28c2da86239a6d8ed96cd65` |
+| `engineering-trustworthy-software-delivery.md` | 942,365 bytes, 41 source files | `30e203495dedbffbc2bde8075c500e136f014bdf3029b59eb9f8b15137b50dea` |
+| `engineering-trustworthy-software-delivery.pdf` | 4,550,646 bytes, 316 letter pages | `89632be30e6e61d799a56e8a448db1f539e130f6e417eb5ae7bbfe7872a30274` |
 
 Tools: Python 3.13.18, pandoc 3.1.3, LibreOffice 24.2.7.2 (headless), on Linux x86_64. PDF checks used pypdf 6.17.0 and poppler 24.02.0.
 

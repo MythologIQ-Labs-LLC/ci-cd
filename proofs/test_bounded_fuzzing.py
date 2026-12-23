@@ -165,7 +165,8 @@ class Search(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             result = bf.search(bf.TARGETS["good"], bf.PLANTED["short-value"], runs=bf.RUNS)
             bf.report_search(result, Path(tmp) / "new")
-            self.assertEqual([p.read_bytes() for p in (Path(tmp) / "new").iterdir()], [result["finding"]["input"]])
+            saved = [p.read_bytes() for p in (Path(tmp) / "new").iterdir()]
+            self.assertTrue(saved == [result["finding"]["input"]])  # no bytes in the failure message
 
     def test_search_that_accepts_nothing_fails(self):
         result = bf.search(bf.TARGETS["misframed"], bf.parse, runs=bf.RUNS)
@@ -183,6 +184,15 @@ class Search(unittest.TestCase):
 
 
 class Template(unittest.TestCase):
+    def test_search_runs_only_on_a_schedule_or_by_hand(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("NOT_RUN: PyYAML unavailable")
+        doc = yaml.safe_load((HERE.parent / "workflows" / "39-bounded-fuzzing.yml").read_text(encoding="utf-8"))
+        conditions = [step.get("if") for step in doc["jobs"]["fuzz"]["steps"] if " search " in step.get("run", "")]
+        self.assertEqual(conditions, ["${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}"])
+
     def test_local_check_does_not_claim_the_search_ran(self):
         run = subprocess.run([sys.executable, str(HERE / "check_workflows.py"),
                               str(HERE.parent / "workflows" / "39-bounded-fuzzing.yml")],
