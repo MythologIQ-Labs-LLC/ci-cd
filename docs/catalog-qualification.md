@@ -14,7 +14,7 @@ Negative controls in the same hosted run, each planting one defect in a copy of 
 - `neg-10-reusable-caller.yml` (from 10-reusable-caller.yml): planted defect: the caller passes the misspelled pattern `assurence`; expected gate failure, verify / qualify failure; observed gate failure, verify / qualify failure.
 - `neg-13-build-once-promote.yml` (from 13-build-once-promote.yml): planted defect: `printf tampered > dist/artifact.txt` runs before the checksum is checked; expected promote skipped, qualify failure; observed build success, promote skipped, qualify failure.
 
-Hosted status: PASS 38.
+Hosted status: NOT_RUN 1, PASS 38.
 
 | Template | Kind | Claim | Starts on | Runners | Gate requires | Local fixtures | Hosted | Not covered |
 |---|---|---|---|---|---|---|---|---|
@@ -56,6 +56,7 @@ Hosted status: PASS 38.
 | [36-mechanism-comparison.yml](../workflows/36-mechanism-comparison.yml) | experiment | Test-selection mechanisms are judged on the same changes and oracle; any miss makes a mechanism ineligible. | workflow_dispatch | ubuntu-latest | none | `mechanism_comparison` | PASS: 5a41102, 2026-12-14 | none |
 | [37-end-to-end.yml](../workflows/37-end-to-end.yml) | experiment | A first complete pipeline: build once, test the built artifact, record a release, deploy, read back and roll back. | workflow_dispatch | ubuntu-latest | none | `end_to_end` | PASS: 5a41102, 2026-12-14 | none |
 | [38-artifact-trust.yml](../workflows/38-artifact-trust.yml) | experiment | A consumer accepts an artifact only on evidence that matches an exact policy for builder, source, expiry and predicate. | workflow_dispatch | ubuntu-latest | none | `artifact_trust` | PASS: 5a41102, 2026-12-14 | none |
+| [39-bounded-fuzzing.yml](../workflows/39-bounded-fuzzing.yml) | experiment | A fuzz target is trusted only after it finds every planted fault and the parser accepts some input; pull requests replay saved samples and a schedule searches for new ones within a time limit. | **pull_request**, workflow_dispatch, **schedule** | ubuntu-latest | none | `bounded_fuzzing` | NOT_RUN: added on 23 December 2026, after the hosted catalog run; local evidence only | pull_request trigger; schedule trigger (default branch only); the time-limited search, which the local check does not start |
 
 Triggers in **bold** start the workflow by themselves once it is installed in `.github/workflows/`.
 
@@ -80,6 +81,7 @@ Earlier templates are short teaching shapes; later ones are experiments that tes
 - [23-effect-idempotency.yml](../workflows/23-effect-idempotency.yml) and [35-receiver-authority.yml](../workflows/35-receiver-authority.yml): 35 tests replay and conflict at the receiver together with authority checks.
 - [24-method-evaluation.yml](../workflows/24-method-evaluation.yml) and [36-mechanism-comparison.yml](../workflows/36-mechanism-comparison.yml): 36 evaluates six mechanisms on one oracle.
 - [25-interval-accounting.yml](../workflows/25-interval-accounting.yml) and [34-lifecycle-economics.yml](../workflows/34-lifecycle-economics.yml): 34 applies the same accounting to recorded hosted intervals.
+- [28-detector-overlap.yml](../workflows/28-detector-overlap.yml) and [39-bounded-fuzzing.yml](../workflows/39-bounded-fuzzing.yml): 39 asks the same question of a fuzz target: which planted faults can it miss.
 
 ## What a status means
 

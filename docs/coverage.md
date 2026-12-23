@@ -4,7 +4,7 @@ The initial collection connects the manuscript to actual GitHub Actions template
 
 | Chapter | Existing workflow examples | Remaining practical proof work |
 |---|---|---|
-| 1 Assurance | Serial, parallel, fan-in, evidence reuse | Independent oracle, false-success and common-mode controls |
+| 1 Assurance | Serial, parallel, fan-in, evidence reuse, detector overlap, bounded fuzzing | Independent oracle, false-success and common-mode controls |
 | 2 Cadence | Matrix, routing, merge queue, cancellation, batching | Actual queue measurements, failure isolation and varied workload mixes |
 | 3 Invalidation | Routing, dependency closure, receipt reuse, drift audit | Trusted change classifier, hidden inputs and graph completeness |
 | 4 Agent saturation | Bounded matrix, latest-only, budget admission | Concurrent producers, durable admission, queue saturation and maintenance load |

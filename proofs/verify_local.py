@@ -105,6 +105,9 @@ def main():
         code, out, _ = run(flags, ["proofs/detector_overlap.py"])
         record("detector_overlap.py vs results/detector-overlap.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "detector-overlap.json"), f"exit={code}")
+        code, out, _ = run(flags, ["proofs/bounded_fuzzing.py"])
+        record("bounded_fuzzing.py vs results/bounded-fuzzing.json", mode,
+               code == 0 and json_equal(out, ROOT / "proofs" / "results" / "bounded-fuzzing.json"), f"exit={code}")
         code, out, _ = run(flags, ["proofs/snapshot_coherence.py", "--exploratory"])
         record("snapshot_coherence.py vs results/snapshot-coherence.json", mode,
                code == 0 and json_equal(out, ROOT / "proofs" / "results" / "snapshot-coherence.json"), f"exit={code}")

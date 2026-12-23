@@ -1,0 +1,102 @@
+{
+  "experiment": "Bounded fuzzing: which targets can be trusted (constructed; one parser, two planted faults)",
+  "inputs_per_search": 2000,
+  "targets": {
+    "good": {
+      "qualified": true,
+      "reasons": [],
+      "executed": 2000,
+      "accepted": 52,
+      "accepted_new": 13,
+      "planted_faults": {
+        "short-header": {
+          "found": true,
+          "executed": 4,
+          "kind": "IndexError"
+        },
+        "short-value": {
+          "found": true,
+          "executed": 17,
+          "kind": "WrongAnswer"
+        }
+      }
+    },
+    "crash-only": {
+      "qualified": false,
+      "reasons": [
+        "planted fault not found: short-value"
+      ],
+      "executed": 2000,
+      "accepted": 52,
+      "accepted_new": 13,
+      "planted_faults": {
+        "short-header": {
+          "found": true,
+          "executed": 4,
+          "kind": "IndexError"
+        },
+        "short-value": {
+          "found": false,
+          "executed": 2000,
+          "kind": null
+        }
+      }
+    },
+    "swallows-errors": {
+      "qualified": false,
+      "reasons": [
+        "planted fault not found: short-header",
+        "planted fault not found: short-value"
+      ],
+      "executed": 2000,
+      "accepted": 52,
+      "accepted_new": 13,
+      "planted_faults": {
+        "short-header": {
+          "found": false,
+          "executed": 2000,
+          "kind": null
+        },
+        "short-value": {
+          "found": false,
+          "executed": 2000,
+          "kind": null
+        }
+      }
+    },
+    "misframed": {
+      "qualified": false,
+      "reasons": [
+        "no input was accepted",
+        "planted fault not found: short-value"
+      ],
+      "executed": 2000,
+      "accepted": 0,
+      "accepted_new": 0,
+      "planted_faults": {
+        "short-header": {
+          "found": true,
+          "executed": 14,
+          "kind": "IndexError"
+        },
+        "short-value": {
+          "found": false,
+          "executed": 2000,
+          "kind": null
+        }
+      }
+    }
+  },
+  "replay": {
+    "samples": 5,
+    "current_parser": [],
+    "planted": {
+      "short-header": [
+        "found-short-header: IndexError"
+      ],
+      "short-value": [
+        "found-short-value: WrongAnswer"
+      ]
+    }
+  }
+}
