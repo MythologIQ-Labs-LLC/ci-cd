@@ -8,7 +8,7 @@ MythologIQ Labs LLC is the copyright holder named in the [MIT License](LICENSES/
 
 | Material | Terms |
 |---|---|
-| The 93 executable source files listed in [`LICENSES/MIT-files.txt`](LICENSES/MIT-files.txt): the Python files in `proofs/`, the five labs in `manuscript/book/practice/labs/`, the figure builders in `manuscript/figures/`, and the 38 workflow templates in `workflows/` | [MIT License](LICENSES/MIT.txt) (B1) |
+| The 96 executable source files listed in [`LICENSES/MIT-files.txt`](LICENSES/MIT-files.txt): the Python files in `proofs/`, the five labs in `manuscript/book/practice/labs/`, the figure builders in `manuscript/figures/`, and the 39 workflow templates in `workflows/` | [MIT License](LICENSES/MIT.txt) (B1) |
 | The manuscript: the Markdown, figures and other material under [`manuscript/`](manuscript/) other than the listed Python files | All rights reserved (B2). The owner published the first edition on 16 December 2026 with all rights reserved; publication grants no license |
 | Everything else, including recorded results and data (`proofs/results/`, lab expected outputs, figure data), JSON catalogs, rendered figures, `docs/`, `assets/` (other than the two decorative banner images below) and the repository's Markdown pages | All rights reserved; no license is granted |
 

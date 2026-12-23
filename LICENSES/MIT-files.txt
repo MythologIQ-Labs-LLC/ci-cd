@@ -21,6 +21,7 @@ manuscript/figures/fig_10_mechanism_comparison.py
 manuscript/figures/test_fig_08_field_aggregates.py
 proofs/admission_queues.py
 proofs/artifact_trust.py
+proofs/bounded_fuzzing.py
 proofs/cadence_treatments.py
 proofs/catalog.py
 proofs/check_workflows.py
@@ -39,6 +40,7 @@ proofs/shadow_compare.py
 proofs/snapshot_coherence.py
 proofs/test_admission_queues.py
 proofs/test_artifact_trust.py
+proofs/test_bounded_fuzzing.py
 proofs/test_cadence_treatments.py
 proofs/test_catalog.py
 proofs/test_check_workflows.py
@@ -94,3 +96,4 @@ workflows/35-receiver-authority.yml
 workflows/36-mechanism-comparison.yml
 workflows/37-end-to-end.yml
 workflows/38-artifact-trust.yml
+workflows/39-bounded-fuzzing.yml
