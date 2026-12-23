@@ -1,6 +1,6 @@
 # Glossary of engineering terms
 
-*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026. All rights reserved; see RIGHTS.md.*
 
 
 These definitions describe how this book uses its terms. They are not an external standards glossary or adopted organizational policy. Consult the linked chapters for conditions, examples and counterexamples. The [notation index](notation.md) covers mathematical symbols separately.

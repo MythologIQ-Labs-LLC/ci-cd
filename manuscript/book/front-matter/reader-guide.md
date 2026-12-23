@@ -1,6 +1,6 @@
 # How to read and use this book
 
-*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026. All rights reserved; see RIGHTS.md.*
 
 
 This book assumes basic familiarity with source control, automated tests and the purpose of CI/CD. Git and GitHub Actions are used in several examples, but the reasoning is intended to transfer where the relevant obligations and platform contracts permit.

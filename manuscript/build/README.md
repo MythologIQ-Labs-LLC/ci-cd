@@ -1,8 +1,8 @@
 # Assembled editions and build receipt
 
-> **Published edition, 16 December 2026 (v1.0.0).** All rights reserved; see [RIGHTS.md](../../RIGHTS.md). The assembled [Markdown](engineering-trustworthy-software-delivery.md) and [PDF](engineering-trustworthy-software-delivery.pdf) are built from the same 41 source files; their hashes and checks are in the receipt below. Acceptance before publication was by separate agent review, not human peer review. The publication records are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
+> **Published edition, 23 December 2026.** All rights reserved; see [RIGHTS.md](../../RIGHTS.md). The assembled [Markdown](engineering-trustworthy-software-delivery.md) and [PDF](engineering-trustworthy-software-delivery.pdf) are built from the same 41 source files; their hashes and checks are in the receipt below. The first edition, v1.0.0 of 16 December 2026, was accepted by separate agent review, not human peer review; its publication records are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26). That review did not cover the fuzzing section added to Chapter 1 since.
 
-**Later than the published edition.** The two files now in this folder were rebuilt on 23 December 2026 with a section added after v1.0.0. For the published edition, use the files at the [`v1.0.0` tag](https://github.com/MythologIQ-Labs-LLC/ci-cd/tree/v1.0.0/manuscript/build).
+**Which edition.** The two files now in this folder are the edition of 23 December 2026, which has no tag. It adds the fuzzing section of Chapter 1 to the first edition, whose files are at the [`v1.0.0` tag](https://github.com/MythologIQ-Labs-LLC/ci-cd/tree/v1.0.0/manuscript/build).
 
 This folder holds the whole book assembled in reading order, in the two formats the owner chose on 14 December 2026:
 
@@ -44,22 +44,22 @@ Neither tool on the build machine renders Mermaid diagrams or TeX, and no extra 
 
 The 21 figures are SVG files and print as vector graphics. Each is drawn wider than the text block of a letter page, so the PDF route scales every figure to the 6.5-inch text width; text inside the wide grid figures is small in print and can be enlarged on screen. LibreOffice does not produce byte-identical PDFs between runs, so the PDF is identified by the hash below rather than checked byte for byte.
 
-## Receipt for the current build on `main` (after v1.0.0; not a tagged edition)
+## Receipt for the edition of 23 December 2026 (not tagged)
 
-Built on 23 December 2026 with `python3 manuscript/build/build_book.py --pdf` after a section on fuzzing was added to Chapter 1, with matching rows in the foundations coverage map, the subject index and the bibliography. This build has not had the acceptance review or the owner's authorization that a tagged edition needs. The published edition is the `v1.0.0` tag, and its receipt follows this one. The title block of both files still carries the status line of the published edition, because that wording is the owner's to change.
+Built on 23 December 2026 with `python3 manuscript/build/build_book.py --pdf` after a section on fuzzing was added to Chapter 1, with matching rows in the foundations coverage map, the subject index and the bibliography. It was rebuilt the same day to carry the edition date that the owner chose, with no change beyond that edition wording. A separate agent review of the changes since v1.0.0, with its scope and limits, is recorded in [pull request 82](https://github.com/MythologIQ-Labs-LLC/ci-cd/pull/82). It is not human peer review. The receipt of the first edition, v1.0.0, follows this one.
 
 | Output | Size | SHA-256 |
 |---|---|---|
-| `engineering-trustworthy-software-delivery.md` | 942,365 bytes, 41 source files | `30e203495dedbffbc2bde8075c500e136f014bdf3029b59eb9f8b15137b50dea` |
-| `engineering-trustworthy-software-delivery.pdf` | 4,550,646 bytes, 316 letter pages | `89632be30e6e61d799a56e8a448db1f539e130f6e417eb5ae7bbfe7872a30274` |
+| `engineering-trustworthy-software-delivery.md` | 942,477 bytes, 41 source files | `cdf7c2fba3b0b81873f3a09ea998a20e4b9e4d45034c002def66a40d5d6afa54` |
+| `engineering-trustworthy-software-delivery.pdf` | 4,550,039 bytes, 316 letter pages | `64d95789e8849514ab6d3b6c7906d3b525b91673d4cf04703aefd4c61a79bda2` |
 
 Tools: Python 3.13.18, pandoc 3.1.3, LibreOffice 24.2.7.2 (headless), on Linux x86_64. PDF checks used pypdf 6.17.0 and poppler 24.02.0.
 
 - Build: 54 formulas converted to text and 21 figures fitted; `build_book.py --check` reports the book current.
 - PDF structure: tagged, language `en-US`, all fonts embedded. 507 bookmarks (the contents list plus one for each of the 506 headings), every one with a valid destination. 1,071 internal links, all resolving, and 539 external links. The same script run on the v1.0.0 PDF gives the counts in that edition's receipt.
-- PDF content: all 506 headings found in the extracted text; 144 tables and 21 figures tagged; no unconverted display TeX. The two pages that hold the new section were rendered and inspected; no other page was re-inspected by eye.
+- PDF content: all 506 headings found in the extracted text; 144 tables and 21 figures tagged; no unconverted display TeX. The title page and the two pages that hold the new section were rendered and inspected; no other page was re-inspected by eye.
 
-## Receipt for the published edition
+## Receipt for the first edition, v1.0.0
 
 This receipt describes the files at the `v1.0.0` tag, not the current files in this folder.
 

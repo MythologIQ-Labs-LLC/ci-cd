@@ -1,6 +1,6 @@
 # Harbor Dispatch: worked decisions and feedback
 
-*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026. All rights reserved; see RIGHTS.md.*
 
 *Constructed instructional scenario*
 

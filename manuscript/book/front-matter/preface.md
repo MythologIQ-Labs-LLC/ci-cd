@@ -1,6 +1,6 @@
 # Preface
 
-*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026. All rights reserved; see RIGHTS.md.*
 
 
 *Author: Kevin Knapp.*
@@ -41,7 +41,7 @@ All studied case subjects are protected, including author-owned and third-party 
 
 ## Rights and publication status
 
-The manuscript prose, figures and other unlicensed material are all rights reserved. Only the executable source paths expressly listed in the repository's [MIT license inventory](../../../LICENSES/MIT-files.txt) are MIT licensed; see [rights and licensing](../../../RIGHTS.md). Publication of this edition does not grant any additional license or redistribution permission. Rights in third-party material remain with their respective holders; scholarly citation does not establish permission or ownership. This edition was published on 16 December 2026 on the author's authorization, after a separate agent review of the exact published package. An agent review is not human peer review.
+The manuscript prose, figures and other unlicensed material are all rights reserved. Only the executable source paths expressly listed in the repository's [MIT license inventory](../../../LICENSES/MIT-files.txt) are MIT licensed; see [rights and licensing](../../../RIGHTS.md). Publication of this edition does not grant any additional license or redistribution permission. Rights in third-party material remain with their respective holders; scholarly citation does not establish permission or ownership. The first edition was published on 16 December 2026 on the author's authorization, after a separate agent review of the exact published package. This edition, of 23 December 2026, adds the fuzzing section of Chapter 1, which that review did not cover. An agent review is not human peer review.
 
 ## About this edition
 

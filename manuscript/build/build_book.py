@@ -45,7 +45,7 @@ REPO_URL = "https://github.com/MythologIQ-Labs-LLC/ci-cd/blob/main/"
 TITLE = "Engineering Trustworthy Software Delivery"
 AUTHOR = "Kevin Knapp"
 STATUS = (
-    "Published edition, 16 December 2026, assembled for reading. "
+    "Published edition, 23 December 2026, assembled for reading. "
     "All rights reserved; see RIGHTS.md."
 )
 # Each source file repeats its status line for readers who open it alone; the

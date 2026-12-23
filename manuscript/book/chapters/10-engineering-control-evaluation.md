@@ -1,5 +1,5 @@
 # Chapter 10: Evaluating an engineering control: advisory control as an author-side case study
-*Published edition, 16 December 2026. All rights reserved; see RIGHTS.md.*
+*Published edition, 23 December 2026. All rights reserved; see RIGHTS.md.*
 
 **What you will learn:** evaluate an engineering advisory procedure against its actual incumbent and simpler alternatives; distinguish demonstrated behavior from declared capability; challenge dependency, execution and evidence boundaries; reproduce a historical failure and correction without inventing causal savings; and choose among retention, simplification, supplementation, replacement and no change.
 
