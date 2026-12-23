@@ -2,6 +2,8 @@
 
 > **Published edition, 16 December 2026 (v1.0.0).** All rights reserved; see [RIGHTS.md](../../RIGHTS.md). The assembled [Markdown](engineering-trustworthy-software-delivery.md) and [PDF](engineering-trustworthy-software-delivery.pdf) are built from the same 41 source files; their hashes and checks are in the receipt below. Acceptance before publication was by separate agent review, not human peer review. The publication records are in [issue #26](https://github.com/MythologIQ-Labs-LLC/ci-cd/issues/26).
 
+**Later than the published edition.** The two files now in this folder were rebuilt on 23 December 2026 with a section added after v1.0.0. For the published edition, use the files at the [`v1.0.0` tag](https://github.com/MythologIQ-Labs-LLC/ci-cd/tree/v1.0.0/manuscript/build).
+
 This folder holds the whole book assembled in reading order, in the two formats the owner chose on 14 December 2026:
 
 - [Markdown edition](engineering-trustworthy-software-delivery.md): one file for reading on GitHub. Diagrams and formulas render there.
@@ -44,12 +46,12 @@ The 21 figures are SVG files and print as vector graphics. Each is drawn wider t
 
 ## Receipt for the current build on `main` (after v1.0.0; not a tagged edition)
 
-Built on 23 December 2026 with `python3 manuscript/build/build_book.py --pdf` after a section on fuzzing was added to Chapter 1, with matching rows in the foundations coverage map, the subject index and the bibliography. This build has not had the acceptance review or the owner's authorization that a tagged edition needs. The published edition is the `v1.0.0` tag, and its receipt follows this one.
+Built on 23 December 2026 with `python3 manuscript/build/build_book.py --pdf` after a section on fuzzing was added to Chapter 1, with matching rows in the foundations coverage map, the subject index and the bibliography. This build has not had the acceptance review or the owner's authorization that a tagged edition needs. The published edition is the `v1.0.0` tag, and its receipt follows this one. The title block of both files still carries the status line of the published edition, because that wording is the owner's to change.
 
 | Output | Size | SHA-256 |
 |---|---|---|
-| `engineering-trustworthy-software-delivery.md` | 942,058 bytes, 41 source files | `3e05b396d201d8f3d178e226ad2bcce27ba8b9f16297b54a1d856a6363000e27` |
-| `engineering-trustworthy-software-delivery.pdf` | 4,550,425 bytes, 316 letter pages | `2e5831c11b41ee78ccaf2aa6270f16693a48cbe470ca152dc9cba8358ea560cc` |
+| `engineering-trustworthy-software-delivery.md` | 942,368 bytes, 41 source files | `6469a242e5791de9073c4328e8a8d79b5d8ead862e4be835bed301435acbd01d` |
+| `engineering-trustworthy-software-delivery.pdf` | 4,550,647 bytes, 316 letter pages | `3d0445f7f3353b6066ff7466b3c70b18c3f8c429d28c2da86239a6d8ed96cd65` |
 
 Tools: Python 3.13.18, pandoc 3.1.3, LibreOffice 24.2.7.2 (headless), on Linux x86_64. PDF checks used pypdf 6.17.0 and poppler 24.02.0.
 

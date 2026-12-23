@@ -23,12 +23,7 @@ jobs:
       # An input that exposes a fault is written to fuzz-findings and lost with the runner.
       # Move it to private storage in a real copy; do not upload it as an artifact of a public repository.
       - name: Search for new inputs within a time limit
-        run: |
-          case "$GITHUB_EVENT_NAME" in
-            schedule | workflow_dispatch)
-              python proofs/bounded_fuzzing.py search --seconds 300 --save fuzz-findings
-              ;;
-            *) echo "search not run for this event" ;;
-          esac
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        run: python -m proofs.bounded_fuzzing search --seconds 300 --save fuzz-findings
       - run: python -m unittest discover -s proofs -p test_bounded_fuzzing.py
       - run: python -O -m unittest discover -s proofs -p test_bounded_fuzzing.py

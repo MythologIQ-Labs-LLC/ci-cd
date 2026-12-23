@@ -20,6 +20,7 @@ only by the job's own timeout.
 import argparse
 import hashlib
 import json
+import math
 import random
 import sys
 import time
@@ -160,16 +161,21 @@ def mutate(rng, pool):
 
 def search(target, parser, runs=None, seconds=None, seed=1):
     """Run valid samples, then mutations of them, until a finding, `runs` inputs or `seconds`."""
-    rng, done, accepted = random.Random(seed), 0, 0
-    end = None if seconds is None else time.monotonic() + seconds
+    rng, done, accepted, new, finding = random.Random(seed), 0, 0, set(), None
+    start = time.monotonic()
+    end = None if seconds is None else start + seconds
     while (runs is None or done < runs) and (end is None or time.monotonic() < end):
         data = VALID[done] if done < len(VALID) else mutate(rng, VALID)
         done += 1
         try:
-            accepted += bool(target(parser, data))
+            if target(parser, data):
+                accepted += 1
+                if data not in VALID:
+                    new.add(hashlib.sha256(data).digest())
         except (Exception, SystemExit) as error:  # a parser that exits must not end the search as a success
-            return dict(executed=done, accepted=accepted, finding=dict(kind=type(error).__name__, input=data))
-    return dict(executed=done, accepted=accepted, finding=None)
+            finding = dict(kind=type(error).__name__, input=data)
+            break
+    return dict(executed=done, accepted=accepted, accepted_new=len(new), seconds=time.monotonic() - start, finding=finding)
 
 
 def qualify(target, planted=None, current=parse, runs=RUNS):
@@ -182,12 +188,12 @@ def qualify(target, planted=None, current=parse, runs=RUNS):
     for name, parser in (PLANTED if planted is None else planted).items():
         result = search(target, parser, runs)
         hit = result["finding"]
-        faults[name] = dict(found=bool(hit), executed=result["executed"], kind=hit and hit["kind"],
-                            input_hex=hit and hit["input"].hex())
+        # Never print the input: a faulty copy shares the current parser's code, so it can expose a real fault too.
+        faults[name] = dict(found=bool(hit), executed=result["executed"], kind=hit and hit["kind"])
         if not hit:
             reasons.append(f"planted fault not found: {name}")
     return dict(qualified=not reasons, reasons=reasons, executed=clean["executed"], accepted=clean["accepted"],
-                planted_faults=faults)
+                accepted_new=clean["accepted_new"], planted_faults=faults)
 
 
 def replay(target=good, parser=parse):
@@ -206,13 +212,14 @@ def replay(target=good, parser=parse):
 
 def report_search(result, directory):
     """Log lines for a search. A finding's bytes go to `directory`, never to the log."""
-    lines = [f"executed {result['executed']}, accepted {result['accepted']}"]
+    lines = [f"ran {result['seconds']:.0f} s, executed {result['executed']}, accepted {result['accepted']}, "
+             f"of which {result['accepted_new']} distinct new inputs"]
     hit = result["finding"]
     if hit:
-        digest = hashlib.sha256(hit["input"]).hexdigest()
         directory.mkdir(parents=True, exist_ok=True)
-        (directory / digest[:16]).write_bytes(hit["input"])
-        lines.append(f"finding: {hit['kind']}, {len(hit['input'])} bytes, sha256 {digest}, saved in {directory}")
+        (directory / hashlib.sha256(hit["input"]).hexdigest()[:16]).write_bytes(hit["input"])
+        # No digest either: a short input can be recovered from one by trying every value.
+        lines.append(f"finding: {hit['kind']}, {len(hit['input'])} bytes, saved in {directory}")
     elif not result["accepted"]:
         lines.append("refused: no input was accepted, so the search says nothing about accepted input")
     return lines
@@ -220,6 +227,13 @@ def report_search(result, directory):
 
 def search_exit(result):
     return 1 if result["finding"] or not result["accepted"] else 0
+
+
+def time_limit(text):
+    seconds = float(text)
+    if not (math.isfinite(seconds) and seconds > 0):
+        raise argparse.ArgumentTypeError("must be a positive, finite number of seconds")
+    return seconds
 
 
 def run():
@@ -238,7 +252,7 @@ def main(argv=None):
     commands.add_parser("qualify").add_argument("target", choices=sorted(TARGETS))
     commands.add_parser("replay")
     long_run = commands.add_parser("search")
-    long_run.add_argument("--seconds", type=float, required=True)
+    long_run.add_argument("--seconds", type=time_limit, required=True)
     long_run.add_argument("--save", type=Path, required=True, help="private directory for inputs that expose a fault")
     args = parser.parse_args(argv)
     if args.command == "qualify":
@@ -246,7 +260,7 @@ def main(argv=None):
         print(json.dumps(row, indent=2))
         return 0 if row["qualified"] else 1
     if args.command == "replay":
-        problems = replay()
+        problems = replay(good, parse)
         print("\n".join(problems) or f"{len(SAMPLES)} saved samples behave as recorded")
         return 1 if problems else 0
     if args.command == "search":
